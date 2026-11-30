@@ -1,4 +1,4 @@
-if(${MCU_NAME} MATCHES "^PIC32CX1025MTSH128$|^PIC32CX1025MTSH128S1$|^PIC32CX2051MTSH128$|^PIC32CX2051MTSH128S1$|^PIC32CX5112MTSH128$|^PIC32CX5112MTSH128S1$")
+if(${MCU_NAME} MATCHES "^PIC32CX1025MTSH128$|^PIC32CX2051MTSH128$|^PIC32CX5112MTSH128$")
     set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
     set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/pic32cx_mtsh/init_clock.c)

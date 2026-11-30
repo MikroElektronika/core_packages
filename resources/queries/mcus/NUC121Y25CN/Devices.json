@@ -1,7 +1,7 @@
 {
     "def_file": "NUC121Y25CN.json",
     "family_uid": "NUC121",
-    "flash": "37888",
+    "flash": "32768",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "50.000",
     "name": "NUC121Y25CN",

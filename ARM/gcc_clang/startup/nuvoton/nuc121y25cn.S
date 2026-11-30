@@ -1,46 +1,21 @@
-/* File: startup_ARMCM0.S
- * Purpose: startup file for Cortex-M0 devices. Should use with
- *   GCC for ARM Embedded Processors
- *   Arm Toolchain for Embedded
- * Version: V2.0
- * Date: 16 August 2013
- */
+/* Note: Nuvoton BSP GCC startup (GCC/startup_NUC121.S), installed for MikroE by scripts/nuvoton_mcus.py. */
+/****************************************************************************//**
+ * @file     startup_NUC121.s
+ * @version  V1.00
+ * @brief    NUC121 Startup Source File
+ *
+ * @copyright (C) 2018 Nuvoton Technology Corp. All rights reserved.
+ *****************************************************************************/
 
-/* Copyright (c) 2011 - 2013 ARM LIMITED
-
-   All rights reserved.
-   Redistribution and use in source and binary forms, with or without
-   modification, are permitted provided that the following conditions are met:
-   - Redistributions of source code must retain the above copyright
-     notice, this list of conditions and the following disclaimer.
-   - Redistributions in binary form must reproduce the above copyright
-     notice, this list of conditions and the following disclaimer in the
-     documentation and/or other materials provided with the distribution.
-   - Neither the name of ARM nor the names of its contributors may be used
-     to endorse or promote products derived from this software without
-     specific prior written permission.
-   *
-   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-   AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-   IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-   ARE DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDERS AND CONTRIBUTORS BE
-   LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-   CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-   SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-   INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-   CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-   ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-   POSSIBILITY OF SUCH DAMAGE.
-   ---------------------------------------------------------------------------*/
 	.syntax	unified
 	.arch	armv6-m
 
-	.section .stack, "a", %nobits
+	.section .stack
 	.align	3
 #ifdef __STACK_SIZE
 	.equ	Stack_Size, __STACK_SIZE
 #else
-	.equ	Stack_Size, 0xc00
+	.equ	Stack_Size, 0x00000400
 #endif
 	.globl	__StackTop
 	.globl	__StackLimit
@@ -50,12 +25,12 @@ __StackLimit:
 __StackTop:
 	.size	__StackTop, . - __StackTop
 
-	.section .heap, "a", %nobits
+	.section .heap
 	.align	3
 #ifdef __HEAP_SIZE
 	.equ	Heap_Size, __HEAP_SIZE
 #else
-	.equ	Heap_Size, 0
+	.equ	Heap_Size, 0x00000100
 #endif
 	.globl	__HeapBase
 	.globl	__HeapLimit
@@ -67,10 +42,10 @@ __HeapBase:
 __HeapLimit:
 	.size	__HeapLimit, . - __HeapLimit
 
-	.section .isr_vector
-	.align 2
-	.globl	__isr_vector
-__isr_vector:
+	.section .vectors
+	.align	2
+	.globl	__Vectors
+__Vectors:
 	.long	__StackTop            /* Top of Stack */
 	.long	Reset_Handler         /* Reset Handler */
 	.long	NMI_Handler           /* NMI Handler */
@@ -89,14 +64,44 @@ __isr_vector:
 	.long	SysTick_Handler       /* SysTick Handler */
 
 	/* External interrupts */
-	.long	Default_Handler
-
-	.size	__isr_vector, . - __isr_vector
+	.long	BOD_IRQHandler			/*  0: BOD                        */	
+	.long	WDT_IRQHandler   		/*  1: WDT                        */
+	.long	EINT024_IRQHandler 		/*  2: EINT024                    */
+	.long	EINT135_IRQHandler 		/*  3: EINT135                    */
+	.long	GPAB_IRQHandler  		/*  4: GPAB                       */
+	.long	GPCDEF_IRQHandler 		/*  5: GPCDEF                     */	
+	.long	PWM0_IRQHandler  		/*  6: PWM0                       */
+	.long	PWM1_IRQHandler  		/*  7: PWM1       	              */
+	.long	TMR0_IRQHandler  		/*  8: TIMER0                     */
+	.long	TMR1_IRQHandler  		/*  9: TIMER1                     */
+	.long	TMR2_IRQHandler  		/* 10: TIMER2                     */
+	.long	TMR3_IRQHandler  		/* 11: TIMER3                     */
+	.long	UART0_IRQHandler 		/* 12: UART0                      */
+	.long	0 		/* 13: Reserved                   */
+	.long	SPI0_IRQHandler  		/* 14: SPI0                       */
+	.long	0  		/* 15: Reserved                   */
+	.long	0  		/* 16: Reserved                   */
+	.long	0  		/* 17: Reserved                   */
+	.long	I2C0_IRQHandler  		/* 18: I2C0    	                  */
+	.long	I2C1_IRQHandler  		/* 19: I2C1                       */
+	.long	BPWM0_IRQHandler  		/* 20: BPWM0                      */
+	.long	BPWM1_IRQHandler 		/* 21: BPWM1                      */
+	.long	USCI_IRQHandler  		/* 22: USCI                       */
+	.long	USBD_IRQHandler   		/* 23: ISBD                       */
+	.long	0   		/* 24: Reserved                   */
+	.long	PWM_BRAKE_IRQHandler 	/* 25: PWM_BRAKE                  */
+	.long	PDMA_IRQHandler 		/* 26: PDMA                       */
+	.long	0  		/* 27: Reserved                   */
+	.long	PWRWU_IRQHandler 		/* 28: PWRWU                      */
+	.long	ADC_IRQHandler 			/* 29: ADC                        */
+	.long	CLKDIRC_IRQHandler   	/* 30: CLKDIRC                    */
+	.long	0   		/* 31: Reserved                   */
+	.size	__Vectors, . - __Vectors
 
 	.text
 	.thumb
 	.thumb_func
-	.align	1
+	.align	2
 	.globl	Reset_Handler
 	.type	Reset_Handler, %function
 Reset_Handler:
@@ -129,9 +134,9 @@ Reset_Handler:
 
 .L_loop0_0:
 	subs	r3, #4
-	blt	.L_loop0_0_done
-	ldr	r0, [r1, r3]
-	str	r0, [r2, r3]
+	blt	.L_loop0_0_done	
+	ldr	r0, [r1,r3]
+	str	r0, [r2,r3]
 	b	.L_loop0_0
 
 .L_loop0_0_done:
@@ -163,6 +168,7 @@ Reset_Handler:
 	bgt	.L_loop1
 
 .L_loop1_done:
+
 #endif /*__STARTUP_COPY_MULTIPLE */
 
 /*  This part of work usually is done in C library startup code. Otherwise,
@@ -195,14 +201,13 @@ Reset_Handler:
 
 .L_loop2_0:
 	subs	r2, #4
-	blt	.L_loop2_0_done
-	str	r0, [r1, r2]
-	b	.L_loop2_0
-.L_loop2_0_done:
+	str 	r0, [r1, r2]
+	bgt	.L_loop2_0
 
 	adds	r3, #8
 	b	.L_loop2
 .L_loop2_done:
+
 #elif defined (__STARTUP_CLEAR_BSS)
 /*  Single BSS section scheme.
  *
@@ -215,26 +220,60 @@ Reset_Handler:
 	ldr	r1, =__bss_start__
 	ldr	r2, =__bss_end__
 
-	movs	r0, 0
-
-	subs	r2, r1
-	ble	.L_loop3_done
+    movs    r0, 0
+/*
+    subs    r2, r1
+    ble .L_loop3_done
 
 .L_loop3:
-	subs	r2, #4
-	str	r0, [r1, r2]
-	bgt	.L_loop3
+    subs    r2, #4
+    str r0, [r1, r2]
+    bgt .L_loop3
 .L_loop3_done:
+*/
+.L_loop3:
+	cmp	r1, r2
+	itt	lt
+	strlt	r0, [r1], #4
+	blt	.L_loop3
 #endif /* __STARTUP_CLEAR_BSS_MULTIPLE || __STARTUP_CLEAR_BSS */
 
+/*  Unlock Register */
+	ldr	r0, =0x50000100
+	ldr	r1, =0x59
+	str	r1, [r0]
+	ldr	r1, =0x16
+	str	r1, [r0]
+	ldr	r1, =0x88
+	str	r1, [r0]
+
+/*
 #ifndef __NO_SYSTEM_INIT
 	bl	SystemInit
 #endif
+*/
+
+/* Init POR */
+#if 1
+
+	ldr	r0, =0x50000024
+	ldr	r1, =0x00005AA5
+	str	r1, [r0]
+#endif
+
+/* Lock register */
+	ldr	r0, =0x50000100
+	ldr	r1, =0
+	str	r1, [r0]
 
 #ifndef __START
 #define __START _start
 #endif
+	bl	SystemInit
 	bl	__START
+
+	 //bl  main
+     //bx  lr
 
 	.pool
 	.size	Reset_Handler, . - Reset_Handler
@@ -256,10 +295,35 @@ Default_Handler:
 	.endm
 
 	def_irq_handler	NMI_Handler
-	def_irq_handler	HardFault_Handler
-	def_irq_handler	SVC_Handler
-	def_irq_handler	PendSV_Handler
-	def_irq_handler	SysTick_Handler
-	def_irq_handler	DEF_IRQHandler
+    def_irq_handler	HardFault_Handler
+    def_irq_handler	SVC_Handler
+    def_irq_handler	PendSV_Handler
+    def_irq_handler	SysTick_Handler
+	def_irq_handler	BOD_IRQHandler  
+    def_irq_handler	WDT_IRQHandler  
+    def_irq_handler	EINT024_IRQHandler
+    def_irq_handler	EINT135_IRQHandler
+    def_irq_handler	GPAB_IRQHandler 
+    def_irq_handler	GPCDEF_IRQHandler
+    def_irq_handler	PWM0_IRQHandler 
+    def_irq_handler	PWM1_IRQHandler 
+    def_irq_handler	TMR0_IRQHandler 
+    def_irq_handler	TMR1_IRQHandler 
+    def_irq_handler	TMR2_IRQHandler 
+    def_irq_handler	TMR3_IRQHandler 
+    def_irq_handler	UART0_IRQHandler
+    def_irq_handler	SPI0_IRQHandler 
+    def_irq_handler	I2C0_IRQHandler 
+    def_irq_handler	I2C1_IRQHandler 
+    def_irq_handler	BPWM0_IRQHandler 
+    def_irq_handler	BPWM1_IRQHandler
+    def_irq_handler	USCI_IRQHandler 
+    def_irq_handler	USBD_IRQHandler  
+    def_irq_handler	PWM_BRAKE_IRQHandler
+    def_irq_handler	PDMA_IRQHandler
+    def_irq_handler	PWRWU_IRQHandler
+    def_irq_handler	ADC_IRQHandler
+    def_irq_handler	CLKDIRC_IRQHandler  
 
-	.end
+
+    .end

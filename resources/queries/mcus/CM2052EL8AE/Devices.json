@@ -1,7 +1,7 @@
 {
     "def_file": "CM2052EL8AE.json",
     "family_uid": "CM2052",
-    "flash": "135168",
+    "flash": "131072",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "48.000",
     "name": "CM2052EL8AE",

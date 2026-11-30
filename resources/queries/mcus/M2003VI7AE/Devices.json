@@ -1,9 +1,9 @@
 {
     "def_file": "M2003VI7AE.json",
     "family_uid": "M2003",
-    "flash": "537600",
+    "flash": "524288",
     "icon": "images/mcu/nuvoton.png",
-    "max_speed": "24.000",
+    "max_speed": "40.000",
     "name": "M2003VI7AE",
     "ram": "49152",
     "sdk_config": "{\"MCU_NAME\":\"M2003VI7AE\",\"CORE_NAME\":\"M23\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

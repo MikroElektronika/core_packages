@@ -1,7 +1,7 @@
 {
     "def_file": "NUC100RE3AN.json",
     "family_uid": "NUC100",
-    "flash": "135168",
+    "flash": "131072",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "50.000",
     "name": "NUC100RE3AN",

@@ -1,7 +1,7 @@
 {
     "def_file": "M0516LAN.json",
     "family_uid": "M051",
-    "flash": "69632",
+    "flash": "65536",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "50.000",
     "name": "M0516LAN",
