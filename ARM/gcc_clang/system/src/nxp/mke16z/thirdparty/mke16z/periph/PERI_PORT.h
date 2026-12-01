@@ -44,7 +44,7 @@
 /*!
  * @file PORT.h
  * @version 3.0
- * @2025-05-16 2020-01-22
+ * @date 2020-01-22
  * @brief CMSIS Peripheral Access Layer for PORT
  *
  * CMSIS Peripheral Access Layer for PORT
@@ -183,7 +183,7 @@ typedef struct {
 #define PORT_PCR_LK_SHIFT                        (15U)
 /*! LK - Lock Register
  *  0b0..Pin Control Register fields [15:0] are not locked.
- *  0b1..Pin Control Register fields [15:0] are locked and cannot be up2025-05-16d until the next system reset.
+ *  0b1..Pin Control Register fields [15:0] are locked and cannot be updated until the next system reset.
  */
 #define PORT_PCR_LK(x)                           (((uint32_t)(((uint32_t)(x)) << PORT_PCR_LK_SHIFT)) & PORT_PCR_LK_MASK)
 
@@ -228,8 +228,8 @@ typedef struct {
 #define PORT_GPCLR_GPWE_MASK                     (0xFFFF0000U)
 #define PORT_GPCLR_GPWE_SHIFT                    (16U)
 /*! GPWE - Global Pin Write Enable
- *  0b0000000000000000..Corresponding Pin Control Register is not up2025-05-16d with the value in GPWD.
- *  0b0000000000000001..Corresponding Pin Control Register is up2025-05-16d with the value in GPWD.
+ *  0b0000000000000000..Corresponding Pin Control Register is not updated with the value in GPWD.
+ *  0b0000000000000001..Corresponding Pin Control Register is updated with the value in GPWD.
  */
 #define PORT_GPCLR_GPWE(x)                       (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE_SHIFT)) & PORT_GPCLR_GPWE_MASK)
 /*! @} */
@@ -245,8 +245,8 @@ typedef struct {
 #define PORT_GPCHR_GPWE_MASK                     (0xFFFF0000U)
 #define PORT_GPCHR_GPWE_SHIFT                    (16U)
 /*! GPWE - Global Pin Write Enable
- *  0b0000000000000000..Corresponding Pin Control Register is not up2025-05-16d with the value in GPWD.
- *  0b0000000000000001..Corresponding Pin Control Register is up2025-05-16d with the value in GPWD.
+ *  0b0000000000000000..Corresponding Pin Control Register is not updated with the value in GPWD.
+ *  0b0000000000000001..Corresponding Pin Control Register is updated with the value in GPWD.
  */
 #define PORT_GPCHR_GPWE(x)                       (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE_SHIFT)) & PORT_GPCHR_GPWE_MASK)
 /*! @} */

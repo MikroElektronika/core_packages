@@ -1,15 +1,17 @@
+/* Note: Nuvoton BSP GCC startup (GCC/startup_M2351.S), installed for MikroE by scripts/nuvoton_mcus.py. */
 /****************************************************************************//**
  * @file     startup_M2351.S
  * @version  V1.00
  * @brief    CMSIS Device Startup File
  *
- * @copyright (C) 2018 Nuvoton Technology Corp. All rights reserved.
+ * @copyright SPDX-License-Identifier: Apache-2.0
+ * @copyright Copyright (C) 2017-2020 Nuvoton Technology Corp. All rights reserved.
  *****************************************************************************/
 
 
 
     .syntax unified
-    .arch   armv8-m.base
+    .arch   armv8 - m.base
     
     .section .stack
     .align  3
@@ -43,6 +45,7 @@ __HeapLimit:
     .section .vectors
     .align  2
     .global __Vectors
+    .extern SCU_IRQHandler
 __Vectors:
     .long   __StackTop            /* Top of Stack */
     .long   Reset_Handler         /* Reset Handler */
@@ -331,6 +334,24 @@ Default_Handler:
     b   .
     .size   Default_Handler, . - Default_Handler
     
+    .align 2
+    .thumb_func
+    .weak HardFault_Handler
+    .type HardFault_Handler, % function
+
+HardFault_Handler:
+	.extern ProcessHardFault
+    MOV     R0, LR
+    MRS     R1, MSP
+    MRS     R2, PSP
+    LDR     R3, =ProcessHardFault
+    BLX     R3
+    BX      R0
+	b    .
+
+    .size   HardFault_Handler, . - HardFault_Handler
+
+
     /*    Macro to define default handlers. Default handler
      *    will be weak symbol and just dead loops. They can be
      *    overwritten by other handlers */
@@ -341,7 +362,7 @@ Default_Handler:
     .endm
     
     def_irq_handler NMI_Handler
-    def_irq_handler HardFault_Handler
+    /*def_irq_handler HardFault_Handler*/
     def_irq_handler SVC_Handler
     def_irq_handler PendSV_Handler
     def_irq_handler SysTick_Handler
@@ -445,7 +466,7 @@ Default_Handler:
 
 
     def_irq_handler PDMA1_IRQHandler
-    def_irq_handler SCU_IRQHandler
+    /*def_irq_handler SCU_IRQHandler*/
     
     def_irq_handler TRNG_IRQHandler
     
@@ -474,6 +495,27 @@ __PC:
     MOV     r0, lr
     BLX     lr
     .size   __PC, . - __PC
+
+/* Note: Added for MikroE implementation.
+ * Weak defaults for the handlers the Nuvoton BSP implements in retarget.c (not part of NECTO). */
+    .weak   SCU_IRQHandler
+    .thumb_set SCU_IRQHandler, Default_Handler
+    .text
+    .align  1
+    .thumb_func
+    .weak   ProcessHardFault
+    .type   ProcessHardFault, %function
+ProcessHardFault:
+    b       .                   /* hard fault: stop here */
+    .size   ProcessHardFault, . - ProcessHardFault
+    .text
+    .align  1
+    .thumb_func
+    .weak   SH_Return
+    .type   SH_Return, %function
+SH_Return:
+    bx      lr                  /* semihosting result: R0 unchanged */
+    .size   SH_Return, . - SH_Return
     
     
     .end

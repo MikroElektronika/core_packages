@@ -42,7 +42,7 @@
 /*!
  * @file MCM.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for MCM
  *
  * CMSIS Peripheral Access Layer for MCM
@@ -352,7 +352,7 @@ typedef struct {
 #define MCM_FATR_BEOVR_SHIFT                     (31U)
 /*! BEOVR - Bus Error Overrun
  *  0b0..No bus error overrun
- *  0b1..Bus error overrun occurred. The FADR and FDR registers and the other FATR bits will not be up2025-05-16d to reflect this new bus error.
+ *  0b1..Bus error overrun occurred. The FADR and FDR registers and the other FATR bits will not be updated to reflect this new bus error.
  */
 #define MCM_FATR_BEOVR(x)                        (((uint32_t)(((uint32_t)(x)) << MCM_FATR_BEOVR_SHIFT)) & MCM_FATR_BEOVR_MASK)
 /*! @} */

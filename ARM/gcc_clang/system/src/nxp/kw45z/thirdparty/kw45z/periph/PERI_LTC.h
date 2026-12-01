@@ -42,7 +42,7 @@
 /*!
  * @file LTC.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for LTC
  *
  * CMSIS Peripheral Access Layer for LTC
@@ -178,7 +178,7 @@ typedef struct {
 #define LTC_MD_AS_MASK                           (0xCU)
 #define LTC_MD_AS_SHIFT                          (2U)
 /*! AS - Algorithm State
- *  0b00..Up2025-05-16
+ *  0b00..Update
  *  0b01..Initialize
  *  0b10..Finalize
  *  0b11..Initialize/Finalize

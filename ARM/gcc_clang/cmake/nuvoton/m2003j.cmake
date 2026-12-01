@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^M2003A1I7AE$|^M2003A1J7AE$|^M2003RI7AE$|^M2003RJ7AE$|^M2003VI7AE$|^M2003VJ7AE$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/m2003j/init_clock.c)
+endif()

@@ -47,7 +47,7 @@
 /*!
  * @file MKW35Z4.h
  * @version 1.5
- * @2025-05-19 2019-09-10
+ * @date 2019-09-10
  * @brief CMSIS Peripheral Access Layer for MKW35Z4
  *
  * CMSIS Peripheral Access Layer for MKW35Z4
@@ -6409,7 +6409,7 @@ typedef struct {
 #define LTC_MD_AS_MASK                           (0xCU)
 #define LTC_MD_AS_SHIFT                          (2U)
 /*! AS - Algorithm State
- *  0b00..Up2025-05-19
+ *  0b00..Update
  *  0b01..Initialize
  *  0b10..Finalize
  *  0b11..Initialize/Finalize
@@ -9806,7 +9806,7 @@ typedef struct {
 #define RTC_CR_SUP(x)                            (((uint32_t)(((uint32_t)(x)) << RTC_CR_SUP_SHIFT)) & RTC_CR_SUP_MASK)
 #define RTC_CR_UM_MASK                           (0x8U)
 #define RTC_CR_UM_SHIFT                          (3U)
-/*! UM - Up2025-05-19 Mode
+/*! UM - Update Mode
  *  0b0..Registers cannot be written when locked.
  *  0b1..Registers can be written when locked under limited conditions.
  */
@@ -15918,8 +15918,8 @@ typedef struct {
 #define XCVR_RX_DIG_DCOC_CTRL_0_DCOC_CAL_CHECK_EN_MASK (0x8000U)
 #define XCVR_RX_DIG_DCOC_CTRL_0_DCOC_CAL_CHECK_EN_SHIFT (15U)
 /*! DCOC_CAL_CHECK_EN - DCOC Calibration Check Enable
- *  0b0..Calibration checking disabled. The DCOC_OFFSET_n registers are always up2025-05-19d during calibration.
- *  0b1..Calibration checking enabled. The DCOC_OFFSET_n registers are up2025-05-19d conditionally depending on the
+ *  0b0..Calibration checking disabled. The DCOC_OFFSET_n registers are always updated during calibration.
+ *  0b1..Calibration checking enabled. The DCOC_OFFSET_n registers are updated conditionally depending on the
  *       outcome of the pass/fail threshold checks performed on the alpha-hat and beta-hat estimates during calibration.
  */
 #define XCVR_RX_DIG_DCOC_CTRL_0_DCOC_CAL_CHECK_EN(x) (((uint32_t)(((uint32_t)(x)) << XCVR_RX_DIG_DCOC_CTRL_0_DCOC_CAL_CHECK_EN_SHIFT)) & XCVR_RX_DIG_DCOC_CTRL_0_DCOC_CAL_CHECK_EN_MASK)
@@ -16118,11 +16118,11 @@ typedef struct {
 #define XCVR_RX_DIG_DCOC_STAT_DCOC_CAL_RESULT_MASK (0xC000U)
 #define XCVR_RX_DIG_DCOC_STAT_DCOC_CAL_RESULT_SHIFT (14U)
 /*! DCOC_CAL_RESULT - DCOC_CAL_RESULT
- *  0b00..Calibration checks failed. DCOC_OFFSET_n tables not up2025-05-19d.
- *  0b01..Calibration checks neither passed nor failed, DCOC_OFFSET_n tables not up2025-05-19d.
- *  0b10..Calibration checks neither passed nor failed, DCOC_OFFSET_n tables up2025-05-19d since no previous Pass
+ *  0b00..Calibration checks failed. DCOC_OFFSET_n tables not updated.
+ *  0b01..Calibration checks neither passed nor failed, DCOC_OFFSET_n tables not updated.
+ *  0b10..Calibration checks neither passed nor failed, DCOC_OFFSET_n tables updated since no previous Pass
  *        condition has occurred since the last radio reset.
- *  0b11..Calibration checks passed. DCOC_OFFSET_n tables up2025-05-19d
+ *  0b11..Calibration checks passed. DCOC_OFFSET_n tables updated
  */
 #define XCVR_RX_DIG_DCOC_STAT_DCOC_CAL_RESULT(x) (((uint32_t)(((uint32_t)(x)) << XCVR_RX_DIG_DCOC_STAT_DCOC_CAL_RESULT_SHIFT)) & XCVR_RX_DIG_DCOC_STAT_DCOC_CAL_RESULT_MASK)
 #define XCVR_RX_DIG_DCOC_STAT_TZA_DCOC_I_MASK    (0xFF0000U)

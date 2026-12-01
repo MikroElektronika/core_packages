@@ -1,9 +1,9 @@
 /*
 *****************************************************************************
 **
-**  File        : AT32F402xB_FLASH.ld
+**  File        : AT32F405xB_FLASH.ld
 **
-**  Abstract    : Linker script for AT32F402xB Device with
+**  Abstract    : Linker script for AT32F405xB Device with
 **                128KByte FLASH, 70KByte RAM
 **
 **                Set heap size, stack size and stack location according

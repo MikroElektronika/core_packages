@@ -1,11 +1,11 @@
 {
     "def_file": "M3334SGGAE.json",
     "family_uid": "M3331",
-    "flash": "532480",
+    "flash": "262144",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "180.000",
     "name": "M3334SGGAE",
-    "ram": "655360",
+    "ram": "327680",
     "sdk_config": "{\"MCU_NAME\":\"M3334SGGAE\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "M3334SGGAE",

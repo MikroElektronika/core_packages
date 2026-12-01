@@ -81,12 +81,12 @@ extern void SystemInit(void);
 
 
 /**
- * @brief    Up2025-06-24 the Variable SystemCoreClock
+ * @brief    Update the Variable SystemCoreClock
  *
- * @details  This function is used to up2025-06-24 the variable SystemCoreClock
+ * @details  This function is used to update the variable SystemCoreClock
  *           and must be called whenever the core clock is changed.
  */
-extern void SystemCoreClockUp2025-06-24(void);
+extern void SystemCoreClockUpdate(void);
 
 #ifdef __cplusplus
 }

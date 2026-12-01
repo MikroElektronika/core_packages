@@ -468,7 +468,7 @@ typedef struct
      * |        |          |Each bit n controls the corresponding BPWM channel n.
      * |        |          |0 = PERIOD will load to PBUF at the end point of each period. CMPDAT will load to CMPBUF
      * |        |          |at the end point or center point of each period by setting CTRLD bit.
-     * |        |          |1 = PERIOD/CMPDAT will load to PBUF and CMPBUF immediately when software up2025-06-11 PERIOD/CMPDAT.
+     * |        |          |1 = PERIOD/CMPDAT will load to PBUF and CMPBUF immediately when software update PERIOD/CMPDAT.
      * |        |          |Note: If IMMLDENn is enabled, WINLDENn and CTRLDn will be invalid.
      * |[30]    |DBGHALT   |ICE Debug Mode Counter Halt (Write Protect)
      * |        |          |If counter halt is enabled, BPWM all counters will keep current value until exit
@@ -1108,7 +1108,7 @@ typedef struct
      * | :----: | :----:   | :---- |
      * |[5:0]   |CAPENn    |Capture Function Enable
      * |        |          |Each bit n controls the corresponding BPWM channel n.
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be up2025-06-11d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be updated.
      * |        |          |1 = Capture function Enabled. Capture latched the BPWM counter value when detected
      * |        |          |rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT
      * |        |          |(Falling latch).
@@ -2820,18 +2820,18 @@ typedef struct
      * |        |          |on reset; It keeps the same value at other reset.
      * |        |          |1 = boot from LDROM
      * |        |          |0 = boot from APROM
-     * |[3]     |APUEN     |APROM Up2025-06-11 Enable Bit (Write Protect)
-     * |        |          |0 = APROM cannot be up2025-06-11d when the chip runs in APROM.
-     * |        |          |1 = APROM can be up2025-06-11d when the chip runs in APROM.
-     * |[4]     |CFGUEN    |Config Up2025-06-11 Enable (Write Protect)
-     * |        |          |Writing this bit to 1 enables s/w to up2025-06-11 Config value by ISP procedure regardless of program
+     * |[3]     |APUEN     |APROM Update Enable Bit (Write Protect)
+     * |        |          |0 = APROM cannot be updated when the chip runs in APROM.
+     * |        |          |1 = APROM can be updated when the chip runs in APROM.
+     * |[4]     |CFGUEN    |Config Update Enable (Write Protect)
+     * |        |          |Writing this bit to 1 enables s/w to update Config value by ISP procedure regardless of program
      * |        |          |code is running in APROM or LDROM.
-     * |        |          |1 = Config up2025-06-11 enable
-     * |        |          |0 = Config up2025-06-11 disable
-     * |[5]     |LDUEN     |LDROM Up2025-06-11 Enable (Write Protect)
-     * |        |          |LDROM up2025-06-11 enable bit.
-     * |        |          |1 = LDROM can be up2025-06-11d when chip runs in APROM.
-     * |        |          |0 = LDROM cannot be up2025-06-11d
+     * |        |          |1 = Config update enable
+     * |        |          |0 = Config update disable
+     * |[5]     |LDUEN     |LDROM Update Enable (Write Protect)
+     * |        |          |LDROM update enable bit.
+     * |        |          |1 = LDROM can be updated when chip runs in APROM.
+     * |        |          |0 = LDROM cannot be updated
      * |[6]     |ISPFF     |ISP Fail Flag (Write Protect)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
      * |        |          |(1) APROM writes to itself if APUEN is set to 0.
@@ -3130,7 +3130,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding register of GPIOx_DOUT bit[n].
      * |        |          |When the DMASK bit[n] is set to 1, the corresponding GPIOx_DOUT[n] bit is protected.
      * |        |          |If the write signal is masked, write data to the protect bit is ignored.
-     * |        |          |0 = Corresponding GPIOx_DOUT[n] bit can be up2025-06-11d.
+     * |        |          |0 = Corresponding GPIOx_DOUT[n] bit can be updated.
      * |        |          |1 = Corresponding GPIOx_DOUT[n] bit protected.
      * |        |          |Note1: This function only protects the corresponding GPIOx_DOUT[n] bit, and will not protect the corresponding bit control register (GPIOAx_DOUT, GPIOBx_DOUT, GPIOCx_DOUT, GPIODx_DOUT, GPIOEx_DOUT and GPIOFx_DOUT).
      * |        |          |Note2:
@@ -3782,7 +3782,7 @@ typedef struct
      * |        |          |Each bit n controls the corresponding PWM channel n.
      * |        |          |0 = PERIOD will load to PBUF at the end point of each period.
      * |        |          |CMPDAT will load to CMPBUF at the end point or center point of each period by setting CTRLD bit.
-     * |        |          |1 = PERIOD/CMPDAT will load to PBUF and CMPBUF immediately when software up2025-06-11 PERIOD/CMPDAT.
+     * |        |          |1 = PERIOD/CMPDAT will load to PBUF and CMPBUF immediately when software update PERIOD/CMPDAT.
      * |        |          |Note: If IMMLDENn is enabled, WINLDENn and CTRLDn will be invalid.
      * |[30]    |DBGHALT   |ICE Debug Mode Counter Halt (Write Protect)
      * |        |          |If counter halt is enabled, PWM all counters will keep current value until exit ICE debug mode.
@@ -5002,7 +5002,7 @@ typedef struct
      * | :----: | :----:   | :---- |
      * |[5:0]   |CAPENn    |Capture Function Enable
      * |        |          |Each bit n controls the corresponding PWM channel n.
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be up2025-06-11d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be updated.
      * |        |          |1 = Capture function Enabled. Capture latched the PWM counter value when detected
      * |        |          |rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT
      * |        |          |(Falling latch).
@@ -6558,7 +6558,7 @@ typedef struct
      * |        |          |For example, if TX_BIT_LEN is set to 0x08, the bits TX[7:0] will be transmitted in next transfer.
      * |        |          |If TX_BIT_LEN is set to 0x00, the SPI controller will perform a 32-bit transfer.
      * |        |          |Note 1: When the SPI controller is configured as a slave device and FIFO mode is disabled, if the SPI
-     * |        |          |        controller attempts to transmit data to a master, the transmit data register should be up2025-06-11d
+     * |        |          |        controller attempts to transmit data to a master, the transmit data register should be updated
      * |        |          |        by software before setting the GO_BUSY bit to 1.
      * |        |          |Note 2: In Master mode, SPI controller will start to transfer after 5 peripheral clock cycles after user writes to this register.
      */
@@ -8428,9 +8428,9 @@ typedef struct
      * |        |          |Timer input clock source is divided by (PRESCALE+1) before it is fed to the Timer up counter.
      * |        |          |If this field is 0 (PRESCALE = 0), then there is no scaling.
      * |[16]    |TDR_EN    |Data Load Enable Control
-     * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be up2025-06-11d continuously with the 24-bit up-timer value as the timer is counting.
-     * |        |          |0 = Timer Data Register up2025-06-11 Disabled.
-     * |        |          |1 = Timer Data Register up2025-06-11 Enabled while Timer counter is active.
+     * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be updated continuously with the 24-bit up-timer value as the timer is counting.
+     * |        |          |0 = Timer Data Register update Disabled.
+     * |        |          |1 = Timer Data Register update Enabled while Timer counter is active.
      * |[18]    |TRG_SRC_SEL    |Trigger Source Select Bit
      * |        |               |This bit is used to select trigger source is form timer time-out interrupt signal or capture interrupt signal.
      * |        |               |0 = Timer time-out interrupt signal is used to trigger PWM.
@@ -8521,7 +8521,7 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[23:0]  |TDR       |Timer Data Register
-     * |        |          |If TDR_EN (TCSR[16]) is set to 1, TDR register will be up2025-06-11d continuously to monitor 24-bit up counter value.
+     * |        |          |If TDR_EN (TCSR[16]) is set to 1, TDR register will be updated continuously to monitor 24-bit up counter value.
      */
     __I  uint32_t  TDR;
 
@@ -9275,9 +9275,9 @@ typedef struct
      * |        |          |Note1: This bit only valid when in LIN slave mode (LINS_EN (UA_LIN_CTL[0]) = 1).
      * |        |          |Note2: When operation in Automatic Resynchronization mode, the baud rate setting must be mode2 (BAUD_M1 (UA_BAUD [29]) and BAUD_M0 (UA_BAUD [28]) must be 1).
      * |        |          |(Slave mode with automatic resynchronization).
-     * |[3]     |LINS_DUM_EN|LIN Slave Divider Up2025-06-11 Method Enable Control
-     * |        |          |0 = UA_BAUD up2025-06-11d is written by software (if no automatic resynchronization up2025-06-11 occurs at the same time).
-     * |        |          |1 = UA_BAUD is up2025-06-11d at the next received character. User must set the bit before checksum reception.
+     * |[3]     |LINS_DUM_EN|LIN Slave Divider Update Method Enable Control
+     * |        |          |0 = UA_BAUD updated is written by software (if no automatic resynchronization update occurs at the same time).
+     * |        |          |1 = UA_BAUD is updated at the next received character. User must set the bit before checksum reception.
      * |        |          |Note1: This bit only valid when in LIN slave mode (LINS_EN (UA_LIN_CTL[0]) = 1).
      * |        |          |Note2: This bit used for LIN Slave Automatic Resynchronization mode.
      * |        |          |(for Non-Automatic Resynchronization mode, this bit should be kept cleared).
@@ -9961,7 +9961,7 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[5:0]   |WWDTCVAL  |WWDT Counter Value
-     * |        |          |WWDTCVAL will be up2025-06-11d continuously to monitor 6-bit down counter value.
+     * |        |          |WWDTCVAL will be updated continuously to monitor 6-bit down counter value.
      */
     __I  uint32_t  WWDTCVR;
 } WWDT_T;

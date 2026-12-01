@@ -83,7 +83,7 @@ typedef struct
  * |        |          |These bits are used to protect the corresponding register of GPIOx_DOUT bit[n].
  * |        |          |When the DMASK bit[n] is set to 1, the corresponding GPIOx_DOUT[n] bit is protected.
  * |        |          |If the write signal is masked, write data to the protect bit is ignored.
- * |        |          |0 = Corresponding GPIOx_DOUT[n] bit can be up2025-07-04d.
+ * |        |          |0 = Corresponding GPIOx_DOUT[n] bit can be updated.
  * |        |          |1 = Corresponding GPIOx_DOUT[n] bit protected.
  * |        |          |Note1: This function only protects the corresponding GPIOx_DOUT[n] bit, and will not protect the
  * |        |          |corresponding bit control register (PAn_PDIO, PBn_PDIO, PCn_PDIO, PDn_PDIO, PEn_PDIO and

@@ -1,5 +1,6 @@
-if(${MCU_NAME} MATCHES "^M483KGCAE$|^M483KGCAE2A$|^M483KIDAE$|^M483SE8AE$|^M483SGCAE$|^M483SGCAE2A$|^M483SIDAE$")
+if(${MCU_NAME} MATCHES "^M483KG8AE2A$|^M483KGCAE$|^M483KGCAE2A$|^M483KIDAE$|^M483SE8AE$|^M483SG8AE$|^M483SG8AE2A$|^M483SGAAE$|^M483SGCAE$|^M483SGCAE2A$|^M483SIDAE$")
     set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/m483/init_clock.c)
     set(${thirdpartyInstall} m483/thirdparty/m483 PARENT_SCOPE)
 endif()

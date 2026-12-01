@@ -42,19 +42,19 @@ typedef struct
      * |        |          |This bit is initiated with the inversed value of CBS[1] (CONFIG0[7]) after any reset is happened except CPU reset (RSTS_CPU is 1) or system reset (RSTS_SYS) is happened
      * |        |          |0 = Booting from APROM.
      * |        |          |1 = Booting from LDROM.
-     * |[2]     |SPUEN     |SPROM Up2025-06-24 Enable (Write Protection)
-     * |        |          |0 = SPROM cannot be up2025-06-24d.
-     * |        |          |1 = SPROM can be up2025-06-24d.
-     * |[3]     |APUEN     |APROM Up2025-06-24 Enable (Write Protection)
-     * |        |          |0 = APROM cannot be up2025-06-24d when the chip runs in APROM.
-     * |        |          |1 = APROM can be up2025-06-24d when the chip runs in APROM.
-     * |[4]     |CFGUEN    |CONFIG Up2025-06-24 Enable (Write Protection)
-     * |        |          |0 = CONFIG cannot be up2025-06-24d.
-     * |        |          |1 = CONFIG can be up2025-06-24d.
-     * |[5]     |LDUEN     |LDROM Up2025-06-24 Enable (Write Protection)
-     * |        |          |LDROM up2025-06-24 enable bit.
-     * |        |          |0 = LDROM cannot be up2025-06-24d.
-     * |        |          |1 = LDROM can be up2025-06-24d.
+     * |[2]     |SPUEN     |SPROM Update Enable (Write Protection)
+     * |        |          |0 = SPROM cannot be updated.
+     * |        |          |1 = SPROM can be updated.
+     * |[3]     |APUEN     |APROM Update Enable (Write Protection)
+     * |        |          |0 = APROM cannot be updated when the chip runs in APROM.
+     * |        |          |1 = APROM can be updated when the chip runs in APROM.
+     * |[4]     |CFGUEN    |CONFIG Update Enable (Write Protection)
+     * |        |          |0 = CONFIG cannot be updated.
+     * |        |          |1 = CONFIG can be updated.
+     * |[5]     |LDUEN     |LDROM Update Enable (Write Protection)
+     * |        |          |LDROM update enable bit.
+     * |        |          |0 = LDROM cannot be updated.
+     * |        |          |1 = LDROM can be updated.
      * |[6]     |ISPFF     |ISP Fail Flag (Write Protection)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
      * |        |          |This bit needs to be cleared by writing 1 to it.

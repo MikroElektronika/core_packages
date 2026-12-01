@@ -56,20 +56,20 @@ typedef void(*VECTOR_TABLE_Type)(void);
  * @return none
  *
  * @brief  Setup the micro controller system.
- *         Initialize the System and up2025-06-05 the SystemCoreClock variable.
+ *         Initialize the System and update the SystemCoreClock variable.
  */
 extern void SystemInit (void);
 
 /**
- * Up2025-06-05 SystemCoreClock variable
+ * Update SystemCoreClock variable
  *
  * @param  none
  * @return none
  *
- * @brief  Up2025-06-05s the SystemCoreClock with current core Clock
+ * @brief  Updates the SystemCoreClock with current core Clock
  *         retrieved from cpu registers.
  */
-extern void SystemCoreClockUp2025-06-05 (void);
+extern void SystemCoreClockUpdate (void);
 
 #ifdef __cplusplus
 }

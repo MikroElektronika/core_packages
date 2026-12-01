@@ -44,7 +44,7 @@
 /*!
  * @file FTM.h
  * @version 3.0
- * @2025-05-16 2020-01-22
+ * @date 2020-01-22
  * @brief CMSIS Peripheral Access Layer for FTM
  *
  * CMSIS Peripheral Access Layer for FTM
@@ -510,15 +510,15 @@ typedef struct {
 #define FTM_SYNC_REINIT_SHIFT                    (2U)
 /*! REINIT - FTM Counter Reinitialization by Synchronization
  *  0b0..FTM counter continues to count normally.
- *  0b1..FTM counter is up2025-05-16d with its initial value when the selected trigger is detected.
+ *  0b1..FTM counter is updated with its initial value when the selected trigger is detected.
  */
 #define FTM_SYNC_REINIT(x)                       (((uint32_t)(((uint32_t)(x)) << FTM_SYNC_REINIT_SHIFT)) & FTM_SYNC_REINIT_MASK)
 
 #define FTM_SYNC_SYNCHOM_MASK                    (0x8U)
 #define FTM_SYNC_SYNCHOM_SHIFT                   (3U)
 /*! SYNCHOM - Output Mask Synchronization
- *  0b0..OUTMASK register is up2025-05-16d with the value of its buffer in all rising edges of the FTM input clock.
- *  0b1..OUTMASK register is up2025-05-16d with the value of its buffer only by the PWM synchronization.
+ *  0b0..OUTMASK register is updated with the value of its buffer in all rising edges of the FTM input clock.
+ *  0b1..OUTMASK register is updated with the value of its buffer only by the PWM synchronization.
  */
 #define FTM_SYNC_SYNCHOM(x)                      (((uint32_t)(((uint32_t)(x)) << FTM_SYNC_SYNCHOM_SHIFT)) & FTM_SYNC_SYNCHOM_MASK)
 
@@ -1274,24 +1274,24 @@ typedef struct {
 #define FTM_SYNCONF_CNTINC_MASK                  (0x4U)
 #define FTM_SYNCONF_CNTINC_SHIFT                 (2U)
 /*! CNTINC - CNTIN Register Synchronization
- *  0b0..CNTIN register is up2025-05-16d with its buffer value at all rising edges of FTM input clock.
- *  0b1..CNTIN register is up2025-05-16d with its buffer value by the PWM synchronization.
+ *  0b0..CNTIN register is updated with its buffer value at all rising edges of FTM input clock.
+ *  0b1..CNTIN register is updated with its buffer value by the PWM synchronization.
  */
 #define FTM_SYNCONF_CNTINC(x)                    (((uint32_t)(((uint32_t)(x)) << FTM_SYNCONF_CNTINC_SHIFT)) & FTM_SYNCONF_CNTINC_MASK)
 
 #define FTM_SYNCONF_INVC_MASK                    (0x10U)
 #define FTM_SYNCONF_INVC_SHIFT                   (4U)
 /*! INVC - INVCTRL Register Synchronization
- *  0b0..INVCTRL register is up2025-05-16d with its buffer value at all rising edges of FTM input clock.
- *  0b1..INVCTRL register is up2025-05-16d with its buffer value by the PWM synchronization.
+ *  0b0..INVCTRL register is updated with its buffer value at all rising edges of FTM input clock.
+ *  0b1..INVCTRL register is updated with its buffer value by the PWM synchronization.
  */
 #define FTM_SYNCONF_INVC(x)                      (((uint32_t)(((uint32_t)(x)) << FTM_SYNCONF_INVC_SHIFT)) & FTM_SYNCONF_INVC_MASK)
 
 #define FTM_SYNCONF_SWOC_MASK                    (0x20U)
 #define FTM_SYNCONF_SWOC_SHIFT                   (5U)
 /*! SWOC - SWOCTRL Register Synchronization
- *  0b0..SWOCTRL register is up2025-05-16d with its buffer value at all rising edges of FTM input clock.
- *  0b1..SWOCTRL register is up2025-05-16d with its buffer value by the PWM synchronization.
+ *  0b0..SWOCTRL register is updated with its buffer value at all rising edges of FTM input clock.
+ *  0b1..SWOCTRL register is updated with its buffer value by the PWM synchronization.
  */
 #define FTM_SYNCONF_SWOC(x)                      (((uint32_t)(((uint32_t)(x)) << FTM_SYNCONF_SWOC_SHIFT)) & FTM_SYNCONF_SWOC_MASK)
 
@@ -1574,8 +1574,8 @@ typedef struct {
 #define FTM_PWMLOAD_LDOK_MASK                    (0x200U)
 #define FTM_PWMLOAD_LDOK_SHIFT                   (9U)
 /*! LDOK - Load Enable
- *  0b0..Loading up2025-05-16d values is disabled.
- *  0b1..Loading up2025-05-16d values is enabled.
+ *  0b0..Loading updated values is disabled.
+ *  0b1..Loading updated values is enabled.
  */
 #define FTM_PWMLOAD_LDOK(x)                      (((uint32_t)(((uint32_t)(x)) << FTM_PWMLOAD_LDOK_SHIFT)) & FTM_PWMLOAD_LDOK_MASK)
 

@@ -1,9 +1,9 @@
 {
     "def_file": "M031TE3AE.json",
     "family_uid": "M031",
-    "flash": "135168",
+    "flash": "131072",
     "icon": "images/mcu/nuvoton.png",
-    "max_speed": "72.000",
+    "max_speed": "48.000",
     "name": "M031TE3AE",
     "ram": "16384",
     "sdk_config": "{\"MCU_NAME\":\"M031TE3AE\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

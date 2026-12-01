@@ -1,7 +1,7 @@
 {
     "def_file": "M2003SG6AE.json",
     "family_uid": "M2003",
-    "flash": "267264",
+    "flash": "262144",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "24.000",
     "name": "M2003SG6AE",
