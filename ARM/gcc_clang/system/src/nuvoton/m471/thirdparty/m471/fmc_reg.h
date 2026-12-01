@@ -43,17 +43,17 @@ typedef struct
      * |        |          |0 = Boot from APROM when MBS (CONFIG0[5]) is 1.
      * |        |          |1 = Boot from LDROM when MBS (CONFIG0[5]) is 1.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |[3]     |APUEN     |APROM Up2025-06-05 Enable Bit (Write Protect)
-     * |        |          |0 = APROM cannot be up2025-06-05d when the chip runs in APROM.
-     * |        |          |1 = APROM can be up2025-06-05d when the chip runs in APROM.
+     * |[3]     |APUEN     |APROM Update Enable Bit (Write Protect)
+     * |        |          |0 = APROM cannot be updated when the chip runs in APROM.
+     * |        |          |1 = APROM can be updated when the chip runs in APROM.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |[4]     |CFGUEN    |CONFIG Up2025-06-05 Enable Bit (Write Protect)
-     * |        |          |0 = CONFIG cannot be up2025-06-05d.
-     * |        |          |1 = CONFIG can be up2025-06-05d.
+     * |[4]     |CFGUEN    |CONFIG Update Enable Bit (Write Protect)
+     * |        |          |0 = CONFIG cannot be updated.
+     * |        |          |1 = CONFIG can be updated.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |[5]     |LDUEN     |LDROM Up2025-06-05 Enable Bit (Write Protect)
-     * |        |          |0 = LDROM cannot be up2025-06-05d.
-     * |        |          |1 = LDROM can be up2025-06-05d.
+     * |[5]     |LDUEN     |LDROM Update Enable Bit (Write Protect)
+     * |        |          |0 = LDROM cannot be updated.
+     * |        |          |1 = LDROM can be updated.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
      * |[6]     |ISPFF     |ISP Fail Flag (Write Protect)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
@@ -207,7 +207,7 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[3:0]   |CYCLE     |Flash Access Cycle Control (Write Protect)
-     * |        |          |This register is up2025-06-05d by software.User needs to check the speed of HCLK and set the cycle >0
+     * |        |          |This register is updated by software.User needs to check the speed of HCLK and set the cycle >0
      * |        |          |0001 = CPU access with one wait cycle if cache miss; Flash access cycle is 1;.
      * |        |          |The HCLK working frequency range range is<20 MHz
      * |        |          |0010 = CPU access with two wait cycles if cache miss; Flash access cycle is 2;.

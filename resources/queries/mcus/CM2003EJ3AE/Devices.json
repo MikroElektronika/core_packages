@@ -1,7 +1,7 @@
 {
     "def_file": "CM2003EJ3AE.json",
     "family_uid": "CM2003",
-    "flash": "136192",
+    "flash": "131072",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "24.000",
     "name": "CM2003EJ3AE",

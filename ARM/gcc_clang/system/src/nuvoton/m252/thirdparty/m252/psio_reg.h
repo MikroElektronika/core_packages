@@ -270,7 +270,7 @@ typedef struct
     * |[7:0]   |INSTS     |Input Status
     * |        |          |Status input buffer
     * |        |          |(read clear)
-    * |        |          |Note: When the valid bit is set, the valid bits number of INSTS is equal to the number of check points from the previous time INSTS up2025-08-12 to the current INSTS up2025-08-12.
+    * |        |          |Note: When the valid bit is set, the valid bits number of INSTS is equal to the number of check points from the previous time INSTS update to the current INSTS update.
     * @var GNCT_T::INDAT
     * Offset: 0x4C  PSIOn Input Data Register
     * ---------------------------------------------------------------------------------------------------
@@ -411,7 +411,7 @@ typedef struct
     * |        |          |011 = output toggle.
     * |        |          |100 = input data buffer.
     * |        |          |101 = input status.
-    * |        |          |110 = input status record and up2025-08-12.
+    * |        |          |110 = input status record and update.
     * |        |          |Others = reserved.
     * |        |          |Note: Pin action must meet the correlated I/O mode (PSIOn_GENCTL[1:0])
     * |[6:4]   |CKPT1ACT  |Check Point 1 Action
@@ -422,7 +422,7 @@ typedef struct
     * |        |          |011 = output toggle.
     * |        |          |100 = input data buffer.
     * |        |          |101 = input status.
-    * |        |          |110 = input status record and up2025-08-12.
+    * |        |          |110 = input status record and update.
     * |        |          |Others = reserved.
     * |        |          |Note: Pin action must meet the correlated I/O mode (PSIOn_GENCTL[1:0])
     * |[10:8]  |CKPT2ACT  |Check Point 2 Action
@@ -433,7 +433,7 @@ typedef struct
     * |        |          |011 = output toggle.
     * |        |          |100 = input data buffer.
     * |        |          |101 = input status.
-    * |        |          |110 = input status record and up2025-08-12.
+    * |        |          |110 = input status record and update.
     * |        |          |Others = reserved.
     * |        |          |Note: Pin action must meet the correlated I/O mode (PSIOn_GENCTL[1:0])
     * |[14:12] |CKPT3ACT  |Check Point 3 Action
@@ -444,7 +444,7 @@ typedef struct
     * |        |          |011 = output toggle.
     * |        |          |100 = input data buffer.
     * |        |          |101 = input status.
-    * |        |          |110 = input status record and up2025-08-12.
+    * |        |          |110 = input status record and update.
     * |        |          |Others = reserved.
     * |        |          |Note: Pin action must meet the correlated I/O mode (PSIOn_GENCTL[1:0])
     * |[18:16] |CKPT4ACT  |Check Point 4 Action
@@ -455,7 +455,7 @@ typedef struct
     * |        |          |011 = output toggle.
     * |        |          |100 = input data buffer.
     * |        |          |101 = input status.
-    * |        |          |110 = input status record and up2025-08-12.
+    * |        |          |110 = input status record and update.
     * |        |          |Others = reserved.
     * |        |          |Note: Pin action must meet the correlated I/O mode (PSIOn_GENCTL[1:0])
     * |[22:20] |CKPT5ACT  |Check Point 5 Action
@@ -466,7 +466,7 @@ typedef struct
     * |        |          |011 = output toggle.
     * |        |          |100 = input data buffer.
     * |        |          |101 = input status.
-    * |        |          |110 = input status record and up2025-08-12.
+    * |        |          |110 = input status record and update.
     * |        |          |Others = reserved.
     * |        |          |Note: Pin action must meet the correlated I/O mode (PSIOn_GENCTL[1:0])
     * |[26:24] |CKPT6ACT  |Check Point 6 Action
@@ -477,7 +477,7 @@ typedef struct
     * |        |          |011 = output toggle.
     * |        |          |100 = input data buffer.
     * |        |          |101 = input status.
-    * |        |          |110 = input status record and up2025-08-12.
+    * |        |          |110 = input status record and update.
     * |        |          |Others = reserved.
     * |        |          |Note: Pin action must meet the correlated I/O mode (PSIOn_GENCTL[1:0])
     * |[30:28] |CKPT7ACT  |Check Point 7 Action
@@ -488,7 +488,7 @@ typedef struct
     * |        |          |011 = output toggle.
     * |        |          |100 = input data buffer.
     * |        |          |101 = input status.
-    * |        |          |110 = input status record and up2025-08-12.
+    * |        |          |110 = input status record and update.
     * |        |          |Others = reserved.
     * |        |          |Note: Pin action must meet the correlated I/O mode (PSIOn_GENCTL[1:0])
     */
@@ -994,7 +994,7 @@ typedef struct
      * |[31:0]  |PDMAIN    |PDMA Input Data
      * |        |          |This register is used for PSIO with PDMA single mode, and set PDMA with fixed address.
      * |        |          |When PSIO in PDMA mode, setting PDMA to read data from this register.
-     * |        |          |The data in this register will be up2025-08-12d from corresponding PSIOn_INDATA register in order, when Input Data Full Flag is 1 and PDMA mode enable.
+     * |        |          |The data in this register will be updated from corresponding PSIOn_INDATA register in order, when Input Data Full Flag is 1 and PDMA mode enable.
      */
     __IO uint32_t INTCTL;                /*!< [0x0000] PSIO Interrupt Control Register                                  */
     __IO uint32_t INTEN;                 /*!< [0x0004] PSIO Interrupt Enable Register                                   */

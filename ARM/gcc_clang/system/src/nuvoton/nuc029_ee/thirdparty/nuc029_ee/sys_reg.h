@@ -717,10 +717,10 @@ typedef struct
  * |        |          |01 = Trim value calculation is based on average difference in 8 clocks.
  * |        |          |10 = Trim value calculation is based on average difference in 16 clocks.
  * |        |          |11 = Trim value calculation is based on average difference in 32 clocks.
- * |[7:6]   |TRIM_RETRY_CNT|Trim Value Up2025-06-13 Limitation Count
- * |        |          |The field defines that how many times of HIRC trim value is up2025-06-13d by auto trim circuit before the HIRC frequency locked.
- * |        |          |Once the HIRC locked, the internal trim value up2025-06-13 counter will be reset.
- * |        |          |If the trim value up2025-06-13 counter reached this limitation value and frequency of HIRC still doesn't lock, the auto trim operation will be disabled and TRIM_SEL will be cleared to 00.
+ * |[7:6]   |TRIM_RETRY_CNT|Trim Value Update Limitation Count
+ * |        |          |The field defines that how many times of HIRC trim value is updated by auto trim circuit before the HIRC frequency locked.
+ * |        |          |Once the HIRC locked, the internal trim value update counter will be reset.
+ * |        |          |If the trim value update counter reached this limitation value and frequency of HIRC still doesn't lock, the auto trim operation will be disabled and TRIM_SEL will be cleared to 00.
  * |        |          |00 = Trim retry count limitation is 64.
  * |        |          |01 = Trim retry count limitation is 128.
  * |        |          |10 = Trim retry count limitation is 256.
@@ -734,9 +734,9 @@ typedef struct
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
  * |[1]     |TRIM_FAIL_IEN|Trim Failure Interrupt Enable
- * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value up2025-06-13 limitation count reached and HIRC frequency still not locked on target frequency set by TRIM_SEL (IRCTCTL[1:0]).
+ * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value update limitation count reached and HIRC frequency still not locked on target frequency set by TRIM_SEL (IRCTCTL[1:0]).
  * |        |          |If this bit is high and TRIM_FAIL_INT (IRCTSTS[1]) is set during auto trim operation.
- * |        |          |An interrupt will be triggered to notify that HIRC trim value up2025-06-13 limitation count was reached.
+ * |        |          |An interrupt will be triggered to notify that HIRC trim value update limitation count was reached.
  * |        |          |0 = TRIM_FAIL_INT (IRCTSTS[1]) status to trigger an interrupt to CPU Disabled.
  * |        |          |1 = TRIM_FAIL_INT (IRCTSTS[1]) status to trigger an interrupt to CPU Enabled.
  * |[2]     |CLKERR_IEN|Clock Error Interrupt Enable
@@ -754,13 +754,13 @@ typedef struct
  * |        |          |This bit indicates the internal 22.1184 MHz high speed oscillator frequency is locked.
  * |        |          |This is a status bit and doesn't trigger any interrupt.
  * |[1]     |TRIM_FAIL_INT|Trim Failure Interrupt Status
- * |        |          |This bit indicates that internal 22.1184 MHz high speed oscillator trim value up2025-06-13 limitation
+ * |        |          |This bit indicates that internal 22.1184 MHz high speed oscillator trim value update limitation
  * |        |          |count reached and the internal 22.1184 MHz high speed oscillator clock frequency still doesn't be locked.
  * |        |          |Once this bit is set, the auto trim operation stopped and TRIM_SEL (IRCTCTL [1:0]) will be cleared to 00 by hardware automatically.
- * |        |          |If this bit is set and TRIM_FAIL_IEN (IRCTIEN[1]) is high, an interrupt will be triggered to notify that HIRC trim value up2025-06-13 limitation count was reached.
+ * |        |          |If this bit is set and TRIM_FAIL_IEN (IRCTIEN[1]) is high, an interrupt will be triggered to notify that HIRC trim value update limitation count was reached.
  * |        |          |Write 1 to clear this to 0.
- * |        |          |0 = Trim value up2025-06-13 limitation count did not reach.
- * |        |          |1 = Trim value up2025-06-13 limitation count reached and internal 22.1184 MHz high speed oscillator
+ * |        |          |0 = Trim value update limitation count did not reach.
+ * |        |          |1 = Trim value update limitation count reached and internal 22.1184 MHz high speed oscillator
  * |        |          |frequency was still not locked.
  * |[2]     |CLKERR_INT|Clock Error Interrupt Status
  * |        |          |When the frequency of external 32.768 kHz low speed crystal or internal 22.1184 MHz high speed oscillator is shift larger to unreasonable value, this bit will be set and to be an indicate that clock frequency is inaccuracy
@@ -788,10 +788,10 @@ typedef struct
  * |        |          |10 = Trim value calculation is based on average difference in 16 clocks of reference clock.
  * |        |          |11 = Trim value calculation is based on average difference in 32 clocks of reference clock.
  * |        |          |Note: For example, if LOOPSEL is set as 00, auto trim circuit will calculate trim value based on the average frequency difference in 4 clocks of reference clock.
- * |[7:6]   |RETRYCNT  |Trim Value Up2025-06-13 Limitation Count	
- * |        |          |This field defines that how many times the auto trim circuit will try to up2025-06-13 the HIRC trim value before the frequency of HIRC locked.
- * |        |          |Once the HIRC locked, the internal trim value up2025-06-13 counter will be reset.
- * |        |          |If the trim value up2025-06-13 counter reached this limitation value and frequency of HIRC still does not lock, the auto trim operation will be disabled and FREQSEL will be cleared to 00.
+ * |[7:6]   |RETRYCNT  |Trim Value Update Limitation Count	
+ * |        |          |This field defines that how many times the auto trim circuit will try to update the HIRC trim value before the frequency of HIRC locked.
+ * |        |          |Once the HIRC locked, the internal trim value update counter will be reset.
+ * |        |          |If the trim value update counter reached this limitation value and frequency of HIRC still does not lock, the auto trim operation will be disabled and FREQSEL will be cleared to 00.
  * |        |          |00 = Trim retry count limitation is 64 loops.
  * |        |          |01 = Trim retry count limitation is 128 loops.
  * |        |          |10 = Trim retry count limitation is 256 loops.
@@ -811,8 +811,8 @@ typedef struct
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
  * |[1]     |TFALIEN_IEN|Trim Failure Interrupt Enable Bit
- * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value up2025-06-13 limitation count reached and HIRC frequency still not locked on target frequency set by FREQSEL(SYS_HIRCTCTL[1:0]).
- * |        |          |If this bit is high and TFAILIF(SYS_HIRCTSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC trim value up2025-06-13 limitation count was reached.
+ * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value update limitation count reached and HIRC frequency still not locked on target frequency set by FREQSEL(SYS_HIRCTCTL[1:0]).
+ * |        |          |If this bit is high and TFAILIF(SYS_HIRCTSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC trim value update limitation count was reached.
  * |        |          |0 = Disable TFAILIF(SYS_HIRCTSTS[1]) status to trigger an interrupt to CPU.
  * |        |          |1 = Enable TFAILIF(SYS_HIRCTSTS[1]) status to trigger an interrupt to CPU.
  * |[2]     |CLKEIEN   |Clock Error Interrupt Enable Bit
@@ -833,11 +833,11 @@ typedef struct
  * |        |          |1 = The internal high-speed oscillator frequency locked at 48 MHz.
  * |        |          |Note: Reset by power-on reset.
  * |[1]     |TFAILIF   |Trim Failure Interrupt Status
- * |        |          |This bit indicates that HIRC trim value up2025-06-13 limitation count reached and the HIRC clock frequency still does not be locked. 
+ * |        |          |This bit indicates that HIRC trim value update limitation count reached and the HIRC clock frequency still does not be locked. 
  * |        |          |Once this bit is set, the auto trim operation stopped and FREQSEL(SYS_HIRCTCTL[1:0]) will be cleared to 00 by hardware automatically.
- * |        |          |If this bit is set and TFAILIEN(SYS_HIRCTIEN[1]) is high, an interrupt will be triggered to notify that HIRC trim value up2025-06-13 limitation count was reached. Write 1 to clear this to 0.
- * |        |          |0 = Trim value up2025-06-13 limitation count does not reach.
- * |        |          |1 = Trim value up2025-06-13 limitation count reached and HIRC frequency still not locked.
+ * |        |          |If this bit is set and TFAILIEN(SYS_HIRCTIEN[1]) is high, an interrupt will be triggered to notify that HIRC trim value update limitation count was reached. Write 1 to clear this to 0.
+ * |        |          |0 = Trim value update limitation count does not reach.
+ * |        |          |1 = Trim value update limitation count reached and HIRC frequency still not locked.
  * |        |          |Note: Reset by power-on reset.
  * |[2]     |CLKERIF   |Clock Error Interrupt Status
  * |        |          |When the reference clock or 48MHz internal high speed RC oscillator (HIRC) is shift larger to unreasonable value, this bit will be set and to be an indicate that clock frequency is inaccuracy

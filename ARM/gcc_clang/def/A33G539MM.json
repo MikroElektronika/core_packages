@@ -1,6 +1,1420 @@
 {
+    "config_registers": [
+        {
+            "address": "40000030",
+            "default": "00000080",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEEN",
+                    "label": "HSE (external main crystal, MXOSC) enable",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "Stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSEEN",
+                    "label": "LSE (external 32.768 kHz crystal, SXOSC) enable",
+                    "mask": "0000000C",
+                    "settings": [
+                        {
+                            "label": "Stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000008"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000020",
+                    "key": "HSIEN",
+                    "label": "HSI (16 MHz internal RC, IOSC16) enable",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "Stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000020"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000080",
+                    "key": "LSIEN",
+                    "label": "LSI (1 MHz internal ring oscillator, ROSC) enable",
+                    "mask": "000000C0",
+                    "settings": [
+                        {
+                            "label": "Stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000080"
+                        }
+                    ]
+                }
+            ],
+            "key": "PMU_CCR",
+            "label": "Clock control register (oscillator enables)",
+            "unused": "FFFFFF00"
+        },
+        {
+            "address": "4000003C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "MCLKSEL",
+                    "label": "MCLK (main clock) source select",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "LSI (1 MHz ring oscillator)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSE (external 32.768 kHz crystal)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "PLL output",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "FIN: PLL input clock (PLL bypass)",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLCLKSEL",
+                    "label": "PLL input clock select",
+                    "mask": "00000010",
+                    "settings": [
+                        {
+                            "label": "HSI (IOSC16)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE (external crystal)",
+                            "value": "00000010"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLKDIV",
+                    "label": "HCLK (core clock) divider: HCLK = MCLK / n",
+                    "mask": "00000300",
+                    "settings": [
+                        {
+                            "label": "HCLK = MCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK = MCLK / 2",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "HCLK = MCLK / 4",
+                            "value": "00000300"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PCLKDIV",
+                    "label": "PCLK (peripheral clock) divider: PCLK = HCLK / n",
+                    "mask": "00000400",
+                    "settings": [
+                        {
+                            "label": "PCLK = HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PCLK = HCLK / 2",
+                            "value": "00000400"
+                        }
+                    ]
+                }
+            ],
+            "key": "PMU_BCCR",
+            "label": "Bus clock control register (MCLK and PLL input source, HCLK / PCLK dividers)",
+            "unused": "FFFFF8EC"
+        },
+        {
+            "address": "40000050",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000700",
+                    "key": "PREDIV",
+                    "label": "PLL pre-divider R (FIN / R, 2 MHz in the ABOV setting)",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "R = 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "R = 2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "R = 3",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "R = 4",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "R = 5",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "R = 6",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "R = 7",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "R = 8",
+                            "value": "00000700"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "04A00000",
+                    "key": "MULT",
+                    "label": "PLL multiplier N1 (VCO = FIN / R x N1 <= 200 MHz)",
+                    "mask": "0FF00000",
+                    "settings": [
+                        {
+                            "label": "N1 = 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "N1 = 2",
+                            "value": "00100000"
+                        },
+                        {
+                            "label": "N1 = 3",
+                            "value": "00200000"
+                        },
+                        {
+                            "label": "N1 = 4",
+                            "value": "00300000"
+                        },
+                        {
+                            "label": "N1 = 5",
+                            "value": "00400000"
+                        },
+                        {
+                            "label": "N1 = 6",
+                            "value": "00500000"
+                        },
+                        {
+                            "label": "N1 = 7",
+                            "value": "00600000"
+                        },
+                        {
+                            "label": "N1 = 8",
+                            "value": "00700000"
+                        },
+                        {
+                            "label": "N1 = 9",
+                            "value": "00800000"
+                        },
+                        {
+                            "label": "N1 = 10",
+                            "value": "00900000"
+                        },
+                        {
+                            "label": "N1 = 11",
+                            "value": "00A00000"
+                        },
+                        {
+                            "label": "N1 = 12",
+                            "value": "00B00000"
+                        },
+                        {
+                            "label": "N1 = 13",
+                            "value": "00C00000"
+                        },
+                        {
+                            "label": "N1 = 14",
+                            "value": "00D00000"
+                        },
+                        {
+                            "label": "N1 = 15",
+                            "value": "00E00000"
+                        },
+                        {
+                            "label": "N1 = 16",
+                            "value": "00F00000"
+                        },
+                        {
+                            "label": "N1 = 17",
+                            "value": "01000000"
+                        },
+                        {
+                            "label": "N1 = 18",
+                            "value": "01100000"
+                        },
+                        {
+                            "label": "N1 = 19",
+                            "value": "01200000"
+                        },
+                        {
+                            "label": "N1 = 20",
+                            "value": "01300000"
+                        },
+                        {
+                            "label": "N1 = 21",
+                            "value": "01400000"
+                        },
+                        {
+                            "label": "N1 = 22",
+                            "value": "01500000"
+                        },
+                        {
+                            "label": "N1 = 23",
+                            "value": "01600000"
+                        },
+                        {
+                            "label": "N1 = 24",
+                            "value": "01700000"
+                        },
+                        {
+                            "label": "N1 = 25",
+                            "value": "01800000"
+                        },
+                        {
+                            "label": "N1 = 26",
+                            "value": "01900000"
+                        },
+                        {
+                            "label": "N1 = 27",
+                            "value": "01A00000"
+                        },
+                        {
+                            "label": "N1 = 28",
+                            "value": "01B00000"
+                        },
+                        {
+                            "label": "N1 = 29",
+                            "value": "01C00000"
+                        },
+                        {
+                            "label": "N1 = 30",
+                            "value": "01D00000"
+                        },
+                        {
+                            "label": "N1 = 31",
+                            "value": "01E00000"
+                        },
+                        {
+                            "label": "N1 = 32",
+                            "value": "01F00000"
+                        },
+                        {
+                            "label": "N1 = 33",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "N1 = 34",
+                            "value": "02100000"
+                        },
+                        {
+                            "label": "N1 = 35",
+                            "value": "02200000"
+                        },
+                        {
+                            "label": "N1 = 36",
+                            "value": "02300000"
+                        },
+                        {
+                            "label": "N1 = 37",
+                            "value": "02400000"
+                        },
+                        {
+                            "label": "N1 = 38",
+                            "value": "02500000"
+                        },
+                        {
+                            "label": "N1 = 39",
+                            "value": "02600000"
+                        },
+                        {
+                            "label": "N1 = 40",
+                            "value": "02700000"
+                        },
+                        {
+                            "label": "N1 = 41",
+                            "value": "02800000"
+                        },
+                        {
+                            "label": "N1 = 42",
+                            "value": "02900000"
+                        },
+                        {
+                            "label": "N1 = 43",
+                            "value": "02A00000"
+                        },
+                        {
+                            "label": "N1 = 44",
+                            "value": "02B00000"
+                        },
+                        {
+                            "label": "N1 = 45",
+                            "value": "02C00000"
+                        },
+                        {
+                            "label": "N1 = 46",
+                            "value": "02D00000"
+                        },
+                        {
+                            "label": "N1 = 47",
+                            "value": "02E00000"
+                        },
+                        {
+                            "label": "N1 = 48",
+                            "value": "02F00000"
+                        },
+                        {
+                            "label": "N1 = 49",
+                            "value": "03000000"
+                        },
+                        {
+                            "label": "N1 = 50",
+                            "value": "03100000"
+                        },
+                        {
+                            "label": "N1 = 51",
+                            "value": "03200000"
+                        },
+                        {
+                            "label": "N1 = 52",
+                            "value": "03300000"
+                        },
+                        {
+                            "label": "N1 = 53",
+                            "value": "03400000"
+                        },
+                        {
+                            "label": "N1 = 54",
+                            "value": "03500000"
+                        },
+                        {
+                            "label": "N1 = 55",
+                            "value": "03600000"
+                        },
+                        {
+                            "label": "N1 = 56",
+                            "value": "03700000"
+                        },
+                        {
+                            "label": "N1 = 57",
+                            "value": "03800000"
+                        },
+                        {
+                            "label": "N1 = 58",
+                            "value": "03900000"
+                        },
+                        {
+                            "label": "N1 = 59",
+                            "value": "03A00000"
+                        },
+                        {
+                            "label": "N1 = 60",
+                            "value": "03B00000"
+                        },
+                        {
+                            "label": "N1 = 61",
+                            "value": "03C00000"
+                        },
+                        {
+                            "label": "N1 = 62",
+                            "value": "03D00000"
+                        },
+                        {
+                            "label": "N1 = 63",
+                            "value": "03E00000"
+                        },
+                        {
+                            "label": "N1 = 64",
+                            "value": "03F00000"
+                        },
+                        {
+                            "label": "N1 = 65",
+                            "value": "04000000"
+                        },
+                        {
+                            "label": "N1 = 66",
+                            "value": "04100000"
+                        },
+                        {
+                            "label": "N1 = 67",
+                            "value": "04200000"
+                        },
+                        {
+                            "label": "N1 = 68",
+                            "value": "04300000"
+                        },
+                        {
+                            "label": "N1 = 69",
+                            "value": "04400000"
+                        },
+                        {
+                            "label": "N1 = 70",
+                            "value": "04500000"
+                        },
+                        {
+                            "label": "N1 = 71",
+                            "value": "04600000"
+                        },
+                        {
+                            "label": "N1 = 72",
+                            "value": "04700000"
+                        },
+                        {
+                            "label": "N1 = 73",
+                            "value": "04800000"
+                        },
+                        {
+                            "label": "N1 = 74",
+                            "value": "04900000"
+                        },
+                        {
+                            "label": "N1 = 75",
+                            "value": "04A00000"
+                        },
+                        {
+                            "label": "N1 = 76",
+                            "value": "04B00000"
+                        },
+                        {
+                            "label": "N1 = 77",
+                            "value": "04C00000"
+                        },
+                        {
+                            "label": "N1 = 78",
+                            "value": "04D00000"
+                        },
+                        {
+                            "label": "N1 = 79",
+                            "value": "04E00000"
+                        },
+                        {
+                            "label": "N1 = 80",
+                            "value": "04F00000"
+                        },
+                        {
+                            "label": "N1 = 81",
+                            "value": "05000000"
+                        },
+                        {
+                            "label": "N1 = 82",
+                            "value": "05100000"
+                        },
+                        {
+                            "label": "N1 = 83",
+                            "value": "05200000"
+                        },
+                        {
+                            "label": "N1 = 84",
+                            "value": "05300000"
+                        },
+                        {
+                            "label": "N1 = 85",
+                            "value": "05400000"
+                        },
+                        {
+                            "label": "N1 = 86",
+                            "value": "05500000"
+                        },
+                        {
+                            "label": "N1 = 87",
+                            "value": "05600000"
+                        },
+                        {
+                            "label": "N1 = 88",
+                            "value": "05700000"
+                        },
+                        {
+                            "label": "N1 = 89",
+                            "value": "05800000"
+                        },
+                        {
+                            "label": "N1 = 90",
+                            "value": "05900000"
+                        },
+                        {
+                            "label": "N1 = 91",
+                            "value": "05A00000"
+                        },
+                        {
+                            "label": "N1 = 92",
+                            "value": "05B00000"
+                        },
+                        {
+                            "label": "N1 = 93",
+                            "value": "05C00000"
+                        },
+                        {
+                            "label": "N1 = 94",
+                            "value": "05D00000"
+                        },
+                        {
+                            "label": "N1 = 95",
+                            "value": "05E00000"
+                        },
+                        {
+                            "label": "N1 = 96",
+                            "value": "05F00000"
+                        },
+                        {
+                            "label": "N1 = 97",
+                            "value": "06000000"
+                        },
+                        {
+                            "label": "N1 = 98",
+                            "value": "06100000"
+                        },
+                        {
+                            "label": "N1 = 99",
+                            "value": "06200000"
+                        },
+                        {
+                            "label": "N1 = 100",
+                            "value": "06300000"
+                        },
+                        {
+                            "label": "N1 = 101",
+                            "value": "06400000"
+                        },
+                        {
+                            "label": "N1 = 102",
+                            "value": "06500000"
+                        },
+                        {
+                            "label": "N1 = 103",
+                            "value": "06600000"
+                        },
+                        {
+                            "label": "N1 = 104",
+                            "value": "06700000"
+                        },
+                        {
+                            "label": "N1 = 105",
+                            "value": "06800000"
+                        },
+                        {
+                            "label": "N1 = 106",
+                            "value": "06900000"
+                        },
+                        {
+                            "label": "N1 = 107",
+                            "value": "06A00000"
+                        },
+                        {
+                            "label": "N1 = 108",
+                            "value": "06B00000"
+                        },
+                        {
+                            "label": "N1 = 109",
+                            "value": "06C00000"
+                        },
+                        {
+                            "label": "N1 = 110",
+                            "value": "06D00000"
+                        },
+                        {
+                            "label": "N1 = 111",
+                            "value": "06E00000"
+                        },
+                        {
+                            "label": "N1 = 112",
+                            "value": "06F00000"
+                        },
+                        {
+                            "label": "N1 = 113",
+                            "value": "07000000"
+                        },
+                        {
+                            "label": "N1 = 114",
+                            "value": "07100000"
+                        },
+                        {
+                            "label": "N1 = 115",
+                            "value": "07200000"
+                        },
+                        {
+                            "label": "N1 = 116",
+                            "value": "07300000"
+                        },
+                        {
+                            "label": "N1 = 117",
+                            "value": "07400000"
+                        },
+                        {
+                            "label": "N1 = 118",
+                            "value": "07500000"
+                        },
+                        {
+                            "label": "N1 = 119",
+                            "value": "07600000"
+                        },
+                        {
+                            "label": "N1 = 120",
+                            "value": "07700000"
+                        },
+                        {
+                            "label": "N1 = 121",
+                            "value": "07800000"
+                        },
+                        {
+                            "label": "N1 = 122",
+                            "value": "07900000"
+                        },
+                        {
+                            "label": "N1 = 123",
+                            "value": "07A00000"
+                        },
+                        {
+                            "label": "N1 = 124",
+                            "value": "07B00000"
+                        },
+                        {
+                            "label": "N1 = 125",
+                            "value": "07C00000"
+                        },
+                        {
+                            "label": "N1 = 126",
+                            "value": "07D00000"
+                        },
+                        {
+                            "label": "N1 = 127",
+                            "value": "07E00000"
+                        },
+                        {
+                            "label": "N1 = 128",
+                            "value": "07F00000"
+                        },
+                        {
+                            "label": "N1 = 129",
+                            "value": "08000000"
+                        },
+                        {
+                            "label": "N1 = 130",
+                            "value": "08100000"
+                        },
+                        {
+                            "label": "N1 = 131",
+                            "value": "08200000"
+                        },
+                        {
+                            "label": "N1 = 132",
+                            "value": "08300000"
+                        },
+                        {
+                            "label": "N1 = 133",
+                            "value": "08400000"
+                        },
+                        {
+                            "label": "N1 = 134",
+                            "value": "08500000"
+                        },
+                        {
+                            "label": "N1 = 135",
+                            "value": "08600000"
+                        },
+                        {
+                            "label": "N1 = 136",
+                            "value": "08700000"
+                        },
+                        {
+                            "label": "N1 = 137",
+                            "value": "08800000"
+                        },
+                        {
+                            "label": "N1 = 138",
+                            "value": "08900000"
+                        },
+                        {
+                            "label": "N1 = 139",
+                            "value": "08A00000"
+                        },
+                        {
+                            "label": "N1 = 140",
+                            "value": "08B00000"
+                        },
+                        {
+                            "label": "N1 = 141",
+                            "value": "08C00000"
+                        },
+                        {
+                            "label": "N1 = 142",
+                            "value": "08D00000"
+                        },
+                        {
+                            "label": "N1 = 143",
+                            "value": "08E00000"
+                        },
+                        {
+                            "label": "N1 = 144",
+                            "value": "08F00000"
+                        },
+                        {
+                            "label": "N1 = 145",
+                            "value": "09000000"
+                        },
+                        {
+                            "label": "N1 = 146",
+                            "value": "09100000"
+                        },
+                        {
+                            "label": "N1 = 147",
+                            "value": "09200000"
+                        },
+                        {
+                            "label": "N1 = 148",
+                            "value": "09300000"
+                        },
+                        {
+                            "label": "N1 = 149",
+                            "value": "09400000"
+                        },
+                        {
+                            "label": "N1 = 150",
+                            "value": "09500000"
+                        },
+                        {
+                            "label": "N1 = 151",
+                            "value": "09600000"
+                        },
+                        {
+                            "label": "N1 = 152",
+                            "value": "09700000"
+                        },
+                        {
+                            "label": "N1 = 153",
+                            "value": "09800000"
+                        },
+                        {
+                            "label": "N1 = 154",
+                            "value": "09900000"
+                        },
+                        {
+                            "label": "N1 = 155",
+                            "value": "09A00000"
+                        },
+                        {
+                            "label": "N1 = 156",
+                            "value": "09B00000"
+                        },
+                        {
+                            "label": "N1 = 157",
+                            "value": "09C00000"
+                        },
+                        {
+                            "label": "N1 = 158",
+                            "value": "09D00000"
+                        },
+                        {
+                            "label": "N1 = 159",
+                            "value": "09E00000"
+                        },
+                        {
+                            "label": "N1 = 160",
+                            "value": "09F00000"
+                        },
+                        {
+                            "label": "N1 = 161",
+                            "value": "0A000000"
+                        },
+                        {
+                            "label": "N1 = 162",
+                            "value": "0A100000"
+                        },
+                        {
+                            "label": "N1 = 163",
+                            "value": "0A200000"
+                        },
+                        {
+                            "label": "N1 = 164",
+                            "value": "0A300000"
+                        },
+                        {
+                            "label": "N1 = 165",
+                            "value": "0A400000"
+                        },
+                        {
+                            "label": "N1 = 166",
+                            "value": "0A500000"
+                        },
+                        {
+                            "label": "N1 = 167",
+                            "value": "0A600000"
+                        },
+                        {
+                            "label": "N1 = 168",
+                            "value": "0A700000"
+                        },
+                        {
+                            "label": "N1 = 169",
+                            "value": "0A800000"
+                        },
+                        {
+                            "label": "N1 = 170",
+                            "value": "0A900000"
+                        },
+                        {
+                            "label": "N1 = 171",
+                            "value": "0AA00000"
+                        },
+                        {
+                            "label": "N1 = 172",
+                            "value": "0AB00000"
+                        },
+                        {
+                            "label": "N1 = 173",
+                            "value": "0AC00000"
+                        },
+                        {
+                            "label": "N1 = 174",
+                            "value": "0AD00000"
+                        },
+                        {
+                            "label": "N1 = 175",
+                            "value": "0AE00000"
+                        },
+                        {
+                            "label": "N1 = 176",
+                            "value": "0AF00000"
+                        },
+                        {
+                            "label": "N1 = 177",
+                            "value": "0B000000"
+                        },
+                        {
+                            "label": "N1 = 178",
+                            "value": "0B100000"
+                        },
+                        {
+                            "label": "N1 = 179",
+                            "value": "0B200000"
+                        },
+                        {
+                            "label": "N1 = 180",
+                            "value": "0B300000"
+                        },
+                        {
+                            "label": "N1 = 181",
+                            "value": "0B400000"
+                        },
+                        {
+                            "label": "N1 = 182",
+                            "value": "0B500000"
+                        },
+                        {
+                            "label": "N1 = 183",
+                            "value": "0B600000"
+                        },
+                        {
+                            "label": "N1 = 184",
+                            "value": "0B700000"
+                        },
+                        {
+                            "label": "N1 = 185",
+                            "value": "0B800000"
+                        },
+                        {
+                            "label": "N1 = 186",
+                            "value": "0B900000"
+                        },
+                        {
+                            "label": "N1 = 187",
+                            "value": "0BA00000"
+                        },
+                        {
+                            "label": "N1 = 188",
+                            "value": "0BB00000"
+                        },
+                        {
+                            "label": "N1 = 189",
+                            "value": "0BC00000"
+                        },
+                        {
+                            "label": "N1 = 190",
+                            "value": "0BD00000"
+                        },
+                        {
+                            "label": "N1 = 191",
+                            "value": "0BE00000"
+                        },
+                        {
+                            "label": "N1 = 192",
+                            "value": "0BF00000"
+                        },
+                        {
+                            "label": "N1 = 193",
+                            "value": "0C000000"
+                        },
+                        {
+                            "label": "N1 = 194",
+                            "value": "0C100000"
+                        },
+                        {
+                            "label": "N1 = 195",
+                            "value": "0C200000"
+                        },
+                        {
+                            "label": "N1 = 196",
+                            "value": "0C300000"
+                        },
+                        {
+                            "label": "N1 = 197",
+                            "value": "0C400000"
+                        },
+                        {
+                            "label": "N1 = 198",
+                            "value": "0C500000"
+                        },
+                        {
+                            "label": "N1 = 199",
+                            "value": "0C600000"
+                        },
+                        {
+                            "label": "N1 = 200",
+                            "value": "0C700000"
+                        },
+                        {
+                            "label": "N1 = 201",
+                            "value": "0C800000"
+                        },
+                        {
+                            "label": "N1 = 202",
+                            "value": "0C900000"
+                        },
+                        {
+                            "label": "N1 = 203",
+                            "value": "0CA00000"
+                        },
+                        {
+                            "label": "N1 = 204",
+                            "value": "0CB00000"
+                        },
+                        {
+                            "label": "N1 = 205",
+                            "value": "0CC00000"
+                        },
+                        {
+                            "label": "N1 = 206",
+                            "value": "0CD00000"
+                        },
+                        {
+                            "label": "N1 = 207",
+                            "value": "0CE00000"
+                        },
+                        {
+                            "label": "N1 = 208",
+                            "value": "0CF00000"
+                        },
+                        {
+                            "label": "N1 = 209",
+                            "value": "0D000000"
+                        },
+                        {
+                            "label": "N1 = 210",
+                            "value": "0D100000"
+                        },
+                        {
+                            "label": "N1 = 211",
+                            "value": "0D200000"
+                        },
+                        {
+                            "label": "N1 = 212",
+                            "value": "0D300000"
+                        },
+                        {
+                            "label": "N1 = 213",
+                            "value": "0D400000"
+                        },
+                        {
+                            "label": "N1 = 214",
+                            "value": "0D500000"
+                        },
+                        {
+                            "label": "N1 = 215",
+                            "value": "0D600000"
+                        },
+                        {
+                            "label": "N1 = 216",
+                            "value": "0D700000"
+                        },
+                        {
+                            "label": "N1 = 217",
+                            "value": "0D800000"
+                        },
+                        {
+                            "label": "N1 = 218",
+                            "value": "0D900000"
+                        },
+                        {
+                            "label": "N1 = 219",
+                            "value": "0DA00000"
+                        },
+                        {
+                            "label": "N1 = 220",
+                            "value": "0DB00000"
+                        },
+                        {
+                            "label": "N1 = 221",
+                            "value": "0DC00000"
+                        },
+                        {
+                            "label": "N1 = 222",
+                            "value": "0DD00000"
+                        },
+                        {
+                            "label": "N1 = 223",
+                            "value": "0DE00000"
+                        },
+                        {
+                            "label": "N1 = 224",
+                            "value": "0DF00000"
+                        },
+                        {
+                            "label": "N1 = 225",
+                            "value": "0E000000"
+                        },
+                        {
+                            "label": "N1 = 226",
+                            "value": "0E100000"
+                        },
+                        {
+                            "label": "N1 = 227",
+                            "value": "0E200000"
+                        },
+                        {
+                            "label": "N1 = 228",
+                            "value": "0E300000"
+                        },
+                        {
+                            "label": "N1 = 229",
+                            "value": "0E400000"
+                        },
+                        {
+                            "label": "N1 = 230",
+                            "value": "0E500000"
+                        },
+                        {
+                            "label": "N1 = 231",
+                            "value": "0E600000"
+                        },
+                        {
+                            "label": "N1 = 232",
+                            "value": "0E700000"
+                        },
+                        {
+                            "label": "N1 = 233",
+                            "value": "0E800000"
+                        },
+                        {
+                            "label": "N1 = 234",
+                            "value": "0E900000"
+                        },
+                        {
+                            "label": "N1 = 235",
+                            "value": "0EA00000"
+                        },
+                        {
+                            "label": "N1 = 236",
+                            "value": "0EB00000"
+                        },
+                        {
+                            "label": "N1 = 237",
+                            "value": "0EC00000"
+                        },
+                        {
+                            "label": "N1 = 238",
+                            "value": "0ED00000"
+                        },
+                        {
+                            "label": "N1 = 239",
+                            "value": "0EE00000"
+                        },
+                        {
+                            "label": "N1 = 240",
+                            "value": "0EF00000"
+                        },
+                        {
+                            "label": "N1 = 241",
+                            "value": "0F000000"
+                        },
+                        {
+                            "label": "N1 = 242",
+                            "value": "0F100000"
+                        },
+                        {
+                            "label": "N1 = 243",
+                            "value": "0F200000"
+                        },
+                        {
+                            "label": "N1 = 244",
+                            "value": "0F300000"
+                        },
+                        {
+                            "label": "N1 = 245",
+                            "value": "0F400000"
+                        },
+                        {
+                            "label": "N1 = 246",
+                            "value": "0F500000"
+                        },
+                        {
+                            "label": "N1 = 247",
+                            "value": "0F600000"
+                        },
+                        {
+                            "label": "N1 = 248",
+                            "value": "0F700000"
+                        },
+                        {
+                            "label": "N1 = 249",
+                            "value": "0F800000"
+                        },
+                        {
+                            "label": "N1 = 250",
+                            "value": "0F900000"
+                        },
+                        {
+                            "label": "N1 = 251",
+                            "value": "0FA00000"
+                        },
+                        {
+                            "label": "N1 = 252",
+                            "value": "0FB00000"
+                        },
+                        {
+                            "label": "N1 = 253",
+                            "value": "0FC00000"
+                        },
+                        {
+                            "label": "N1 = 254",
+                            "value": "0FD00000"
+                        },
+                        {
+                            "label": "N1 = 255",
+                            "value": "0FE00000"
+                        },
+                        {
+                            "label": "N1 = 256",
+                            "value": "0FF00000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DIV",
+                    "label": "PLL post divider N2",
+                    "mask": "000F0000",
+                    "settings": [
+                        {
+                            "label": "N2 = 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "N2 = 2",
+                            "value": "00010000"
+                        },
+                        {
+                            "label": "N2 = 3",
+                            "value": "00020000"
+                        },
+                        {
+                            "label": "N2 = 4",
+                            "value": "00030000"
+                        },
+                        {
+                            "label": "N2 = 5",
+                            "value": "00040000"
+                        },
+                        {
+                            "label": "N2 = 6",
+                            "value": "00050000"
+                        },
+                        {
+                            "label": "N2 = 7",
+                            "value": "00060000"
+                        },
+                        {
+                            "label": "N2 = 8",
+                            "value": "00070000"
+                        },
+                        {
+                            "label": "N2 = 9",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "N2 = 10",
+                            "value": "00090000"
+                        },
+                        {
+                            "label": "N2 = 11",
+                            "value": "000A0000"
+                        },
+                        {
+                            "label": "N2 = 12",
+                            "value": "000B0000"
+                        },
+                        {
+                            "label": "N2 = 13",
+                            "value": "000C0000"
+                        },
+                        {
+                            "label": "N2 = 14",
+                            "value": "000D0000"
+                        },
+                        {
+                            "label": "N2 = 15",
+                            "value": "000E0000"
+                        },
+                        {
+                            "label": "N2 = 16",
+                            "value": "000F0000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "POSTDIV",
+                    "label": "PLL output divider P",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "P = 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "P = 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "P = 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "P = 4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "P = 5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "P = 6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "P = 7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "P = 8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "P = 9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "P = 10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "P = 11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "P = 12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "P = 13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "P = 14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "P = 15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "P = 16",
+                            "value": "0000000F"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "VCOMODE",
+                    "label": "PLL VCO mode (frequency doubler D)",
+                    "mask": "10000000",
+                    "settings": [
+                        {
+                            "label": "D = 1 (normal)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "D = 2 (double)",
+                            "value": "10000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "PMU_PLLCON",
+            "label": "PLL control register (PLL = FIN / R x N1 x D / (N2 x P))",
+            "unused": "E000F8F0"
+        }
+    ],
     "core": "M3",
-    "delay_src_path": "delays/M3/__lib_delays.c",
+    "delay_src_path": "delays/m3/__lib_delays.c",
     "mcu": "A33G539MM",
-    "clock": "1"
+    "clock": 75
 }

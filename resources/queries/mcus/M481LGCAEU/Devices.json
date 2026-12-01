@@ -1,7 +1,7 @@
 {
     "def_file": "M481LGCAEU.json",
     "family_uid": "M480",
-    "flash": "266240",
+    "flash": "262144",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "192.000",
     "name": "M481LGCAEU",

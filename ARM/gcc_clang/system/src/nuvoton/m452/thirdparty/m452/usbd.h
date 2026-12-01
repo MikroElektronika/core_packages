@@ -2,7 +2,7 @@
  * @file     usbd.h
  * @brief    M451 series USB driver header file
  * @version  2.0.0
- * @2025-06-04     10, January, 2014
+ * @date     10, January, 2014
  *
  * @note
  * @copyright SPDX-License-Identifier: Apache-2.0

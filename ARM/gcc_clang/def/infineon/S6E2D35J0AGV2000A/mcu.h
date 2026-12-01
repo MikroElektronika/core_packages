@@ -47,7 +47,7 @@
  **   - 2015-01-27  1.0.0  NS   First version
  **   - 2015-03-19  1.1.0  NS   Deleted incorrect bitband definitions.
  **                             Modified incorrect bitfield/register definitions.
- **                             Up2026-01-13d IO definition for compatibility with older version.
+ **                             Updated IO definition for compatibility with older version.
  ******************************************************************************/
 
 #ifndef _S6E2D3_H_

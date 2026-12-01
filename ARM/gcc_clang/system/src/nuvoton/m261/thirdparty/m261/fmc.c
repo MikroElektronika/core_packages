@@ -1201,7 +1201,7 @@ int32_t FMC_Write8Bytes(uint32_t u32addr, uint32_t u32data0, uint32_t u32data1)
   * @retval     0 Success
   * @retval    -1 Failed
   *
-  * @details  User must enable User Configuration up2025-07-15 before writing it.
+  * @details  User must enable User Configuration update before writing it.
   *           User must erase User Configuration before writing it.
   *           User Configuration is also be page erase. User needs to backup necessary data
   *           before erase User Configuration.
@@ -1306,7 +1306,7 @@ int32_t FMC_WriteMultiple(uint32_t u32Addr, uint32_t pu32Buf[], uint32_t u32Len)
             {
                 retval += 8;
 
-                /* Up2025-07-15 new data for D0 */
+                /* Update new data for D0 */
                 FMC->MPDAT0 = pu32Buf[i];
                 FMC->MPDAT1 = pu32Buf[i + 1u];
                 i32TimeOutCnt = FMC_TIMEOUT_WRITE;
@@ -1332,7 +1332,7 @@ int32_t FMC_WriteMultiple(uint32_t u32Addr, uint32_t pu32Buf[], uint32_t u32Len)
                 {
                     retval += 8;
 
-                    /* Up2025-07-15 new data for D2 */
+                    /* Update new data for D2 */
                     FMC->MPDAT2 = pu32Buf[i + 2u];
                     FMC->MPDAT3 = pu32Buf[i + 3u];
                     __set_PRIMASK(0u);

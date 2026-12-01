@@ -96,7 +96,7 @@ __gVectors:
                     .word DMA_Channel1_2_IRQHandler               /* Vector Number 26,DMA Channel 1 and DMA Channel 2 */
                     .word DMA_Channel3_4_IRQHandler               /* Vector Number 27,DMA Channel 3 and DMA Channel 4 */
                     .word ADC_CMP_IRQHandler                      /* Vector Number 28,ADC and Comparator 0-1 */
-                    .word TIMER0_BRK_UP_TRG_COM_IRQHandler        /* Vector Number 29,TIMER0 Break,Up2026-01-27,Trigger and Commutation */
+                    .word TIMER0_BRK_UP_TRG_COM_IRQHandler        /* Vector Number 29,TIMER0 Break,Update,Trigger and Commutation */
                     .word TIMER0_Channel_IRQHandler               /* Vector Number 30,TIMER0 Channel Capture Compare */
                     .word TIMER1_IRQHandler                       /* Vector Number 31,TIMER1 */
                     .word TIMER2_IRQHandler                       /* Vector Number 32,TIMER2 */

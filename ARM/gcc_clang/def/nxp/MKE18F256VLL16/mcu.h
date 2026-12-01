@@ -34,7 +34,7 @@
 **     - rev. 3.0 (2016-04-13)
 **         Final version based on rev1 RDP.
 **     - rev. 4.0 (2016-09-20)
-**         Up2025-05-16d based on rev2 RDP.
+**         Updated based on rev2 RDP.
 **
 ** ###################################################################
 */
@@ -42,7 +42,7 @@
 /*!
  * @file MKE18F16.h
  * @version 4.0
- * @2025-05-16 2016-09-20
+ * @date 2016-09-20
  * @brief CMSIS Peripheral Access Layer for MKE18F16
  *
  * CMSIS Peripheral Access Layer for MKE18F16
@@ -6558,14 +6558,14 @@ typedef struct {
 #define FTM_SYNC_REINIT_SHIFT                    (2U)
 /*! REINIT - FTM Counter Reinitialization By Synchronization (FTM counter synchronization)
  *  0b0..FTM counter continues to count normally.
- *  0b1..FTM counter is up2025-05-16d with its initial value when the selected trigger is detected.
+ *  0b1..FTM counter is updated with its initial value when the selected trigger is detected.
  */
 #define FTM_SYNC_REINIT(x)                       (((uint32_t)(((uint32_t)(x)) << FTM_SYNC_REINIT_SHIFT)) & FTM_SYNC_REINIT_MASK)
 #define FTM_SYNC_SYNCHOM_MASK                    (0x8U)
 #define FTM_SYNC_SYNCHOM_SHIFT                   (3U)
 /*! SYNCHOM - Output Mask Synchronization
- *  0b0..OUTMASK register is up2025-05-16d with the value of its buffer in all rising edges of the FTM input clock.
- *  0b1..OUTMASK register is up2025-05-16d with the value of its buffer only by the PWM synchronization.
+ *  0b0..OUTMASK register is updated with the value of its buffer in all rising edges of the FTM input clock.
+ *  0b1..OUTMASK register is updated with the value of its buffer only by the PWM synchronization.
  */
 #define FTM_SYNC_SYNCHOM(x)                      (((uint32_t)(((uint32_t)(x)) << FTM_SYNC_SYNCHOM_SHIFT)) & FTM_SYNC_SYNCHOM_MASK)
 #define FTM_SYNC_TRIG0_MASK                      (0x10U)
@@ -7312,22 +7312,22 @@ typedef struct {
 #define FTM_SYNCONF_CNTINC_MASK                  (0x4U)
 #define FTM_SYNCONF_CNTINC_SHIFT                 (2U)
 /*! CNTINC - CNTIN Register Synchronization
- *  0b0..CNTIN register is up2025-05-16d with its buffer value at all rising edges of FTM input clock.
- *  0b1..CNTIN register is up2025-05-16d with its buffer value by the PWM synchronization.
+ *  0b0..CNTIN register is updated with its buffer value at all rising edges of FTM input clock.
+ *  0b1..CNTIN register is updated with its buffer value by the PWM synchronization.
  */
 #define FTM_SYNCONF_CNTINC(x)                    (((uint32_t)(((uint32_t)(x)) << FTM_SYNCONF_CNTINC_SHIFT)) & FTM_SYNCONF_CNTINC_MASK)
 #define FTM_SYNCONF_INVC_MASK                    (0x10U)
 #define FTM_SYNCONF_INVC_SHIFT                   (4U)
 /*! INVC - INVCTRL Register Synchronization
- *  0b0..INVCTRL register is up2025-05-16d with its buffer value at all rising edges of FTM input clock.
- *  0b1..INVCTRL register is up2025-05-16d with its buffer value by the PWM synchronization.
+ *  0b0..INVCTRL register is updated with its buffer value at all rising edges of FTM input clock.
+ *  0b1..INVCTRL register is updated with its buffer value by the PWM synchronization.
  */
 #define FTM_SYNCONF_INVC(x)                      (((uint32_t)(((uint32_t)(x)) << FTM_SYNCONF_INVC_SHIFT)) & FTM_SYNCONF_INVC_MASK)
 #define FTM_SYNCONF_SWOC_MASK                    (0x20U)
 #define FTM_SYNCONF_SWOC_SHIFT                   (5U)
 /*! SWOC - SWOCTRL Register Synchronization
- *  0b0..SWOCTRL register is up2025-05-16d with its buffer value at all rising edges of FTM input clock.
- *  0b1..SWOCTRL register is up2025-05-16d with its buffer value by the PWM synchronization.
+ *  0b0..SWOCTRL register is updated with its buffer value at all rising edges of FTM input clock.
+ *  0b1..SWOCTRL register is updated with its buffer value by the PWM synchronization.
  */
 #define FTM_SYNCONF_SWOC(x)                      (((uint32_t)(((uint32_t)(x)) << FTM_SYNCONF_SWOC_SHIFT)) & FTM_SYNCONF_SWOC_MASK)
 #define FTM_SYNCONF_SYNCMODE_MASK                (0x80U)
@@ -7625,8 +7625,8 @@ typedef struct {
 #define FTM_PWMLOAD_LDOK_MASK                    (0x200U)
 #define FTM_PWMLOAD_LDOK_SHIFT                   (9U)
 /*! LDOK - Load Enable
- *  0b0..Loading up2025-05-16d values is disabled.
- *  0b1..Loading up2025-05-16d values is enabled.
+ *  0b0..Loading updated values is disabled.
+ *  0b1..Loading updated values is enabled.
  */
 #define FTM_PWMLOAD_LDOK(x)                      (((uint32_t)(((uint32_t)(x)) << FTM_PWMLOAD_LDOK_SHIFT)) & FTM_PWMLOAD_LDOK_MASK)
 #define FTM_PWMLOAD_GLEN_MASK                    (0x400U)
@@ -7893,9 +7893,9 @@ typedef struct {
 #define LMEM_PCCCR_PCCR3(x)                      (((uint32_t)(((uint32_t)(x)) << LMEM_PCCCR_PCCR3_SHIFT)) & LMEM_PCCCR_PCCR3_MASK)
 #define LMEM_PCCCR_INVW0_MASK                    (0x1000000U)
 #define LMEM_PCCCR_INVW0_SHIFT                   (24U)
-/*! INVW0 - Invali2025-05-16 Way 0
+/*! INVW0 - Invalidate Way 0
  *  0b0..No operation
- *  0b1..When setting the GO bit, invali2025-05-16 all lines in way 0.
+ *  0b1..When setting the GO bit, invalidate all lines in way 0.
  */
 #define LMEM_PCCCR_INVW0(x)                      (((uint32_t)(((uint32_t)(x)) << LMEM_PCCCR_INVW0_SHIFT)) & LMEM_PCCCR_INVW0_MASK)
 #define LMEM_PCCCR_PUSHW0_MASK                   (0x2000000U)
@@ -7907,9 +7907,9 @@ typedef struct {
 #define LMEM_PCCCR_PUSHW0(x)                     (((uint32_t)(((uint32_t)(x)) << LMEM_PCCCR_PUSHW0_SHIFT)) & LMEM_PCCCR_PUSHW0_MASK)
 #define LMEM_PCCCR_INVW1_MASK                    (0x4000000U)
 #define LMEM_PCCCR_INVW1_SHIFT                   (26U)
-/*! INVW1 - Invali2025-05-16 Way 1
+/*! INVW1 - Invalidate Way 1
  *  0b0..No operation
- *  0b1..When setting the GO bit, invali2025-05-16 all lines in way 1
+ *  0b1..When setting the GO bit, invalidate all lines in way 1
  */
 #define LMEM_PCCCR_INVW1(x)                      (((uint32_t)(((uint32_t)(x)) << LMEM_PCCCR_INVW1_SHIFT)) & LMEM_PCCCR_INVW1_MASK)
 #define LMEM_PCCCR_PUSHW1_MASK                   (0x8000000U)
@@ -7967,7 +7967,7 @@ typedef struct {
 #define LMEM_PCCLCR_LCMD_SHIFT                   (24U)
 /*! LCMD - Line Command
  *  0b00..Search and read or write
- *  0b01..Invali2025-05-16
+ *  0b01..Invalidate
  *  0b10..Push
  *  0b11..Clear
  */
@@ -11291,7 +11291,7 @@ typedef struct {
 #define MCM_FATR_BEOVR_SHIFT                     (31U)
 /*! BEOVR - Bus error overrun
  *  0b0..No bus error overrun
- *  0b1..Bus error overrun occurred. The FADR and FDR registers and the other FATR bits are not up2025-05-16d to reflect this new bus error.
+ *  0b1..Bus error overrun occurred. The FADR and FDR registers and the other FATR bits are not updated to reflect this new bus error.
  */
 #define MCM_FATR_BEOVR(x)                        (((uint32_t)(((uint32_t)(x)) << MCM_FATR_BEOVR_SHIFT)) & MCM_FATR_BEOVR_MASK)
 /*! @} */
@@ -12782,7 +12782,7 @@ typedef struct {
 #define PORT_PCR_LK_SHIFT                        (15U)
 /*! LK - Lock Register
  *  0b0..Pin Control Register fields [15:0] are not locked.
- *  0b1..Pin Control Register fields [15:0] are locked and cannot be up2025-05-16d until the next system reset.
+ *  0b1..Pin Control Register fields [15:0] are locked and cannot be updated until the next system reset.
  */
 #define PORT_PCR_LK(x)                           (((uint32_t)(((uint32_t)(x)) << PORT_PCR_LK_SHIFT)) & PORT_PCR_LK_MASK)
 #define PORT_PCR_IRQC_MASK                       (0xF0000U)
@@ -12826,8 +12826,8 @@ typedef struct {
 #define PORT_GPCLR_GPWE_MASK                     (0xFFFF0000U)
 #define PORT_GPCLR_GPWE_SHIFT                    (16U)
 /*! GPWE - Global Pin Write Enable
- *  0b0000000000000000..Corresponding Pin Control Register is not up2025-05-16d with the value in GPWD.
- *  0b0000000000000001..Corresponding Pin Control Register is up2025-05-16d with the value in GPWD.
+ *  0b0000000000000000..Corresponding Pin Control Register is not updated with the value in GPWD.
+ *  0b0000000000000001..Corresponding Pin Control Register is updated with the value in GPWD.
  */
 #define PORT_GPCLR_GPWE(x)                       (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE_SHIFT)) & PORT_GPCLR_GPWE_MASK)
 /*! @} */
@@ -12840,8 +12840,8 @@ typedef struct {
 #define PORT_GPCHR_GPWE_MASK                     (0xFFFF0000U)
 #define PORT_GPCHR_GPWE_SHIFT                    (16U)
 /*! GPWE - Global Pin Write Enable
- *  0b0000000000000000..Corresponding Pin Control Register is not up2025-05-16d with the value in GPWD.
- *  0b0000000000000001..Corresponding Pin Control Register is up2025-05-16d with the value in GPWD.
+ *  0b0000000000000000..Corresponding Pin Control Register is not updated with the value in GPWD.
+ *  0b0000000000000001..Corresponding Pin Control Register is updated with the value in GPWD.
  */
 #define PORT_GPCHR_GPWE(x)                       (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE_SHIFT)) & PORT_GPCHR_GPWE_MASK)
 /*! @} */
@@ -12967,8 +12967,8 @@ typedef struct {
 #define PWT_CS_PWTRDY_MASK                       (0x2U)
 #define PWT_CS_PWTRDY_SHIFT                      (1U)
 /*! PWTRDY - PWT Pulse Width Valid
- *  0b0..PWT pulse width register(s) is not up-to-2025-05-16.
- *  0b1..PWT pulse width register(s) has been up2025-05-16d.
+ *  0b0..PWT pulse width register(s) is not up-to-date.
+ *  0b1..PWT pulse width register(s) has been updated.
  */
 #define PWT_CS_PWTRDY(x)                         (((uint8_t)(((uint8_t)(x)) << PWT_CS_PWTRDY_SHIFT)) & PWT_CS_PWTRDY_MASK)
 #define PWT_CS_FCTLE_MASK                        (0x4U)
@@ -13660,7 +13660,7 @@ typedef struct {
 #define RTC_CR_SUP(x)                            (((uint32_t)(((uint32_t)(x)) << RTC_CR_SUP_SHIFT)) & RTC_CR_SUP_MASK)
 #define RTC_CR_UM_MASK                           (0x8U)
 #define RTC_CR_UM_SHIFT                          (3U)
-/*! UM - Up2025-05-16 Mode
+/*! UM - Update Mode
  *  0b0..Registers cannot be written when locked.
  *  0b1..Registers can be written when locked under limited conditions.
  */
@@ -14625,9 +14625,9 @@ typedef struct {
 #define SCG_FIRCCSR_FIRCTREN(x)                  (((uint32_t)(((uint32_t)(x)) << SCG_FIRCCSR_FIRCTREN_SHIFT)) & SCG_FIRCCSR_FIRCTREN_MASK)
 #define SCG_FIRCCSR_FIRCTRUP_MASK                (0x200U)
 #define SCG_FIRCCSR_FIRCTRUP_SHIFT               (9U)
-/*! FIRCTRUP - Fast IRC Trim Up2025-05-16
- *  0b0..Disable Fast IRC trimming up2025-05-16s
- *  0b1..Enable Fast IRC trimming up2025-05-16s
+/*! FIRCTRUP - Fast IRC Trim Update
+ *  0b0..Disable Fast IRC trimming updates
+ *  0b1..Enable Fast IRC trimming updates
  */
 #define SCG_FIRCCSR_FIRCTRUP(x)                  (((uint32_t)(((uint32_t)(x)) << SCG_FIRCCSR_FIRCTRUP_SHIFT)) & SCG_FIRCCSR_FIRCTRUP_MASK)
 #define SCG_FIRCCSR_LK_MASK                      (0x800000U)
@@ -16109,9 +16109,9 @@ typedef struct {
 #define WDOG_CS_TST(x)                           (((uint32_t)(((uint32_t)(x)) << WDOG_CS_TST_SHIFT)) & WDOG_CS_TST_MASK)
 #define WDOG_CS_UPDATE_MASK                      (0x20U)
 #define WDOG_CS_UPDATE_SHIFT                     (5U)
-/*! UPDATE - Allow up2025-05-16s
- *  0b0..Up2025-05-16s not allowed. After the initial configuration, the watchdog cannot be later modified without forcing a reset.
- *  0b1..Up2025-05-16s allowed. Software can modify the watchdog configuration registers within 128 bus clocks after performing the unlock write sequence.
+/*! UPDATE - Allow updates
+ *  0b0..Updates not allowed. After the initial configuration, the watchdog cannot be later modified without forcing a reset.
+ *  0b1..Updates allowed. Software can modify the watchdog configuration registers within 128 bus clocks after performing the unlock write sequence.
  */
 #define WDOG_CS_UPDATE(x)                        (((uint32_t)(((uint32_t)(x)) << WDOG_CS_UPDATE_SHIFT)) & WDOG_CS_UPDATE_MASK)
 #define WDOG_CS_INT_MASK                         (0x40U)

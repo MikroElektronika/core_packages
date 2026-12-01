@@ -1,7 +1,7 @@
 {
     "def_file": "M463S2GCAC.json",
     "family_uid": "M460",
-    "flash": "270336",
+    "flash": "262144",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "200.000",
     "name": "M463S2GCAC",

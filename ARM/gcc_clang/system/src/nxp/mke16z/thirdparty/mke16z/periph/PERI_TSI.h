@@ -44,7 +44,7 @@
 /*!
  * @file TSI.h
  * @version 3.0
- * @2025-05-16 2020-01-22
+ * @date 2020-01-22
  * @brief CMSIS Peripheral Access Layer for TSI
  *
  * CMSIS Peripheral Access Layer for TSI
@@ -821,13 +821,13 @@ typedef struct {
 #define TSI_SSC2_MOVE_REPEAT_NUM_MASK            (0x1FU)
 #define TSI_SSC2_MOVE_REPEAT_NUM_SHIFT           (0U)
 /*! MOVE_REPEAT_NUM - MOVE_REPEAT_NUM
- *  0b00000..The up_down counter will be up2025-05-16d for every sample-charge cycle.
- *  0b00001..The up_down counter will be up2025-05-16d for every 2 sample-charge cycles.
- *  0b00010..The up_down counter will be up2025-05-16d for every 3 sample-charge cycles.
- *  0b00011..The up_down counter will be up2025-05-16d for every 4 sample-charge cycles.
- *  0b00100..The up_down counter will be up2025-05-16d for every 5 sample-charge cycles.
- *  0b00101..The up_down counter will be up2025-05-16d for every 6 sample-charge cycles.
- *  0b00110..The up_down counter will be up2025-05-16d for every 7 sample-charge cycles.
+ *  0b00000..The up_down counter will be updated for every sample-charge cycle.
+ *  0b00001..The up_down counter will be updated for every 2 sample-charge cycles.
+ *  0b00010..The up_down counter will be updated for every 3 sample-charge cycles.
+ *  0b00011..The up_down counter will be updated for every 4 sample-charge cycles.
+ *  0b00100..The up_down counter will be updated for every 5 sample-charge cycles.
+ *  0b00101..The up_down counter will be updated for every 6 sample-charge cycles.
+ *  0b00110..The up_down counter will be updated for every 7 sample-charge cycles.
  */
 #define TSI_SSC2_MOVE_REPEAT_NUM(x)              (((uint32_t)(((uint32_t)(x)) << TSI_SSC2_MOVE_REPEAT_NUM_SHIFT)) & TSI_SSC2_MOVE_REPEAT_NUM_MASK)
 

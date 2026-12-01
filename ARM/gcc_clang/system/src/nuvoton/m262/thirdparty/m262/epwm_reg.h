@@ -106,32 +106,32 @@ typedef struct
      * |[16]    |IMMLDEN0  |Immediately Load Enable Bits
      * |        |          |0 = PERIOD0 register will load to PBUF0 register at the end point of each period.
      * |        |          |CMPDAT0 register will load to CMPBUF0 register at the end point or center point of each period by setting CTRLD0 bit.
-     * |        |          |1 = PERIOD0/CMPDAT0 registers will load to PBUF0 and CMPBUF0 register immediately when software up2025-07-15 PERIOD0/CMPDAT0 register.
+     * |        |          |1 = PERIOD0/CMPDAT0 registers will load to PBUF0 and CMPBUF0 register immediately when software update PERIOD0/CMPDAT0 register.
      * |        |          |Note: If IMMLDEN0 bit is enabled, WINLDEN0 bit and CTRLD0 bits will be invalid.
      * |[17]    |IMMLDEN1  |Immediately Load Enable Bits
      * |        |          |0 = PERIOD1 register will load to PBUF1 register at the end point of each period.
      * |        |          |CMPDAT1 register will load to CMPBUF1 register at the end point or center point of each period by setting CTRLD1 bit.
-     * |        |          |1 = PERIOD1/CMPDAT1 registers will load to PBUF1 and CMPBUF1 register immediately when software up2025-07-15 PERIOD1/CMPDAT1 register.
+     * |        |          |1 = PERIOD1/CMPDAT1 registers will load to PBUF1 and CMPBUF1 register immediately when software update PERIOD1/CMPDAT1 register.
      * |        |          |Note: If IMMLDEN1 bit is enabled, WINLDEN1 bit and CTRLD1 bits will be invalid.
      * |[18]    |IMMLDEN2  |Immediately Load Enable Bits
      * |        |          |0 = PERIOD2 register will load to PBUF2 register at the end point of each period.
      * |        |          |CMPDAT2 register will load to CMPBUF2 register at the end point or center point of each period by setting CTRLD2 bit.
-     * |        |          |1 = PERIOD2/CMPDAT2 registers will load to PBUF2 and CMPBUF2 register immediately when software up2025-07-15 PERIOD2/CMPDAT2 register.
+     * |        |          |1 = PERIOD2/CMPDAT2 registers will load to PBUF2 and CMPBUF2 register immediately when software update PERIOD2/CMPDAT2 register.
      * |        |          |Note: If IMMLDEN2 bit is enabled, WINLDEN2 bit and CTRLD2 bits will be invalid.
      * |[19]    |IMMLDEN3  |Immediately Load Enable Bits
      * |        |          |0 = PERIOD3 register will load to PBUF3 register at the end point of each period.
      * |        |          |CMPDAT3 register will load to CMPBUF3 register at the end point or center point of each period by setting CTRLD3 bit.
-     * |        |          |1 = PERIOD3/CMPDAT3 registers will load to PBUF3 and CMPBUF3 register immediately when software up2025-07-15 PERIOD3/CMPDAT3 register.
+     * |        |          |1 = PERIOD3/CMPDAT3 registers will load to PBUF3 and CMPBUF3 register immediately when software update PERIOD3/CMPDAT3 register.
      * |        |          |Note: If IMMLDEN3 bit is enabled, WINLDEN3 bit and CTRLD3 bits will be invalid.
      * |[20]    |IMMLDEN4  |Immediately Load Enable Bits
      * |        |          |0 = PERIOD4 register will load to PBUF4 register at the end point of each period.
      * |        |          |CMPDAT4 register will load to CMPBUF4 register at the end point or center point of each period by setting CTRLD4 bit.
-     * |        |          |1 = PERIOD4/CMPDAT4 registers will load to PBUF4 and CMPBUF4 register immediately when software up2025-07-15 PERIOD4/CMPDAT4 register.
+     * |        |          |1 = PERIOD4/CMPDAT4 registers will load to PBUF4 and CMPBUF4 register immediately when software update PERIOD4/CMPDAT4 register.
      * |        |          |Note: If IMMLDEN4 bit is enabled, WINLDEN4 bit and CTRLD4 bits will be invalid.
      * |[21]    |IMMLDEN5  |Immediately Load Enable Bits
      * |        |          |0 = PERIOD5 register will load to PBUF5 register at the end point of each period.
      * |        |          |CMPDAT5 register will load to CMPBUF5 register at the end point or center point of each period by setting CTRLD5 bit.
-     * |        |          |1 = PERIOD5/CMPDAT5 registers will load to PBUF5 and CMPBUF5 register immediately when software up2025-07-15 PERIOD5/CMPDAT5 register.
+     * |        |          |1 = PERIOD5/CMPDAT5 registers will load to PBUF5 and CMPBUF5 register immediately when software update PERIOD5/CMPDAT5 register.
      * |        |          |Note: If IMMLDEN5 bit is enabled, WINLDEN5 bit and CTRLD5 bits will be invalid.
      * |[24]    |GROUPEN   |Group Function Enable Bit
      * |        |          |0 = The output waveform of each EPWM channel are independent.
@@ -1745,27 +1745,27 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[0]     |CAPEN0    |Capture Function Enable Bits
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be up2025-07-15d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the EPWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch).
      * |[1]     |CAPEN1    |Capture Function Enable Bits
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be up2025-07-15d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the EPWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch).
      * |[2]     |CAPEN2    |Capture Function Enable Bits
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be up2025-07-15d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the EPWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch).
      * |[3]     |CAPEN3    |Capture Function Enable Bits
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be up2025-07-15d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the EPWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch).
      * |[4]     |CAPEN4    |Capture Function Enable Bits
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be up2025-07-15d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the EPWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch).
      * |[5]     |CAPEN5    |Capture Function Enable Bits
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be up2025-07-15d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the EPWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch).
      * |[8]     |CAPINV0   |Capture Inverter Enable Bits

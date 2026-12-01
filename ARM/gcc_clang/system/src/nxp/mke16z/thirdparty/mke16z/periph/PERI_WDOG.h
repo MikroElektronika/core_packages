@@ -44,7 +44,7 @@
 /*!
  * @file WDOG.h
  * @version 3.0
- * @2025-05-16 2020-01-22
+ * @date 2020-01-22
  * @brief CMSIS Peripheral Access Layer for WDOG
  *
  * CMSIS Peripheral Access Layer for WDOG
@@ -161,9 +161,9 @@ typedef struct {
 
 #define WDOG_CS_UPDATE_MASK                      (0x20U)
 #define WDOG_CS_UPDATE_SHIFT                     (5U)
-/*! UPDATE - Allow up2025-05-16s
- *  0b0..Up2025-05-16s not allowed. After the initial configuration, the watchdog cannot be later modified without forcing a reset.
- *  0b1..Up2025-05-16s allowed. Software can modify the watchdog configuration registers within 128 bus clocks after performing the unlock write sequence.
+/*! UPDATE - Allow updates
+ *  0b0..Updates not allowed. After the initial configuration, the watchdog cannot be later modified without forcing a reset.
+ *  0b1..Updates allowed. Software can modify the watchdog configuration registers within 128 bus clocks after performing the unlock write sequence.
  */
 #define WDOG_CS_UPDATE(x)                        (((uint32_t)(((uint32_t)(x)) << WDOG_CS_UPDATE_SHIFT)) & WDOG_CS_UPDATE_MASK)
 

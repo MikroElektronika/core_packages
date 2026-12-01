@@ -64,25 +64,25 @@ extern "C"
 
 #define FMC_SET_APROM_BOOT()        (FMC->ISPCON &= ~FMC_ISPCON_BS_Msk)         /*!< Select booting from APROM  */
 #define FMC_SET_LDROM_BOOT()        (FMC->ISPCON |= FMC_ISPCON_BS_Msk)          /*!< Select booting from LDROM  */
-#define FMC_DISABLE_AP_UPDATE()     (FMC->ISPCON &= ~FMC_ISPCON_APUEN_Msk)      /*!< Disable APROM up2025-06-13  */
-#define FMC_DISABLE_CFG_UPDATE()    (FMC->ISPCON &= ~FMC_ISPCON_CFGUEN_Msk)     /*!< Disable User Config up2025-06-13  */
-#define FMC_DISABLE_LD_UPDATE()     (FMC->ISPCON &= ~FMC_ISPCON_LDUEN_Msk)      /*!< Disable LDROM up2025-06-13  */
+#define FMC_DISABLE_AP_UPDATE()     (FMC->ISPCON &= ~FMC_ISPCON_APUEN_Msk)      /*!< Disable APROM update  */
+#define FMC_DISABLE_CFG_UPDATE()    (FMC->ISPCON &= ~FMC_ISPCON_CFGUEN_Msk)     /*!< Disable User Config update  */
+#define FMC_DISABLE_LD_UPDATE()     (FMC->ISPCON &= ~FMC_ISPCON_LDUEN_Msk)      /*!< Disable LDROM update  */
 #define FMC_DISABLE_ISP()           (FMC->ISPCON &= ~FMC_ISPCON_ISPEN_Msk)      /*!< Disable ISP function  */
-#define FMC_ENABLE_AP_UPDATE()      (FMC->ISPCON |=  FMC_ISPCON_APUEN_Msk)      /*!< Enable APROM up2025-06-13  */
-#define FMC_ENABLE_LD_UPDATE()      (FMC->ISPCON |=  FMC_ISPCON_LDUEN_Msk)      /*!< Enable LDROM up2025-06-13  */
-#define FMC_ENABLE_CFG_UPDATE()     (FMC->ISPCON |=  FMC_ISPCON_CFGUEN_Msk)     /*!< Enable User Config up2025-06-13  */
+#define FMC_ENABLE_AP_UPDATE()      (FMC->ISPCON |=  FMC_ISPCON_APUEN_Msk)      /*!< Enable APROM update  */
+#define FMC_ENABLE_LD_UPDATE()      (FMC->ISPCON |=  FMC_ISPCON_LDUEN_Msk)      /*!< Enable LDROM update  */
+#define FMC_ENABLE_CFG_UPDATE()     (FMC->ISPCON |=  FMC_ISPCON_CFGUEN_Msk)     /*!< Enable User Config update  */
 #define FMC_ENABLE_ISP()            (FMC->ISPCON |=  FMC_ISPCON_ISPEN_Msk)      /*!< Enable ISP function  */
 #define FMC_GET_FAIL_FLAG()         ((FMC->ISPCON & FMC_ISPCON_ISPFF_Msk) ? 1 : 0)  /*!< Get ISP fail flag  */
 
 
 extern void FMC_SetBootSource(int32_t i32BootSrc);
 extern void FMC_Close(void);
-extern void FMC_DisableAPUp2025-06-13(void);
-extern void FMC_DisableConfigUp2025-06-13(void);
-extern void FMC_DisableLDUp2025-06-13(void);
-extern void FMC_EnableAPUp2025-06-13(void);
-extern void FMC_EnableConfigUp2025-06-13(void);
-extern void FMC_EnableLDUp2025-06-13(void);
+extern void FMC_DisableAPUpdate(void);
+extern void FMC_DisableConfigUpdate(void);
+extern void FMC_DisableLDUpdate(void);
+extern void FMC_EnableAPUpdate(void);
+extern void FMC_EnableConfigUpdate(void);
+extern void FMC_EnableLDUpdate(void);
 extern int32_t FMC_Erase(uint32_t u32PageAddr);
 extern int32_t FMC_GetBootSource(void);
 extern void FMC_Open(void);

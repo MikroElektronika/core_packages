@@ -42,7 +42,7 @@
 /*!
  * @file GEN4PHY.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for GEN4PHY
  *
  * CMSIS Peripheral Access Layer for GEN4PHY
@@ -1063,7 +1063,7 @@ typedef struct {
 
 #define GEN4PHY_RTT_CTRL_HA_RTT_THRESHOLD_MASK   (0x1FFU)
 #define GEN4PHY_RTT_CTRL_HA_RTT_THRESHOLD_SHIFT  (0U)
-/*! HA_RTT_THRESHOLD - threshold used to vali2025-05-16 a HA RTT result. */
+/*! HA_RTT_THRESHOLD - threshold used to validate a HA RTT result. */
 #define GEN4PHY_RTT_CTRL_HA_RTT_THRESHOLD(x)     (((uint32_t)(((uint32_t)(x)) << GEN4PHY_RTT_CTRL_HA_RTT_THRESHOLD_SHIFT)) & GEN4PHY_RTT_CTRL_HA_RTT_THRESHOLD_MASK)
 
 #define GEN4PHY_RTT_CTRL_FIRST_PDU_BIT_MASK      (0x1000U)
