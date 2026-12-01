@@ -1,7 +1,7 @@
 {
     "def_file": "M253LE3BE.json",
     "family_uid": "M253",
-    "flash": "135168",
+    "flash": "131072",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "48.000",
     "name": "M253LE3BE",

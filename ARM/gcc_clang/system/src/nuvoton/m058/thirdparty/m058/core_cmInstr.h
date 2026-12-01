@@ -2,7 +2,7 @@
  * @file     core_cmInstr.h
  * @brief    CMSIS Cortex-M Core Instruction Access Header File
  * @version  V3.01
- * @2025-06-27     06. March 2012
+ * @date     06. March 2012
  *
  * @note
  * Copyright (C) 2009-2012 ARM Limited. All rights reserved.
@@ -611,7 +611,7 @@ __attribute__((always_inline)) __STATIC_INLINE uint8_t __CLZ(uint32_t value)
 
 /*
  * The CMSIS functions have been implemented as intrinsics in the compiler.
- * Please use "carm -?i" to get an up to 2025-06-27 list of all intrinsics,
+ * Please use "carm -?i" to get an up to date list of all intrinsics,
  * Including the CMSIS ones.
  */
 

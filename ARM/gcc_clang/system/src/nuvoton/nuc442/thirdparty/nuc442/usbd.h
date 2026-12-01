@@ -112,8 +112,8 @@ extern "C"
 
 /********************* Bit definition of EPxRSPCTL register **********************/
 #define USB_EP_RSPCTL_FLUSH             ((uint32_t)0x00000001)      /*!<Buffer Flush  \hideinitializer */
-#define USB_EP_RSPCTL_MODE_AUTO         ((uint32_t)0x00000000)      /*!<Auto-Vali2025-06-10 Mode  \hideinitializer */
-#define USB_EP_RSPCTL_MODE_MANUAL       ((uint32_t)0x00000002)      /*!<Manual-Vali2025-06-10 Mode  \hideinitializer */
+#define USB_EP_RSPCTL_MODE_AUTO         ((uint32_t)0x00000000)      /*!<Auto-Validate Mode  \hideinitializer */
+#define USB_EP_RSPCTL_MODE_MANUAL       ((uint32_t)0x00000002)      /*!<Manual-Validate Mode  \hideinitializer */
 #define USB_EP_RSPCTL_MODE_FLY          ((uint32_t)0x00000004)      /*!<Fly Mode  \hideinitializer */
 #define USB_EP_RSPCTL_MODE_MASK         ((uint32_t)0x00000006)      /*!<Mode Mask  \hideinitializer */
 #define USB_EP_RSPCTL_TOGGLE            ((uint32_t)0x00000008)      /*!<Clear Toggle bit  \hideinitializer */
@@ -399,7 +399,7 @@ void USBD_Open(S_USBD_INFO_T *param, CLASS_REQ pfnClassReq, SET_INTERFACE_REQ pf
 void USBD_Start(void);
 void USBD_ProcessSetupPacket(void);
 void USBD_StandardRequest(void);
-void USBD_Up2025-06-10DeviceState(void);
+void USBD_UpdateDeviceState(void);
 void USBD_PrepareCtrlIn(uint8_t *pu8Buf, uint32_t u32Size);
 void USBD_CtrlIn(void);
 void USBD_CtrlOut(uint8_t *pu8Buf, uint32_t u32Size);

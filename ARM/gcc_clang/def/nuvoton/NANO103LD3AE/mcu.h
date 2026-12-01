@@ -1328,10 +1328,10 @@ typedef struct
      * |        |          |10 = Trim value calculation is based on average difference in 16 32.768 kHz clock.
      * |        |          |11 = Trim value calculation is based on average difference in 32 32.768 kHz clock.
      * |        |          |Note: For example, if LOOPSEL is set as 00, auto trim circuit will calculate trim value based on the average frequency difference in 4 32.768 kHz clock.
-     * |[7:6]   |RETRYCNT  |Trim Value Up2025-07-03 Limitation Count
-     * |        |          |This field defines that how many times the auto trim circuit will try to up2025-07-03 the HIRC0 trim value before the frequency of HIRC0 locked.
-     * |        |          |Once the HIRC0 locked, the internal trim value up2025-07-03 counter will be reset.
-     * |        |          |If the trim value up2025-07-03 counter reached this limitation value and frequency of HIRC0 still doesn't lock, the auto trim operation will be disabled and FREQSEL (SYS_IRC0TCTL[1:0]) will be cleared to 00.
+     * |[7:6]   |RETRYCNT  |Trim Value Update Limitation Count
+     * |        |          |This field defines that how many times the auto trim circuit will try to update the HIRC0 trim value before the frequency of HIRC0 locked.
+     * |        |          |Once the HIRC0 locked, the internal trim value update counter will be reset.
+     * |        |          |If the trim value update counter reached this limitation value and frequency of HIRC0 still doesn't lock, the auto trim operation will be disabled and FREQSEL (SYS_IRC0TCTL[1:0]) will be cleared to 00.
      * |        |          |00 = Trim retry count limitation is 64 loops.
      * |        |          |01 = Trim retry count limitation is 128 loops.
      * |        |          |10 = Trim retry count limitation is 256 loops.
@@ -1348,8 +1348,8 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[1]     |TFAILIEN  |Trim Failure Interrupt Enable Bit
-     * |        |          |This bit controls if an interrupt will be triggered while HIRC0 trim value up2025-07-03 limitation count reached and HIRC0 frequency still not locked on target frequency set by FREQSEL (SYS_IRC0TCTL[1:0]).
-     * |        |          |If this bit is high and TFAILIF (SYS_IRC0TSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC0 trim value up2025-07-03 limitation count was reached.
+     * |        |          |This bit controls if an interrupt will be triggered while HIRC0 trim value update limitation count reached and HIRC0 frequency still not locked on target frequency set by FREQSEL (SYS_IRC0TCTL[1:0]).
+     * |        |          |If this bit is high and TFAILIF (SYS_IRC0TSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC0 trim value update limitation count was reached.
      * |        |          |0 = Disable TFAILIF (SYS_IRC0TSTS[1]) status to trigger an interrupt to CPU.
      * |        |          |1 = Enable TFAILIF (SYS_IRC0TSTS[1]) status to trigger an interrupt to CPU.
      * |[2]     |CLKEIEN   |Clock Error Interrupt Enable Bit
@@ -1368,12 +1368,12 @@ typedef struct
      * |        |          |0 = The internal high-speed oscillator frequency doesn't lock at frequency set by FREQSEL (SYS_IRC0TCTL[2:0]).
      * |        |          |1 = The internal high-speed oscillator frequency locked at frequency set by FREQSEL (SYS_IRC0TCTL[2:0]).
      * |[1]     |TFAILIF   |Trim Failure Interrupt Status
-     * |        |          |This bit indicates that HIRC0 trim value up2025-07-03 limitation count reached and the HIRC0 clock frequency still doesn't be locked
+     * |        |          |This bit indicates that HIRC0 trim value update limitation count reached and the HIRC0 clock frequency still doesn't be locked
      * |        |          |Once this bit is set, the auto trim operation stopped and FREQSEL (SYS_IRC0TCTL[1:0]) will be cleared to 00 by hardware automatically.
-     * |        |          |If this bit is set and TFAILIEN (SYS_IRC0TIEN[1]) is high, an interrupt will be triggered to notify that HIRC0 trim value up2025-07-03 limitation count was reached
+     * |        |          |If this bit is set and TFAILIEN (SYS_IRC0TIEN[1]) is high, an interrupt will be triggered to notify that HIRC0 trim value update limitation count was reached
      * |        |          |Write 1 to clear this to 0.
-     * |        |          |0 = Trim value up2025-07-03 limitation count does not reach.
-     * |        |          |1 = Trim value up2025-07-03 limitation count reached and HIRC frequency still not locked.
+     * |        |          |0 = Trim value update limitation count does not reach.
+     * |        |          |1 = Trim value update limitation count reached and HIRC frequency still not locked.
      * |[2]     |CLKERRIF  |Clock Error Interrupt Status
      * |        |          |When the frequency of 32.768 kHz external low speed crystal oscillator (LXT) or internal high speed RC oscillator (HIRC0) is shift larger to unreasonable value, this bit will be set and to be an indicate that clock frequency is inaccuracy
      * |        |          |Once this bit is set to 1, the auto trim operation stopped and FREQSEL (SYS_IRC0TCTL[1:0]) will be cleared to 00 by hardware automatically if CESTOPEN (SYS_IRC0TCTL[8]) is set to 1.
@@ -1402,10 +1402,10 @@ typedef struct
      * |        |          |10 = Trim value calculation is based on average difference in 16 32.768 kHz clock.
      * |        |          |11 = Trim value calculation is based on average difference in 32 32.768 kHz clock.
      * |        |          |Note: For example, if LOOPSEL is set as 00, auto trim circuit will calculate trim value based on the average frequency difference in 4 32.768 kHz clock.
-     * |[7:6]   |RETRYCNT  |Trim Value Up2025-07-03 Limitation Count
-     * |        |          |This field defines that how many times the auto trim circuit will try to up2025-07-03 the HIRC1 trim value before the frequency of HIRC1 locked.
-     * |        |          |Once the HIRC1 locked, the internal trim value up2025-07-03 counter will be reset.
-     * |        |          |If the trim value up2025-07-03 counter reached this limitation value and frequency of HIRC1 still doesn't lock, the auto trim operation will be disabled and FREQSEL (SYS_IRC1TCTL[1:0]) will be cleared to 00.
+     * |[7:6]   |RETRYCNT  |Trim Value Update Limitation Count
+     * |        |          |This field defines that how many times the auto trim circuit will try to update the HIRC1 trim value before the frequency of HIRC1 locked.
+     * |        |          |Once the HIRC1 locked, the internal trim value update counter will be reset.
+     * |        |          |If the trim value update counter reached this limitation value and frequency of HIRC1 still doesn't lock, the auto trim operation will be disabled and FREQSEL (SYS_IRC1TCTL[1:0]) will be cleared to 00.
      * |        |          |00 = Trim retry count limitation is 64 loops.
      * |        |          |01 = Trim retry count limitation is 128 loops.
      * |        |          |10 = Trim retry count limitation is 256 loops.
@@ -1422,8 +1422,8 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[1]     |TFAILIEN  |Trim Failure Interrupt Enable Bit
-     * |        |          |This bit controls if an interrupt will be triggered while HIRC1 trim value up2025-07-03 limitation count reached and HIRC1 frequency still not locked on target frequency set by FREQSEL (SYS_IRC1TCTL[1:0]).
-     * |        |          |If this bit is high and TFAILIF (SYS_IRC1TSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC1 trim value up2025-07-03 limitation count was reached.
+     * |        |          |This bit controls if an interrupt will be triggered while HIRC1 trim value update limitation count reached and HIRC1 frequency still not locked on target frequency set by FREQSEL (SYS_IRC1TCTL[1:0]).
+     * |        |          |If this bit is high and TFAILIF (SYS_IRC1TSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC1 trim value update limitation count was reached.
      * |        |          |0 = Disable TFAILIF (SYS_IRC1TSTS[1]) status to trigger an interrupt to CPU.
      * |        |          |1 = Enable TFAILIF (SYS_IRC1TSTS[1]) status to trigger an interrupt to CPU.
      * |[2]     |CLKEIEN   |Clock Error Interrupt Enable Bit
@@ -1442,12 +1442,12 @@ typedef struct
      * |        |          |0 = The internal high-speed oscillator frequency doesn't lock at 36 MHz yet.
      * |        |          |1 = The internal high-speed oscillator frequency locked at 36 MHz.
      * |[1]     |TFAILIF   |Trim Failure Interrupt Status
-     * |        |          |This bit indicates that HIRC1 trim value up2025-07-03 limitation count reached and the HIRC1 clock frequency still doesn't be locked
+     * |        |          |This bit indicates that HIRC1 trim value update limitation count reached and the HIRC1 clock frequency still doesn't be locked
      * |        |          |Once this bit is set, the auto trim operation stopped and FREQSEL (SYS_IRC1TCTL[1:0]) will be cleared to 00 by hardware automatically.
-     * |        |          |If this bit is set and TFAILIEN (SYS_IRC1TIEN[1]) is high, an interrupt will be triggered to notify that HIRC1 trim value up2025-07-03 limitation count was reached
+     * |        |          |If this bit is set and TFAILIEN (SYS_IRC1TIEN[1]) is high, an interrupt will be triggered to notify that HIRC1 trim value update limitation count was reached
      * |        |          |Write 1 to clear this to 0.
-     * |        |          |0 = Trim value up2025-07-03 limitation count does not reach.
-     * |        |          |1 = Trim value up2025-07-03 limitation count reached and HIRC1 frequency still not locked.
+     * |        |          |0 = Trim value update limitation count does not reach.
+     * |        |          |1 = Trim value update limitation count reached and HIRC1 frequency still not locked.
      * |[2]     |CLKERRIF  |Clock Error Interrupt Status
      * |        |          |When the frequency of 32.768 kHz external low speed crystal oscillator (LXT) or 36 MHz internal high speed RC oscillator (HIRC1) is shift larger to unreasonable value, this bit will be set and to be an indicate that clock frequency is inaccuracy
      * |        |          |Once this bit is set to 1, the auto trim operation stopped and FREQSEL (SYS_IRC1TCTL[1:0]) will be cleared to 00 by hardware automatically if CESTOPEN (SYS_IRC1TCTL[8]) is set to 1.
@@ -1476,10 +1476,10 @@ typedef struct
      * |        |          |10 = Trim value calculation is based on average difference in 16 32.768 kHz clock.
      * |        |          |11 = Trim value calculation is based on average difference in 32 32.768 kHz clock.
      * |        |          |Note: For example, if LOOPSEL is set as 00, auto trim circuit will calculate trim value based on the average frequency difference in 4 32.768 kHz clock.
-     * |[7:6]   |RETRYCNT  |Trim Value Up2025-07-03 Limitation Count
-     * |        |          |This field defines that how many times the auto trim circuit will try to up2025-07-03 the MIRC trim value before the frequency of MIRC locked.
-     * |        |          |Once the MIRC locked, the internal trim value up2025-07-03 counter will be reset.
-     * |        |          |If the trim value up2025-07-03 counter reached this limitation value and frequency of MIRC still doesn't lock, the auto trim operation will be disabled and FREQSEL (SYS_MIRCTCTL[1:0]) will be cleared to 00.
+     * |[7:6]   |RETRYCNT  |Trim Value Update Limitation Count
+     * |        |          |This field defines that how many times the auto trim circuit will try to update the MIRC trim value before the frequency of MIRC locked.
+     * |        |          |Once the MIRC locked, the internal trim value update counter will be reset.
+     * |        |          |If the trim value update counter reached this limitation value and frequency of MIRC still doesn't lock, the auto trim operation will be disabled and FREQSEL (SYS_MIRCTCTL[1:0]) will be cleared to 00.
      * |        |          |00 = Trim retry count limitation is 64 loops.
      * |        |          |01 = Trim retry count limitation is 128 loops.
      * |        |          |10 = Trim retry count limitation is 256 loops.
@@ -1496,8 +1496,8 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[1]     |TFAILIEN  |Trim Failure Interrupt Enable Bit
-     * |        |          |This bit controls if an interrupt will be triggered while MIRC trim value up2025-07-03 limitation count reached and MIRC frequency still not locked on target frequency set by FREQSEL (SYS_MIRCTCTL[1:0]).
-     * |        |          |If this bit is high and TFAILIF (SYS_MIRCTSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that MIRC trim value up2025-07-03 limitation count was reached.
+     * |        |          |This bit controls if an interrupt will be triggered while MIRC trim value update limitation count reached and MIRC frequency still not locked on target frequency set by FREQSEL (SYS_MIRCTCTL[1:0]).
+     * |        |          |If this bit is high and TFAILIF (SYS_MIRCTSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that MIRC trim value update limitation count was reached.
      * |        |          |0 = Disable TFAILIF (SYS_MIRCTSTS[1]) status to trigger an interrupt to CPU.
      * |        |          |1 = Enable TFAILIF (SYS_MIRCTSTS[1]) status to trigger an interrupt to CPU.
      * |[2]     |CLKEIEN   |Clock Error Interrupt Enable Bit
@@ -1516,12 +1516,12 @@ typedef struct
      * |        |          |0 = The internal medium-speed oscillator frequency doesn't lock at 4 MHz yet.
      * |        |          |1 = The internal medium-speed oscillator frequency locked at 4 MHz.
      * |[1]     |TFAILIF   |Trim Failure Interrupt Status
-     * |        |          |This bit indicates that MIRC trim value up2025-07-03 limitation count reached and the MIRC clock frequency still doesn't be locked
+     * |        |          |This bit indicates that MIRC trim value update limitation count reached and the MIRC clock frequency still doesn't be locked
      * |        |          |Once this bit is set, the auto trim operation stopped and FREQSEL (SYS_MIRCTCTL[1:0]) will be cleared to 00 by hardware automatically.
-     * |        |          |If this bit is set and TFAILIEN (SYS_MIRCTIEN[1]) is high, an interrupt will be triggered to notify that MIRC trim value up2025-07-03 limitation count was reached
+     * |        |          |If this bit is set and TFAILIEN (SYS_MIRCTIEN[1]) is high, an interrupt will be triggered to notify that MIRC trim value update limitation count was reached
      * |        |          |Write 1 to clear this to 0.
-     * |        |          |0 = Trim value up2025-07-03 limitation count does not reach.
-     * |        |          |1 = Trim value up2025-07-03 limitation count reached and MIRC frequency still not locked.
+     * |        |          |0 = Trim value update limitation count does not reach.
+     * |        |          |1 = Trim value update limitation count reached and MIRC frequency still not locked.
      * |[2]     |CLKERRIF  |Clock Error Interrupt Status
      * |        |          |When the frequency of 32.768 kHz external low speed crystal oscillator (LXT) or 4 MHz internal medium speed RC oscillator (MIRC) is shift larger to unreasonable value, this bit will be set and to be an indicate that clock frequency is inaccuracy
      * |        |          |Once this bit is set to 1, the auto trim operation stopped and FREQSEL (SYS_MIRCTCTL[1:0]) will be cleared to 00 by hardware automatically if CESTOPEN (SYS_MIRCTCTL[8]) is set to 1.
@@ -2318,7 +2318,7 @@ typedef struct
      * |        |          |0 = 4 MHz internal medium speed RC oscillator (MIRC) clock is not stable or disabled.
      * |        |          |1 = 4 MHz internal medium speed RC oscillator (MIRC) clock is stable and enabled.
      * |[7]     |CLKSFAIL  |Clock Switching Fail Flag (Read Only)
-     * |        |          |This bit is up2025-07-03d when software switches system clock source
+     * |        |          |This bit is updated when software switches system clock source
      * |        |          |If switch target clock is stable, this bit will be set to 0
      * |        |          |If switch target clock is not stable, this bit will be set to 1.
      * |        |          |0 = Clock switching success.
@@ -2984,20 +2984,20 @@ typedef struct
      * |        |          |0 = Booting from APROM.
      * |        |          |1 = Booting from LDROM.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |[3]     |APUEN     |APROM Up2025-07-03 Enable Bit (Write Protect)
-     * |        |          |0 = APROM cannot be up2025-07-03d when the chip runs in APROM booting without IAP mode.
-     * |        |          |1 = APROM can be up2025-07-03d when the chip runs in APROM booting without IAP mode
+     * |[3]     |APUEN     |APROM Update Enable Bit (Write Protect)
+     * |        |          |0 = APROM cannot be updated when the chip runs in APROM booting without IAP mode.
+     * |        |          |1 = APROM can be updated when the chip runs in APROM booting without IAP mode
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |[4]     |CFGUEN    |CONFIG Up2025-07-03 Enable Bit (Write Protect)
-     * |        |          |0 = CONFIG cannot be up2025-07-03d.
-     * |        |          |1 = CONFIG can be up2025-07-03d.
+     * |[4]     |CFGUEN    |CONFIG Update Enable Bit (Write Protect)
+     * |        |          |0 = CONFIG cannot be updated.
+     * |        |          |1 = CONFIG can be updated.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |[5]     |LDUEN     |LDROM Up2025-07-03 Enable Bit (Write Protect)
-     * |        |          |LDROM up2025-07-03 enable bit.
-     * |        |          |0 = LDROM cannot be up2025-07-03d.
-     * |        |          |1 = LDROM can be up2025-07-03d.
+     * |[5]     |LDUEN     |LDROM Update Enable Bit (Write Protect)
+     * |        |          |LDROM update enable bit.
+     * |        |          |0 = LDROM cannot be updated.
+     * |        |          |1 = LDROM can be updated.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |        |          |In LDROM booting without IAP mode, LDROM cannot be up2025-07-03d even if LDUEN=1.
+     * |        |          |In LDROM booting without IAP mode, LDROM cannot be updated even if LDUEN=1.
      * |[6]     |ISPFF     |ISP Fail Flag (Write Protect)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
      * |        |          |This bit needs to be cleared by writing 1 to it.
@@ -3220,7 +3220,7 @@ typedef struct
      * |        |          |KECNT is cleared to 0 if key comparison is matched or system power-on.
      * |[13:8]  |KEMAX     |Maximum Number for Error Key Entry at Each Power-on (Read Only).
      * |        |          |KEMAX is the maximum error key entry number at each power-on.
-     * |        |          |When KEMAXROM of KPROM is erased or programmed, KEMAX will also be up2025-07-03d.
+     * |        |          |When KEMAXROM of KPROM is erased or programmed, KEMAX will also be updated.
      * |        |          |KEMAX is used to limit KECNT(FMC_KECNT[5:0]) maximum counting.
      * |        |          |The FORBID (FMC_KEYSTS [3]) will be set to 1 when KECNT is more than KEMAX.
      * @var FMC_T::KPCNT
@@ -3233,7 +3233,7 @@ typedef struct
      * |        |          |KPCNT is cleared to 0 if key comparison is matched.
      * |[11:8]  |KPMAX     |Power-on Maximum Number for Error Key Entry (Read Only).
      * |        |          |KPMAX is the power-on maximum number for error key entry.
-     * |        |          |When KPMAXROM of KPROM is erased or programmed, KPMAX will also be up2025-07-03d.
+     * |        |          |When KPMAXROM of KPROM is erased or programmed, KPMAX will also be updated.
      * |        |          |KPMAX is used to limit KPCNT (FMC_KPCNT [3:0]) maximum counting.
      * |        |          |The FORBID(FMC_KEYSTS[3]) will be set to 1 when KPCNT is more than KPMAX.
      */
@@ -3983,7 +3983,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -3997,7 +3997,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4011,7 +4011,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4025,7 +4025,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4039,7 +4039,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4053,7 +4053,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4067,7 +4067,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4081,7 +4081,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4095,7 +4095,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4109,7 +4109,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4123,7 +4123,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4137,7 +4137,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4151,7 +4151,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4165,7 +4165,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4179,7 +4179,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -4193,7 +4193,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -6865,7 +6865,7 @@ typedef struct
      * |        |          |00 = Transfer Source address is incremented successively.
      * |        |          |01 = Reserved.
      * |        |          |10 = Transfer Source address is fixed (This feature can be used when data where transferred from a single source to multiple destinations).
-     * |        |          |11 = Transfer Source address is wrap around (When the PDMA_CCNT is equal to 0, the PDMA_CSA and PDMA_CCNT registers will be up2025-07-03d by PDMA_SA and PDMA_CNT automatically
+     * |        |          |11 = Transfer Source address is wrap around (When the PDMA_CCNT is equal to 0, the PDMA_CSA and PDMA_CCNT registers will be updated by PDMA_SA and PDMA_CNT automatically
      * |        |          |PDMA will start another transfer without user trigger until CHEN disabled
      * |        |          |When the CHEN is disabled, the PDMA will complete the active transfer but the remained data which in the PDMA buffer will not transfer to destination address).
      * |[7:6]   |DASEL     |Transfer Destination Address Direction Selection
@@ -6873,7 +6873,7 @@ typedef struct
      * |        |          |01 = Reserved.
      * |        |          |10 = Transfer Destination address is fixed
      * |        |          |(This feature can be used when data transferred from multiple sources to a single destination).
-     * |        |          |11 = Transfer Destination address is wrapped around (When the PDMA_CCNT is equal to 0, the PDMA_CDA and PDMA_CCNT registers will be up2025-07-03d by PDMA_DA and PDMA_CNT automatically
+     * |        |          |11 = Transfer Destination address is wrapped around (When the PDMA_CCNT is equal to 0, the PDMA_CDA and PDMA_CCNT registers will be updated by PDMA_DA and PDMA_CNT automatically
      * |        |          |PDMA will start another transfer without user trigger until CHEN disabled
      * |        |          |When the CHEN is disabled, the PDMA will complete the active transfer but the remained data which in the PDMA buffer will not transfer to destination address).
      * |[12]    |TOUTEN    |Time-out Enable Bit
@@ -7616,12 +7616,12 @@ typedef struct
      * |        |          |Note2: For Timer 1 and 3, when INTRTGEN (TIMERx_CTL[24]) is high, the capture signal is from internal of chip and the de-bounce circuit would not take effect no matter this bit is high or low.
      * |[23]    |CMPCTL    |Timer Compared Mode Selection
      * |        |          |0 = The behavior selection in one-shot, periodic or Toggle-output mode Disabled.
-     * |        |          |When user up2025-07-03s CMPDAT (TIMERx_CMP) while timer is running in One-shot, Periodic or Toggle-output mode, CNT (TIMERx_CNT) will be reset to default value.
+     * |        |          |When user updates CMPDAT (TIMERx_CMP) while timer is running in One-shot, Periodic or Toggle-output mode, CNT (TIMERx_CNT) will be reset to default value.
      * |        |          |1 = The behavior selection in one-shot, periodic or Toggle-output mode Enabled.
-     * |        |          |When user up2025-07-03s CMPDAT (TIMERx_CMP) while timer is running in One-shot, Periodic or Toggle-output mode, the limitations as bellows list,
-     * |        |          |If up2025-07-03d CMPDAT (TIMERx_CMP) value > CNT (TIMERx_CNT), CMPDAT (TIMERx_CMP) will be up2025-07-03d and CNT (TIMERx_CNT) keep running continually.
-     * |        |          |If up2025-07-03d CMPDAT (TIMERx_CMP) value = CNT (TIMERx_CNT), timer time-out interrupt will be asserted immediately.
-     * |        |          |If up2025-07-03d CMPDAT (TIMERx_CMP) value < CNT (TIMERx_CNT), CNT (TIMERx_CNT) will be reset to default value
+     * |        |          |When user updates CMPDAT (TIMERx_CMP) while timer is running in One-shot, Periodic or Toggle-output mode, the limitations as bellows list,
+     * |        |          |If updated CMPDAT (TIMERx_CMP) value > CNT (TIMERx_CNT), CMPDAT (TIMERx_CMP) will be updated and CNT (TIMERx_CNT) keep running continually.
+     * |        |          |If updated CMPDAT (TIMERx_CMP) value = CNT (TIMERx_CNT), timer time-out interrupt will be asserted immediately.
+     * |        |          |If updated CMPDAT (TIMERx_CMP) value < CNT (TIMERx_CNT), CNT (TIMERx_CNT) will be reset to default value
      * |        |          |At the same time, prescale counter reloaded.
      * |[24]    |INTRTGEN  |Inter-timer Trigger Function Enable Bit
      * |        |          |If INTRTGEN is set to 1 TIMERx (x = 0 or 2), TIMERx and Timerx=1 are operating at inter-timer trigger mode.
@@ -7710,7 +7710,7 @@ typedef struct
      * |        |          |This flag indicates the edge detected on Tx_EXT pin is rising edge or falling edge.
      * |        |          |0 = Rising edge detected on Tx_EXT pin.
      * |        |          |1 = Falling edge detected on Tx_EXT pin.
-     * |        |          |Note1: The timer up2025-07-03s this flag when it up2025-07-03s the Timer Capture Data (TMR_CAP[23:0]) value.
+     * |        |          |Note1: The timer updates this flag when it updates the Timer Capture Data (TMR_CAP[23:0]) value.
      * |        |          |Note2: When a new incoming capture event detected before CPU clearing the CAPIF (TIMERx_INTSTS[1]) status, Timer will keep this bit unchanged.
      * @var TIMER_T::CNT
      * Offset: 0x14  Timer Counter Data Register
@@ -7898,7 +7898,7 @@ typedef struct
      * |        |          |Each bit n controls the corresponding PWM0 channel n.
      * |        |          |0 = PERIOD will load to PBUF at the end point of each period
      * |        |          |CMPDAT will load to CMPBUF at the end point or center point of each period by setting CTRLD bit.
-     * |        |          |1 = PERIOD/CMPDAT will load to PBUF and CMPBUF immediately when software up2025-07-03 PERIOD/CMPDAT.
+     * |        |          |1 = PERIOD/CMPDAT will load to PBUF and CMPBUF immediately when software update PERIOD/CMPDAT.
      * |        |          |Note: If IMMLDENn is enabled, WINLDENn and CTRLDn will be invalid.
      * |[30]    |DBGHALT   |ICE Debug Mode Counter Halt (Write Protect)
      * |        |          |If counter halt is enabled, PWM0 all counters will keep current value until exit ICE debug mode.
@@ -8728,7 +8728,7 @@ typedef struct
      * | :----: | :----:   | :---- |
      * |[5:0]   |CAPENn    |Capture Function Enable Bits
      * |        |          |Each bit n controls the corresponding PWM0 channel n.
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be up2025-07-03d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT register will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the PWM0 counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch).
      * |[13:8]  |CAPINVn   |Capture Inverter Enable Bits
@@ -12746,7 +12746,7 @@ typedef struct
      * |        |          |SPI_TX0 shall be written first in TWOBIT mode.
      * |        |          |In FIFO and two-bit mode, the first written into data in SPI_TX0 is the first channel's transmitted data and the second written data in SPI_TX1 is the second channel's transmitted data.
      * |        |          |2.
-     * |        |          |If the SPI controller operates as slave device and FIFO mode is disabled, software must up2025-07-03 the transmit data register before setting the GOBUSY bit to 1
+     * |        |          |If the SPI controller operates as slave device and FIFO mode is disabled, software must update the transmit data register before setting the GOBUSY bit to 1
      * @var SPI_T::TX1
      * Offset: 0x24  SPI Transmit Data FIFO Register 1
      * ---------------------------------------------------------------------------------------------------
@@ -12764,7 +12764,7 @@ typedef struct
      * |        |          |SPI_TX0 shall be written first in TWOBIT mode.
      * |        |          |In FIFO and two-bit mode, the first written into data in SPI_TX0 is the first channel's transmitted data and the second written data in SPI_TX1 is the second channel's transmitted data.
      * |        |          |2
-     * |        |          |If the SPI controller operates as slave device and FIFO mode is disabled, software must up2025-07-03 the transmit data register before setting the GOBUSY bit to 1
+     * |        |          |If the SPI controller operates as slave device and FIFO mode is disabled, software must update the transmit data register before setting the GOBUSY bit to 1
      * @var SPI_T::PDMACTL
      * Offset: 0x38  SPI PDMA Control Register
      * ---------------------------------------------------------------------------------------------------

@@ -43,22 +43,22 @@ typedef struct
      * |        |          |0 = Booting from APROM when MBS (CONFIG0[5]) is 1.
      * |        |          |1 = Booting from LDROM when MBS (CONFIG0[5]) is 1.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |[2]     |SPUEN     |SPROM Up2025-06-09 Enable Bit (Write Protect)
-     * |        |          |0 = SPROM cannot be up2025-06-09d.
-     * |        |          |1 = SPROM can be up2025-06-09d.
+     * |[2]     |SPUEN     |SPROM Update Enable Bit (Write Protect)
+     * |        |          |0 = SPROM cannot be updated.
+     * |        |          |1 = SPROM can be updated.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |[3]     |APUEN     |APROM Up2025-06-09 Enable Bit (Write Protect)
-     * |        |          |0 = APROM cannot be up2025-06-09d when the chip runs in APROM.
-     * |        |          |1 = APROM can be up2025-06-09d when the chip runs in APROM.
+     * |[3]     |APUEN     |APROM Update Enable Bit (Write Protect)
+     * |        |          |0 = APROM cannot be updated when the chip runs in APROM.
+     * |        |          |1 = APROM can be updated when the chip runs in APROM.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |[4]     |CFGUEN    |CONFIG Up2025-06-09 Enable Bit (Write Protect)
-     * |        |          |0 = CONFIG cannot be up2025-06-09d.
-     * |        |          |1 = CONFIG can be up2025-06-09d.
+     * |[4]     |CFGUEN    |CONFIG Update Enable Bit (Write Protect)
+     * |        |          |0 = CONFIG cannot be updated.
+     * |        |          |1 = CONFIG can be updated.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |[5]     |LDUEN     |LDROM Up2025-06-09 Enable Bit (Write Protect)
-     * |        |          |LDROM up2025-06-09 enable bit.
-     * |        |          |0 = LDROM cannot be up2025-06-09d.
-     * |        |          |1 = LDROM can be up2025-06-09d.
+     * |[5]     |LDUEN     |LDROM Update Enable Bit (Write Protect)
+     * |        |          |LDROM update enable bit.
+     * |        |          |0 = LDROM cannot be updated.
+     * |        |          |1 = LDROM can be updated.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
      * |[6]     |ISPFF     |ISP Fail Flag (Write Protect)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
@@ -341,7 +341,7 @@ typedef struct
      * |        |          |KPKECNT is cleared to 0 if key comparison is matched or system power-on.
      * |[13:8]  |KPKEMAX   |Maximum Number for Error Key Entry at Each Power-on (Read Only)
      * |        |          |KPKEMAX is the maximum error key entry number at each power-on
-     * |        |          |When KPKEMAXROM of KPROM is erased or programmed, KPKEMAX will also be up2025-06-09d
+     * |        |          |When KPKEMAXROM of KPROM is erased or programmed, KPKEMAX will also be updated
      * |        |          |KPKEMAX is used to limit KPKECNT(FMC_KPKEY0[5:0]) maximum counting
      * |        |          |The FORBID (FMC_KPKEYSTS [3]) will be set to 1 when KPKECNT is more than KPKEMAX.
      * @var FMC_T::KPCNT
@@ -354,7 +354,7 @@ typedef struct
      * |        |          |KPCNT is cleared to 0 if key comparison is matched.
      * |[11:8]  |KPMAX     |Power-on Maximum Number for Error Key Entry (Read Only)
      * |        |          |KPMAX is the power-on maximum number for error key entry
-     * |        |          |When KPMAXROM of KPROM is erased or programmed, KPMAX will also be up2025-06-09d
+     * |        |          |When KPMAXROM of KPROM is erased or programmed, KPMAX will also be updated
      * |        |          |KPMAX is used to limit KPCNT (FMC_KPCNT [3:0]) maximum counting
      * |        |          |The FORBID(FMC_KPKEYSTS[3]) will be set to 1 when KPCNT is more than KPMAX
      * @var FMC_T::MPDAT0

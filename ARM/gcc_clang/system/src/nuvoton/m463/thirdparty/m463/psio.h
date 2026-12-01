@@ -107,7 +107,7 @@ extern "C"
 #define PSIO_OUT_TOGGLE         0x00000003UL            /*!<PSIO Output Toggle              \hideinitializer */
 #define PSIO_IN_BUFFER          0x00000004UL            /*!<PSIO Input to Buffer            \hideinitializer */
 #define PSIO_IN_STATUS          0x00000005UL            /*!<PSIO Input to Status            \hideinitializer */
-#define PSIO_IN_STATUS_UPDATE   0x00000006UL            /*!<PSIO Input to Status and Up2025-06-12 \hideinitializer */
+#define PSIO_IN_STATUS_UPDATE   0x00000006UL            /*!<PSIO Input to Status and Update \hideinitializer */
 
 /*@}*/ /* end of group PSIO_EXPORTED_CONSTANTS */
 

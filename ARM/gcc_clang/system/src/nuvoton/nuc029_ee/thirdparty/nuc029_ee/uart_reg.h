@@ -534,9 +534,9 @@ typedef struct
  * |        |          |Note2: When operation in Automatic Resynchronization mode, the baud rate setting must be mode2
  * |        |          |(BAUD_M1 (UA_BAUD [29]) and BAUD_M0 (UA_BAUD [28]) must be 1). 
  * |        |          |(Slave mode with automatic resynchronization).
- * |[3]     |LINS_DUM_EN|LIN Slave Divider Up2025-06-13 Method Enable Control
- * |        |          |0 = UA_BAUD up2025-06-13d is written by software (if no automatic resynchronization up2025-06-13 occurs at the same time).
- * |        |          |1 = UA_BAUD is up2025-06-13d at the next received character. User must set the bit before checksum reception.
+ * |[3]     |LINS_DUM_EN|LIN Slave Divider Update Method Enable Control
+ * |        |          |0 = UA_BAUD updated is written by software (if no automatic resynchronization update occurs at the same time).
+ * |        |          |1 = UA_BAUD is updated at the next received character. User must set the bit before checksum reception.
  * |        |          |Note1: This bit only valid when in LIN slave mode (LINS_EN (UA_LIN_CTL[0]) = 1).
  * |        |          |Note2: This bit used for LIN Slave Automatic Resynchronization mode.
  * |        |          |(for Non-Automatic Resynchronization mode, this bit should be kept cleared).

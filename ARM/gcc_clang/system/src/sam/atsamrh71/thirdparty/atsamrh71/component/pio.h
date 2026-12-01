@@ -33,226 +33,226 @@
 #define PIO_MSKR_MSK0_Msk                     (_U_(0x1) << PIO_MSKR_MSK0_Pos)                      /**< (PIO_MSKR) PIO Line 0 Mask Mask */
 #define PIO_MSKR_MSK0(value)                  (PIO_MSKR_MSK0_Msk & ((value) << PIO_MSKR_MSK0_Pos))
 #define   PIO_MSKR_MSK0_DISABLED_Val          _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK0_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK0_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK0_DISABLED                (PIO_MSKR_MSK0_DISABLED_Val << PIO_MSKR_MSK0_Pos)    /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK0_ENABLED                 (PIO_MSKR_MSK0_ENABLED_Val << PIO_MSKR_MSK0_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK0_ENABLED                 (PIO_MSKR_MSK0_ENABLED_Val << PIO_MSKR_MSK0_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK1_Pos                     _U_(1)                                               /**< (PIO_MSKR) PIO Line 1 Mask Position */
 #define PIO_MSKR_MSK1_Msk                     (_U_(0x1) << PIO_MSKR_MSK1_Pos)                      /**< (PIO_MSKR) PIO Line 1 Mask Mask */
 #define PIO_MSKR_MSK1(value)                  (PIO_MSKR_MSK1_Msk & ((value) << PIO_MSKR_MSK1_Pos))
 #define   PIO_MSKR_MSK1_DISABLED_Val          _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK1_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK1_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK1_DISABLED                (PIO_MSKR_MSK1_DISABLED_Val << PIO_MSKR_MSK1_Pos)    /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK1_ENABLED                 (PIO_MSKR_MSK1_ENABLED_Val << PIO_MSKR_MSK1_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK1_ENABLED                 (PIO_MSKR_MSK1_ENABLED_Val << PIO_MSKR_MSK1_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK2_Pos                     _U_(2)                                               /**< (PIO_MSKR) PIO Line 2 Mask Position */
 #define PIO_MSKR_MSK2_Msk                     (_U_(0x1) << PIO_MSKR_MSK2_Pos)                      /**< (PIO_MSKR) PIO Line 2 Mask Mask */
 #define PIO_MSKR_MSK2(value)                  (PIO_MSKR_MSK2_Msk & ((value) << PIO_MSKR_MSK2_Pos))
 #define   PIO_MSKR_MSK2_DISABLED_Val          _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK2_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK2_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK2_DISABLED                (PIO_MSKR_MSK2_DISABLED_Val << PIO_MSKR_MSK2_Pos)    /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK2_ENABLED                 (PIO_MSKR_MSK2_ENABLED_Val << PIO_MSKR_MSK2_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK2_ENABLED                 (PIO_MSKR_MSK2_ENABLED_Val << PIO_MSKR_MSK2_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK3_Pos                     _U_(3)                                               /**< (PIO_MSKR) PIO Line 3 Mask Position */
 #define PIO_MSKR_MSK3_Msk                     (_U_(0x1) << PIO_MSKR_MSK3_Pos)                      /**< (PIO_MSKR) PIO Line 3 Mask Mask */
 #define PIO_MSKR_MSK3(value)                  (PIO_MSKR_MSK3_Msk & ((value) << PIO_MSKR_MSK3_Pos))
 #define   PIO_MSKR_MSK3_DISABLED_Val          _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK3_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK3_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK3_DISABLED                (PIO_MSKR_MSK3_DISABLED_Val << PIO_MSKR_MSK3_Pos)    /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK3_ENABLED                 (PIO_MSKR_MSK3_ENABLED_Val << PIO_MSKR_MSK3_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK3_ENABLED                 (PIO_MSKR_MSK3_ENABLED_Val << PIO_MSKR_MSK3_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK4_Pos                     _U_(4)                                               /**< (PIO_MSKR) PIO Line 4 Mask Position */
 #define PIO_MSKR_MSK4_Msk                     (_U_(0x1) << PIO_MSKR_MSK4_Pos)                      /**< (PIO_MSKR) PIO Line 4 Mask Mask */
 #define PIO_MSKR_MSK4(value)                  (PIO_MSKR_MSK4_Msk & ((value) << PIO_MSKR_MSK4_Pos))
 #define   PIO_MSKR_MSK4_DISABLED_Val          _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK4_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK4_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK4_DISABLED                (PIO_MSKR_MSK4_DISABLED_Val << PIO_MSKR_MSK4_Pos)    /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK4_ENABLED                 (PIO_MSKR_MSK4_ENABLED_Val << PIO_MSKR_MSK4_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK4_ENABLED                 (PIO_MSKR_MSK4_ENABLED_Val << PIO_MSKR_MSK4_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK5_Pos                     _U_(5)                                               /**< (PIO_MSKR) PIO Line 5 Mask Position */
 #define PIO_MSKR_MSK5_Msk                     (_U_(0x1) << PIO_MSKR_MSK5_Pos)                      /**< (PIO_MSKR) PIO Line 5 Mask Mask */
 #define PIO_MSKR_MSK5(value)                  (PIO_MSKR_MSK5_Msk & ((value) << PIO_MSKR_MSK5_Pos))
 #define   PIO_MSKR_MSK5_DISABLED_Val          _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK5_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK5_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK5_DISABLED                (PIO_MSKR_MSK5_DISABLED_Val << PIO_MSKR_MSK5_Pos)    /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK5_ENABLED                 (PIO_MSKR_MSK5_ENABLED_Val << PIO_MSKR_MSK5_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK5_ENABLED                 (PIO_MSKR_MSK5_ENABLED_Val << PIO_MSKR_MSK5_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK6_Pos                     _U_(6)                                               /**< (PIO_MSKR) PIO Line 6 Mask Position */
 #define PIO_MSKR_MSK6_Msk                     (_U_(0x1) << PIO_MSKR_MSK6_Pos)                      /**< (PIO_MSKR) PIO Line 6 Mask Mask */
 #define PIO_MSKR_MSK6(value)                  (PIO_MSKR_MSK6_Msk & ((value) << PIO_MSKR_MSK6_Pos))
 #define   PIO_MSKR_MSK6_DISABLED_Val          _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK6_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK6_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK6_DISABLED                (PIO_MSKR_MSK6_DISABLED_Val << PIO_MSKR_MSK6_Pos)    /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK6_ENABLED                 (PIO_MSKR_MSK6_ENABLED_Val << PIO_MSKR_MSK6_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK6_ENABLED                 (PIO_MSKR_MSK6_ENABLED_Val << PIO_MSKR_MSK6_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK7_Pos                     _U_(7)                                               /**< (PIO_MSKR) PIO Line 7 Mask Position */
 #define PIO_MSKR_MSK7_Msk                     (_U_(0x1) << PIO_MSKR_MSK7_Pos)                      /**< (PIO_MSKR) PIO Line 7 Mask Mask */
 #define PIO_MSKR_MSK7(value)                  (PIO_MSKR_MSK7_Msk & ((value) << PIO_MSKR_MSK7_Pos))
 #define   PIO_MSKR_MSK7_DISABLED_Val          _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK7_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK7_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK7_DISABLED                (PIO_MSKR_MSK7_DISABLED_Val << PIO_MSKR_MSK7_Pos)    /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK7_ENABLED                 (PIO_MSKR_MSK7_ENABLED_Val << PIO_MSKR_MSK7_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK7_ENABLED                 (PIO_MSKR_MSK7_ENABLED_Val << PIO_MSKR_MSK7_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK8_Pos                     _U_(8)                                               /**< (PIO_MSKR) PIO Line 8 Mask Position */
 #define PIO_MSKR_MSK8_Msk                     (_U_(0x1) << PIO_MSKR_MSK8_Pos)                      /**< (PIO_MSKR) PIO Line 8 Mask Mask */
 #define PIO_MSKR_MSK8(value)                  (PIO_MSKR_MSK8_Msk & ((value) << PIO_MSKR_MSK8_Pos))
 #define   PIO_MSKR_MSK8_DISABLED_Val          _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK8_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK8_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK8_DISABLED                (PIO_MSKR_MSK8_DISABLED_Val << PIO_MSKR_MSK8_Pos)    /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK8_ENABLED                 (PIO_MSKR_MSK8_ENABLED_Val << PIO_MSKR_MSK8_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK8_ENABLED                 (PIO_MSKR_MSK8_ENABLED_Val << PIO_MSKR_MSK8_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK9_Pos                     _U_(9)                                               /**< (PIO_MSKR) PIO Line 9 Mask Position */
 #define PIO_MSKR_MSK9_Msk                     (_U_(0x1) << PIO_MSKR_MSK9_Pos)                      /**< (PIO_MSKR) PIO Line 9 Mask Mask */
 #define PIO_MSKR_MSK9(value)                  (PIO_MSKR_MSK9_Msk & ((value) << PIO_MSKR_MSK9_Pos))
 #define   PIO_MSKR_MSK9_DISABLED_Val          _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK9_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK9_ENABLED_Val           _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK9_DISABLED                (PIO_MSKR_MSK9_DISABLED_Val << PIO_MSKR_MSK9_Pos)    /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK9_ENABLED                 (PIO_MSKR_MSK9_ENABLED_Val << PIO_MSKR_MSK9_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK9_ENABLED                 (PIO_MSKR_MSK9_ENABLED_Val << PIO_MSKR_MSK9_Pos)     /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK10_Pos                    _U_(10)                                              /**< (PIO_MSKR) PIO Line 10 Mask Position */
 #define PIO_MSKR_MSK10_Msk                    (_U_(0x1) << PIO_MSKR_MSK10_Pos)                     /**< (PIO_MSKR) PIO Line 10 Mask Mask */
 #define PIO_MSKR_MSK10(value)                 (PIO_MSKR_MSK10_Msk & ((value) << PIO_MSKR_MSK10_Pos))
 #define   PIO_MSKR_MSK10_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK10_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK10_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK10_DISABLED               (PIO_MSKR_MSK10_DISABLED_Val << PIO_MSKR_MSK10_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK10_ENABLED                (PIO_MSKR_MSK10_ENABLED_Val << PIO_MSKR_MSK10_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK10_ENABLED                (PIO_MSKR_MSK10_ENABLED_Val << PIO_MSKR_MSK10_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK11_Pos                    _U_(11)                                              /**< (PIO_MSKR) PIO Line 11 Mask Position */
 #define PIO_MSKR_MSK11_Msk                    (_U_(0x1) << PIO_MSKR_MSK11_Pos)                     /**< (PIO_MSKR) PIO Line 11 Mask Mask */
 #define PIO_MSKR_MSK11(value)                 (PIO_MSKR_MSK11_Msk & ((value) << PIO_MSKR_MSK11_Pos))
 #define   PIO_MSKR_MSK11_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK11_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK11_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK11_DISABLED               (PIO_MSKR_MSK11_DISABLED_Val << PIO_MSKR_MSK11_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK11_ENABLED                (PIO_MSKR_MSK11_ENABLED_Val << PIO_MSKR_MSK11_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK11_ENABLED                (PIO_MSKR_MSK11_ENABLED_Val << PIO_MSKR_MSK11_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK12_Pos                    _U_(12)                                              /**< (PIO_MSKR) PIO Line 12 Mask Position */
 #define PIO_MSKR_MSK12_Msk                    (_U_(0x1) << PIO_MSKR_MSK12_Pos)                     /**< (PIO_MSKR) PIO Line 12 Mask Mask */
 #define PIO_MSKR_MSK12(value)                 (PIO_MSKR_MSK12_Msk & ((value) << PIO_MSKR_MSK12_Pos))
 #define   PIO_MSKR_MSK12_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK12_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK12_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK12_DISABLED               (PIO_MSKR_MSK12_DISABLED_Val << PIO_MSKR_MSK12_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK12_ENABLED                (PIO_MSKR_MSK12_ENABLED_Val << PIO_MSKR_MSK12_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK12_ENABLED                (PIO_MSKR_MSK12_ENABLED_Val << PIO_MSKR_MSK12_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK13_Pos                    _U_(13)                                              /**< (PIO_MSKR) PIO Line 13 Mask Position */
 #define PIO_MSKR_MSK13_Msk                    (_U_(0x1) << PIO_MSKR_MSK13_Pos)                     /**< (PIO_MSKR) PIO Line 13 Mask Mask */
 #define PIO_MSKR_MSK13(value)                 (PIO_MSKR_MSK13_Msk & ((value) << PIO_MSKR_MSK13_Pos))
 #define   PIO_MSKR_MSK13_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK13_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK13_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK13_DISABLED               (PIO_MSKR_MSK13_DISABLED_Val << PIO_MSKR_MSK13_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK13_ENABLED                (PIO_MSKR_MSK13_ENABLED_Val << PIO_MSKR_MSK13_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK13_ENABLED                (PIO_MSKR_MSK13_ENABLED_Val << PIO_MSKR_MSK13_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK14_Pos                    _U_(14)                                              /**< (PIO_MSKR) PIO Line 14 Mask Position */
 #define PIO_MSKR_MSK14_Msk                    (_U_(0x1) << PIO_MSKR_MSK14_Pos)                     /**< (PIO_MSKR) PIO Line 14 Mask Mask */
 #define PIO_MSKR_MSK14(value)                 (PIO_MSKR_MSK14_Msk & ((value) << PIO_MSKR_MSK14_Pos))
 #define   PIO_MSKR_MSK14_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK14_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK14_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK14_DISABLED               (PIO_MSKR_MSK14_DISABLED_Val << PIO_MSKR_MSK14_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK14_ENABLED                (PIO_MSKR_MSK14_ENABLED_Val << PIO_MSKR_MSK14_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK14_ENABLED                (PIO_MSKR_MSK14_ENABLED_Val << PIO_MSKR_MSK14_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK15_Pos                    _U_(15)                                              /**< (PIO_MSKR) PIO Line 15 Mask Position */
 #define PIO_MSKR_MSK15_Msk                    (_U_(0x1) << PIO_MSKR_MSK15_Pos)                     /**< (PIO_MSKR) PIO Line 15 Mask Mask */
 #define PIO_MSKR_MSK15(value)                 (PIO_MSKR_MSK15_Msk & ((value) << PIO_MSKR_MSK15_Pos))
 #define   PIO_MSKR_MSK15_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK15_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK15_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK15_DISABLED               (PIO_MSKR_MSK15_DISABLED_Val << PIO_MSKR_MSK15_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK15_ENABLED                (PIO_MSKR_MSK15_ENABLED_Val << PIO_MSKR_MSK15_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK15_ENABLED                (PIO_MSKR_MSK15_ENABLED_Val << PIO_MSKR_MSK15_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK16_Pos                    _U_(16)                                              /**< (PIO_MSKR) PIO Line 16 Mask Position */
 #define PIO_MSKR_MSK16_Msk                    (_U_(0x1) << PIO_MSKR_MSK16_Pos)                     /**< (PIO_MSKR) PIO Line 16 Mask Mask */
 #define PIO_MSKR_MSK16(value)                 (PIO_MSKR_MSK16_Msk & ((value) << PIO_MSKR_MSK16_Pos))
 #define   PIO_MSKR_MSK16_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK16_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK16_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK16_DISABLED               (PIO_MSKR_MSK16_DISABLED_Val << PIO_MSKR_MSK16_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK16_ENABLED                (PIO_MSKR_MSK16_ENABLED_Val << PIO_MSKR_MSK16_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK16_ENABLED                (PIO_MSKR_MSK16_ENABLED_Val << PIO_MSKR_MSK16_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK17_Pos                    _U_(17)                                              /**< (PIO_MSKR) PIO Line 17 Mask Position */
 #define PIO_MSKR_MSK17_Msk                    (_U_(0x1) << PIO_MSKR_MSK17_Pos)                     /**< (PIO_MSKR) PIO Line 17 Mask Mask */
 #define PIO_MSKR_MSK17(value)                 (PIO_MSKR_MSK17_Msk & ((value) << PIO_MSKR_MSK17_Pos))
 #define   PIO_MSKR_MSK17_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK17_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK17_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK17_DISABLED               (PIO_MSKR_MSK17_DISABLED_Val << PIO_MSKR_MSK17_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK17_ENABLED                (PIO_MSKR_MSK17_ENABLED_Val << PIO_MSKR_MSK17_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK17_ENABLED                (PIO_MSKR_MSK17_ENABLED_Val << PIO_MSKR_MSK17_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK18_Pos                    _U_(18)                                              /**< (PIO_MSKR) PIO Line 18 Mask Position */
 #define PIO_MSKR_MSK18_Msk                    (_U_(0x1) << PIO_MSKR_MSK18_Pos)                     /**< (PIO_MSKR) PIO Line 18 Mask Mask */
 #define PIO_MSKR_MSK18(value)                 (PIO_MSKR_MSK18_Msk & ((value) << PIO_MSKR_MSK18_Pos))
 #define   PIO_MSKR_MSK18_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK18_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK18_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK18_DISABLED               (PIO_MSKR_MSK18_DISABLED_Val << PIO_MSKR_MSK18_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK18_ENABLED                (PIO_MSKR_MSK18_ENABLED_Val << PIO_MSKR_MSK18_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK18_ENABLED                (PIO_MSKR_MSK18_ENABLED_Val << PIO_MSKR_MSK18_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK19_Pos                    _U_(19)                                              /**< (PIO_MSKR) PIO Line 19 Mask Position */
 #define PIO_MSKR_MSK19_Msk                    (_U_(0x1) << PIO_MSKR_MSK19_Pos)                     /**< (PIO_MSKR) PIO Line 19 Mask Mask */
 #define PIO_MSKR_MSK19(value)                 (PIO_MSKR_MSK19_Msk & ((value) << PIO_MSKR_MSK19_Pos))
 #define   PIO_MSKR_MSK19_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK19_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK19_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK19_DISABLED               (PIO_MSKR_MSK19_DISABLED_Val << PIO_MSKR_MSK19_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK19_ENABLED                (PIO_MSKR_MSK19_ENABLED_Val << PIO_MSKR_MSK19_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK19_ENABLED                (PIO_MSKR_MSK19_ENABLED_Val << PIO_MSKR_MSK19_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK20_Pos                    _U_(20)                                              /**< (PIO_MSKR) PIO Line 20 Mask Position */
 #define PIO_MSKR_MSK20_Msk                    (_U_(0x1) << PIO_MSKR_MSK20_Pos)                     /**< (PIO_MSKR) PIO Line 20 Mask Mask */
 #define PIO_MSKR_MSK20(value)                 (PIO_MSKR_MSK20_Msk & ((value) << PIO_MSKR_MSK20_Pos))
 #define   PIO_MSKR_MSK20_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK20_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK20_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK20_DISABLED               (PIO_MSKR_MSK20_DISABLED_Val << PIO_MSKR_MSK20_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK20_ENABLED                (PIO_MSKR_MSK20_ENABLED_Val << PIO_MSKR_MSK20_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK20_ENABLED                (PIO_MSKR_MSK20_ENABLED_Val << PIO_MSKR_MSK20_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK21_Pos                    _U_(21)                                              /**< (PIO_MSKR) PIO Line 21 Mask Position */
 #define PIO_MSKR_MSK21_Msk                    (_U_(0x1) << PIO_MSKR_MSK21_Pos)                     /**< (PIO_MSKR) PIO Line 21 Mask Mask */
 #define PIO_MSKR_MSK21(value)                 (PIO_MSKR_MSK21_Msk & ((value) << PIO_MSKR_MSK21_Pos))
 #define   PIO_MSKR_MSK21_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK21_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK21_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK21_DISABLED               (PIO_MSKR_MSK21_DISABLED_Val << PIO_MSKR_MSK21_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK21_ENABLED                (PIO_MSKR_MSK21_ENABLED_Val << PIO_MSKR_MSK21_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK21_ENABLED                (PIO_MSKR_MSK21_ENABLED_Val << PIO_MSKR_MSK21_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK22_Pos                    _U_(22)                                              /**< (PIO_MSKR) PIO Line 22 Mask Position */
 #define PIO_MSKR_MSK22_Msk                    (_U_(0x1) << PIO_MSKR_MSK22_Pos)                     /**< (PIO_MSKR) PIO Line 22 Mask Mask */
 #define PIO_MSKR_MSK22(value)                 (PIO_MSKR_MSK22_Msk & ((value) << PIO_MSKR_MSK22_Pos))
 #define   PIO_MSKR_MSK22_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK22_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK22_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK22_DISABLED               (PIO_MSKR_MSK22_DISABLED_Val << PIO_MSKR_MSK22_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK22_ENABLED                (PIO_MSKR_MSK22_ENABLED_Val << PIO_MSKR_MSK22_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK22_ENABLED                (PIO_MSKR_MSK22_ENABLED_Val << PIO_MSKR_MSK22_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK23_Pos                    _U_(23)                                              /**< (PIO_MSKR) PIO Line 23 Mask Position */
 #define PIO_MSKR_MSK23_Msk                    (_U_(0x1) << PIO_MSKR_MSK23_Pos)                     /**< (PIO_MSKR) PIO Line 23 Mask Mask */
 #define PIO_MSKR_MSK23(value)                 (PIO_MSKR_MSK23_Msk & ((value) << PIO_MSKR_MSK23_Pos))
 #define   PIO_MSKR_MSK23_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK23_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK23_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK23_DISABLED               (PIO_MSKR_MSK23_DISABLED_Val << PIO_MSKR_MSK23_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK23_ENABLED                (PIO_MSKR_MSK23_ENABLED_Val << PIO_MSKR_MSK23_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK23_ENABLED                (PIO_MSKR_MSK23_ENABLED_Val << PIO_MSKR_MSK23_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK24_Pos                    _U_(24)                                              /**< (PIO_MSKR) PIO Line 24 Mask Position */
 #define PIO_MSKR_MSK24_Msk                    (_U_(0x1) << PIO_MSKR_MSK24_Pos)                     /**< (PIO_MSKR) PIO Line 24 Mask Mask */
 #define PIO_MSKR_MSK24(value)                 (PIO_MSKR_MSK24_Msk & ((value) << PIO_MSKR_MSK24_Pos))
 #define   PIO_MSKR_MSK24_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK24_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK24_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK24_DISABLED               (PIO_MSKR_MSK24_DISABLED_Val << PIO_MSKR_MSK24_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK24_ENABLED                (PIO_MSKR_MSK24_ENABLED_Val << PIO_MSKR_MSK24_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK24_ENABLED                (PIO_MSKR_MSK24_ENABLED_Val << PIO_MSKR_MSK24_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK25_Pos                    _U_(25)                                              /**< (PIO_MSKR) PIO Line 25 Mask Position */
 #define PIO_MSKR_MSK25_Msk                    (_U_(0x1) << PIO_MSKR_MSK25_Pos)                     /**< (PIO_MSKR) PIO Line 25 Mask Mask */
 #define PIO_MSKR_MSK25(value)                 (PIO_MSKR_MSK25_Msk & ((value) << PIO_MSKR_MSK25_Pos))
 #define   PIO_MSKR_MSK25_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK25_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK25_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK25_DISABLED               (PIO_MSKR_MSK25_DISABLED_Val << PIO_MSKR_MSK25_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK25_ENABLED                (PIO_MSKR_MSK25_ENABLED_Val << PIO_MSKR_MSK25_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK25_ENABLED                (PIO_MSKR_MSK25_ENABLED_Val << PIO_MSKR_MSK25_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK26_Pos                    _U_(26)                                              /**< (PIO_MSKR) PIO Line 26 Mask Position */
 #define PIO_MSKR_MSK26_Msk                    (_U_(0x1) << PIO_MSKR_MSK26_Pos)                     /**< (PIO_MSKR) PIO Line 26 Mask Mask */
 #define PIO_MSKR_MSK26(value)                 (PIO_MSKR_MSK26_Msk & ((value) << PIO_MSKR_MSK26_Pos))
 #define   PIO_MSKR_MSK26_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK26_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK26_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK26_DISABLED               (PIO_MSKR_MSK26_DISABLED_Val << PIO_MSKR_MSK26_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK26_ENABLED                (PIO_MSKR_MSK26_ENABLED_Val << PIO_MSKR_MSK26_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK26_ENABLED                (PIO_MSKR_MSK26_ENABLED_Val << PIO_MSKR_MSK26_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK27_Pos                    _U_(27)                                              /**< (PIO_MSKR) PIO Line 27 Mask Position */
 #define PIO_MSKR_MSK27_Msk                    (_U_(0x1) << PIO_MSKR_MSK27_Pos)                     /**< (PIO_MSKR) PIO Line 27 Mask Mask */
 #define PIO_MSKR_MSK27(value)                 (PIO_MSKR_MSK27_Msk & ((value) << PIO_MSKR_MSK27_Pos))
 #define   PIO_MSKR_MSK27_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK27_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK27_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK27_DISABLED               (PIO_MSKR_MSK27_DISABLED_Val << PIO_MSKR_MSK27_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK27_ENABLED                (PIO_MSKR_MSK27_ENABLED_Val << PIO_MSKR_MSK27_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK27_ENABLED                (PIO_MSKR_MSK27_ENABLED_Val << PIO_MSKR_MSK27_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK28_Pos                    _U_(28)                                              /**< (PIO_MSKR) PIO Line 28 Mask Position */
 #define PIO_MSKR_MSK28_Msk                    (_U_(0x1) << PIO_MSKR_MSK28_Pos)                     /**< (PIO_MSKR) PIO Line 28 Mask Mask */
 #define PIO_MSKR_MSK28(value)                 (PIO_MSKR_MSK28_Msk & ((value) << PIO_MSKR_MSK28_Pos))
 #define   PIO_MSKR_MSK28_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK28_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK28_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK28_DISABLED               (PIO_MSKR_MSK28_DISABLED_Val << PIO_MSKR_MSK28_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK28_ENABLED                (PIO_MSKR_MSK28_ENABLED_Val << PIO_MSKR_MSK28_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK28_ENABLED                (PIO_MSKR_MSK28_ENABLED_Val << PIO_MSKR_MSK28_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK29_Pos                    _U_(29)                                              /**< (PIO_MSKR) PIO Line 29 Mask Position */
 #define PIO_MSKR_MSK29_Msk                    (_U_(0x1) << PIO_MSKR_MSK29_Pos)                     /**< (PIO_MSKR) PIO Line 29 Mask Mask */
 #define PIO_MSKR_MSK29(value)                 (PIO_MSKR_MSK29_Msk & ((value) << PIO_MSKR_MSK29_Pos))
 #define   PIO_MSKR_MSK29_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK29_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK29_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK29_DISABLED               (PIO_MSKR_MSK29_DISABLED_Val << PIO_MSKR_MSK29_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK29_ENABLED                (PIO_MSKR_MSK29_ENABLED_Val << PIO_MSKR_MSK29_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK29_ENABLED                (PIO_MSKR_MSK29_ENABLED_Val << PIO_MSKR_MSK29_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK30_Pos                    _U_(30)                                              /**< (PIO_MSKR) PIO Line 30 Mask Position */
 #define PIO_MSKR_MSK30_Msk                    (_U_(0x1) << PIO_MSKR_MSK30_Pos)                     /**< (PIO_MSKR) PIO Line 30 Mask Mask */
 #define PIO_MSKR_MSK30(value)                 (PIO_MSKR_MSK30_Msk & ((value) << PIO_MSKR_MSK30_Pos))
 #define   PIO_MSKR_MSK30_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK30_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK30_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK30_DISABLED               (PIO_MSKR_MSK30_DISABLED_Val << PIO_MSKR_MSK30_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK30_ENABLED                (PIO_MSKR_MSK30_ENABLED_Val << PIO_MSKR_MSK30_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK30_ENABLED                (PIO_MSKR_MSK30_ENABLED_Val << PIO_MSKR_MSK30_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_MSK31_Pos                    _U_(31)                                              /**< (PIO_MSKR) PIO Line 31 Mask Position */
 #define PIO_MSKR_MSK31_Msk                    (_U_(0x1) << PIO_MSKR_MSK31_Pos)                     /**< (PIO_MSKR) PIO Line 31 Mask Mask */
 #define PIO_MSKR_MSK31(value)                 (PIO_MSKR_MSK31_Msk & ((value) << PIO_MSKR_MSK31_Pos))
 #define   PIO_MSKR_MSK31_DISABLED_Val         _U_(0x0)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration.  */
-#define   PIO_MSKR_MSK31_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration.  */
+#define   PIO_MSKR_MSK31_ENABLED_Val          _U_(0x1)                                             /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration.  */
 #define PIO_MSKR_MSK31_DISABLED               (PIO_MSKR_MSK31_DISABLED_Val << PIO_MSKR_MSK31_Pos)  /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx does not affect the corresponding I/O line configuration. Position  */
-#define PIO_MSKR_MSK31_ENABLED                (PIO_MSKR_MSK31_ENABLED_Val << PIO_MSKR_MSK31_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx up2025-05-20s the corresponding I/O line configuration. Position  */
+#define PIO_MSKR_MSK31_ENABLED                (PIO_MSKR_MSK31_ENABLED_Val << PIO_MSKR_MSK31_Pos)   /**< (PIO_MSKR) Writing the PIO_CFGRx, PIO_ODSRx or PIO_IOFRx updates the corresponding I/O line configuration. Position  */
 #define PIO_MSKR_Msk                          _U_(0xFFFFFFFF)                                      /**< (PIO_MSKR) Register Mask  */
 
 #define PIO_MSKR_MSK_Pos                      _U_(0)                                               /**< (PIO_MSKR Position) PIO Line 3x Mask */

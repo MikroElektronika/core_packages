@@ -42,7 +42,7 @@
 /*!
  * @file RTC.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for RTC
  *
  * CMSIS Peripheral Access Layer for RTC
@@ -228,7 +228,7 @@ typedef struct {
 
 #define RTC_CR_UM_MASK                           (0x8U)
 #define RTC_CR_UM_SHIFT                          (3U)
-/*! UM - Up2025-05-16 Mode
+/*! UM - Update Mode
  *  0b0..Registers cannot be written when locked.
  *  0b1..Registers can be written when locked under limited conditions.
  */

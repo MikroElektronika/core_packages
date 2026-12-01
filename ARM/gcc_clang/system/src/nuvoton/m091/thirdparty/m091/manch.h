@@ -152,7 +152,7 @@ extern "C"
   * @brief      Enable RX current bit clock number auto-upload per frame
   * @param[in]  manch   The pointer of the specified MANCH module.
   * @return     None
-  * @details    In this mode, based on received data bit rate, RX current bit clock number will be auto up2025-07-04d per frame.
+  * @details    In this mode, based on received data bit rate, RX current bit clock number will be auto updated per frame.
   */
 #define MANCH_ENABLE_RX_UPLOAD_BITNUM_EACH_FRAME(manch) ((manch)->CTL |= MANCH_CTL_RBNULEN_Msk)
 
@@ -161,7 +161,7 @@ extern "C"
   * @param[in]  manch   The pointer of the specified MANCH module.
   * @return     None
   * @details    In this mode, even if received data bit rate is different from current RX setting,
-  *             RX current bit clock number will not be auto up2025-07-04d per frame.
+  *             RX current bit clock number will not be auto updated per frame.
   */
 #define MANCH_DISABLE_RX_UPLOAD_BITNUM_EACH_FRAME(manch) ((manch)->CTL &= ~MANCH_CTL_RBNULEN_Msk)
 
@@ -169,7 +169,7 @@ extern "C"
   * @brief      Enable RX current bit clock number auto-upload per byte
   * @param[in]  manch   The pointer of the specified MANCH module.
   * @return     None
-  * @details    In this mode, based on received data bit rate, RX current bit clock number will be auto up2025-07-04d per byte.
+  * @details    In this mode, based on received data bit rate, RX current bit clock number will be auto updated per byte.
   */
 #define MANCH_ENABLE_RX_UPLOAD_BITNUM_EACH_BYTE(manch) ((manch)->CTL |= MANCH_CTL_CRBNULEN_Msk)
 
@@ -178,7 +178,7 @@ extern "C"
   * @param[in]  manch   The pointer of the specified MANCH module.
   * @return     None
   * @details    In this mode, even if received data bit rate is different from current RX setting,
-  *             RX current bit clock number will not be auto up2025-07-04d per byte.
+  *             RX current bit clock number will not be auto updated per byte.
   */
 #define MANCH_DISABLE_RX_UPLOAD_BITNUM_EACH_BYTE(manch) ((manch)->CTL &= ~MANCH_CTL_CRBNULEN_Msk)
 

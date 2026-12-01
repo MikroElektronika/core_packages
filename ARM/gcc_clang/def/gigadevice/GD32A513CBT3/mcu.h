@@ -71,7 +71,7 @@
 #define __GD32A513_STDPERIPH_VERSION_MAIN   (0x01) /*!< [31:24] main version */
 #define __GD32A513_STDPERIPH_VERSION_SUB1   (0x05) /*!< [23:16] sub1 version */
 #define __GD32A513_STDPERIPH_VERSION_SUB2   (0x00) /*!< [15:8]  sub2 version */
-#define __GD32A513_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candi2026-01-21 */ 
+#define __GD32A513_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candidate */ 
 #define __GD32A513_STDPERIPH_VERSION        ((__GD32A513_STDPERIPH_VERSION_MAIN << 24)\
                                             |(__GD32A513_STDPERIPH_VERSION_SUB1 << 16)\
                                             |(__GD32A513_STDPERIPH_VERSION_SUB2 << 8)\
@@ -126,10 +126,10 @@ typedef enum IRQn
     CAN0_TEC_IRQn               = 23,       /*!< CAN0 transmit warning interrupt                            */
     CAN0_REC_IRQn               = 24,       /*!< CAN0 receive  warning interrupt                            */
     CAN0_WKUP_IRQn              = 25,       /*!< CAN0 wakeup through EXTI Line detection interrupt          */
-    TIMER0_BRK_UP_TRG_CMT_IRQn  = 26,       /*!< TIMER0 break, up2026-01-21, trigger and commutation interrupt    */
+    TIMER0_BRK_UP_TRG_CMT_IRQn  = 26,       /*!< TIMER0 break, update, trigger and commutation interrupt    */
     TIMER0_Channel_IRQn         = 27,       /*!< TIMER0 capture compare interrupt                           */
     TIMER1_IRQn                 = 28,       /*!< TIMER1 interrupt                                           */
-    TIMER19_BRK_UP_TRG_CMT_IRQn = 29,       /*!< TIMER19 break, up2026-01-21, trigger and commutation interrupt   */
+    TIMER19_BRK_UP_TRG_CMT_IRQn = 29,       /*!< TIMER19 break, update, trigger and commutation interrupt   */
     TIMER19_Channel_IRQn        = 30,       /*!< TIMER19 capture compare interrupt                          */
     I2C0_EV_IRQn                = 31,       /*!< I2C0 event interrupt                                       */
     I2C0_ER_IRQn                = 32,       /*!< I2C0 error interrupt                                       */
@@ -143,9 +143,9 @@ typedef enum IRQn
     EXTI10_15_IRQn              = 40,       /*!< EXTI line 10 to 15 interrupts                              */
     EXTI5_9_IRQn                = 41,       /*!< EXTI line 5 to 9 interrupts                                */
     TAMPER_IRQn                 = 42,       /*!< BKP Tamper interrupt                                       */
-    TIMER20_BRK_UP_TRG_CMT_IRQn = 43,       /*!< TIMER20 break, up2026-01-21, trigger and commutation interrupt   */
+    TIMER20_BRK_UP_TRG_CMT_IRQn = 43,       /*!< TIMER20 break, update, trigger and commutation interrupt   */
     TIMER20_Channel_IRQn        = 44,       /*!< TIMER20 capture compare interrupt                          */
-    TIMER7_BRK_UP_TRG_CMT_IRQn  = 45,       /*!< TIMER7 break, up2026-01-21, trigger and commutation interrupt    */
+    TIMER7_BRK_UP_TRG_CMT_IRQn  = 45,       /*!< TIMER7 break, update, trigger and commutation interrupt    */
     TIMER7_Channel_IRQn         = 46,       /*!< TIMER7 capture compare interrupt                           */
     DMAMUX_IRQn                 = 47,       /*!< DMAMUX interrupt                                           */
     SRAMC_ECCSE_IRQn            = 48,       /*!< SYSCFG SRAM ECC single err interrupt                       */

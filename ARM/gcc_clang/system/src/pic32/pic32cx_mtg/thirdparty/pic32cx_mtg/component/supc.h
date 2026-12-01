@@ -105,9 +105,9 @@
 #define SUPC_MR_CORSMM_Msk                    (_UINT32_(0x1) << SUPC_MR_CORSMM_Pos)                /* (SUPC_MR) VDDCORE Supply Monitor Output Mode Mask */
 #define SUPC_MR_CORSMM(value)                 (SUPC_MR_CORSMM_Msk & (_UINT32_(value) << SUPC_MR_CORSMM_Pos)) /* Assignment of value for CORSMM in the SUPC_MR register */
 #define   SUPC_MR_CORSMM_NO_EFFECT_Val        _UINT32_(0x0)                                        /* (SUPC_MR) VDDCORE supply monitor output value has no effect. Power-on is performed whatever the value of the supply monitor output.  */
-#define   SUPC_MR_CORSMM_VALID_VDD_Val        _UINT32_(0x1)                                        /* (SUPC_MR) VDDCORE supply monitor output value is checked to vali2025-09-05 the VDDCORE domain power-on.  */
+#define   SUPC_MR_CORSMM_VALID_VDD_Val        _UINT32_(0x1)                                        /* (SUPC_MR) VDDCORE supply monitor output value is checked to validate the VDDCORE domain power-on.  */
 #define SUPC_MR_CORSMM_NO_EFFECT              (SUPC_MR_CORSMM_NO_EFFECT_Val << SUPC_MR_CORSMM_Pos) /* (SUPC_MR) VDDCORE supply monitor output value has no effect. Power-on is performed whatever the value of the supply monitor output. Position */
-#define SUPC_MR_CORSMM_VALID_VDD              (SUPC_MR_CORSMM_VALID_VDD_Val << SUPC_MR_CORSMM_Pos) /* (SUPC_MR) VDDCORE supply monitor output value is checked to vali2025-09-05 the VDDCORE domain power-on. Position */
+#define SUPC_MR_CORSMM_VALID_VDD              (SUPC_MR_CORSMM_VALID_VDD_Val << SUPC_MR_CORSMM_Pos) /* (SUPC_MR) VDDCORE supply monitor output value is checked to validate the VDDCORE domain power-on. Position */
 #define SUPC_MR_VREGDIS_Pos                   _UINT32_(7)                                          /* (SUPC_MR) Internal VDDCORE Voltage Regulator Disable Position */
 #define SUPC_MR_VREGDIS_Msk                   (_UINT32_(0x1) << SUPC_MR_VREGDIS_Pos)               /* (SUPC_MR) Internal VDDCORE Voltage Regulator Disable Mask */
 #define SUPC_MR_VREGDIS(value)                (SUPC_MR_VREGDIS_Msk & (_UINT32_(value) << SUPC_MR_VREGDIS_Pos)) /* Assignment of value for VREGDIS in the SUPC_MR register */
