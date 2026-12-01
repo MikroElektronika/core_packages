@@ -92,7 +92,7 @@ extern "C"
 #define FMC_SET_LDROM_BOOT()        (FMC->ISPCON |= FMC_ISPCON_BS_Msk)
 
 /**
-  * @brief This macro enables APROM up2025-06-19 function.
+  * @brief This macro enables APROM update function.
   * @param None
   * @return None
   * \hideinitializer
@@ -100,7 +100,7 @@ extern "C"
 #define FMC_ENABLE_AP_UPDATE()      (FMC->ISPCON |=  FMC_ISPCON_APUEN_Msk)
 
 /**
-  * @brief This macro disables APROM up2025-06-19 function.
+  * @brief This macro disables APROM update function.
   * @param None
   * @return None
   * \hideinitializer
@@ -108,7 +108,7 @@ extern "C"
 #define FMC_DISABLE_AP_UPDATE()     (FMC->ISPCON &= ~FMC_ISPCON_APUEN_Msk)
 
 /**
-  * @brief This macro enables User Configuration up2025-06-19 function.
+  * @brief This macro enables User Configuration update function.
   * @param None
   * @return None
   * \hideinitializer
@@ -116,7 +116,7 @@ extern "C"
 #define FMC_ENABLE_CFG_UPDATE()     (FMC->ISPCON |=  FMC_ISPCON_CFGUEN_Msk)
 
 /**
-  * @brief This macro disables User Configuration up2025-06-19 function.
+  * @brief This macro disables User Configuration update function.
   * @param None
   * @return None
   * \hideinitializer
@@ -124,7 +124,7 @@ extern "C"
 #define FMC_DISABLE_CFG_UPDATE()    (FMC->ISPCON &= ~FMC_ISPCON_CFGUEN_Msk)
 
 /**
-  * @brief This macro enables LDROM up2025-06-19 function.
+  * @brief This macro enables LDROM update function.
   * @param None
   * @return None
   * \hideinitializer
@@ -132,7 +132,7 @@ extern "C"
 #define FMC_ENABLE_LD_UPDATE()      (FMC->ISPCON |=  FMC_ISPCON_LDUEN_Msk)
 
 /**
-  * @brief This macro disables LDROM up2025-06-19 function.
+  * @brief This macro disables LDROM update function.
   * @param None
   * @return None
   * \hideinitializer

@@ -42,7 +42,7 @@
 /*!
  * @file WOR.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for WOR
  *
  * CMSIS Peripheral Access Layer for WOR
@@ -378,7 +378,7 @@ typedef struct {
 
 #define WOR_HOP_CTRL_UPDATE_HOP_IDX_MASK         (0x8000U)
 #define WOR_HOP_CTRL_UPDATE_HOP_IDX_SHIFT        (15U)
-/*! UPDATE_HOP_IDX - Up2025-05-16 Hop Table Index */
+/*! UPDATE_HOP_IDX - Update Hop Table Index */
 #define WOR_HOP_CTRL_UPDATE_HOP_IDX(x)           (((uint32_t)(((uint32_t)(x)) << WOR_HOP_CTRL_UPDATE_HOP_IDX_SHIFT)) & WOR_HOP_CTRL_UPDATE_HOP_IDX_MASK)
 
 #define WOR_HOP_CTRL_HOP_SEQ_LENGTH_MASK         (0xFF0000U)

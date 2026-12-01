@@ -239,7 +239,7 @@ extern "C"
   * @brief      Get QEI counter hold value
   * @param[in]  qei     The pointer of the specified QEI module.
   * @return     QEI pulse counter hold register value.
-  * @details    This macro get QEI pulse counter hold value, which is up2025-07-15d with counter value in hold counter value control.
+  * @details    This macro get QEI pulse counter hold value, which is updated with counter value in hold counter value control.
   * \hideinitializer
   */
 #define QEI_GET_HOLD_VALUE(qei)     ((qei)->CNTHOLD)
@@ -248,7 +248,7 @@ extern "C"
   * @brief      Get QEI counter index latch value
   * @param[in]  qei     The pointer of the specified QEI module.
   * @return     QEI pulse counter index latch value
-  * @details    This macro get QEI pulse counter index latch value, which is up2025-07-15d with counter value when the index is detected.
+  * @details    This macro get QEI pulse counter index latch value, which is updated with counter value when the index is detected.
   * \hideinitializer
   */
 #define QEI_GET_INDEX_LATCH_VALUE(qei)     ((qei)->CNTLATCH)
@@ -258,7 +258,7 @@ extern "C"
   * @param[in]  qei     The pointer of the specified QEI module.
   * @param[in]  u32Val  The latch value.
   * @return     QEI pulse counter index latch value
-  * @details    This macro set QEI pulse counter index latch value, which is up2025-07-15d with counter value when the index is detected.
+  * @details    This macro set QEI pulse counter index latch value, which is updated with counter value when the index is detected.
   * \hideinitializer
   */
 #define QEI_SET_INDEX_LATCH_VALUE(qei,u32Val)     ((qei)->CNTLATCH = (u32Val))

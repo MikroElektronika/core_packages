@@ -1,0 +1,18 @@
+{
+    "def_file": "AC33M4064.json",
+    "family_uid": "AC33M",
+    "flash": "65536",
+    "icon": "images/mcu/abov.png",
+    "max_speed": "48.000",
+    "name": "AC33M4064",
+    "ram": "8192",
+    "sdk_config": "{\"MCU_NAME\":\"AC33M4064\",\"CORE_NAME\":\"M3\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "AC33M4064",
+    "vendor": "ABOV",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_ac33m064\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_ac33m064\"}"
+}

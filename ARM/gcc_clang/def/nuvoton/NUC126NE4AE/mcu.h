@@ -124,7 +124,7 @@ typedef enum IRQn
  * @return None
  *
  * @brief  Setup the microcontroller system
- *         Initialize the PLL and up2025-06-24 the SystemFrequency variable
+ *         Initialize the PLL and update the SystemFrequency variable
  */
 extern void SystemInit(void);
 
@@ -913,7 +913,7 @@ typedef struct
      * |        |          |0 = 48 MHz internal high speed RC oscillator (HIRC48) clock is not stable or disabled.
      * |        |          |1 = 48 MHz internal high speed RC oscillator (HIRC48) clock is stable and enabled.
      * |[7]     |CLKSFAIL  |Clock Switching Fail Flag (Read Only)
-     * |        |          |This bit is up2025-06-24d when software switches system clock source.
+     * |        |          |This bit is updated when software switches system clock source.
      * |        |          |If switch target clock is stable, this bit will be set to 0.
      * |        |          |If switch target clock is not stable, this bit will be set to 1.
      * |        |          |0 = Clock switching success.
@@ -1940,22 +1940,22 @@ typedef struct
      * |        |          |0 = Booting from APROM.
      * |        |          |1 = Booting from LDROM.
      * |        |          |Note: This bit is write-protected. Refer to the SYS_REGLCTL register.
-     * |[2]     |SPUEN     |SPROM Up2025-06-24 Enable Bit (Write Protect)
-     * |        |          |0 = SPROM cannot be up2025-06-24d.
-     * |        |          |1 = SPROM can be up2025-06-24d.
+     * |[2]     |SPUEN     |SPROM Update Enable Bit (Write Protect)
+     * |        |          |0 = SPROM cannot be updated.
+     * |        |          |1 = SPROM can be updated.
      * |        |          |Note: This bit is write-protected. Refer to the SYS_REGLCTL register.
-     * |[3]     |APUEN     |APROM Up2025-06-24 Enable Bit (Write Protect)
-     * |        |          |0 = APROM cannot be up2025-06-24d when the chip runs in APROM.
-     * |        |          |1 = APROM can be up2025-06-24d when the chip runs in APROM.
+     * |[3]     |APUEN     |APROM Update Enable Bit (Write Protect)
+     * |        |          |0 = APROM cannot be updated when the chip runs in APROM.
+     * |        |          |1 = APROM can be updated when the chip runs in APROM.
      * |        |          |Note: This bit is write-protected. Refer to the SYS_REGLCTL register.
-     * |[4]     |CFGUEN    |CONFIG Up2025-06-24 Enable Bit (Write Protect)
-     * |        |          |0 = CONFIG cannot be up2025-06-24d.
-     * |        |          |1 = CONFIG can be up2025-06-24d.
+     * |[4]     |CFGUEN    |CONFIG Update Enable Bit (Write Protect)
+     * |        |          |0 = CONFIG cannot be updated.
+     * |        |          |1 = CONFIG can be updated.
      * |        |          |Note: This bit is write-protected. Refer to the SYS_REGLCTL register.
-     * |[5]     |LDUEN     |LDROM Up2025-06-24 Enable Bit (Write Protect)
-     * |        |          |LDROM up2025-06-24 enable bit.
-     * |        |          |0 = LDROM cannot be up2025-06-24d.
-     * |        |          |1 = LDROM can be up2025-06-24d.
+     * |[5]     |LDUEN     |LDROM Update Enable Bit (Write Protect)
+     * |        |          |LDROM update enable bit.
+     * |        |          |0 = LDROM cannot be updated.
+     * |        |          |1 = LDROM can be updated.
      * |        |          |Note: This bit is write-protected. Refer to the SYS_REGLCTL register.
      * |[6]     |ISPFF     |ISP Fail Flag (Write Protect)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
@@ -2358,7 +2358,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit.
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected.
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-06-24d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -3221,7 +3221,7 @@ typedef struct
      * |[1]     |DIV0      |Divisor Zero Warning
      * |        |          |0 = The divisor is not 0.
      * |        |          |1 = The divisor is 0.
-     * |        |          |Note: The DIV0 flag is used to indicate divide-by-zero situation and up2025-06-24d whenever DIVISOR is written
+     * |        |          |Note: The DIV0 flag is used to indicate divide-by-zero situation and updated whenever DIVISOR is written
      * |        |          |This register is read only.
      */
     __IO uint32_t DIVIDEND;              /*!< [0x0000] Dividend Source Register                                         */
@@ -4776,37 +4776,37 @@ typedef struct
      * |        |          |Bit 0 controls the PWM channel 0.
      * |        |          |0 = PERIOD0 register will load to PBUF0 register at the end point of each period.
      * |        |          |CMPDAT0 register will load to CMPBUF0 register at the end point or center point of each period by setting CTRLD0 bit.
-     * |        |          |1 = PERIOD0/CMPDAT0 registers will load to PBUF0 and CMPBUF0 register immediately when software up2025-06-24 PERIOD0/CMPDAT0 register.
+     * |        |          |1 = PERIOD0/CMPDAT0 registers will load to PBUF0 and CMPBUF0 register immediately when software update PERIOD0/CMPDAT0 register.
      * |        |          |Note: If IMMLDEN0 bit is enabled, WINLDEN0 bit and CTRLD0 bits will be invalid.
      * |[17]    |IMMLDEN1  |Immediately Load Enable Bits
      * |        |          |Each bit n controls the corresponding PWM channel n.
      * |        |          |0 = PERIODn register will load to PBUFn register at the end point of each period.
      * |        |          |CMPDAT n register will load to CMPBUFn register at the end point or center point of each period by setting CTRLDn bit.
-     * |        |          |1 = PERIODn/CMPDATn registers will load to PBUFn and CMPBUFn register immediately when software up2025-06-24 PERIODn/CMPDATn register.
+     * |        |          |1 = PERIODn/CMPDATn registers will load to PBUFn and CMPBUFn register immediately when software update PERIODn/CMPDATn register.
      * |        |          |Note: If IMMLDENn bit is enabled, WINLDENn bit and CTRLDn bits will be invalid.
      * |[18]    |IMMLDEN2  |Immediately Load Enable Bits
      * |        |          |Each bit n controls the corresponding PWM channel n.
      * |        |          |0 = PERIODn register will load to PBUFn register at the end point of each period.
      * |        |          |CMPDAT n register will load to CMPBUFn register at the end point or center point of each period by setting CTRLDn bit.
-     * |        |          |1 = PERIODn/CMPDATn registers will load to PBUFn and CMPBUFn register immediately when software up2025-06-24 PERIODn/CMPDATn register.
+     * |        |          |1 = PERIODn/CMPDATn registers will load to PBUFn and CMPBUFn register immediately when software update PERIODn/CMPDATn register.
      * |        |          |Note: If IMMLDENn bit is enabled, WINLDENn bit and CTRLDn bits will be invalid.
      * |[19]    |IMMLDEN3  |Immediately Load Enable Bits
      * |        |          |Each bit n controls the corresponding PWM channel n.
      * |        |          |0 = PERIODn register will load to PBUFn register at the end point of each period.
      * |        |          |CMPDAT n register will load to CMPBUFn register at the end point or center point of each period by setting CTRLDn bit.
-     * |        |          |1 = PERIODn/CMPDATn registers will load to PBUFn and CMPBUFn register immediately when software up2025-06-24 PERIODn/CMPDATn register.
+     * |        |          |1 = PERIODn/CMPDATn registers will load to PBUFn and CMPBUFn register immediately when software update PERIODn/CMPDATn register.
      * |        |          |Note: If IMMLDENn bit is enabled, WINLDENn bit and CTRLDn bits will be invalid.
      * |[20]    |IMMLDEN4  |Immediately Load Enable Bits
      * |        |          |Each bit n controls the corresponding PWM channel n.
      * |        |          |0 = PERIODn register will load to PBUFn register at the end point of each period.
      * |        |          |CMPDAT n register will load to CMPBUFn register at the end point or center point of each period by setting CTRLDn bit.
-     * |        |          |1 = PERIODn/CMPDATn registers will load to PBUFn and CMPBUFn register immediately when software up2025-06-24 PERIODn/CMPDATn register.
+     * |        |          |1 = PERIODn/CMPDATn registers will load to PBUFn and CMPBUFn register immediately when software update PERIODn/CMPDATn register.
      * |        |          |Note: If IMMLDENn bit is enabled, WINLDENn bit and CTRLDn bits will be invalid.
      * |[21]    |IMMLDEN5  |Immediately Load Enable Bits
      * |        |          |Each bit n controls the corresponding PWM channel n.
      * |        |          |0 = PERIODn register will load to PBUFn register at the end point of each period.
      * |        |          |CMPDAT n register will load to CMPBUFn register at the end point or center point of each period by setting CTRLDn bit.
-     * |        |          |1 = PERIODn/CMPDATn registers will load to PBUFn and CMPBUFn register immediately when software up2025-06-24 PERIODn/CMPDATn register.
+     * |        |          |1 = PERIODn/CMPDATn registers will load to PBUFn and CMPBUFn register immediately when software update PERIODn/CMPDATn register.
      * |        |          |Note: If IMMLDENn bit is enabled, WINLDENn bit and CTRLDn bits will be invalid.
      * |[24]    |GROUPEN   |Group Function Enable Bit
      * |        |          |0 = The output waveform of each PWM channel are independent.
@@ -6656,32 +6656,32 @@ typedef struct
      * | :----: | :----:   | :---- |
      * |[0]     |CAPEN0    |Capture Function Enable Bits
      * |        |          |Each bit n controls the corresponding PWM channel n.
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be up2025-06-24d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the PWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch) registers.
      * |[1]     |CAPEN1    |Capture Function Enable Bits
      * |        |          |Each bit n controls the corresponding PWM channel n.
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be up2025-06-24d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the PWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch) registers.
      * |[2]     |CAPEN2    |Capture Function Enable Bits
      * |        |          |Each bit n controls the corresponding PWM channel n.
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be up2025-06-24d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the PWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch) registers.
      * |[3]     |CAPEN3    |Capture Function Enable Bits
      * |        |          |Each bit n controls the corresponding PWM channel n.
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be up2025-06-24d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the PWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch) registers.
      * |[4]     |CAPEN4    |Capture Function Enable Bits
      * |        |          |Each bit n controls the corresponding PWM channel n.
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be up2025-06-24d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the PWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch) registers.
      * |[5]     |CAPEN5    |Capture Function Enable Bits
      * |        |          |Each bit n controls the corresponding PWM channel n.
-     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be up2025-06-24d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT/FCAPDAT registers will not be updated.
      * |        |          |1 = Capture function Enabled
      * |        |          |Capture latched the PWM counter value when detected rising or falling edge of input signal and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch) registers.
      * |[8]     |CAPINV0   |Capture Inverter Enable Bits
@@ -11478,10 +11478,10 @@ typedef struct
      * |        |          |10 = Trim value calculation is based on average difference in 16 clocks of reference clock.
      * |        |          |11 = Trim value calculation is based on average difference in 32 clocks of reference clock.
      * |        |          |Note: For example, if LOOPSEL is set as 00, auto trim circuit will calculate trim value based on the average frequency difference in 4 clocks of reference clock.
-     * |[7:6]   |RETRYCNT  |Trim Value Up2025-06-24 Limitation Count
-     * |        |          |This field defines that how many times the auto trim circuit will try to up2025-06-24 the HIRC0 trim value before the frequency of HIRC0 locked.
-     * |        |          |Once the HIRC0 locked, the internal trim value up2025-06-24 counter will be reset.
-     * |        |          |If the trim value up2025-06-24 counter reached this limitation value and frequency of HIRC0 still does not lock, the auto trim operation will be disabled and FREQSEL(SYS_IRCTCTL0[1:0]) will be cleared to 00.
+     * |[7:6]   |RETRYCNT  |Trim Value Update Limitation Count
+     * |        |          |This field defines that how many times the auto trim circuit will try to update the HIRC0 trim value before the frequency of HIRC0 locked.
+     * |        |          |Once the HIRC0 locked, the internal trim value update counter will be reset.
+     * |        |          |If the trim value update counter reached this limitation value and frequency of HIRC0 still does not lock, the auto trim operation will be disabled and FREQSEL(SYS_IRCTCTL0[1:0]) will be cleared to 00.
      * |        |          |00 = Trim retry count limitation is 64 loops.
      * |        |          |01 = Trim retry count limitation is 128 loops.
      * |        |          |10 = Trim retry count limitation is 256 loops.
@@ -11498,8 +11498,8 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[1]     |TFAILIEN  |HIRC0 Trim Failure Interrupt Enable Bit
-     * |        |          |This bit controls if an interrupt will be triggered while HIRC0 trim value up2025-06-24 limitation count reached and HIRC frequency still not locked on target frequency set by FREQSEL(SYS_IRCTCTL0[1:0]).
-     * |        |          |If this bit is high and TFAILIF(SYS_IRCTSTS0[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC0 trim value up2025-06-24 limitation count was reached.
+     * |        |          |This bit controls if an interrupt will be triggered while HIRC0 trim value update limitation count reached and HIRC frequency still not locked on target frequency set by FREQSEL(SYS_IRCTCTL0[1:0]).
+     * |        |          |If this bit is high and TFAILIF(SYS_IRCTSTS0[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC0 trim value update limitation count was reached.
      * |        |          |0 = Disable TFAILIF(SYS_IRCTSTS0[1]) status to trigger an interrupt to CPU.
      * |        |          |1 = Enable TFAILIF(SYS_IRCTSTS0[1]) status to trigger an interrupt to CPU.
      * |[2]     |CLKEIEN   |HIRC0 Clock Error Interrupt Enable Bit
@@ -11508,8 +11508,8 @@ typedef struct
      * |        |          |0 = Disable CLKERRIF(SYS_IRCTSTS0[2]) status to trigger an interrupt to CPU.
      * |        |          |1 = Enable CLKERRIF(SYS_IRCTSTS0[2]) status to trigger an interrupt to CPU.
      * |[9]     |TFAILIEN1 |HIRC1 Trim Failure Interrupt Enable Bit
-     * |        |          |This bit controls if an interrupt will be triggered while HIRC1 trim value up2025-06-24 limitation count reached and HIRC1 frequency still not locked on target frequency set by FREQSEL(SYS_IRCTCTL1[1:0]).
-     * |        |          |If this bit is high and TFAILIF(SYS_IRCTSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC1 trim value up2025-06-24 limitation count was reached.
+     * |        |          |This bit controls if an interrupt will be triggered while HIRC1 trim value update limitation count reached and HIRC1 frequency still not locked on target frequency set by FREQSEL(SYS_IRCTCTL1[1:0]).
+     * |        |          |If this bit is high and TFAILIF(SYS_IRCTSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC1 trim value update limitation count was reached.
      * |        |          |0 = Disable TFAILIF(SYS_IRCTSTS[1]) status to trigger an interrupt to CPU.
      * |        |          |1 = Enable TFAILIF(SYS_IRCTSTS[1]) status to trigger an interrupt to CPU.
      * |[10]    |CLKEIEN1  |HIRC1 Clock Error Interrupt Enable Bit
@@ -11528,12 +11528,12 @@ typedef struct
      * |        |          |0 = The internal high-speed RC oscillator 0 frequency does not lock at 22.1184 MHz yet.
      * |        |          |1 = The internal high-speed RC oscillator 0 frequency locked at 22.1184 MHz.
      * |[1]     |TFAILIF   |Trim Failure Interrupt Status
-     * |        |          |This bit indicates that HIRC0 trim value up2025-06-24 limitation count reached and the HIRC0 clock frequency still does not be locked.
+     * |        |          |This bit indicates that HIRC0 trim value update limitation count reached and the HIRC0 clock frequency still does not be locked.
      * |        |          |Once this bit is set, the auto trim operation stopped and FREQSEL(SYS_iRCTCTL0[1:0]) will be cleared to 00 by hardware automatically.
-     * |        |          |If this bit is set and TFAILIEN(SYS_IRCTIEN0[1]) is high, an interrupt will be triggered to notify that HIRC0 trim value up2025-06-24 limitation count was reached.
+     * |        |          |If this bit is set and TFAILIEN(SYS_IRCTIEN0[1]) is high, an interrupt will be triggered to notify that HIRC0 trim value update limitation count was reached.
      * |        |          |Write 1 to clear this to 0.
-     * |        |          |0 = Trim value up2025-06-24 limitation count does not reach.
-     * |        |          |1 = Trim value up2025-06-24 limitation count reached and HIRC frequency still not locked.
+     * |        |          |0 = Trim value update limitation count does not reach.
+     * |        |          |1 = Trim value update limitation count reached and HIRC frequency still not locked.
      * |[2]     |CLKERRIF  |Clock Error Interrupt Status
      * |        |          |When the frequency of 32.768 kHz external low speed crystal oscillator (LXT) or 22.1184 MHz internal high speed RC oscillator 0 (HIRC0) is shift larger to unreasonable value, this bit will be set and to be an indicate that clock frequency is inaccuracy.
      * |        |          |Once this bit is set to 1, the auto trim operation stopped and FREQSEL(SYS_IRCTCL0[1:0]) will be cleared to 00 by hardware automatically if CESTOPEN(SYS_IRCTCTL0[8]) is set to 1.
@@ -11547,12 +11547,12 @@ typedef struct
      * |        |          |0 = The internal high-speed RC oscillator 1 frequency does not lock at 48 MHz yet.
      * |        |          |1 = The internal high-speed RC oscillator 1 frequency locked at 48 MHz.
      * |[9]     |TFAILIF1  |HIRC1 Trim Failure Interrupt Status
-     * |        |          |This bit indicates that HIRC1 trim value up2025-06-24 limitation count reached and the HIRC1 clock frequency still doesn not be locked
+     * |        |          |This bit indicates that HIRC1 trim value update limitation count reached and the HIRC1 clock frequency still doesn not be locked
      * |        |          |Once this bit is set, the auto trim operation stopped and FREQSEL(SYS_iRCTCTL1[1:0]) will be cleared to 00 by hardware automatically.
-     * |        |          |If this bit is set and TFAILIEN(SYS_IRCTIEN1[1]) is high, an interrupt will be triggered to notify that HIRC1 trim value up2025-06-24 limitation count was reached.
+     * |        |          |If this bit is set and TFAILIEN(SYS_IRCTIEN1[1]) is high, an interrupt will be triggered to notify that HIRC1 trim value update limitation count was reached.
      * |        |          |Write 1 to clear this to 0.
-     * |        |          |0 = HIRC1 trim value up2025-06-24 limitation count does not reach.
-     * |        |          |1 = HIRC1 trim value up2025-06-24 limitation count reached and frequency still not locked.
+     * |        |          |0 = HIRC1 trim value update limitation count does not reach.
+     * |        |          |1 = HIRC1 trim value update limitation count reached and frequency still not locked.
      * |[10]    |CLKERRIF1 |HIRC1 Clock Error Interrupt Status
      * |        |          |When the frequency of 48 MHz internal high speed RC oscillator 1 (HIRC1) is shift larger to unreasonable value, this bit will be set and to be an indicate that clock frequency is inaccuracy.
      * |        |          |Once this bit is set to 1, the auto trim operation stopped and FREQSEL(SYS_IRCTCL1[1:0]) will be cleared to 00 by hardware automatically if CESTOPEN(SYS_IRCTCTL1[8]) is set to 1.
@@ -11579,10 +11579,10 @@ typedef struct
      * |        |          |10 = Trim value calculation is based on average difference in 16 clocks of reference clock.
      * |        |          |11 = Trim value calculation is based on average difference in 32 clocks of reference clock.
      * |        |          |Note: For example, if LOOPSEL is set as 00, auto trim circuit will calculate trim value based on the average frequency difference in 4 clocks of reference clock.
-     * |[7:6]   |RETRYCNT  |Trim Value Up2025-06-24 Limitation Count
-     * |        |          |This field defines that how many times the auto trim circuit will try to up2025-06-24 the HIRC1 trim value before the frequency of HIRC1 locked.
-     * |        |          |Once the HIRC1 locked, the internal trim value up2025-06-24 counter will be reset.
-     * |        |          |If the trim value up2025-06-24 counter reached this limitation value and frequency of HIRC1 still does not lock, the auto trim operation will be disabled and FREQSEL(SYS_IRCTCTL1[1:0]) will be cleared to 00.
+     * |[7:6]   |RETRYCNT  |Trim Value Update Limitation Count
+     * |        |          |This field defines that how many times the auto trim circuit will try to update the HIRC1 trim value before the frequency of HIRC1 locked.
+     * |        |          |Once the HIRC1 locked, the internal trim value update counter will be reset.
+     * |        |          |If the trim value update counter reached this limitation value and frequency of HIRC1 still does not lock, the auto trim operation will be disabled and FREQSEL(SYS_IRCTCTL1[1:0]) will be cleared to 00.
      * |        |          |00 = Trim retry count limitation is 64 loops.
      * |        |          |01 = Trim retry count limitation is 128 loops.
      * |        |          |10 = Trim retry count limitation is 256 loops.
@@ -12425,7 +12425,7 @@ typedef struct
      * |[7:0]   |PSC       |Prescale Counter
      * |        |          |Timer input clock or event source is divided by (PSC+1) before it is fed to the timer up counter
      * |        |          |If this field is 0 (PSC = 0), then there is no scaling.
-     * |        |          |Note: Up2025-06-24 prescale counter value will reset internal 8-bit prescale counter and 24-bit up counter value.
+     * |        |          |Note: Update prescale counter value will reset internal 8-bit prescale counter and 24-bit up counter value.
      * |[19]    |INTRGEN   |Inter-Timer Trigger Mode Enable Control
      * |        |          |Setting this bit will enable the inter-timer trigger capture function.
      * |        |          |The Timer0/2 will be in event counter mode and counting with external clock source or event
@@ -12435,13 +12435,13 @@ typedef struct
      * |        |          |Note: For Timer1/3, this bit is ignored and the read back value is always 0.
      * |[20]    |PERIOSEL  |Periodic Mode Behavior Selection Enable Bit
      * |        |          |0 = The behavior selection in periodic mode is Disabled.
-     * |        |          |When user up2025-06-24s CMPDAT while timer is running in periodic mode,
+     * |        |          |When user updates CMPDAT while timer is running in periodic mode,
      * |        |          |CNT will be reset to default value.
      * |        |          |1 = The behavior selection in periodic mode is Enabled.
-     * |        |          |When user up2025-06-24 CMPDAT while timer is running in periodic mode, the limitations as bellows list,
-     * |        |          |If up2025-06-24d CMPDAT value > CNT, CMPDAT will be up2025-06-24d and CNT keep running continually.
-     * |        |          |If up2025-06-24d CMPDAT value = CNT, timer time-out interrupt will be asserted immediately.
-     * |        |          |If up2025-06-24d CMPDAT value < CNT, CNT will be reset to default value.
+     * |        |          |When user update CMPDAT while timer is running in periodic mode, the limitations as bellows list,
+     * |        |          |If updated CMPDAT value > CNT, CMPDAT will be updated and CNT keep running continually.
+     * |        |          |If updated CMPDAT value = CNT, timer time-out interrupt will be asserted immediately.
+     * |        |          |If updated CMPDAT value < CNT, CNT will be reset to default value.
      * |[21]    |TGLPINSEL |Toggle-Output Pin Select
      * |        |          |0 = Toggle mode output to Tx (Timer Event Counter Pin).
      * |        |          |1 = Toggle mode output to Tx_EXT (Timer External Capture Pin).
@@ -12656,7 +12656,7 @@ typedef struct
      * |[9]     |IMMLDEN   |Immediately Load Enable Bit
      * |        |          |0 = PERIOD will load to PBUF when current PWM period is completed no matter CTRLD is enabled/disabled.at the end point of each period
      * |        |          |If CTRLD is disabled, CMPDAT will load to CMPBUF when current PWM period is completed; if CTRLD is enabled in up-down count type, CMPDAT will load to CMPBUF at the center point of current period at the end point of each period by setting CTRLD bit.
-     * |        |          |1 = PERIOD//CMPDAT will load to PBUF and /CMPBUF immediately when usersoftware up2025-06-24 PPERIOD//CMPDAT.
+     * |        |          |1 = PERIOD//CMPDAT will load to PBUF and /CMPBUF immediately when usersoftware update PPERIOD//CMPDAT.
      * |        |          |Note: If IMMLDEN is enabled, CTRLD will be invalid.
      * |[16]    |OUTMODE   |PWM Output Mode
      * |        |          |0 = PWM independent mode.
@@ -14080,9 +14080,9 @@ typedef struct
      * |        |          |1 = LIN automatic resynchronization Enabled.
      * |        |          |Note1: This bit only valid when in LIN slave mode (SLVEN (UART_LINCTL[0]) = 1).
      * |        |          |Note2: When operation in Automatic Resynchronization mode, the baud rate setting must be mode2 (BAUDM1 (UART_BAUD [29]) and BAUDM0 (UART_BAUD [28]) must be 1).
-     * |[3]     |SLVDUEN   |LIN Slave Divider Up2025-06-24 Method Enable Bit
-     * |        |          |0 = UART_BAUD up2025-06-24d is written by software (if no automatic resynchronization up2025-06-24 occurs at the same time).
-     * |        |          |1 = UART_BAUD is up2025-06-24d at the next received character
+     * |[3]     |SLVDUEN   |LIN Slave Divider Update Method Enable Bit
+     * |        |          |0 = UART_BAUD updated is written by software (if no automatic resynchronization update occurs at the same time).
+     * |        |          |1 = UART_BAUD is updated at the next received character
      * |        |          |User must set the bit before checksum reception.
      * |        |          |Note1: This bit only valid when in LIN slave mode (SLVEN (UART_LINCTL[0]) = 1).
      * |        |          |Note2: This bit used for LIN Slave Automatic Resynchronization mode.
@@ -14765,7 +14765,7 @@ typedef struct
      * |        |          |Note: The maximum value of DSCNT is 0xF on UART mode and suggest to set over 4 to confirm the receiver data is sampled in right value.
      * |[25:16] |CLKDIV    |Clock Divider
      * |        |          |This bit field defines the ratio between the protocol clock frequency fPROT_CLK and the clock divider frequency fDIV_CLK (fDIV_CLK = fPROT_CLK / (CLKDIV+1) ).
-     * |        |          |Note: In UART function, it can be up2025-06-24d by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(UI2C_PROTCTL[6])) is enabled
+     * |        |          |Note: In UART function, it can be updated by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(UI2C_PROTCTL[6])) is enabled
      * |        |          |The revised value is the average bit time between bit 5 and bit 6
      * |        |          |The user can use revised CLKDIV and new BRDETITV (UI2C_PROTCTL[24:16]) to calculate the precise baud rate.
      * @var UI2C_T::LINECTL
@@ -15363,8 +15363,8 @@ typedef struct
      * |        |          |0 = USB Wake-up Function Disabled.
      * |        |          |1 = USB Wake-up Function Enabled.
      * |[15]    |INNAKEN   |Active NAK Function and Its Status in IN Token
-     * |        |          |0 = When device responds NAK after receiving IN token, IN NAK status will not be up2025-06-24d to USBD_EPSTS register, so that the USB interrupt event will not be asserted.
-     * |        |          |1 = IN NAK status will be up2025-06-24d to USBD_EPSTS register and the USB interrupt event will be asserted, when the device responds NAK after receiving IN token.
+     * |        |          |0 = When device responds NAK after receiving IN token, IN NAK status will not be updated to USBD_EPSTS register, so that the USB interrupt event will not be asserted.
+     * |        |          |1 = IN NAK status will be updated to USBD_EPSTS register and the USB interrupt event will be asserted, when the device responds NAK after receiving IN token.
      * @var USBD_T::INTSTS
      * Offset: 0x04  USB Device Interrupt Event Status Register
      * ---------------------------------------------------------------------------------------------------
@@ -15866,7 +15866,7 @@ typedef struct
      * |        |          |1 = Time measurement counter with fDIV_CLK.
      * |[25:16] |CLKDIV    |Clock Divider
      * |        |          |This bit field defines the ratio between the protocol clock frequency fPROT_CLK and the clock divider frequency fDIV_CLK (fDIV_CLK = fPROT_CLK / (CLKDIV+1) ).
-     * |        |          |Note: In UART function, it can be up2025-06-24d by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(USPI_PROTCTL[6])) is enabled
+     * |        |          |Note: In UART function, it can be updated by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(USPI_PROTCTL[6])) is enabled
      * |        |          |The revised value is the average bit time between bit 5 and bit 6
      * |        |          |The user can use revised CLKDIV and new BRDETITV (USPI_PROTCTL[24:16]) to calculate the precise baud rate.
      * @var USPI_T::DATIN0
@@ -16489,7 +16489,7 @@ typedef struct
      * |        |          |Note: The maximum value of DSCNT is 0xF on UART mode and suggest to set over 4 to confirm the receiver data is sampled in right value
      * |[25:16] |CLKDIV    |Clock Divider
      * |        |          |This bit field defines the ratio between the protocol clock frequency fPROT_CLK and the clock divider frequency fDIV_CLK (fDIV_CLK = fPROT_CLK / (CLKDIV+1) ).
-     * |        |          |Note: In UART function, it can be up2025-06-24d by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(UUART_PROTCTL[6])) is enabled.
+     * |        |          |Note: In UART function, it can be updated by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(UUART_PROTCTL[6])) is enabled.
      * |        |          |The revised value is the average bit time between bit 5 and bit 6.
      * |        |          |The user can use revised CLKDIV and new BRDETITV (UUART_PROTCTL[24:16]) to calculate the precise baud rate.
      * @var UUART_T::DATIN0
@@ -17252,7 +17252,7 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[5:0]   |CNTDAT    |WWDT Counter Value
-     * |        |          |CNTDAT will be up2025-06-24d continuously to monitor 6-bit WWDT down counter value.
+     * |        |          |CNTDAT will be updated continuously to monitor 6-bit WWDT down counter value.
      */
     __O  uint32_t RLDCNT;                /*!< [0x0000] WWDT Reload Counter Register                                     */
     __IO uint32_t CTL;                   /*!< [0x0004] WWDT Control Register                                            */

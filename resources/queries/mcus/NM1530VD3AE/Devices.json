@@ -1,7 +1,7 @@
 {
     "def_file": "NM1530VD3AE.json",
     "family_uid": "NM1500",
-    "flash": "73728",
+    "flash": "65536",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "50.000",
     "name": "NM1530VD3AE",

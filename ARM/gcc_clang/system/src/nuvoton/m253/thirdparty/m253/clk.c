@@ -150,7 +150,7 @@ uint32_t CLK_GetLXTFreq(void)
   */
 uint32_t CLK_GetPCLK0Freq(void)
 {
-    SystemCoreClockUp2025-07-15();
+    SystemCoreClockUpdate();
 
     switch (CLK->PCLKDIV & CLK_PCLKDIV_APB0DIV_Msk)
     {
@@ -184,7 +184,7 @@ uint32_t CLK_GetPCLK0Freq(void)
   */
 uint32_t CLK_GetPCLK1Freq(void)
 {
-    SystemCoreClockUp2025-07-15();
+    SystemCoreClockUpdate();
 
     switch (CLK->PCLKDIV & CLK_PCLKDIV_APB1DIV_Msk)
     {
@@ -218,7 +218,7 @@ uint32_t CLK_GetPCLK1Freq(void)
   */
 uint32_t CLK_GetHCLKFreq(void)
 {
-    SystemCoreClockUp2025-07-15();
+    SystemCoreClockUpdate();
     return SystemCoreClock;
 }
 
@@ -229,7 +229,7 @@ uint32_t CLK_GetHCLKFreq(void)
   */
 uint32_t CLK_GetCPUFreq(void)
 {
-    SystemCoreClockUp2025-07-15();
+    SystemCoreClockUpdate();
     return SystemCoreClock;
 }
 
@@ -265,8 +265,8 @@ void CLK_SetHCLK(uint32_t u32ClkSrc, uint32_t u32ClkDiv)
     /* Switch HCLK to new HCLK source */
     CLK->CLKSEL0 = (CLK->CLKSEL0 & (~CLK_CLKSEL0_HCLKSEL_Msk)) | u32ClkSrc;
 
-    /* Up2025-07-15 System Core Clock */
-    SystemCoreClockUp2025-07-15();
+    /* Update System Core Clock */
+    SystemCoreClockUpdate();
 
     /* Disable HIRC if HIRC is disabled before switching HCLK source */
     if (u32HircStable == 0UL)
@@ -694,7 +694,7 @@ uint32_t CLK_GetModuleClockDivider(uint32_t u32ModuleIdx)
   *                             50MHz => 335544us, 48MHz => 349525us, 28MHz => 699050us ...
   * @details    Use the SysTick to generate the delay time and the UNIT is in us.
   *             The SysTick clock source is from HCLK, i.e the same as system core clock.
-  *             User can use SystemCoreClockUp2025-07-15() to calculate CyclesPerUs automatically before using this function.
+  *             User can use SystemCoreClockUpdate() to calculate CyclesPerUs automatically before using this function.
   */
 void CLK_SysTickDelay(uint32_t u32USec)
 {
@@ -766,7 +766,7 @@ void CLK_SysTickDelay(uint32_t u32USec)
   * @param[in]  u32USec  Delay time.
   * @details    Use the SysTick to generate the long delay time and the UNIT is in us.
   *             The SysTick clock source is from HCLK, i.e the same as system core clock.
-  *             User can use SystemCoreClockUp2025-07-15() to calculate CyclesPerUs automatically before using this function.
+  *             User can use SystemCoreClockUpdate() to calculate CyclesPerUs automatically before using this function.
   */
 void CLK_SysTickLongDelay(uint32_t u32USec)
 {

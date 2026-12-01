@@ -118,74 +118,74 @@ extern int32_t  g_FMC_i32ErrCode; /*!< FMC global error code */
 #define FMC_DISABLE_ISP()         (FMC->ISPCTL &= ~FMC_ISPCTL_ISPEN_Msk)  /*!< Disable ISP Function */
 
 /**
- * @brief      Enable LDROM Up2025-06-26 Function
+ * @brief      Enable LDROM Update Function
  *
  *
  *
- * @details    This function will set LDUEN bit of ISPCTL control register to enable LDROM up2025-06-26 function.
- *             User needs to set LDUEN bit before they can up2025-06-26 LDROM.
+ * @details    This function will set LDUEN bit of ISPCTL control register to enable LDROM update function.
+ *             User needs to set LDUEN bit before they can update LDROM.
  *
  * \hideinitializer
  */
-#define FMC_ENABLE_LD_UPDATE()    (FMC->ISPCTL |=  FMC_ISPCTL_LDUEN_Msk)  /*!< Enable LDROM Up2025-06-26 Function   */
+#define FMC_ENABLE_LD_UPDATE()    (FMC->ISPCTL |=  FMC_ISPCTL_LDUEN_Msk)  /*!< Enable LDROM Update Function   */
 
 /**
- * @brief      Disable LDROM Up2025-06-26 Function
+ * @brief      Disable LDROM Update Function
  *
  *
  *
- * @details    This function will set ISPEN bit of ISPCTL control register to disable LDROM up2025-06-26 function.
+ * @details    This function will set ISPEN bit of ISPCTL control register to disable LDROM update function.
  *
  * \hideinitializer
  */
-#define FMC_DISABLE_LD_UPDATE()   (FMC->ISPCTL &= ~FMC_ISPCTL_LDUEN_Msk)  /*!< Disable LDROM Up2025-06-26 Function  */
+#define FMC_DISABLE_LD_UPDATE()   (FMC->ISPCTL &= ~FMC_ISPCTL_LDUEN_Msk)  /*!< Disable LDROM Update Function  */
 
 /**
- * @brief      Enable User Configuration Up2025-06-26 Function
+ * @brief      Enable User Configuration Update Function
  *
  *
  *
- * @details    This function will set CFGUEN bit of ISPCTL control register to enable User Configuration up2025-06-26 function.
- *             User needs to set CFGUEN bit before they can up2025-06-26 User Configuration area.
+ * @details    This function will set CFGUEN bit of ISPCTL control register to enable User Configuration update function.
+ *             User needs to set CFGUEN bit before they can update User Configuration area.
  *
  * \hideinitializer
  */
-#define FMC_ENABLE_CFG_UPDATE()   (FMC->ISPCTL |=  FMC_ISPCTL_CFGUEN_Msk) /*!< Enable CONFIG Up2025-06-26 Function  */
+#define FMC_ENABLE_CFG_UPDATE()   (FMC->ISPCTL |=  FMC_ISPCTL_CFGUEN_Msk) /*!< Enable CONFIG Update Function  */
 
 /**
- * @brief      Disable User Configuration Up2025-06-26 Function
+ * @brief      Disable User Configuration Update Function
  *
  *
  *
- * @details    This function will clear CFGUEN bit of ISPCTL control register to disable User Configuration up2025-06-26 function.
+ * @details    This function will clear CFGUEN bit of ISPCTL control register to disable User Configuration update function.
  *
  * \hideinitializer
  */
-#define FMC_DISABLE_CFG_UPDATE()  (FMC->ISPCTL &= ~FMC_ISPCTL_CFGUEN_Msk) /*!< Disable CONFIG Up2025-06-26 Function */
+#define FMC_DISABLE_CFG_UPDATE()  (FMC->ISPCTL &= ~FMC_ISPCTL_CFGUEN_Msk) /*!< Disable CONFIG Update Function */
 
 
 /**
- * @brief      Enable APROM Up2025-06-26 Function
+ * @brief      Enable APROM Update Function
  *
  *
  *
- * @details    This function will set APUEN bit of ISPCTL control register to enable APROM up2025-06-26 function.
- *             User needs to set APUEN bit before they can up2025-06-26 APROM in APROM boot mode.
+ * @details    This function will set APUEN bit of ISPCTL control register to enable APROM update function.
+ *             User needs to set APUEN bit before they can update APROM in APROM boot mode.
  *
  * \hideinitializer
  */
-#define FMC_ENABLE_AP_UPDATE()    (FMC->ISPCTL |=  FMC_ISPCTL_APUEN_Msk)  /*!< Enable APROM Up2025-06-26 Function   */
+#define FMC_ENABLE_AP_UPDATE()    (FMC->ISPCTL |=  FMC_ISPCTL_APUEN_Msk)  /*!< Enable APROM Update Function   */
 
 /**
- * @brief      Disable APROM Up2025-06-26 Function
+ * @brief      Disable APROM Update Function
  *
  *
  *
- * @details    This function will clear APUEN bit of ISPCTL control register to disable APROM up2025-06-26 function.
+ * @details    This function will clear APUEN bit of ISPCTL control register to disable APROM update function.
  *
  * \hideinitializer
  */
-#define FMC_DISABLE_AP_UPDATE()   (FMC->ISPCTL &= ~FMC_ISPCTL_APUEN_Msk)  /*!< Disable APROM Up2025-06-26 Function  */
+#define FMC_DISABLE_AP_UPDATE()   (FMC->ISPCTL &= ~FMC_ISPCTL_APUEN_Msk)  /*!< Disable APROM Update Function  */
 
 /**
  * @brief      Get ISP fail flag
@@ -617,14 +617,14 @@ static __INLINE uint32_t FMC_GetCheckSum(uint32_t u32Addr, int32_t i32Size)
 
 void FMC_Open(void);
 void FMC_Close(void);
-void FMC_EnableAPUp2025-06-26(void);
-void FMC_DisableAPUp2025-06-26(void);
-void FMC_EnableConfigUp2025-06-26(void);
-void FMC_DisableConfigUp2025-06-26(void);
-void FMC_EnableLDUp2025-06-26(void);
-void FMC_DisableLDUp2025-06-26(void);
-void FMC_EnableSPUp2025-06-26(void);
-void FMC_DisableSPUp2025-06-26(void);
+void FMC_EnableAPUpdate(void);
+void FMC_DisableAPUpdate(void);
+void FMC_EnableConfigUpdate(void);
+void FMC_DisableConfigUpdate(void);
+void FMC_EnableLDUpdate(void);
+void FMC_DisableLDUpdate(void);
+void FMC_EnableSPUpdate(void);
+void FMC_DisableSPUpdate(void);
 int32_t FMC_ReadConfig(uint32_t *u32Config, uint32_t u32Count);
 int32_t FMC_WriteConfig(uint32_t *u32Config, uint32_t u32Count);
 void FMC_SetBootSource(int32_t i32BootSrc);

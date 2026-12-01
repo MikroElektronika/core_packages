@@ -728,7 +728,7 @@ typedef struct
      * |[7]     |CLK_SW_FAIL|Clock Switch Fail Flag
      * |        |          |0 = Clock switching success.
      * |        |          |1 = Clock switching failed.
-     * |        |          |Note1: This bit is up2025-07-03d when software switches system clock source.
+     * |        |          |Note1: This bit is updated when software switches system clock source.
      * |        |          |If switch target clock is stable, this bit will be set to 0.
      * |        |          |If switch target clock is not stable, this bit will be set to 1.
      * |        |          |Note2: This bit is read only.
@@ -1040,16 +1040,16 @@ typedef struct
      * |        |          |This bit is initiated with the inversed value of CBS in CONFIG0 after any reset is happened except CPU reset (RSTS_CPU is 1) or system reset (RSTS_SYS) is happened.
      * |        |          |0 = Boot from APROM.
      * |        |          |1 = Boot from LDROM.
-     * |[3]     |APUEN     |APROM Up2025-07-03 Enable Control (Write Protect)
-     * |        |          |0 = APROM cannot be up2025-07-03d when chip runs in APROM.
-     * |        |          |1 = APROM can be up2025-07-03d when chip runs in APROM.
-     * |[4]     |CFGUEN    |CONFIG Up2025-07-03 Enable Control (Write Protect)
-     * |        |          |Writing this bit to 1 enables software to up2025-07-03 CONFIG value by ISP register control procedure regardless of program code is running in APROM or LDROM.
-     * |        |          |0 = ISP up2025-07-03 User Configuration Disabled.
-     * |        |          |1 = ISP up2025-07-03 User Configuration Enabled.
-     * |[5]     |LDUEN     |LDROM Up2025-07-03 Enable Control (Write Protect)
-     * |        |          |0 = LDROM cannot be up2025-07-03d.
-     * |        |          |1 = LDROM can be up2025-07-03d when the MCU runs in APROM.
+     * |[3]     |APUEN     |APROM Update Enable Control (Write Protect)
+     * |        |          |0 = APROM cannot be updated when chip runs in APROM.
+     * |        |          |1 = APROM can be updated when chip runs in APROM.
+     * |[4]     |CFGUEN    |CONFIG Update Enable Control (Write Protect)
+     * |        |          |Writing this bit to 1 enables software to update CONFIG value by ISP register control procedure regardless of program code is running in APROM or LDROM.
+     * |        |          |0 = ISP update User Configuration Disabled.
+     * |        |          |1 = ISP update User Configuration Enabled.
+     * |[5]     |LDUEN     |LDROM Update Enable Control (Write Protect)
+     * |        |          |0 = LDROM cannot be updated.
+     * |        |          |1 = LDROM can be updated when the MCU runs in APROM.
      * |[6]     |ISPFF     |ISP Fail Flag (Write Protect)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
      * |        |          |(1) APROM writes to itself if APUEN is set to 0 or CBS[0]=1.
@@ -1450,8 +1450,8 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[1]     |TRIM_FAIL_IEN|Trim Failure Interrupt Enable Control
-     * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value up2025-07-03 limitation count is reached and HIRC frequency is still not locked on target frequency set by TRIM_SEL.
-     * |        |          |If this bit is high and TRIM_FAIL_INT is set during auto trim operation, an interrupt will be triggered to notify that HIRC trim value up2025-07-03 limitation count is reached.
+     * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value update limitation count is reached and HIRC frequency is still not locked on target frequency set by TRIM_SEL.
+     * |        |          |If this bit is high and TRIM_FAIL_INT is set during auto trim operation, an interrupt will be triggered to notify that HIRC trim value update limitation count is reached.
      * |        |          |0 = TRIM_FAIL_INT status Disabled to trigger an interrupt to CPU.
      * |        |          |1 = TRIM_FAIL_INT status Enabled to trigger an interrupt to CPU.
      * |[2]     |32K_ERR_IEN|LXT Clock Error Interrupt Enable Control
@@ -1468,12 +1468,12 @@ typedef struct
      * |        |          |This bit indicates the HIRC frequency locked in 22.1184 MHz.
      * |        |          |This is a read only status bit and doesn't trigger any interrupt.
      * |[1]     |TRIM_FAIL_INT|Trim Failure Interrupt Status
-     * |        |          |This bit indicates that HIRC trim value up2025-07-03 limitation count reached and HIRC clock frequency still doesn't lock.
+     * |        |          |This bit indicates that HIRC trim value update limitation count reached and HIRC clock frequency still doesn't lock.
      * |        |          |Once this bit is set, the auto trim operation stopped and TRIM_SEL will be cleared to 0 by hardware automatically.
-     * |        |          |If this bit is set and TRIM_FAIL_IEN is high, an interrupt will be triggered to notify that HIRC trim value up2025-07-03 limitation count was reached.
+     * |        |          |If this bit is set and TRIM_FAIL_IEN is high, an interrupt will be triggered to notify that HIRC trim value update limitation count was reached.
      * |        |          |Software can write 1 to clear this bit to 0.
-     * |        |          |0 = Trim value up2025-07-03 limitation count is not reached.
-     * |        |          |1 = Trim value up2025-07-03 limitation count is reached and HIRC frequency is still not locked.
+     * |        |          |0 = Trim value update limitation count is not reached.
+     * |        |          |1 = Trim value update limitation count is reached and HIRC frequency is still not locked.
      * |[2]     |32K_ERR_INT|LXT Clock Error Interrupt Status
      * |        |          |This bit indicates that LXT clock frequency is inaccuracy.
      * |        |          |Once this bit is set, the auto trim operation stopped and TRIM_SEL will be cleared to 0 by hardware automatically.
@@ -1955,7 +1955,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding Px_DOUT[n] bit.
      * |        |          |When the DMASK[n] bit is set to 1, the corresponding Px_DOUT[n] bit is protected.
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding Px_DOUT[n] bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding Px_DOUT[n] bit can be updated.
      * |        |          |1 = Corresponding Px_DOUT[n] bit is protected.
      * |        |          |Note1: x = 0~5, n = 0~7.
      * |        |          |Note2: This function only protects the corresponding Px_DOUT[n] bit, and will not protect the corresponding Pxn_PDIO bit.
@@ -3380,7 +3380,7 @@ typedef struct
      * |[22]    |T1        |Timer1 Trigger PWM Function Enable Control
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
-     * |        |          |When this bit is set, timer1 time-out event will up2025-07-03 PHCHG with PHCHG_NXT register.
+     * |        |          |When this bit is set, timer1 time-out event will update PHCHG with PHCHG_NXT register.
      * |[23]    |CE1       |ACMP1 Trigger Function Enable Control
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
@@ -3410,7 +3410,7 @@ typedef struct
      * |[30]    |T0        |Timer0 Trigger PWM Function Enable Control
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
-     * |        |          |When this bit is set, timer0 time-out event will up2025-07-03 PHCHG with PHCHG_NXT register.
+     * |        |          |When this bit is set, timer0 time-out event will update PHCHG with PHCHG_NXT register.
      * |[31]    |CE0       |ACMP0 Trigger Function Enable Control
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
@@ -3493,7 +3493,7 @@ typedef struct
      * |[22]    |T1        |Timer1 Trigger PWM Function Enable Control
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
-     * |        |          |When this bit is set, timer1 time-out event will up2025-07-03 PHCHG with PHCHG_NXT register.
+     * |        |          |When this bit is set, timer1 time-out event will update PHCHG with PHCHG_NXT register.
      * |[23]    |CE1       |ACMP1 Trigger Function Enable Control
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
@@ -3523,7 +3523,7 @@ typedef struct
      * |[30]    |T0        |Timer0 Trigger PWM Function Enable Control
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
-     * |        |          |When this bit is set, timer0 time-out event will up2025-07-03 PHCHG with PHCHG_NXT register.
+     * |        |          |When this bit is set, timer0 time-out event will update PHCHG with PHCHG_NXT register.
      * |[31]    |CE0       |ACMP0 Trigger Function Enable Control
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
@@ -4678,9 +4678,9 @@ typedef struct
      * |        |          |Timer input clock source is divided by (PRESCALE+1) before it is fed to the Timer up counter.
      * |        |          |If this field is 0 (PRESCALE = 0), then there is no scaling.
      * |[16]    |TDR_EN    |Data Load Enable Control
-     * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be up2025-07-03d continuously with the 24-bit up-timer value as the timer is counting.
-     * |        |          |0 = Timer Data Register up2025-07-03 Disabled.
-     * |        |          |1 = Timer Data Register up2025-07-03 Enabled while Timer counter is active.
+     * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be updated continuously with the 24-bit up-timer value as the timer is counting.
+     * |        |          |0 = Timer Data Register update Disabled.
+     * |        |          |1 = Timer Data Register update Enabled while Timer counter is active.
      * |[17]    |PERIODIC_SEL|Periodic Mode Behavior Selection
      * |        |          |0 = In One-shot or Periodic mode, when write new TCMP, timer counter will reset.
      * |        |          |1 = In One-shot or Periodic mode, when write new TCMP if new TCMP > TDR(current counter) , timer counter keep counting and will not reset.
@@ -4766,7 +4766,7 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[23:0]  |TDR       |Timer Data Register
-     * |        |          |If TDR_EN (TCSRx[16]) is set to 1, TDR register value will be up2025-07-03d continuously to monitor 24-bit up counter value.
+     * |        |          |If TDR_EN (TCSRx[16]) is set to 1, TDR register value will be updated continuously to monitor 24-bit up counter value.
      * @var TIMER_T::TCAP
      * Offset: 0x10  Timer Capture Data Register
      * ---------------------------------------------------------------------------------------------------

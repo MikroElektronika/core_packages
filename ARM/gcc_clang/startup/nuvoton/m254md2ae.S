@@ -1,7 +1,8 @@
+/* Note: Nuvoton BSP GCC startup (GCC/startup_M251.S), installed for MikroE by scripts/nuvoton_mcus.py. */
 /****************************************************************************//**
- * @file     startup_M253.S
+ * @file     startup_M251.S
  * @version  V1.00
- * @brief    CMSIS Cortex-M23 Core Device Startup File for M253
+ * @brief    CMSIS Cortex-M23 Core Device Startup File for M251
  *
  * SPDX-License-Identifier: Apache-2.0
  * @copyright (C) 2020 Nuvoton Technology Corp. All rights reserved.
@@ -46,88 +47,88 @@ __HeapLimit:
 	.align	2
 	.globl	__Vectors
 __Vectors:
-	.long	__StackTop              /* Top of Stack                  */
-	.long	Reset_Handler           /* Reset Handler                 */
-	.long	NMI_Handler             /* NMI Handler                   */
-	.long	HardFault_Handler       /* Hard Fault Handler            */
-	.long	0                       /* Reserved                      */
-	.long	0                       /* Reserved                      */
-	.long	0                       /* Reserved                      */
-	.long	0                       /* Reserved                      */
-	.long	0                       /* Reserved                      */
-	.long	0                       /* Reserved                      */
-	.long	0                       /* Reserved                      */
-	.long	SVC_Handler             /* SVCall Handler                */
-	.long	0                       /* Reserved                      */
-	.long	0                       /* Reserved                      */
-	.long	PendSV_Handler          /* PendSV Handler                */
-	.long	SysTick_Handler         /* SysTick Handler               */
+	.long	__StackTop            /* Top of Stack                  */
+	.long	Reset_Handler         /* Reset Handler                 */
+	.long	NMI_Handler           /* NMI Handler                   */
+	.long	HardFault_Handler     /* Hard Fault Handler            */
+	.long	0                     /* Reserved                      */
+	.long	0                     /* Reserved                      */
+	.long	0                     /* Reserved                      */
+	.long	0                     /* Reserved                      */
+	.long	0                     /* Reserved                      */
+	.long	0                     /* Reserved                      */
+	.long	0                     /* Reserved                      */
+	.long	SVC_Handler           /* SVCall Handler                */
+	.long	0                     /* Reserved                      */
+	.long	0                     /* Reserved                      */
+	.long	PendSV_Handler        /* PendSV Handler                */
+	.long	SysTick_Handler       /* SysTick Handler               */
 
 	/* External interrupts */
-	.long	BOD_IRQHandler          /*  0: BOD                        */
-	.long	IRCTRIM_IRQHandler      /*  1: IRC                        */
-	.long	PWRWU_IRQHandler        /*  2: PWRWU                      */
-	.long	Default_Handler         /*  3: Reserved                   */
-	.long	CLKFAIL_IRQHandler      /*  4: CKFAIL                     */
-	.long	Default_Handler         /*  5: Reserved                   */
-	.long	RTC_IRQHandler          /*  6: RTC                        */
-	.long	Default_Handler         /*  7: Reserved                   */
-	.long	WDT_IRQHandler          /*  8: WDT                        */
-	.long	WWDT_IRQHandler         /*  9: WWDT                       */
-	.long	EINT0_IRQHandler        /* 10: EINT0                      */
-	.long	EINT1_IRQHandler        /* 11: EINT1                      */
-	.long	EINT2_IRQHandler        /* 12: EINT2                      */
-	.long	EINT3_IRQHandler        /* 13: EINT3                      */
-	.long	EINT4_IRQHandler        /* 14: EINT4                      */
-	.long	EINT5_IRQHandler        /* 15: EINT5                      */
-	.long	GPA_IRQHandler          /* 16: GPA                        */
-	.long	GPB_IRQHandler          /* 17: GPB                        */
-	.long	GPC_IRQHandler          /* 18: GPC                        */
-	.long	GPD_IRQHandler          /* 19: GPD                        */
-	.long	GPE_IRQHandler          /* 20: GPE                        */
-	.long	GPF_IRQHandler          /* 21: GPF                        */
-	.long	Default_Handler         /* 22: Reserved                   */
-	.long	SPI0_IRQHandler         /* 23: SPI0                       */
-	.long	CANFD0_IRQ0_IRQHandler  /* 24: CANDF0_IRQ0                */
-	.long	CANFD0_IRQ1_IRQHandler  /* 25: CANDF0_IRQ1                */
-	.long	Default_Handler         /* 26: Reserved                   */
-	.long	Default_Handler         /* 27: Reserved                   */
-	.long	Default_Handler         /* 28: Reserved                   */
-	.long	Default_Handler         /* 29: Reserved                   */
-	.long	Default_Handler         /* 30: Reserved                   */
-	.long	Default_Handler         /* 31: Reserved                   */
-	.long	TMR0_IRQHandler         /* 32: TIMER0                     */
-	.long	TMR1_IRQHandler         /* 33: TIMER1                     */
-	.long	TMR2_IRQHandler         /* 34: TIMER2                     */
-	.long	TMR3_IRQHandler         /* 35: TIMER3                     */
-	.long	UART0_IRQHandler        /* 36: UART0                      */
-	.long	UART1_IRQHandler        /* 37: UART1                      */
-	.long	I2C0_IRQHandler         /* 38: I2C0                       */
-	.long	I2C1_IRQHandler         /* 39: I2C1                       */
-	.long	PDMA_IRQHandler         /* 40: PDMA                       */
-	.long	Default_Handler         /* 41: Reserved                   */
-	.long	EADC_INT0_IRQHandler    /* 42: EADC00                     */
-	.long	EADC_INT1_IRQHandler    /* 43: EADC01                     */
-	.long	Default_Handler         /* 44: Reserved                   */
-	.long	BPWM0_IRQHandler        /* 45: BPWM0                      */
-	.long	EADC_INT2_IRQHandler    /* 46: EADC02                     */
-	.long	EADC_INT3_IRQHandler    /* 47: EADC03                     */
-	.long	UART2_IRQHandler        /* 48: UART2                      */
-	.long	UART3_IRQHandler        /* 49: UART3                      */
-	.long	USCI0_IRQHandler        /* 50: UCSI0                      */
-	.long	UART4_IRQHandler        /* 51: UART4                      */
-	.long	Default_Handler         /* 52: Reserved                   */
-	.long	USBD_IRQHandler         /* 53: USBD                       */
-	.long	Default_Handler         /* 54: Reserved                   */
-	.long	Default_Handler         /* 55: Reserved                   */
-	.long	Default_Handler         /* 56: Reserved                   */
-	.long	Default_Handler         /* 57: Reserved                   */
-	.long	Default_Handler         /* 58: Reserved                   */
-	.long	Default_Handler         /* 59: Reserved                   */
-	.long	Default_Handler         /* 60: Reserved                   */
-	.long	Default_Handler         /* 61: Reserved                   */
-	.long	Default_Handler         /* 62: Reserved                   */
-	.long	Default_Handler         /* 63: Reserved                   */
+	.long	BOD_IRQHandler        /*  0: BOD                        */
+	.long	IRCTRIM_IRQHandler    /*  1: IRC                        */
+	.long	PWRWU_IRQHandler      /*  2: PWRWU                      */
+	.long	Default_Handler       /*  3: Reserved                   */
+	.long	CLKFAIL_IRQHandler    /*  4: CKFAIL                     */
+	.long	Default_Handler       /*  5: Reserved                   */
+	.long	RTC_IRQHandler        /*  6: RTC                        */
+	.long	TAMPER_IRQHandler     /*  7: TAMPER                     */
+	.long	WDT_IRQHandler        /*  8: WDT                        */
+	.long	WWDT_IRQHandler       /*  9: WWDT                       */
+	.long	EINT0_IRQHandler      /* 10: EINT0                      */
+	.long	EINT1_IRQHandler      /* 11: EINT1                      */
+	.long	EINT2_IRQHandler      /* 12: EINT2                      */
+	.long	EINT3_IRQHandler      /* 13: EINT3                      */
+	.long	EINT4_IRQHandler      /* 14: EINT4                      */
+	.long	EINT5_IRQHandler      /* 15: EINT5                      */
+	.long	GPA_IRQHandler        /* 16: GPA                        */
+	.long	GPB_IRQHandler        /* 17: GPB                        */
+	.long	GPC_IRQHandler        /* 18: GPC                        */
+	.long	GPD_IRQHandler        /* 19: GPD                        */
+	.long	GPE_IRQHandler        /* 20: GPE                        */
+	.long	GPF_IRQHandler        /* 21: GPF                        */
+	.long	QSPI0_IRQHandler      /* 22: QSPI0                      */
+	.long	SPI0_IRQHandler       /* 23: SPI0                       */
+	.long	BRAKE0_IRQHandler     /* 24: BRAKE0                     */
+	.long	PWM0_P0_IRQHandler    /* 25: EPWM0P0                    */
+	.long	PWM0_P1_IRQHandler    /* 26: EPWM0P1                    */
+	.long	PWM0_P2_IRQHandler    /* 27: EPWM0P2                    */
+	.long	BRAKE1_IRQHandler     /* 28: BRAKE1                     */
+	.long	PWM1_P0_IRQHandler    /* 29: EPWM1P0                    */
+	.long	PWM1_P1_IRQHandler    /* 30: EPWM1P1                    */
+	.long	PWM1_P2_IRQHandler    /* 31: EPWM1P2                    */
+	.long	TMR0_IRQHandler       /* 32: TIMER0                     */
+	.long	TMR1_IRQHandler       /* 33: TIMER1                     */
+	.long	TMR2_IRQHandler       /* 34: TIMER2                     */
+	.long	TMR3_IRQHandler       /* 35: TIMER3                     */
+	.long	UART0_IRQHandler      /* 36: UART0                      */
+	.long	UART1_IRQHandler      /* 37: UART1                      */
+	.long	I2C0_IRQHandler       /* 38: I2C0                       */
+	.long	I2C1_IRQHandler       /* 39: I2C1                       */
+	.long	PDMA_IRQHandler       /* 40: PDMA                       */
+	.long	DAC_IRQHandler        /* 41: DAC                        */
+	.long	EADC_INT0_IRQHandler  /* 42: EADC00                     */
+	.long	EADC_INT1_IRQHandler  /* 43: EADC01                     */
+	.long	ACMP01_IRQHandler     /* 44: ACMP                       */
+	.long	BPWM0_IRQHandler      /* 45: BPWM0                      */
+	.long	EADC_INT2_IRQHandler  /* 46: EADC02                     */
+	.long	EADC_INT3_IRQHandler  /* 47: EADC03                     */
+	.long	UART2_IRQHandler      /* 48: UART2                      */
+	.long	Default_Handler       /* 49: Reserved                   */
+	.long	USCI0_IRQHandler      /* 50: UCSI0                      */
+	.long	SPI1_IRQHandler       /* 51: SPI1                       */
+	.long	USCI1_IRQHandler      /* 52: USCI1                      */
+	.long	USBD_IRQHandler       /* 53: USBD                       */
+	.long	BPWM1_IRQHandler      /* 54: BPWM1                      */
+	.long	PSIO_IRQHandler       /* 55: PSIO                       */
+	.long	Default_Handler       /* 56: Reserved                   */
+	.long	CRPT_IRQHandler       /* 57: CRPT                       */
+	.long	SC0_IRQHandler        /* 58: SC0                        */
+	.long	Default_Handler       /* 59: Reserved                   */
+	.long	USCI2_IRQHandler      /* 60: USCI2                      */
+	.long	LCD_IRQHandler        /* 61: LCD                        */
+	.long	OPA_IRQHandler        /* 62: OPA                        */
+	.long	TK_IRQHandler         /* 63: TK                         */
 
 	.size	__Vectors, . - __Vectors
 
@@ -321,6 +322,7 @@ Default_Handler:
 	.weak	\handler_name
 	.set	\handler_name, Default_Handler
 	.endm
+
 	def_irq_handler	NMI_Handler
     def_irq_handler	HardFault_Handler
     def_irq_handler	SVC_Handler
@@ -331,6 +333,7 @@ Default_Handler:
     def_irq_handler	PWRWU_IRQHandler
     def_irq_handler	CLKFAIL_IRQHandler
     def_irq_handler	RTC_IRQHandler
+    def_irq_handler	TAMPER_IRQHandler
     def_irq_handler	WDT_IRQHandler
     def_irq_handler	WWDT_IRQHandler
     def_irq_handler	EINT0_IRQHandler
@@ -345,9 +348,16 @@ Default_Handler:
     def_irq_handler	GPD_IRQHandler
     def_irq_handler	GPE_IRQHandler
     def_irq_handler	GPF_IRQHandler
+    def_irq_handler	QSPI0_IRQHandler
     def_irq_handler	SPI0_IRQHandler
-    def_irq_handler	CANFD0_IRQ0_IRQHandler
-    def_irq_handler	CANFD0_IRQ1_IRQHandler
+    def_irq_handler	BRAKE0_IRQHandler
+    def_irq_handler	PWM0_P0_IRQHandler
+    def_irq_handler	PWM0_P1_IRQHandler
+    def_irq_handler	PWM0_P2_IRQHandler
+    def_irq_handler	BRAKE1_IRQHandler
+    def_irq_handler	PWM1_P0_IRQHandler
+    def_irq_handler	PWM1_P1_IRQHandler
+    def_irq_handler	PWM1_P2_IRQHandler
     def_irq_handler	TMR0_IRQHandler
     def_irq_handler	TMR1_IRQHandler
     def_irq_handler	TMR2_IRQHandler
@@ -357,15 +367,26 @@ Default_Handler:
     def_irq_handler	I2C0_IRQHandler
     def_irq_handler	I2C1_IRQHandler
     def_irq_handler	PDMA_IRQHandler
+    def_irq_handler	DAC_IRQHandler
     def_irq_handler	EADC_INT0_IRQHandler
     def_irq_handler	EADC_INT1_IRQHandler
+    def_irq_handler	ACMP01_IRQHandler
     def_irq_handler	BPWM0_IRQHandler
     def_irq_handler	EADC_INT2_IRQHandler
     def_irq_handler	EADC_INT3_IRQHandler
     def_irq_handler	UART2_IRQHandler
-    def_irq_handler	UART3_IRQHandler
     def_irq_handler	USCI0_IRQHandler
-    def_irq_handler	UART4_IRQHandler
+    def_irq_handler	SPI1_IRQHandler
+    def_irq_handler	USCI1_IRQHandler
     def_irq_handler	USBD_IRQHandler
+    def_irq_handler	BPWM1_IRQHandler
+    def_irq_handler	PSIO_IRQHandler
+    def_irq_handler	CRPT_IRQHandler
+    def_irq_handler	SC0_IRQHandler
+    def_irq_handler	USCI2_IRQHandler
+    def_irq_handler	LCD_IRQHandler
+    def_irq_handler	OPA_IRQHandler
+    def_irq_handler	TK_IRQHandler
+
 
     .end

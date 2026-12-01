@@ -700,7 +700,7 @@
  * \note It is possible to build stream cipher algorithms on top of a block
  *       cipher, for example CTR mode (#PSA_ALG_CTR).
  *       This macro only takes the key type into account, so it cannot be
- *       used to determine the size of the data that #psa_cipher_up2025-06-12()
+ *       used to determine the size of the data that #psa_cipher_update()
  *       might buffer for future processing in general.
  *
  * \note This macro returns a compile-time constant if its argument is one.
@@ -1655,7 +1655,7 @@
  * psa_sign_hash(key, alg, hash, ..., signature, ...);
  * ```
  * Most usefully, separating the hash from the signature allows the hash
- * to be calculated in multiple steps with psa_hash_setup(), psa_hash_up2025-06-12()
+ * to be calculated in multiple steps with psa_hash_setup(), psa_hash_update()
  * and psa_hash_finish(). Likewise psa_verify_message() is equivalent to
  * calculating the hash and then calling psa_verify_hash().
  *

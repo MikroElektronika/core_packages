@@ -42,7 +42,7 @@
 /*!
  * @file SEMA42.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for SEMA42
  *
  * CMSIS Peripheral Access Layer for SEMA42

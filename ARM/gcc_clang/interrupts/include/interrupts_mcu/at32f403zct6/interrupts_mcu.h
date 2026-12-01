@@ -109,10 +109,10 @@ static const int INTERRUPTS_SDIO2 = 76;
 static const int INTERRUPTS_I2C3_EVT = 77;
 static const int INTERRUPTS_I2C3_ERR = 78;
 static const int INTERRUPTS_SPI4 = 79;
-static const int INTERRUPTS_TMR15_BRK = 84;
-static const int INTERRUPTS_TMR15_OVF = 85;
-static const int INTERRUPTS_TMR15_TRG_HALL = 86;
-static const int INTERRUPTS_TMR15 = 87;
+static const int INTERRUPTS_TMR15_BRK = 80;
+static const int INTERRUPTS_TMR15_OVF = 81;
+static const int INTERRUPTS_TMR15_TRG_HALL = 82;
+static const int INTERRUPTS_TMR15 = 83;
 // EOF Interrupt table
 
 // Interrupt addresses

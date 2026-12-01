@@ -46,7 +46,6 @@
 
 // Interrupt table
 static const int INTERRUPTS_LVI = 16;
-static const int INTERRUPTS_SYSCLKFAIL = 17;
 static const int INTERRUPTS_HSEFAIL = 18;
 static const int INTERRUPTS_LSEFAIL = 19;
 static const int INTERRUPTS_WDT = 22;
@@ -65,9 +64,6 @@ static const int INTERRUPTS_TIMER7 = 38;
 static const int INTERRUPTS_TIMER8 = 39;
 static const int INTERRUPTS_TIMER9 = 40;
 static const int INTERRUPTS_RNG = 43;
-static const int INTERRUPTS_AES128 = 44;
-static const int INTERRUPTS_QEI0 = 47;
-static const int INTERRUPTS_QEI1 = 48;
 static const int INTERRUPTS_GPIOA = 52;
 static const int INTERRUPTS_GPIOB = 53;
 static const int INTERRUPTS_GPIOC = 54;
@@ -96,14 +92,9 @@ static const int INTERRUPTS_UART2 = 81;
 static const int INTERRUPTS_UART3 = 82;
 static const int INTERRUPTS_UART4 = 83;
 static const int INTERRUPTS_UART5 = 84;
-static const int INTERRUPTS_CAN = 87;
 static const int INTERRUPTS_ADC0 = 90;
 static const int INTERRUPTS_ADC1 = 91;
 static const int INTERRUPTS_ADC2 = 92;
-static const int INTERRUPTS_COMP0 = 95;
-static const int INTERRUPTS_COMP1 = 96;
-static const int INTERRUPTS_COMP2 = 97;
-static const int INTERRUPTS_COMP3 = 98;
 static const int INTERRUPTS_CRC = 101;
 // EOF Interrupt table
 

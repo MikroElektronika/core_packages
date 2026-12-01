@@ -239,9 +239,9 @@ typedef struct
  * |[7]     |SPRRDY    |SPR Register Ready
  * |        |          |This bit indicates if the registers SPRCTL, SPR0 ~ SPR19 are ready to be accessed.
  * |        |          |After user writing registers SPRCTL, SPR0 ~ SPR19, read this bit to check if these registers are
- * |        |          |up2025-06-13d done is necessary.
+ * |        |          |updated done is necessary.
  * |        |          |0 = SPRCTL, SPR0 ~ SPR19 updating is in progress.
- * |        |          |1 = SPRCTL, SPR0 ~ SPR19 are up2025-06-13d done and ready to be accessed.
+ * |        |          |1 = SPRCTL, SPR0 ~ SPR19 are updated done and ready to be accessed.
  * |        |          |Note: This bit is read only and any write to it won't take any effect.
  * @var RTC_T::SPR
  * Offset: 0x40  RTC Spare Register 0 ~ 19

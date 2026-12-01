@@ -1,9 +1,9 @@
 {
     "def_file": "NM18107Y.json",
     "family_uid": "NM1810",
-    "flash": "32256",
+    "flash": "30208",
     "icon": "images/mcu/nuvoton.png",
-    "max_speed": "50.000",
+    "max_speed": "48.000",
     "name": "NM18107Y",
     "ram": "4096",
     "sdk_config": "{\"MCU_NAME\":\"NM18107Y\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

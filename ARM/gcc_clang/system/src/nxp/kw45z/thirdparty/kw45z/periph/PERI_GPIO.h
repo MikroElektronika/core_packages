@@ -42,7 +42,7 @@
 /*!
  * @file GPIO.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for GPIO
  *
  * CMSIS Peripheral Access Layer for GPIO
@@ -2985,8 +2985,8 @@ typedef struct {
 #define GPIO_ICR_LK_MASK                         (0x800000U)
 #define GPIO_ICR_LK_SHIFT                        (23U)
 /*! LK - Lock Register
- *  0b0..Interrupt configuration by ICR[23:0] is not locked and can be up2025-05-16d.
- *  0b1..Interrupt configuration by ICR[23:0] is locked and cannot be up2025-05-16d until next system reset.
+ *  0b0..Interrupt configuration by ICR[23:0] is not locked and can be updated.
+ *  0b1..Interrupt configuration by ICR[23:0] is locked and cannot be updated until next system reset.
  */
 #define GPIO_ICR_LK(x)                           (((uint32_t)(((uint32_t)(x)) << GPIO_ICR_LK_SHIFT)) & GPIO_ICR_LK_MASK)
 
@@ -3008,128 +3008,128 @@ typedef struct {
 #define GPIO_GICLR_GIWE0_MASK                    (0x1U)
 #define GPIO_GICLR_GIWE0_SHIFT                   (0U)
 /*! GIWE0 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE0(x)                      (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE0_SHIFT)) & GPIO_GICLR_GIWE0_MASK)
 
 #define GPIO_GICLR_GIWE1_MASK                    (0x2U)
 #define GPIO_GICLR_GIWE1_SHIFT                   (1U)
 /*! GIWE1 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE1(x)                      (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE1_SHIFT)) & GPIO_GICLR_GIWE1_MASK)
 
 #define GPIO_GICLR_GIWE2_MASK                    (0x4U)
 #define GPIO_GICLR_GIWE2_SHIFT                   (2U)
 /*! GIWE2 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE2(x)                      (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE2_SHIFT)) & GPIO_GICLR_GIWE2_MASK)
 
 #define GPIO_GICLR_GIWE3_MASK                    (0x8U)
 #define GPIO_GICLR_GIWE3_SHIFT                   (3U)
 /*! GIWE3 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE3(x)                      (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE3_SHIFT)) & GPIO_GICLR_GIWE3_MASK)
 
 #define GPIO_GICLR_GIWE4_MASK                    (0x10U)
 #define GPIO_GICLR_GIWE4_SHIFT                   (4U)
 /*! GIWE4 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE4(x)                      (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE4_SHIFT)) & GPIO_GICLR_GIWE4_MASK)
 
 #define GPIO_GICLR_GIWE5_MASK                    (0x20U)
 #define GPIO_GICLR_GIWE5_SHIFT                   (5U)
 /*! GIWE5 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE5(x)                      (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE5_SHIFT)) & GPIO_GICLR_GIWE5_MASK)
 
 #define GPIO_GICLR_GIWE6_MASK                    (0x40U)
 #define GPIO_GICLR_GIWE6_SHIFT                   (6U)
 /*! GIWE6 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE6(x)                      (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE6_SHIFT)) & GPIO_GICLR_GIWE6_MASK)
 
 #define GPIO_GICLR_GIWE7_MASK                    (0x80U)
 #define GPIO_GICLR_GIWE7_SHIFT                   (7U)
 /*! GIWE7 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE7(x)                      (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE7_SHIFT)) & GPIO_GICLR_GIWE7_MASK)
 
 #define GPIO_GICLR_GIWE8_MASK                    (0x100U)
 #define GPIO_GICLR_GIWE8_SHIFT                   (8U)
 /*! GIWE8 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE8(x)                      (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE8_SHIFT)) & GPIO_GICLR_GIWE8_MASK)
 
 #define GPIO_GICLR_GIWE9_MASK                    (0x200U)
 #define GPIO_GICLR_GIWE9_SHIFT                   (9U)
 /*! GIWE9 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE9(x)                      (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE9_SHIFT)) & GPIO_GICLR_GIWE9_MASK)
 
 #define GPIO_GICLR_GIWE10_MASK                   (0x400U)
 #define GPIO_GICLR_GIWE10_SHIFT                  (10U)
 /*! GIWE10 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE10(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE10_SHIFT)) & GPIO_GICLR_GIWE10_MASK)
 
 #define GPIO_GICLR_GIWE11_MASK                   (0x800U)
 #define GPIO_GICLR_GIWE11_SHIFT                  (11U)
 /*! GIWE11 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE11(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE11_SHIFT)) & GPIO_GICLR_GIWE11_MASK)
 
 #define GPIO_GICLR_GIWE12_MASK                   (0x1000U)
 #define GPIO_GICLR_GIWE12_SHIFT                  (12U)
 /*! GIWE12 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE12(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE12_SHIFT)) & GPIO_GICLR_GIWE12_MASK)
 
 #define GPIO_GICLR_GIWE13_MASK                   (0x2000U)
 #define GPIO_GICLR_GIWE13_SHIFT                  (13U)
 /*! GIWE13 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE13(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE13_SHIFT)) & GPIO_GICLR_GIWE13_MASK)
 
 #define GPIO_GICLR_GIWE14_MASK                   (0x4000U)
 #define GPIO_GICLR_GIWE14_SHIFT                  (14U)
 /*! GIWE14 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE14(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE14_SHIFT)) & GPIO_GICLR_GIWE14_MASK)
 
 #define GPIO_GICLR_GIWE15_MASK                   (0x8000U)
 #define GPIO_GICLR_GIWE15_SHIFT                  (15U)
 /*! GIWE15 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICLR_GIWE15(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICLR_GIWE15_SHIFT)) & GPIO_GICLR_GIWE15_MASK)
 
@@ -3145,128 +3145,128 @@ typedef struct {
 #define GPIO_GICHR_GIWE16_MASK                   (0x1U)
 #define GPIO_GICHR_GIWE16_SHIFT                  (0U)
 /*! GIWE16 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE16(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE16_SHIFT)) & GPIO_GICHR_GIWE16_MASK)
 
 #define GPIO_GICHR_GIWE17_MASK                   (0x2U)
 #define GPIO_GICHR_GIWE17_SHIFT                  (1U)
 /*! GIWE17 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE17(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE17_SHIFT)) & GPIO_GICHR_GIWE17_MASK)
 
 #define GPIO_GICHR_GIWE18_MASK                   (0x4U)
 #define GPIO_GICHR_GIWE18_SHIFT                  (2U)
 /*! GIWE18 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE18(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE18_SHIFT)) & GPIO_GICHR_GIWE18_MASK)
 
 #define GPIO_GICHR_GIWE19_MASK                   (0x8U)
 #define GPIO_GICHR_GIWE19_SHIFT                  (3U)
 /*! GIWE19 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE19(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE19_SHIFT)) & GPIO_GICHR_GIWE19_MASK)
 
 #define GPIO_GICHR_GIWE20_MASK                   (0x10U)
 #define GPIO_GICHR_GIWE20_SHIFT                  (4U)
 /*! GIWE20 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE20(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE20_SHIFT)) & GPIO_GICHR_GIWE20_MASK)
 
 #define GPIO_GICHR_GIWE21_MASK                   (0x20U)
 #define GPIO_GICHR_GIWE21_SHIFT                  (5U)
 /*! GIWE21 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE21(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE21_SHIFT)) & GPIO_GICHR_GIWE21_MASK)
 
 #define GPIO_GICHR_GIWE22_MASK                   (0x40U)
 #define GPIO_GICHR_GIWE22_SHIFT                  (6U)
 /*! GIWE22 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE22(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE22_SHIFT)) & GPIO_GICHR_GIWE22_MASK)
 
 #define GPIO_GICHR_GIWE23_MASK                   (0x80U)
 #define GPIO_GICHR_GIWE23_SHIFT                  (7U)
 /*! GIWE23 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE23(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE23_SHIFT)) & GPIO_GICHR_GIWE23_MASK)
 
 #define GPIO_GICHR_GIWE24_MASK                   (0x100U)
 #define GPIO_GICHR_GIWE24_SHIFT                  (8U)
 /*! GIWE24 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE24(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE24_SHIFT)) & GPIO_GICHR_GIWE24_MASK)
 
 #define GPIO_GICHR_GIWE25_MASK                   (0x200U)
 #define GPIO_GICHR_GIWE25_SHIFT                  (9U)
 /*! GIWE25 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE25(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE25_SHIFT)) & GPIO_GICHR_GIWE25_MASK)
 
 #define GPIO_GICHR_GIWE26_MASK                   (0x400U)
 #define GPIO_GICHR_GIWE26_SHIFT                  (10U)
 /*! GIWE26 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE26(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE26_SHIFT)) & GPIO_GICHR_GIWE26_MASK)
 
 #define GPIO_GICHR_GIWE27_MASK                   (0x800U)
 #define GPIO_GICHR_GIWE27_SHIFT                  (11U)
 /*! GIWE27 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE27(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE27_SHIFT)) & GPIO_GICHR_GIWE27_MASK)
 
 #define GPIO_GICHR_GIWE28_MASK                   (0x1000U)
 #define GPIO_GICHR_GIWE28_SHIFT                  (12U)
 /*! GIWE28 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE28(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE28_SHIFT)) & GPIO_GICHR_GIWE28_MASK)
 
 #define GPIO_GICHR_GIWE29_MASK                   (0x2000U)
 #define GPIO_GICHR_GIWE29_SHIFT                  (13U)
 /*! GIWE29 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE29(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE29_SHIFT)) & GPIO_GICHR_GIWE29_MASK)
 
 #define GPIO_GICHR_GIWE30_MASK                   (0x4000U)
 #define GPIO_GICHR_GIWE30_SHIFT                  (14U)
 /*! GIWE30 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE30(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE30_SHIFT)) & GPIO_GICHR_GIWE30_MASK)
 
 #define GPIO_GICHR_GIWE31_MASK                   (0x8000U)
 #define GPIO_GICHR_GIWE31_SHIFT                  (15U)
 /*! GIWE31 - Global Interrupt Write Enable
- *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not up2025-05-16d with the value in GIWD.
- *  0b1..Upper 16-bit of corresponding Interrupt Control Register is up2025-05-16d with the value in GIWD.
+ *  0b0..Upper 16-bit of corresponding Interrupt Control Register is not updated with the value in GIWD.
+ *  0b1..Upper 16-bit of corresponding Interrupt Control Register is updated with the value in GIWD.
  */
 #define GPIO_GICHR_GIWE31(x)                     (((uint32_t)(((uint32_t)(x)) << GPIO_GICHR_GIWE31_SHIFT)) & GPIO_GICHR_GIWE31_MASK)
 
