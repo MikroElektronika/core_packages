@@ -42,7 +42,7 @@
 /*!
  * @file TPM.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for TPM
  *
  * CMSIS Peripheral Access Layer for TPM
@@ -197,9 +197,9 @@ typedef struct {
 
 #define TPM_GLOBAL_NOUPDATE_MASK                 (0x1U)
 #define TPM_GLOBAL_NOUPDATE_SHIFT                (0U)
-/*! NOUPDATE - No Up2025-05-16
- *  0b0..Internal double buffered registers up2025-05-16 as normal.
- *  0b1..Internal double buffered registers do not up2025-05-16.
+/*! NOUPDATE - No Update
+ *  0b0..Internal double buffered registers update as normal.
+ *  0b1..Internal double buffered registers do not update.
  */
 #define TPM_GLOBAL_NOUPDATE(x)                   (((uint32_t)(((uint32_t)(x)) << TPM_GLOBAL_NOUPDATE_SHIFT)) & TPM_GLOBAL_NOUPDATE_MASK)
 

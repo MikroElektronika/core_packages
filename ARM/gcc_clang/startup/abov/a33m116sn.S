@@ -1,244 +1,265 @@
-/**************************************************************************//**
- * @file     startup_ARMCM3.s
- * @brief    CMSIS Core Device Startup File for
- *           ARMCM3 Device Series
- * @version  V1.07
- * @date     30. January 2012
- *
- * @note     Version CodeSourcery Sourcery G++ Lite (with CS3)
- * Copyright (C) 2012 ARM Limited. All rights reserved.
- *
- * @par
- * ARM Limited (ARM) is supplying this software for use with Cortex-M
- * processor based microcontrollers.  This file can be freely distributed
- * within development tools that are supporting such ARM based processors.
- *
- * @par
- * THIS SOFTWARE IS PROVIDED "AS IS".  NO WARRANTIES, WHETHER EXPRESS, IMPLIED
- * OR STATUTORY, INCLUDING, BUT NOT LIMITED TO, IMPLIED WARRANTIES OF
- * MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE APPLY TO THIS SOFTWARE.
- * ARM SHALL NOT, IN ANY CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL, OR
- * CONSEQUENTIAL DAMAGES, FOR ANY REASON WHATSOEVER.
- *
- ******************************************************************************/
-/*
-//-------- <<< Use Configuration Wizard in Context Menu >>> ------------------
-*/
+/* Note: MikroE GCC startup for A33M116SN (A33M11x): CMSIS 5 GCC startup with the vector table of the ABOV
+ * A33M11x device header (IRQn), generated for MikroE implementation (gen_abov). */
+	.syntax	unified
+	.arch	armv7-m
 
+	.section .stack
+	.align	3
+#ifdef __STACK_SIZE
+	.equ	Stack_Size, __STACK_SIZE
+#else
+	.equ	Stack_Size, 0x00000400
+#endif
+	.globl	__StackTop
+	.globl	__StackLimit
+__StackLimit:
+	.space	Stack_Size
+	.size	__StackLimit, . - __StackLimit
+__StackTop:
+	.size	__StackTop, . - __StackTop
 
-/*
-// <h> Stack Configuration
-//   <o> Stack Size (in Bytes) <0x0-0xFFFFFFFF:8>
-// </h>
-*/
+	.section .heap
+	.align	3
+#ifdef __HEAP_SIZE
+	.equ	Heap_Size, __HEAP_SIZE
+#else
+	.equ	Heap_Size, 0x00000200
+#endif
+	.globl	__HeapBase
+	.globl	__HeapLimit
+__HeapBase:
+	.if	Heap_Size
+	.space	Heap_Size
+	.endif
+	.size	__HeapBase, . - __HeapBase
+__HeapLimit:
+	.size	__HeapLimit, . - __HeapLimit
 
-    .equ    Stack_Size, 0x00000400
-    .section ".stack", "w"
-    .align  3
-    .globl  __cs3_stack_mem
-    .globl  __cs3_stack_size
-__cs3_stack_mem:
-    .if     Stack_Size
-    .space  Stack_Size
-    .endif
-    .size   __cs3_stack_mem,  . - __cs3_stack_mem
-    .set    __cs3_stack_size, . - __cs3_stack_mem
+	.section .vectors
+	.align	2
+	.globl	__Vectors
+__Vectors:
+	.long	__StackTop                /*   0 */
+	.long	Reset_Handler             /*   1 */
+	.long	NMI_Handler               /*   2 */
+	.long	HardFault_Handler         /*   3 */
+	.long	MemManage_Handler         /*   4 */
+	.long	BusFault_Handler          /*   5 */
+	.long	UsageFault_Handler        /*   6 */
+	.long	0                         /*   7 */
+	.long	0                         /*   8 */
+	.long	0                         /*   9 */
+	.long	0                         /*  10 */
+	.long	SVC_Handler               /*  11 */
+	.long	DebugMon_Handler          /*  12 */
+	.long	0                         /*  13 */
+	.long	PendSV_Handler            /*  14 */
+	.long	SysTick_Handler           /*  15 */
+	.long	LVI_IRQHandler            /*  16 */
+	.long	SYSCLKFAIL_IRQHandler     /*  17 */
+	.long	XOSCFAIL_IRQHandler       /*  18 */
+	.long	0                         /*  19 */
+	.long	0                         /*  20 */
+	.long	0                         /*  21 */
+	.long	WDT_IRQHandler            /*  22 */
+	.long	0                         /*  23 */
+	.long	FRT_IRQHandler            /*  24 */
+	.long	0                         /*  25 */
+	.long	0                         /*  26 */
+	.long	CFMC_IRQHandler           /*  27 */
+	.long	DFMC_IRQHandler           /*  28 */
+	.long	0                         /*  29 */
+	.long	0                         /*  30 */
+	.long	TIMER0_IRQHandler         /*  31 */
+	.long	TIMER1_IRQHandler         /*  32 */
+	.long	TIMER2_IRQHandler         /*  33 */
+	.long	TIMER3_IRQHandler         /*  34 */
+	.long	TIMER4_IRQHandler         /*  35 */
+	.long	TIMER5_IRQHandler         /*  36 */
+	.long	TIMER6_IRQHandler         /*  37 */
+	.long	TIMER7_IRQHandler         /*  38 */
+	.long	0                         /*  39 */
+	.long	0                         /*  40 */
+	.long	0                         /*  41 */
+	.long	0                         /*  42 */
+	.long	0                         /*  43 */
+	.long	0                         /*  44 */
+	.long	0                         /*  45 */
+	.long	0                         /*  46 */
+	.long	QEI0_IRQHandler           /*  47 */
+	.long	QEI1_IRQHandler           /*  48 */
+	.long	0                         /*  49 */
+	.long	0                         /*  50 */
+	.long	0                         /*  51 */
+	.long	GPIOA_IRQHandler          /*  52 */
+	.long	GPIOB_IRQHandler          /*  53 */
+	.long	GPIOC_IRQHandler          /*  54 */
+	.long	GPIOD_IRQHandler          /*  55 */
+	.long	0                         /*  56 */
+	.long	GPIOF_IRQHandler          /*  57 */
+	.long	GPIOG_IRQHandler          /*  58 */
+	.long	0                         /*  59 */
+	.long	0                         /*  60 */
+	.long	MPWM0PROT_IRQHandler      /*  61 */
+	.long	MPWM0OVV_IRQHandler       /*  62 */
+	.long	MPWM0U_IRQHandler         /*  63 */
+	.long	MPWM0V_IRQHandler         /*  64 */
+	.long	MPWM0W_IRQHandler         /*  65 */
+	.long	MPWM1PROT_IRQHandler      /*  66 */
+	.long	MPWM1OVV_IRQHandler       /*  67 */
+	.long	MPWM1U_IRQHandler         /*  68 */
+	.long	MPWM1V_IRQHandler         /*  69 */
+	.long	MPWM1W_IRQHandler         /*  70 */
+	.long	SPI0_IRQHandler           /*  71 */
+	.long	SPI1_IRQHandler           /*  72 */
+	.long	0                         /*  73 */
+	.long	0                         /*  74 */
+	.long	0                         /*  75 */
+	.long	I2C0_IRQHandler           /*  76 */
+	.long	I2C1_IRQHandler           /*  77 */
+	.long	0                         /*  78 */
+	.long	UART0_IRQHandler          /*  79 */
+	.long	UART1_IRQHandler          /*  80 */
+	.long	UART2_IRQHandler          /*  81 */
+	.long	UART3_IRQHandler          /*  82 */
+	.long	0                         /*  83 */
+	.long	0                         /*  84 */
+	.long	0                         /*  85 */
+	.long	0                         /*  86 */
+	.long	0                         /*  87 */
+	.long	0                         /*  88 */
+	.long	0                         /*  89 */
+	.long	ADC0_IRQHandler           /*  90 */
+	.long	ADC1_IRQHandler           /*  91 */
+	.long	0                         /*  92 */
+	.long	0                         /*  93 */
+	.long	0                         /*  94 */
+	.long	AFE0_IRQHandler           /*  95 */
+	.long	AFE1_IRQHandler           /*  96 */
+	.long	AFE2_IRQHandler           /*  97 */
+	.long	AFE3_IRQHandler           /*  98 */
+	.long	0                         /*  99 */
+	.long	0                         /* 100 */
+	.long	CRC_IRQHandler            /* 101 */
+	.size	__Vectors, . - __Vectors
 
+	.text
+	.thumb
+	.thumb_func
+	.align	2
+	.globl	Reset_Handler
+	.type	Reset_Handler, %function
+Reset_Handler:
+/* Copy .data from flash to RAM (__etext -> __data_start__ .. __data_end__) */
+	ldr	r1, =__etext
+	ldr	r2, =__data_start__
+	ldr	r3, =__data_end__
+	subs	r3, r2
+	ble	.L_copy_done
+.L_copy:
+	subs	r3, #4
+	ldr	r0, [r1, r3]
+	str	r0, [r2, r3]
+	bgt	.L_copy
+.L_copy_done:
+/* Clear .bss */
+	ldr	r1, =__bss_start__
+	ldr	r2, =__bss_end__
+	movs	r0, 0
+	subs	r2, r1
+	ble	.L_zero_done
+.L_zero:
+	subs	r2, #4
+	str	r0, [r1, r2]
+	bgt	.L_zero
+.L_zero_done:
+#ifndef __NO_SYSTEM_INIT
+	bl	SystemInit
+#endif
+#ifndef __START
+#define __START _start
+#endif
+	bl	__START
+	.pool
+	.size	Reset_Handler, . - Reset_Handler
 
-/*
-// <h> Heap Configuration
-//   <o>  Heap Size (in Bytes) <0x0-0xFFFFFFFF:8>
-// </h>
-*/
-
-    .equ    Heap_Size,  0x00000C00
-
-    .section ".heap", "w"
-    .align  3
-    .globl  __cs3_heap_start
-    .globl  __cs3_heap_end
-__cs3_heap_start:
-    .if     Heap_Size
-    .space  Heap_Size
-    .endif
-__cs3_heap_end:
-
-
-/* Vector Table */
-
-    .section ".cs3.interrupt_vector"
-    .globl  __cs3_interrupt_vector_cortex_m
-    .type   __cs3_interrupt_vector_cortex_m, %object
-
-__cs3_interrupt_vector_cortex_m:
-    .long   __cs3_stack                 /* Top of Stack                 */
-    .long   __cs3_reset                 /* Reset Handler                */
-    .long   NMI_Handler                 /* NMI Handler                  */
-    .long   HardFault_Handler           /* Hard Fault Handler           */
-    .long   MemManage_Handler           /* MPU Fault Handler            */
-    .long   BusFault_Handler            /* Bus Fault Handler            */
-    .long   UsageFault_Handler          /* Usage Fault Handler          */
-    .long   0                           /* Reserved                     */
-    .long   0                           /* Reserved                     */
-    .long   0                           /* Reserved                     */
-    .long   0                           /* Reserved                     */
-    .long   SVC_Handler                 /* SVCall Handler               */
-    .long   DebugMon_Handler            /* Debug Monitor Handler        */
-    .long   0                           /* Reserved                     */
-    .long   PendSV_Handler              /* PendSV Handler               */
-    .long   SysTick_Handler             /* SysTick Handler              */
-
-    /* External Interrupts */
-    .long    WDT_IRQHandler        /*  0:  Watchdog Timer            */
-    .long    RTC_IRQHandler        /*  1:  Real Time Clock           */
-    .long    TIM0_IRQHandler       /*  2:  Timer0 / Timer1           */
-    .long    TIM2_IRQHandler       /*  3:  Timer2 / Timer3           */
-    .long    MCIA_IRQHandler       /*  4:  MCIa                      */
-    .long    MCIB_IRQHandler       /*  5:  MCIb                      */
-    .long    UART0_IRQHandler      /*  6:  UART0 - DUT FPGA          */
-    .long    UART1_IRQHandler      /*  7:  UART1 - DUT FPGA          */
-    .long    UART2_IRQHandler      /*  8:  UART2 - DUT FPGA          */
-    .long    UART4_IRQHandler      /*  9:  UART4 - not connected     */
-    .long    AACI_IRQHandler       /* 10: AACI / AC97                */
-    .long    CLCD_IRQHandler       /* 11: CLCD Combined Interrupt    */
-    .long    ENET_IRQHandler       /* 12: Ethernet                   */
-    .long    USBDC_IRQHandler      /* 13: USB Device                 */
-    .long    USBHC_IRQHandler      /* 14: USB Host Controller        */
-    .long    CHLCD_IRQHandler      /* 15: Character LCD              */
-    .long    FLEXRAY_IRQHandler    /* 16: Flexray                    */
-    .long    CAN_IRQHandler        /* 17: CAN                        */
-    .long    LIN_IRQHandler        /* 18: LIN                        */
-    .long    I2C_IRQHandler        /* 19: I2C ADC/DAC                */
-    .long    0                     /* 20: Reserved                   */
-    .long    0                     /* 21: Reserved                   */
-    .long    0                     /* 22: Reserved                   */
-    .long    0                     /* 23: Reserved                   */
-    .long    0                     /* 24: Reserved                   */
-    .long    0                     /* 25: Reserved                   */
-    .long    0                     /* 26: Reserved                   */
-    .long    0                     /* 27: Reserved                   */
-    .long    CPU_CLCD_IRQHandler   /* 28: Reserved - CPU FPGA CLCD   */
-    .long    0                     /* 29: Reserved - CPU FPGA        */
-    .long    UART3_IRQHandler      /* 30: UART3    - CPU FPGA        */
-    .long    SPI_IRQHandler        /* 31: SPI Touchscreen - CPU FPGA */
-
-    .size   __cs3_interrupt_vector_cortex_m, . - __cs3_interrupt_vector_cortex_m
-
-
-    .thumb
-
-
-/* Reset Handler */
-
-    .section .cs3.reset,"x",%progbits
-    .thumb_func
-    .globl  __cs3_reset_cortex_m
-    .type   __cs3_reset_cortex_m, %function
-__cs3_reset_cortex_m:
-    .fnstart
-    LDR     R0, =SystemInit
-    BLX     R0
-    LDR     R0,=_start
-    BX      R0
-    .pool
-    .cantunwind
-    .fnend
-    .size   __cs3_reset_cortex_m,.-__cs3_reset_cortex_m
-
-    .section ".text"
-
-/* Exception Handlers */
-
-    .weak   NMI_Handler
-    .type   NMI_Handler, %function
-NMI_Handler:
-    B       .
-    .size   NMI_Handler, . - NMI_Handler
-
-    .weak   HardFault_Handler
-    .type   HardFault_Handler, %function
-HardFault_Handler:
-    B       .
-    .size   HardFault_Handler, . - HardFault_Handler
-
-    .weak   MemManage_Handler
-    .type   MemManage_Handler, %function
-MemManage_Handler:
-    B       .
-    .size   MemManage_Handler, . - MemManage_Handler
-
-    .weak   BusFault_Handler
-    .type   BusFault_Handler, %function
-BusFault_Handler:
-    B       .
-    .size   BusFault_Handler, . - BusFault_Handler
-
-    .weak   UsageFault_Handler
-    .type   UsageFault_Handler, %function
-UsageFault_Handler:
-    B       .
-    .size   UsageFault_Handler, . - UsageFault_Handler
-
-    .weak   SVC_Handler
-    .type   SVC_Handler, %function
-SVC_Handler:
-    B       .
-    .size   SVC_Handler, . - SVC_Handler
-
-    .weak   DebugMon_Handler
-    .type   DebugMon_Handler, %function
-DebugMon_Handler:
-    B       .
-    .size   DebugMon_Handler, . - DebugMon_Handler
-
-    .weak   PendSV_Handler
-    .type   PendSV_Handler, %function
-PendSV_Handler:
-    B       .
-    .size   PendSV_Handler, . - PendSV_Handler
-
-    .weak   SysTick_Handler
-    .type   SysTick_Handler, %function
-SysTick_Handler:
-    B       .
-    .size   SysTick_Handler, . - SysTick_Handler
-
-
-/* IRQ Handlers */
-
-    .globl  Default_Handler
-    .type   Default_Handler, %function
+	.align	1
+	.thumb_func
+	.weak	Default_Handler
+	.type	Default_Handler, %function
 Default_Handler:
-    B       .
-    .size   Default_Handler, . - Default_Handler
+	b	.
+	.size	Default_Handler, . - Default_Handler
 
-    .macro  def_irq_handler handler
-    .weak   \handler
-    .set    \handler, Default_Handler
-    .endm
+	.align	1
+	.thumb_func
+	.weak	HardFault_Handler
+	.type	HardFault_Handler, %function
+HardFault_Handler:
+	b	.
+	.size	HardFault_Handler, . - HardFault_Handler
 
-    def_irq_handler    WDT_IRQHandler
-    def_irq_handler    RTC_IRQHandler
-    def_irq_handler    TIM0_IRQHandler
-    def_irq_handler    TIM2_IRQHandler
-    def_irq_handler    MCIA_IRQHandler
-    def_irq_handler    MCIB_IRQHandler
-    def_irq_handler    UART0_IRQHandler
-    def_irq_handler    UART1_IRQHandler
-    def_irq_handler    UART2_IRQHandler
-    def_irq_handler    UART3_IRQHandler
-    def_irq_handler    UART4_IRQHandler
-    def_irq_handler    AACI_IRQHandler
-    def_irq_handler    CLCD_IRQHandler
-    def_irq_handler    ENET_IRQHandler
-    def_irq_handler    USBDC_IRQHandler
-    def_irq_handler    USBHC_IRQHandler
-    def_irq_handler    CHLCD_IRQHandler
-    def_irq_handler    FLEXRAY_IRQHandler
-    def_irq_handler    CAN_IRQHandler
-    def_irq_handler    LIN_IRQHandler
-    def_irq_handler    I2C_IRQHandler
-    def_irq_handler    CPU_CLCD_IRQHandler
-    def_irq_handler    SPI_IRQHandler
+/*  Weak default handlers: dead loops, overridden by the application */
+	.macro	def_irq_handler	handler_name
+	.weak	\handler_name
+	.set	\handler_name, Default_Handler
+	.endm
 
-    .end
+	def_irq_handler	NMI_Handler
+	def_irq_handler	MemManage_Handler
+	def_irq_handler	BusFault_Handler
+	def_irq_handler	UsageFault_Handler
+	def_irq_handler	SVC_Handler
+	def_irq_handler	DebugMon_Handler
+	def_irq_handler	PendSV_Handler
+	def_irq_handler	SysTick_Handler
+	def_irq_handler	LVI_IRQHandler
+	def_irq_handler	SYSCLKFAIL_IRQHandler
+	def_irq_handler	XOSCFAIL_IRQHandler
+	def_irq_handler	WDT_IRQHandler
+	def_irq_handler	FRT_IRQHandler
+	def_irq_handler	CFMC_IRQHandler
+	def_irq_handler	DFMC_IRQHandler
+	def_irq_handler	TIMER0_IRQHandler
+	def_irq_handler	TIMER1_IRQHandler
+	def_irq_handler	TIMER2_IRQHandler
+	def_irq_handler	TIMER3_IRQHandler
+	def_irq_handler	TIMER4_IRQHandler
+	def_irq_handler	TIMER5_IRQHandler
+	def_irq_handler	TIMER6_IRQHandler
+	def_irq_handler	TIMER7_IRQHandler
+	def_irq_handler	QEI0_IRQHandler
+	def_irq_handler	QEI1_IRQHandler
+	def_irq_handler	GPIOA_IRQHandler
+	def_irq_handler	GPIOB_IRQHandler
+	def_irq_handler	GPIOC_IRQHandler
+	def_irq_handler	GPIOD_IRQHandler
+	def_irq_handler	GPIOF_IRQHandler
+	def_irq_handler	GPIOG_IRQHandler
+	def_irq_handler	MPWM0PROT_IRQHandler
+	def_irq_handler	MPWM0OVV_IRQHandler
+	def_irq_handler	MPWM0U_IRQHandler
+	def_irq_handler	MPWM0V_IRQHandler
+	def_irq_handler	MPWM0W_IRQHandler
+	def_irq_handler	MPWM1PROT_IRQHandler
+	def_irq_handler	MPWM1OVV_IRQHandler
+	def_irq_handler	MPWM1U_IRQHandler
+	def_irq_handler	MPWM1V_IRQHandler
+	def_irq_handler	MPWM1W_IRQHandler
+	def_irq_handler	SPI0_IRQHandler
+	def_irq_handler	SPI1_IRQHandler
+	def_irq_handler	I2C0_IRQHandler
+	def_irq_handler	I2C1_IRQHandler
+	def_irq_handler	UART0_IRQHandler
+	def_irq_handler	UART1_IRQHandler
+	def_irq_handler	UART2_IRQHandler
+	def_irq_handler	UART3_IRQHandler
+	def_irq_handler	ADC0_IRQHandler
+	def_irq_handler	ADC1_IRQHandler
+	def_irq_handler	AFE0_IRQHandler
+	def_irq_handler	AFE1_IRQHandler
+	def_irq_handler	AFE2_IRQHandler
+	def_irq_handler	AFE3_IRQHandler
+	def_irq_handler	CRC_IRQHandler
+
+	.end

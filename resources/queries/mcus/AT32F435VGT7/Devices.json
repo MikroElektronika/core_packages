@@ -5,7 +5,7 @@
     "icon": "images/mcu/arterytek.png",
     "max_speed": "288.000",
     "name": "AT32F435VGT7",
-    "ram": "524288",
+    "ram": "393216",
     "sdk_config": "{\"MCU_NAME\":\"AT32F435VGT7\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "AT32F435VGT7",

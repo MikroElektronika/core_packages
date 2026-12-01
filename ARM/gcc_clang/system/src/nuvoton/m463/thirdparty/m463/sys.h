@@ -166,7 +166,7 @@ int sys_mutex_valid(sys_mutex_t *mutex);
 #ifndef sys_mutex_set_invalid
 /**
  * @ingroup sys_mutex
- * Invali2025-06-12 a mutex so that sys_mutex_valid() returns 0.
+ * Invalidate a mutex so that sys_mutex_valid() returns 0.
  * ATTENTION: This does NOT mean that the mutex shall be deallocated:
  * sys_mutex_free() is always called before calling this function!
  * This may also be a define, in which case the function is not prototyped.
@@ -238,7 +238,7 @@ int sys_sem_valid(sys_sem_t *sem);
 #ifndef sys_sem_set_invalid
 /**
  * @ingroup sys_sem
- * Invali2025-06-12 a semaphore so that sys_sem_valid() returns 0.
+ * Invalidate a semaphore so that sys_sem_valid() returns 0.
  * ATTENTION: This does NOT mean that the semaphore shall be deallocated:
  * sys_sem_free() is always called before calling this function!
  * This may also be a define, in which case the function is not prototyped.
@@ -381,7 +381,7 @@ int sys_mbox_valid(sys_mbox_t *mbox);
 #ifndef sys_mbox_set_invalid
 /**
  * @ingroup sys_mbox
- * Invali2025-06-12 a mailbox so that sys_mbox_valid() returns 0.
+ * Invalidate a mailbox so that sys_mbox_valid() returns 0.
  * ATTENTION: This does NOT mean that the mailbox shall be deallocated:
  * sys_mbox_free() is always called before calling this function!
  * This may also be a define, in which case the function is not prototyped.

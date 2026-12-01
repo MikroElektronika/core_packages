@@ -42,7 +42,7 @@
 /*!
  * @file PORT.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for PORT
  *
  * CMSIS Peripheral Access Layer for PORT
@@ -171,128 +171,128 @@ typedef struct {
 #define PORT_GPCLR_GPWE0_MASK                    (0x10000U)
 #define PORT_GPCLR_GPWE0_SHIFT                   (16U)
 /*! GPWE0 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE0(x)                      (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE0_SHIFT)) & PORT_GPCLR_GPWE0_MASK)
 
 #define PORT_GPCLR_GPWE1_MASK                    (0x20000U)
 #define PORT_GPCLR_GPWE1_SHIFT                   (17U)
 /*! GPWE1 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE1(x)                      (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE1_SHIFT)) & PORT_GPCLR_GPWE1_MASK)
 
 #define PORT_GPCLR_GPWE2_MASK                    (0x40000U)
 #define PORT_GPCLR_GPWE2_SHIFT                   (18U)
 /*! GPWE2 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE2(x)                      (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE2_SHIFT)) & PORT_GPCLR_GPWE2_MASK)
 
 #define PORT_GPCLR_GPWE3_MASK                    (0x80000U)
 #define PORT_GPCLR_GPWE3_SHIFT                   (19U)
 /*! GPWE3 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE3(x)                      (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE3_SHIFT)) & PORT_GPCLR_GPWE3_MASK)
 
 #define PORT_GPCLR_GPWE4_MASK                    (0x100000U)
 #define PORT_GPCLR_GPWE4_SHIFT                   (20U)
 /*! GPWE4 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE4(x)                      (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE4_SHIFT)) & PORT_GPCLR_GPWE4_MASK)
 
 #define PORT_GPCLR_GPWE5_MASK                    (0x200000U)
 #define PORT_GPCLR_GPWE5_SHIFT                   (21U)
 /*! GPWE5 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE5(x)                      (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE5_SHIFT)) & PORT_GPCLR_GPWE5_MASK)
 
 #define PORT_GPCLR_GPWE6_MASK                    (0x400000U)
 #define PORT_GPCLR_GPWE6_SHIFT                   (22U)
 /*! GPWE6 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE6(x)                      (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE6_SHIFT)) & PORT_GPCLR_GPWE6_MASK)
 
 #define PORT_GPCLR_GPWE7_MASK                    (0x800000U)
 #define PORT_GPCLR_GPWE7_SHIFT                   (23U)
 /*! GPWE7 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE7(x)                      (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE7_SHIFT)) & PORT_GPCLR_GPWE7_MASK)
 
 #define PORT_GPCLR_GPWE8_MASK                    (0x1000000U)
 #define PORT_GPCLR_GPWE8_SHIFT                   (24U)
 /*! GPWE8 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE8(x)                      (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE8_SHIFT)) & PORT_GPCLR_GPWE8_MASK)
 
 #define PORT_GPCLR_GPWE9_MASK                    (0x2000000U)
 #define PORT_GPCLR_GPWE9_SHIFT                   (25U)
 /*! GPWE9 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE9(x)                      (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE9_SHIFT)) & PORT_GPCLR_GPWE9_MASK)
 
 #define PORT_GPCLR_GPWE10_MASK                   (0x4000000U)
 #define PORT_GPCLR_GPWE10_SHIFT                  (26U)
 /*! GPWE10 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE10(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE10_SHIFT)) & PORT_GPCLR_GPWE10_MASK)
 
 #define PORT_GPCLR_GPWE11_MASK                   (0x8000000U)
 #define PORT_GPCLR_GPWE11_SHIFT                  (27U)
 /*! GPWE11 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE11(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE11_SHIFT)) & PORT_GPCLR_GPWE11_MASK)
 
 #define PORT_GPCLR_GPWE12_MASK                   (0x10000000U)
 #define PORT_GPCLR_GPWE12_SHIFT                  (28U)
 /*! GPWE12 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE12(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE12_SHIFT)) & PORT_GPCLR_GPWE12_MASK)
 
 #define PORT_GPCLR_GPWE13_MASK                   (0x20000000U)
 #define PORT_GPCLR_GPWE13_SHIFT                  (29U)
 /*! GPWE13 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE13(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE13_SHIFT)) & PORT_GPCLR_GPWE13_MASK)
 
 #define PORT_GPCLR_GPWE14_MASK                   (0x40000000U)
 #define PORT_GPCLR_GPWE14_SHIFT                  (30U)
 /*! GPWE14 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE14(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE14_SHIFT)) & PORT_GPCLR_GPWE14_MASK)
 
 #define PORT_GPCLR_GPWE15_MASK                   (0x80000000U)
 #define PORT_GPCLR_GPWE15_SHIFT                  (31U)
 /*! GPWE15 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCLR_GPWE15(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCLR_GPWE15_SHIFT)) & PORT_GPCLR_GPWE15_MASK)
 /*! @} */
@@ -308,128 +308,128 @@ typedef struct {
 #define PORT_GPCHR_GPWE16_MASK                   (0x10000U)
 #define PORT_GPCHR_GPWE16_SHIFT                  (16U)
 /*! GPWE16 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE16(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE16_SHIFT)) & PORT_GPCHR_GPWE16_MASK)
 
 #define PORT_GPCHR_GPWE17_MASK                   (0x20000U)
 #define PORT_GPCHR_GPWE17_SHIFT                  (17U)
 /*! GPWE17 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE17(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE17_SHIFT)) & PORT_GPCHR_GPWE17_MASK)
 
 #define PORT_GPCHR_GPWE18_MASK                   (0x40000U)
 #define PORT_GPCHR_GPWE18_SHIFT                  (18U)
 /*! GPWE18 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE18(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE18_SHIFT)) & PORT_GPCHR_GPWE18_MASK)
 
 #define PORT_GPCHR_GPWE19_MASK                   (0x80000U)
 #define PORT_GPCHR_GPWE19_SHIFT                  (19U)
 /*! GPWE19 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE19(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE19_SHIFT)) & PORT_GPCHR_GPWE19_MASK)
 
 #define PORT_GPCHR_GPWE20_MASK                   (0x100000U)
 #define PORT_GPCHR_GPWE20_SHIFT                  (20U)
 /*! GPWE20 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE20(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE20_SHIFT)) & PORT_GPCHR_GPWE20_MASK)
 
 #define PORT_GPCHR_GPWE21_MASK                   (0x200000U)
 #define PORT_GPCHR_GPWE21_SHIFT                  (21U)
 /*! GPWE21 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE21(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE21_SHIFT)) & PORT_GPCHR_GPWE21_MASK)
 
 #define PORT_GPCHR_GPWE22_MASK                   (0x400000U)
 #define PORT_GPCHR_GPWE22_SHIFT                  (22U)
 /*! GPWE22 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE22(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE22_SHIFT)) & PORT_GPCHR_GPWE22_MASK)
 
 #define PORT_GPCHR_GPWE23_MASK                   (0x800000U)
 #define PORT_GPCHR_GPWE23_SHIFT                  (23U)
 /*! GPWE23 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE23(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE23_SHIFT)) & PORT_GPCHR_GPWE23_MASK)
 
 #define PORT_GPCHR_GPWE24_MASK                   (0x1000000U)
 #define PORT_GPCHR_GPWE24_SHIFT                  (24U)
 /*! GPWE24 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE24(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE24_SHIFT)) & PORT_GPCHR_GPWE24_MASK)
 
 #define PORT_GPCHR_GPWE25_MASK                   (0x2000000U)
 #define PORT_GPCHR_GPWE25_SHIFT                  (25U)
 /*! GPWE25 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE25(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE25_SHIFT)) & PORT_GPCHR_GPWE25_MASK)
 
 #define PORT_GPCHR_GPWE26_MASK                   (0x4000000U)
 #define PORT_GPCHR_GPWE26_SHIFT                  (26U)
 /*! GPWE26 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE26(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE26_SHIFT)) & PORT_GPCHR_GPWE26_MASK)
 
 #define PORT_GPCHR_GPWE27_MASK                   (0x8000000U)
 #define PORT_GPCHR_GPWE27_SHIFT                  (27U)
 /*! GPWE27 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE27(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE27_SHIFT)) & PORT_GPCHR_GPWE27_MASK)
 
 #define PORT_GPCHR_GPWE28_MASK                   (0x10000000U)
 #define PORT_GPCHR_GPWE28_SHIFT                  (28U)
 /*! GPWE28 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE28(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE28_SHIFT)) & PORT_GPCHR_GPWE28_MASK)
 
 #define PORT_GPCHR_GPWE29_MASK                   (0x20000000U)
 #define PORT_GPCHR_GPWE29_SHIFT                  (29U)
 /*! GPWE29 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE29(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE29_SHIFT)) & PORT_GPCHR_GPWE29_MASK)
 
 #define PORT_GPCHR_GPWE30_MASK                   (0x40000000U)
 #define PORT_GPCHR_GPWE30_SHIFT                  (30U)
 /*! GPWE30 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE30(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE30_SHIFT)) & PORT_GPCHR_GPWE30_MASK)
 
 #define PORT_GPCHR_GPWE31_MASK                   (0x80000000U)
 #define PORT_GPCHR_GPWE31_SHIFT                  (31U)
 /*! GPWE31 - Global Pin Write Enable
- *  0b0..Not up2025-05-16d
- *  0b1..Up2025-05-16d
+ *  0b0..Not updated
+ *  0b1..Updated
  */
 #define PORT_GPCHR_GPWE31(x)                     (((uint32_t)(((uint32_t)(x)) << PORT_GPCHR_GPWE31_SHIFT)) & PORT_GPCHR_GPWE31_MASK)
 /*! @} */

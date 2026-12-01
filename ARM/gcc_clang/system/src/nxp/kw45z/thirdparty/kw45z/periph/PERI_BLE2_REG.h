@@ -42,7 +42,7 @@
 /*!
  * @file BLE2_REG.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for BLE2_REG
  *
  * CMSIS Peripheral Access Layer for BLE2_REG
@@ -2010,7 +2010,7 @@ typedef struct {
 
 #define BLE2_REG_BLE_REG_INT_MASK_2_FRAME_SYNC_UPDATE_REAL_IE_MASK (0x40000U)
 #define BLE2_REG_BLE_REG_INT_MASK_2_FRAME_SYNC_UPDATE_REAL_IE_SHIFT (18U)
-/*! Frame_Sync_Up2025-05-16_Real_IE - MWS Frame Sync Up2025-05-16 Interrupt Enable
+/*! Frame_Sync_Update_Real_IE - MWS Frame Sync Update Interrupt Enable
  *  0b0..disable interrupt
  *  0b1..enable interrupt
  */
@@ -2599,7 +2599,7 @@ typedef struct {
 
 #define BLE2_REG_BLE_REG_INT_STS_2_FRAME_SYNC_UPDATE_REAL_INT_MASK (0x40000U)
 #define BLE2_REG_BLE_REG_INT_STS_2_FRAME_SYNC_UPDATE_REAL_INT_SHIFT (18U)
-/*! Frame_Sync_Up2025-05-16_Real_Int - MWS Frame Sync Up2025-05-16 Interrupt */
+/*! Frame_Sync_Update_Real_Int - MWS Frame Sync Update Interrupt */
 #define BLE2_REG_BLE_REG_INT_STS_2_FRAME_SYNC_UPDATE_REAL_INT(x) (((uint32_t)(((uint32_t)(x)) << BLE2_REG_BLE_REG_INT_STS_2_FRAME_SYNC_UPDATE_REAL_INT_SHIFT)) & BLE2_REG_BLE_REG_INT_STS_2_FRAME_SYNC_UPDATE_REAL_INT_MASK)
 
 #define BLE2_REG_BLE_REG_INT_STS_2_HARQ_PATTERN_SEL_REAL_INT_MASK (0x80000U)

@@ -111,7 +111,7 @@ __gVectors:
                     .word RTC_Alarm_S_IRQHandler                  /* Vector Number 38,RTC Alarm Security Interrupt */
                     .word EXTI5_9_IRQHandler                      /* Vector Number 39,EXTI5 to EXTI9 */
                     .word TIMER0_BRK_IRQHandler                   /* Vector Number 40,TIMER0 Break */
-                    .word TIMER0_UP_IRQHandler                    /* Vector Number 41,TIMER0 Up2026-03-06 */
+                    .word TIMER0_UP_IRQHandler                    /* Vector Number 41,TIMER0 Update */
                     .word TIMER0_CMT_IRQHandler                   /* Vector Number 42,TIMER0 Commutation */
                     .word TIMER0_Channel_IRQHandler               /* Vector Number 43,TIMER0 Channel Capture Compare */
                     .word TIMER1_IRQHandler                       /* Vector Number 44,TIMER1 */

@@ -56,8 +56,8 @@ extern "C"
 
 /********************* Bit definition of EPxRSPCTL register **********************/
 #define HSUSBD_EP_RSPCTL_FLUSH                  ((uint32_t)0x00000001ul)      /*!<Buffer Flush  \hideinitializer */
-#define HSUSBD_EP_RSPCTL_MODE_AUTO              ((uint32_t)0x00000000ul)      /*!<Auto-Vali2025-06-12 Mode  \hideinitializer */
-#define HSUSBD_EP_RSPCTL_MODE_MANUAL            ((uint32_t)0x00000002ul)      /*!<Manual-Vali2025-06-12 Mode  \hideinitializer */
+#define HSUSBD_EP_RSPCTL_MODE_AUTO              ((uint32_t)0x00000000ul)      /*!<Auto-Validate Mode  \hideinitializer */
+#define HSUSBD_EP_RSPCTL_MODE_MANUAL            ((uint32_t)0x00000002ul)      /*!<Manual-Validate Mode  \hideinitializer */
 #define HSUSBD_EP_RSPCTL_MODE_FLY               ((uint32_t)0x00000004ul)      /*!<Fly Mode  \hideinitializer */
 #define HSUSBD_EP_RSPCTL_MODE_MASK              ((uint32_t)0x00000006ul)      /*!<Mode Mask  \hideinitializer */
 #define HSUSBD_EP_RSPCTL_TOGGLE                 ((uint32_t)0x00000008ul)      /*!<Clear Toggle bit  \hideinitializer */
@@ -387,7 +387,7 @@ int32_t HSUSBD_Open(S_HSUSBD_INFO_T *param, HSUSBD_CLASS_REQ pfnClassReq, HSUSBD
 void HSUSBD_Start(void);
 void HSUSBD_ProcessSetupPacket(void);
 void HSUSBD_StandardRequest(void);
-void HSUSBD_Up2025-06-12DeviceState(void);
+void HSUSBD_UpdateDeviceState(void);
 void HSUSBD_PrepareCtrlIn(uint8_t pu8Buf[], uint32_t u32Size);
 void HSUSBD_CtrlIn(void);
 int32_t HSUSBD_CtrlOut(uint8_t pu8Buf[], uint32_t u32Size);

@@ -1,6 +1,565 @@
 {
+    "config_registers": [
+        {
+            "address": "50000200",
+            "default": "00000014",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HXT_EN",
+                    "label": "External high-speed crystal (HXT 4~24 MHz) enable",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LXT_EN",
+                    "label": "External low-speed crystal (LXT 32.768 kHz) enable",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000004",
+                    "key": "HIRC_EN",
+                    "label": "Internal high-speed RC oscillator (HIRC 12 MHz) enable",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LIRC_EN",
+                    "label": "Internal low-speed RC oscillator (LIRC 10 kHz) enable",
+                    "mask": "00000008",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000008"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_PWRCTL",
+            "unused": "FFFFFFF0",
+            "label": "Power-down control register (oscillator enables)"
+        },
+        {
+            "address": "50000210",
+            "default": "00000007",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "HCLK_S",
+                    "label": "HCLK clock source select",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "Clock source from HXT (external crystal)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Clock source from LXT (32.768 kHz crystal)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "Clock source from PLL output",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "Clock source from LIRC 10 kHz",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "Clock source from HIRC 12 MHz",
+                            "value": "00000007"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_CLKSEL0",
+            "unused": "FFFFFFF8",
+            "label": "Clock source select control register 0"
+        },
+        {
+            "address": "5000021C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLK_N",
+                    "label": "HCLK clock divide number (HCLK = source / (HCLK_N + 1))",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "HCLK = source / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK = source / 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HCLK = source / 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HCLK = source / 4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "HCLK = source / 5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "HCLK = source / 6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "HCLK = source / 7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "HCLK = source / 8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "HCLK = source / 9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "HCLK = source / 10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "HCLK = source / 11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "HCLK = source / 12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "HCLK = source / 13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "HCLK = source / 14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "HCLK = source / 15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "HCLK = source / 16",
+                            "value": "0000000F"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_CLKDIV0",
+            "unused": "FFFFFFF0",
+            "label": "Clock divider number register 0"
+        },
+        {
+            "address": "50000224",
+            "default": "00010000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00020000",
+                    "key": "PLL_SRC",
+                    "label": "PLL source clock select",
+                    "mask": "00020000",
+                    "settings": [
+                        {
+                            "label": "PLL source clock from HXT",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLL source clock from HIRC 12 MHz",
+                            "value": "00020000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000B00",
+                    "key": "PLL_SRC_N",
+                    "label": "PLL input divider (N = PLL_SRC_N + 1)",
+                    "mask": "00000F00",
+                    "settings": [
+                        {
+                            "label": "N = 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "N = 2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "N = 3",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "N = 4",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "N = 5",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "N = 6",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "N = 7",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "N = 8",
+                            "value": "00000700"
+                        },
+                        {
+                            "label": "N = 9",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "N = 10",
+                            "value": "00000900"
+                        },
+                        {
+                            "label": "N = 11",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "N = 12",
+                            "value": "00000B00"
+                        },
+                        {
+                            "label": "N = 13",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "N = 14",
+                            "value": "00000D00"
+                        },
+                        {
+                            "label": "N = 15",
+                            "value": "00000E00"
+                        },
+                        {
+                            "label": "N = 16",
+                            "value": "00000F00"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000020",
+                    "key": "PLL_MLP",
+                    "label": "PLL multiplier (M = PLL_MLP)",
+                    "mask": "0000003F",
+                    "settings": [
+                        {
+                            "label": "M = 1",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "M = 2",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "M = 3",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "M = 4",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "M = 5",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "M = 6",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "M = 7",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "M = 8",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "M = 9",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "M = 10",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "M = 11",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "M = 12",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "M = 13",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "M = 14",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "M = 15",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "M = 16",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "M = 17",
+                            "value": "00000011"
+                        },
+                        {
+                            "label": "M = 18",
+                            "value": "00000012"
+                        },
+                        {
+                            "label": "M = 19",
+                            "value": "00000013"
+                        },
+                        {
+                            "label": "M = 20",
+                            "value": "00000014"
+                        },
+                        {
+                            "label": "M = 21",
+                            "value": "00000015"
+                        },
+                        {
+                            "label": "M = 22",
+                            "value": "00000016"
+                        },
+                        {
+                            "label": "M = 23",
+                            "value": "00000017"
+                        },
+                        {
+                            "label": "M = 24",
+                            "value": "00000018"
+                        },
+                        {
+                            "label": "M = 25",
+                            "value": "00000019"
+                        },
+                        {
+                            "label": "M = 26",
+                            "value": "0000001A"
+                        },
+                        {
+                            "label": "M = 27",
+                            "value": "0000001B"
+                        },
+                        {
+                            "label": "M = 28",
+                            "value": "0000001C"
+                        },
+                        {
+                            "label": "M = 29",
+                            "value": "0000001D"
+                        },
+                        {
+                            "label": "M = 30",
+                            "value": "0000001E"
+                        },
+                        {
+                            "label": "M = 31",
+                            "value": "0000001F"
+                        },
+                        {
+                            "label": "M = 32",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "M = 33",
+                            "value": "00000021"
+                        },
+                        {
+                            "label": "M = 34",
+                            "value": "00000022"
+                        },
+                        {
+                            "label": "M = 35",
+                            "value": "00000023"
+                        },
+                        {
+                            "label": "M = 36",
+                            "value": "00000024"
+                        },
+                        {
+                            "label": "M = 37",
+                            "value": "00000025"
+                        },
+                        {
+                            "label": "M = 38",
+                            "value": "00000026"
+                        },
+                        {
+                            "label": "M = 39",
+                            "value": "00000027"
+                        },
+                        {
+                            "label": "M = 40",
+                            "value": "00000028"
+                        },
+                        {
+                            "label": "M = 41",
+                            "value": "00000029"
+                        },
+                        {
+                            "label": "M = 42",
+                            "value": "0000002A"
+                        },
+                        {
+                            "label": "M = 43",
+                            "value": "0000002B"
+                        },
+                        {
+                            "label": "M = 44",
+                            "value": "0000002C"
+                        },
+                        {
+                            "label": "M = 45",
+                            "value": "0000002D"
+                        },
+                        {
+                            "label": "M = 46",
+                            "value": "0000002E"
+                        },
+                        {
+                            "label": "M = 47",
+                            "value": "0000002F"
+                        },
+                        {
+                            "label": "M = 48",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "M = 49",
+                            "value": "00000031"
+                        },
+                        {
+                            "label": "M = 50",
+                            "value": "00000032"
+                        },
+                        {
+                            "label": "M = 51",
+                            "value": "00000033"
+                        },
+                        {
+                            "label": "M = 52",
+                            "value": "00000034"
+                        },
+                        {
+                            "label": "M = 53",
+                            "value": "00000035"
+                        },
+                        {
+                            "label": "M = 54",
+                            "value": "00000036"
+                        },
+                        {
+                            "label": "M = 55",
+                            "value": "00000037"
+                        },
+                        {
+                            "label": "M = 56",
+                            "value": "00000038"
+                        },
+                        {
+                            "label": "M = 57",
+                            "value": "00000039"
+                        },
+                        {
+                            "label": "M = 58",
+                            "value": "0000003A"
+                        },
+                        {
+                            "label": "M = 59",
+                            "value": "0000003B"
+                        },
+                        {
+                            "label": "M = 60",
+                            "value": "0000003C"
+                        },
+                        {
+                            "label": "M = 61",
+                            "value": "0000003D"
+                        },
+                        {
+                            "label": "M = 62",
+                            "value": "0000003E"
+                        },
+                        {
+                            "label": "M = 63",
+                            "value": "0000003F"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_PLLCTL",
+            "unused": "FFFDF0C0",
+            "label": "PLL control register"
+        }
+    ],
     "core": "M0",
     "delay_src_path": "delays/m0/__lib_delays.c",
     "mcu": "NANO102LC2AN",
-    "clock": "1"
+    "clock": 32
 }

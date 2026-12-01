@@ -37,16 +37,16 @@ extern uint32_t SystemCoreClock;        /*!< System Clock Frequency (Core Clock)
 extern uint32_t CyclesPerUs;            /*!< Cycles per micro second */
 extern uint32_t PllClock;               /*!< PLL Output Clock Frequency          */
 /**
- * Up2025-06-25 SystemCoreClock variable
+ * Update SystemCoreClock variable
  *
  * @param  None
  * @return None
  *
- * @brief  Up2025-06-25s the SystemCoreClock with current core Clock
+ * @brief  Updates the SystemCoreClock with current core Clock
  *         retrieved from CPU registers.
  */
 
-extern void SystemCoreClockUp2025-06-25 (void);
+extern void SystemCoreClockUpdate (void);
 extern void SystemInit (void);
 
 #ifdef __cplusplus

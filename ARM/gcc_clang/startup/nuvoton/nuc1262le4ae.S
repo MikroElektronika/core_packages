@@ -1,3 +1,4 @@
+/* Note: Nuvoton BSP GCC startup (GCC/startup_NUC1262.S), installed for MikroE by scripts/nuvoton_mcus.py. */
 /****************************************************************************//**
  * @file     startup_NUC1262.S
  * @version  V3.00
@@ -10,7 +11,7 @@
 
 
     .syntax unified
-    .arch   armv8-m.base
+    .arch   armv8 - m.base
     
     .section .stack
     .align  3
@@ -375,6 +376,25 @@ __PC:
     MOV     r0, lr
     BLX     lr
     .size   __PC, . - __PC
+
+/* Note: Added for MikroE implementation.
+ * Weak defaults for the handlers the Nuvoton BSP implements in retarget.c (not part of NECTO). */
+    .text
+    .align  1
+    .thumb_func
+    .weak   ProcessHardFault
+    .type   ProcessHardFault, %function
+ProcessHardFault:
+    b       .                   /* hard fault: stop here */
+    .size   ProcessHardFault, . - ProcessHardFault
+    .text
+    .align  1
+    .thumb_func
+    .weak   SH_Return
+    .type   SH_Return, %function
+SH_Return:
+    bx      lr                  /* semihosting result: R0 unchanged */
+    .size   SH_Return, . - SH_Return
     
     
     .end

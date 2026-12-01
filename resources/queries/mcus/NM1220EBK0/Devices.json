@@ -1,9 +1,9 @@
 {
     "def_file": "NM1220EBK0.json",
     "family_uid": "NM1230",
-    "flash": "56832",
+    "flash": "49152",
     "icon": "images/mcu/nuvoton.png",
-    "max_speed": "50.000",
+    "max_speed": "48.000",
     "name": "NM1220EBK0",
     "ram": "8192",
     "sdk_config": "{\"MCU_NAME\":\"NM1220EBK0\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

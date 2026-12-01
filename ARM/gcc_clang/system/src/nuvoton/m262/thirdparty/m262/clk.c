@@ -168,7 +168,7 @@ uint32_t CLK_GetLXTFreq(void)
 
 uint32_t CLK_GetHCLKFreq(void)
 {
-    SystemCoreClockUp2025-07-15();
+    SystemCoreClockUpdate();
     return SystemCoreClock;
 }
 
@@ -181,7 +181,7 @@ uint32_t CLK_GetHCLKFreq(void)
 
 uint32_t CLK_GetPCLK0Freq(void)
 {
-    SystemCoreClockUp2025-07-15();
+    SystemCoreClockUpdate();
     return (SystemCoreClock >> ((CLK->PCLKDIV & CLK_PCLKDIV_APB0DIV_Msk) >> CLK_PCLKDIV_APB0DIV_Pos));
 }
 
@@ -194,7 +194,7 @@ uint32_t CLK_GetPCLK0Freq(void)
 
 uint32_t CLK_GetPCLK1Freq(void)
 {
-    SystemCoreClockUp2025-07-15();
+    SystemCoreClockUpdate();
     return (SystemCoreClock >> ((CLK->PCLKDIV & CLK_PCLKDIV_APB1DIV_Msk) >> CLK_PCLKDIV_APB1DIV_Pos));
 }
 
@@ -213,7 +213,7 @@ uint32_t CLK_GetCPUFreq(void)
     uint8_t au8NoTbl[4] = {1U, 2U, 2U, 4U};
     uint32_t u32RTCCKEN = CLK->APBCLK0 & CLK_APBCLK0_RTCCKEN_Msk;
 
-    /* Up2025-07-15 PLL Clock */
+    /* Update PLL Clock */
     u32PllReg = CLK->PLLCTL;
 
     if(u32PllReg & (CLK_PLLCTL_PD_Msk | CLK_PLLCTL_OE_Msk))
@@ -288,10 +288,10 @@ uint32_t CLK_GetCPUFreq(void)
     /* HCLK clock source divider */
     u32HclkDiv = (CLK->CLKDIV0 & CLK_CLKDIV0_HCLKDIV_Msk) + 1UL;
 
-    /* Up2025-07-15 System Core Clock */
+    /* Update System Core Clock */
     SystemCoreClock = u32Freq / u32HclkDiv;
 
-    /* Up2025-07-15 Cycles per micro second */
+    /* Update Cycles per micro second */
     CyclesPerUs = (SystemCoreClock + 500000UL) / 1000000UL;
 
     return SystemCoreClock;
@@ -355,7 +355,7 @@ uint32_t CLK_SetCoreClock(uint32_t u32Hclk)
 
     /* Select HCLK clock source to PLL,
        Select HCLK clock source divider as 1
-       and up2025-07-15 system core clock
+       and update system core clock
     */
     CLK_SetHCLK(CLK_CLKSEL0_HCLKSEL_PLL, CLK_CLKDIV0_HCLK(1UL));
 
@@ -412,8 +412,8 @@ void CLK_SetHCLK(uint32_t u32ClkSrc, uint32_t u32ClkDiv)
     /* Switch HCLK to new HCLK source */
     CLK->CLKSEL0 = (CLK->CLKSEL0 & (~CLK_CLKSEL0_HCLKSEL_Msk)) | u32ClkSrc;
 
-    /* Up2025-07-15 System Core Clock */
-    SystemCoreClockUp2025-07-15();
+    /* Update System Core Clock */
+    SystemCoreClockUpdate();
 
     /* Disable HIRC if HIRC is disabled before switching HCLK source */
     if(u32HIRCSTB == 0UL)
