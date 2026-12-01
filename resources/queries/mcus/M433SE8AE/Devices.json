@@ -1,7 +1,7 @@
 {
     "def_file": "M433SE8AE.json",
     "family_uid": "M433",
-    "flash": "135168",
+    "flash": "131072",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "144.000",
     "name": "M433SE8AE",

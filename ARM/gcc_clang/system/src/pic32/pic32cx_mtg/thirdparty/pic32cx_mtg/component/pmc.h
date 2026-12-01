@@ -48,8 +48,8 @@
 #define PMC_SCER_CPKEY_Pos                    _UINT32_(20)                                         /* (PMC_SCER) Coprocessor Clocks Enable Key Position */
 #define PMC_SCER_CPKEY_Msk                    (_UINT32_(0xF) << PMC_SCER_CPKEY_Pos)                /* (PMC_SCER) Coprocessor Clocks Enable Key Mask */
 #define PMC_SCER_CPKEY(value)                 (PMC_SCER_CPKEY_Msk & (_UINT32_(value) << PMC_SCER_CPKEY_Pos)) /* Assignment of value for CPKEY in the PMC_SCER register */
-#define   PMC_SCER_CPKEY_PASSWD_Val           _UINT32_(0xA)                                        /* (PMC_SCER) This field must be written to 0xA to vali2025-09-05 CPBMCK and CPCK.  */
-#define PMC_SCER_CPKEY_PASSWD                 (PMC_SCER_CPKEY_PASSWD_Val << PMC_SCER_CPKEY_Pos)    /* (PMC_SCER) This field must be written to 0xA to vali2025-09-05 CPBMCK and CPCK. Position */
+#define   PMC_SCER_CPKEY_PASSWD_Val           _UINT32_(0xA)                                        /* (PMC_SCER) This field must be written to 0xA to validate CPBMCK and CPCK.  */
+#define PMC_SCER_CPKEY_PASSWD                 (PMC_SCER_CPKEY_PASSWD_Val << PMC_SCER_CPKEY_Pos)    /* (PMC_SCER) This field must be written to 0xA to validate CPBMCK and CPCK. Position */
 #define PMC_SCER_Msk                          _UINT32_(0x00F20F00)                                 /* (PMC_SCER) Register Mask  */
 
 #define PMC_SCER_PCK_Pos                      _UINT32_(8)                                          /* (PMC_SCER Position) Programmable Clock x Output Enable */
@@ -75,8 +75,8 @@
 #define PMC_SCDR_CPKEY_Pos                    _UINT32_(20)                                         /* (PMC_SCDR) Coprocessor Clocks Enable Key Position */
 #define PMC_SCDR_CPKEY_Msk                    (_UINT32_(0xF) << PMC_SCDR_CPKEY_Pos)                /* (PMC_SCDR) Coprocessor Clocks Enable Key Mask */
 #define PMC_SCDR_CPKEY(value)                 (PMC_SCDR_CPKEY_Msk & (_UINT32_(value) << PMC_SCDR_CPKEY_Pos)) /* Assignment of value for CPKEY in the PMC_SCDR register */
-#define   PMC_SCDR_CPKEY_PASSWD_Val           _UINT32_(0xA)                                        /* (PMC_SCDR) This field must be written to 0xA to vali2025-09-05 CPBMCK and CPCK.  */
-#define PMC_SCDR_CPKEY_PASSWD                 (PMC_SCDR_CPKEY_PASSWD_Val << PMC_SCDR_CPKEY_Pos)    /* (PMC_SCDR) This field must be written to 0xA to vali2025-09-05 CPBMCK and CPCK. Position */
+#define   PMC_SCDR_CPKEY_PASSWD_Val           _UINT32_(0xA)                                        /* (PMC_SCDR) This field must be written to 0xA to validate CPBMCK and CPCK.  */
+#define PMC_SCDR_CPKEY_PASSWD                 (PMC_SCDR_CPKEY_PASSWD_Val << PMC_SCDR_CPKEY_Pos)    /* (PMC_SCDR) This field must be written to 0xA to validate CPBMCK and CPCK. Position */
 #define PMC_SCDR_Msk                          _UINT32_(0x00F20F00)                                 /* (PMC_SCDR) Register Mask  */
 
 #define PMC_SCDR_PCK_Pos                      _UINT32_(8)                                          /* (PMC_SCDR Position) Programmable Clock x Output Disable */
@@ -179,12 +179,12 @@
 #define PMC_PLL_ACR_Msk                       _UINT32_(0xFFFF0FFF)                                 /* (PMC_PLL_ACR) Register Mask  */
 
 
-/* -------- PMC_PLL_UPDT : (PMC Offset: 0x20) (R/W 32) PLL Up2025-09-05 Register -------- */
+/* -------- PMC_PLL_UPDT : (PMC Offset: 0x20) (R/W 32) PLL Update Register -------- */
 #define PMC_PLL_UPDT_ID_Pos                   _UINT32_(0)                                          /* (PMC_PLL_UPDT) PLL ID Position */
 #define PMC_PLL_UPDT_ID_Msk                   (_UINT32_(0xF) << PMC_PLL_UPDT_ID_Pos)               /* (PMC_PLL_UPDT) PLL ID Mask */
 #define PMC_PLL_UPDT_ID(value)                (PMC_PLL_UPDT_ID_Msk & (_UINT32_(value) << PMC_PLL_UPDT_ID_Pos)) /* Assignment of value for ID in the PMC_PLL_UPDT register */
-#define PMC_PLL_UPDT_UPDATE_Pos               _UINT32_(8)                                          /* (PMC_PLL_UPDT) PLL Setting Up2025-09-05 (write-only) Position */
-#define PMC_PLL_UPDT_UPDATE_Msk               (_UINT32_(0x1) << PMC_PLL_UPDT_UPDATE_Pos)           /* (PMC_PLL_UPDT) PLL Setting Up2025-09-05 (write-only) Mask */
+#define PMC_PLL_UPDT_UPDATE_Pos               _UINT32_(8)                                          /* (PMC_PLL_UPDT) PLL Setting Update (write-only) Position */
+#define PMC_PLL_UPDT_UPDATE_Msk               (_UINT32_(0x1) << PMC_PLL_UPDT_UPDATE_Pos)           /* (PMC_PLL_UPDT) PLL Setting Update (write-only) Mask */
 #define PMC_PLL_UPDT_UPDATE(value)            (PMC_PLL_UPDT_UPDATE_Msk & (_UINT32_(value) << PMC_PLL_UPDT_UPDATE_Pos)) /* Assignment of value for UPDATE in the PMC_PLL_UPDT register */
 #define PMC_PLL_UPDT_STUPTIM_Pos              _UINT32_(16)                                         /* (PMC_PLL_UPDT) Start-up Time Position */
 #define PMC_PLL_UPDT_STUPTIM_Msk              (_UINT32_(0xFF) << PMC_PLL_UPDT_STUPTIM_Pos)         /* (PMC_PLL_UPDT) Start-up Time Mask */
@@ -1133,7 +1133,7 @@
 #define PMC_PLL_CTRL2_REG_OFST         _UINT32_(0x14)      /* (PMC_PLL_CTRL2) PLL Control Register 2 Offset */
 #define PMC_PLL_SSR_REG_OFST           _UINT32_(0x18)      /* (PMC_PLL_SSR) PLL Spread Spectrum Register Offset */
 #define PMC_PLL_ACR_REG_OFST           _UINT32_(0x1C)      /* (PMC_PLL_ACR) PLL Analog Control Register Offset */
-#define PMC_PLL_UPDT_REG_OFST          _UINT32_(0x20)      /* (PMC_PLL_UPDT) PLL Up2025-09-05 Register Offset */
+#define PMC_PLL_UPDT_REG_OFST          _UINT32_(0x20)      /* (PMC_PLL_UPDT) PLL Update Register Offset */
 #define CKGR_MOR_REG_OFST              _UINT32_(0x24)      /* (CKGR_MOR) Main Oscillator Register Offset */
 #define CKGR_MCFR_REG_OFST             _UINT32_(0x28)      /* (CKGR_MCFR) Main Clock Frequency Register Offset */
 #define PMC_CPU_CKR_REG_OFST           _UINT32_(0x2C)      /* (PMC_CPU_CKR) CPU Clock Register Offset */
@@ -1182,7 +1182,7 @@ typedef struct
   __IO  uint32_t                       PMC_PLL_CTRL2;      /* Offset: 0x14 (R/W  32) PLL Control Register 2 */
   __IO  uint32_t                       PMC_PLL_SSR;        /* Offset: 0x18 (R/W  32) PLL Spread Spectrum Register */
   __IO  uint32_t                       PMC_PLL_ACR;        /* Offset: 0x1C (R/W  32) PLL Analog Control Register */
-  __IO  uint32_t                       PMC_PLL_UPDT;       /* Offset: 0x20 (R/W  32) PLL Up2025-09-05 Register */
+  __IO  uint32_t                       PMC_PLL_UPDT;       /* Offset: 0x20 (R/W  32) PLL Update Register */
   __IO  uint32_t                       CKGR_MOR;           /* Offset: 0x24 (R/W  32) Main Oscillator Register */
   __IO  uint32_t                       CKGR_MCFR;          /* Offset: 0x28 (R/W  32) Main Clock Frequency Register */
   __IO  uint32_t                       PMC_CPU_CKR;        /* Offset: 0x2C (R/W  32) CPU Clock Register */

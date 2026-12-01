@@ -1,0 +1,3 @@
+if(${MCU_NAME} MATCHES "^M55M1R2LJAE$|^M55M1H3R2LJAE$|^M55M1K2LJAE$|^M55M1H3K2LJAE$|^M55M1H2LJAE$|^M55M1H3H2LJAE$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/4)")
+endif()

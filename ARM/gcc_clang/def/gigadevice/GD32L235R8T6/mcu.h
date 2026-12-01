@@ -79,7 +79,7 @@ extern "C" {
 #define __GD32L23X_STDPERIPH_VERSION_MAIN   (0x02) /*!< [31:24] main version     */
 #define __GD32L23X_STDPERIPH_VERSION_SUB1   (0x03) /*!< [23:16] sub1 version     */
 #define __GD32L23X_STDPERIPH_VERSION_SUB2   (0x00) /*!< [15:8]  sub2 version     */
-#define __GD32L23X_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candi2026-02-03 */
+#define __GD32L23X_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candidate */
 #define __GD32L23X_STDPERIPH_VERSION        ((__GD32L23X_STDPERIPH_VERSION_MAIN << 24)\
         |(__GD32L23X_STDPERIPH_VERSION_SUB1 << 16)\
         |(__GD32L23X_STDPERIPH_VERSION_SUB2 << 8)\
@@ -151,7 +151,7 @@ typedef enum IRQn {
     USBD_WKUP_IRQn               = 42,     /*!< USBD Wakeup interrupt                                    */
     EXTI5_9_IRQn                 = 43,     /*!< EXTI line 5 to 9 interrupts                              */
 #ifdef GD32L235  
-    TIMER0_TRG_CMT_UP_BRK_IRQn   = 44,     /*!< TIMER0 trigger and Channel commutation or up2026-02-03 or break interrupt */
+    TIMER0_TRG_CMT_UP_BRK_IRQn   = 44,     /*!< TIMER0 trigger and Channel commutation or update or break interrupt */
     TIMER0_Channel_IRQn          = 45,     /*!< TIMER0 capture compare interrupt                         */
     TIMER14_IRQn                 = 46,     /*!< TIMER14 interrupt                                        */
 #endif /* GD32L235 */ 

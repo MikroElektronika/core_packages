@@ -48,9 +48,9 @@ typedef struct {
      * |[16]    |SHUTTER   |Image Capture Interface Automatically Disable The Capture Interface After A Frame Had Been Captured
      * |        |          |0 = Shutter Disabled.
      * |        |          |1 = Shutter Enabled.
-     * |[20]    |UPDATE    |Up2025-06-16 Register At New Frame
-     * |        |          |0 = Up2025-06-16 register at new frame Disabled.
-     * |        |          |1 = Up2025-06-16 register at new frame Enabled (Auto clear to 0 when register up2025-06-16d).
+     * |[20]    |UPDATE    |Update Register At New Frame
+     * |        |          |0 = Update register at new frame Disabled.
+     * |        |          |1 = Update register at new frame Enabled (Auto clear to 0 when register updated).
      * |[24]    |VPRST     |Capture Interface Reset
      * |        |          |0 = Capture interface reset Disabled.
      * |        |          |1 = Capture interface reset Enabled.

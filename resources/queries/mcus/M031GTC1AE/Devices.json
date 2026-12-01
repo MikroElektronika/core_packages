@@ -1,7 +1,7 @@
 {
     "def_file": "M031GTC1AE.json",
     "family_uid": "M030G",
-    "flash": "34816",
+    "flash": "32768",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "72.000",
     "name": "M031GTC1AE",

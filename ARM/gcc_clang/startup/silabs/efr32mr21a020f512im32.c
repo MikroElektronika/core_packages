@@ -3,7 +3,7 @@
 * @brief    CMSIS-Core(M) Device Startup File for
 *           Device EFR32MR21
 * @version  V2.1.0
-* @2026-03-17     16. December 2020
+* @date     16. December 2020
 ******************************************************************************/
 /*
  * Copyright (c) 2009-2021 Arm Limited. All rights reserved.

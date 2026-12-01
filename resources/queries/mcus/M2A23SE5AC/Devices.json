@@ -1,7 +1,7 @@
 {
     "def_file": "M2A23SE5AC.json",
     "family_uid": "M2A23",
-    "flash": "137216",
+    "flash": "131072",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "72.000",
     "name": "M2A23SE5AC",

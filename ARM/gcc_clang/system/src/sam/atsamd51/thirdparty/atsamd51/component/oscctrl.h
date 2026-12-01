@@ -229,8 +229,8 @@
 #define OSCCTRL_INTENCLR_DPLL0LTO_Pos         _U_(18)                                              /**< (OSCCTRL_INTENCLR) DPLL0 Lock Timeout Interrupt Enable Position */
 #define OSCCTRL_INTENCLR_DPLL0LTO_Msk         (_U_(0x1) << OSCCTRL_INTENCLR_DPLL0LTO_Pos)          /**< (OSCCTRL_INTENCLR) DPLL0 Lock Timeout Interrupt Enable Mask */
 #define OSCCTRL_INTENCLR_DPLL0LTO(value)      (OSCCTRL_INTENCLR_DPLL0LTO_Msk & ((value) << OSCCTRL_INTENCLR_DPLL0LTO_Pos))
-#define OSCCTRL_INTENCLR_DPLL0LDRTO_Pos       _U_(19)                                              /**< (OSCCTRL_INTENCLR) DPLL0 Loop Divider Ratio Up2025-05-21 Complete Interrupt Enable Position */
-#define OSCCTRL_INTENCLR_DPLL0LDRTO_Msk       (_U_(0x1) << OSCCTRL_INTENCLR_DPLL0LDRTO_Pos)        /**< (OSCCTRL_INTENCLR) DPLL0 Loop Divider Ratio Up2025-05-21 Complete Interrupt Enable Mask */
+#define OSCCTRL_INTENCLR_DPLL0LDRTO_Pos       _U_(19)                                              /**< (OSCCTRL_INTENCLR) DPLL0 Loop Divider Ratio Update Complete Interrupt Enable Position */
+#define OSCCTRL_INTENCLR_DPLL0LDRTO_Msk       (_U_(0x1) << OSCCTRL_INTENCLR_DPLL0LDRTO_Pos)        /**< (OSCCTRL_INTENCLR) DPLL0 Loop Divider Ratio Update Complete Interrupt Enable Mask */
 #define OSCCTRL_INTENCLR_DPLL0LDRTO(value)    (OSCCTRL_INTENCLR_DPLL0LDRTO_Msk & ((value) << OSCCTRL_INTENCLR_DPLL0LDRTO_Pos))
 #define OSCCTRL_INTENCLR_DPLL1LCKR_Pos        _U_(24)                                              /**< (OSCCTRL_INTENCLR) DPLL1 Lock Rise Interrupt Enable Position */
 #define OSCCTRL_INTENCLR_DPLL1LCKR_Msk        (_U_(0x1) << OSCCTRL_INTENCLR_DPLL1LCKR_Pos)         /**< (OSCCTRL_INTENCLR) DPLL1 Lock Rise Interrupt Enable Mask */
@@ -241,8 +241,8 @@
 #define OSCCTRL_INTENCLR_DPLL1LTO_Pos         _U_(26)                                              /**< (OSCCTRL_INTENCLR) DPLL1 Lock Timeout Interrupt Enable Position */
 #define OSCCTRL_INTENCLR_DPLL1LTO_Msk         (_U_(0x1) << OSCCTRL_INTENCLR_DPLL1LTO_Pos)          /**< (OSCCTRL_INTENCLR) DPLL1 Lock Timeout Interrupt Enable Mask */
 #define OSCCTRL_INTENCLR_DPLL1LTO(value)      (OSCCTRL_INTENCLR_DPLL1LTO_Msk & ((value) << OSCCTRL_INTENCLR_DPLL1LTO_Pos))
-#define OSCCTRL_INTENCLR_DPLL1LDRTO_Pos       _U_(27)                                              /**< (OSCCTRL_INTENCLR) DPLL1 Loop Divider Ratio Up2025-05-21 Complete Interrupt Enable Position */
-#define OSCCTRL_INTENCLR_DPLL1LDRTO_Msk       (_U_(0x1) << OSCCTRL_INTENCLR_DPLL1LDRTO_Pos)        /**< (OSCCTRL_INTENCLR) DPLL1 Loop Divider Ratio Up2025-05-21 Complete Interrupt Enable Mask */
+#define OSCCTRL_INTENCLR_DPLL1LDRTO_Pos       _U_(27)                                              /**< (OSCCTRL_INTENCLR) DPLL1 Loop Divider Ratio Update Complete Interrupt Enable Position */
+#define OSCCTRL_INTENCLR_DPLL1LDRTO_Msk       (_U_(0x1) << OSCCTRL_INTENCLR_DPLL1LDRTO_Pos)        /**< (OSCCTRL_INTENCLR) DPLL1 Loop Divider Ratio Update Complete Interrupt Enable Mask */
 #define OSCCTRL_INTENCLR_DPLL1LDRTO(value)    (OSCCTRL_INTENCLR_DPLL1LDRTO_Msk & ((value) << OSCCTRL_INTENCLR_DPLL1LDRTO_Pos))
 #define OSCCTRL_INTENCLR_Msk                  _U_(0x0F0F1F0F)                                      /**< (OSCCTRL_INTENCLR) Register Mask  */
 
@@ -292,8 +292,8 @@
 #define OSCCTRL_INTENSET_DPLL0LTO_Pos         _U_(18)                                              /**< (OSCCTRL_INTENSET) DPLL0 Lock Timeout Interrupt Enable Position */
 #define OSCCTRL_INTENSET_DPLL0LTO_Msk         (_U_(0x1) << OSCCTRL_INTENSET_DPLL0LTO_Pos)          /**< (OSCCTRL_INTENSET) DPLL0 Lock Timeout Interrupt Enable Mask */
 #define OSCCTRL_INTENSET_DPLL0LTO(value)      (OSCCTRL_INTENSET_DPLL0LTO_Msk & ((value) << OSCCTRL_INTENSET_DPLL0LTO_Pos))
-#define OSCCTRL_INTENSET_DPLL0LDRTO_Pos       _U_(19)                                              /**< (OSCCTRL_INTENSET) DPLL0 Loop Divider Ratio Up2025-05-21 Complete Interrupt Enable Position */
-#define OSCCTRL_INTENSET_DPLL0LDRTO_Msk       (_U_(0x1) << OSCCTRL_INTENSET_DPLL0LDRTO_Pos)        /**< (OSCCTRL_INTENSET) DPLL0 Loop Divider Ratio Up2025-05-21 Complete Interrupt Enable Mask */
+#define OSCCTRL_INTENSET_DPLL0LDRTO_Pos       _U_(19)                                              /**< (OSCCTRL_INTENSET) DPLL0 Loop Divider Ratio Update Complete Interrupt Enable Position */
+#define OSCCTRL_INTENSET_DPLL0LDRTO_Msk       (_U_(0x1) << OSCCTRL_INTENSET_DPLL0LDRTO_Pos)        /**< (OSCCTRL_INTENSET) DPLL0 Loop Divider Ratio Update Complete Interrupt Enable Mask */
 #define OSCCTRL_INTENSET_DPLL0LDRTO(value)    (OSCCTRL_INTENSET_DPLL0LDRTO_Msk & ((value) << OSCCTRL_INTENSET_DPLL0LDRTO_Pos))
 #define OSCCTRL_INTENSET_DPLL1LCKR_Pos        _U_(24)                                              /**< (OSCCTRL_INTENSET) DPLL1 Lock Rise Interrupt Enable Position */
 #define OSCCTRL_INTENSET_DPLL1LCKR_Msk        (_U_(0x1) << OSCCTRL_INTENSET_DPLL1LCKR_Pos)         /**< (OSCCTRL_INTENSET) DPLL1 Lock Rise Interrupt Enable Mask */
@@ -304,8 +304,8 @@
 #define OSCCTRL_INTENSET_DPLL1LTO_Pos         _U_(26)                                              /**< (OSCCTRL_INTENSET) DPLL1 Lock Timeout Interrupt Enable Position */
 #define OSCCTRL_INTENSET_DPLL1LTO_Msk         (_U_(0x1) << OSCCTRL_INTENSET_DPLL1LTO_Pos)          /**< (OSCCTRL_INTENSET) DPLL1 Lock Timeout Interrupt Enable Mask */
 #define OSCCTRL_INTENSET_DPLL1LTO(value)      (OSCCTRL_INTENSET_DPLL1LTO_Msk & ((value) << OSCCTRL_INTENSET_DPLL1LTO_Pos))
-#define OSCCTRL_INTENSET_DPLL1LDRTO_Pos       _U_(27)                                              /**< (OSCCTRL_INTENSET) DPLL1 Loop Divider Ratio Up2025-05-21 Complete Interrupt Enable Position */
-#define OSCCTRL_INTENSET_DPLL1LDRTO_Msk       (_U_(0x1) << OSCCTRL_INTENSET_DPLL1LDRTO_Pos)        /**< (OSCCTRL_INTENSET) DPLL1 Loop Divider Ratio Up2025-05-21 Complete Interrupt Enable Mask */
+#define OSCCTRL_INTENSET_DPLL1LDRTO_Pos       _U_(27)                                              /**< (OSCCTRL_INTENSET) DPLL1 Loop Divider Ratio Update Complete Interrupt Enable Position */
+#define OSCCTRL_INTENSET_DPLL1LDRTO_Msk       (_U_(0x1) << OSCCTRL_INTENSET_DPLL1LDRTO_Pos)        /**< (OSCCTRL_INTENSET) DPLL1 Loop Divider Ratio Update Complete Interrupt Enable Mask */
 #define OSCCTRL_INTENSET_DPLL1LDRTO(value)    (OSCCTRL_INTENSET_DPLL1LDRTO_Msk & ((value) << OSCCTRL_INTENSET_DPLL1LDRTO_Pos))
 #define OSCCTRL_INTENSET_Msk                  _U_(0x0F0F1F0F)                                      /**< (OSCCTRL_INTENSET) Register Mask  */
 
@@ -355,8 +355,8 @@
 #define OSCCTRL_INTFLAG_DPLL0LTO_Pos          _U_(18)                                              /**< (OSCCTRL_INTFLAG) DPLL0 Lock Timeout Position */
 #define OSCCTRL_INTFLAG_DPLL0LTO_Msk          (_U_(0x1) << OSCCTRL_INTFLAG_DPLL0LTO_Pos)           /**< (OSCCTRL_INTFLAG) DPLL0 Lock Timeout Mask */
 #define OSCCTRL_INTFLAG_DPLL0LTO(value)       (OSCCTRL_INTFLAG_DPLL0LTO_Msk & ((value) << OSCCTRL_INTFLAG_DPLL0LTO_Pos))
-#define OSCCTRL_INTFLAG_DPLL0LDRTO_Pos        _U_(19)                                              /**< (OSCCTRL_INTFLAG) DPLL0 Loop Divider Ratio Up2025-05-21 Complete Position */
-#define OSCCTRL_INTFLAG_DPLL0LDRTO_Msk        (_U_(0x1) << OSCCTRL_INTFLAG_DPLL0LDRTO_Pos)         /**< (OSCCTRL_INTFLAG) DPLL0 Loop Divider Ratio Up2025-05-21 Complete Mask */
+#define OSCCTRL_INTFLAG_DPLL0LDRTO_Pos        _U_(19)                                              /**< (OSCCTRL_INTFLAG) DPLL0 Loop Divider Ratio Update Complete Position */
+#define OSCCTRL_INTFLAG_DPLL0LDRTO_Msk        (_U_(0x1) << OSCCTRL_INTFLAG_DPLL0LDRTO_Pos)         /**< (OSCCTRL_INTFLAG) DPLL0 Loop Divider Ratio Update Complete Mask */
 #define OSCCTRL_INTFLAG_DPLL0LDRTO(value)     (OSCCTRL_INTFLAG_DPLL0LDRTO_Msk & ((value) << OSCCTRL_INTFLAG_DPLL0LDRTO_Pos))
 #define OSCCTRL_INTFLAG_DPLL1LCKR_Pos         _U_(24)                                              /**< (OSCCTRL_INTFLAG) DPLL1 Lock Rise Position */
 #define OSCCTRL_INTFLAG_DPLL1LCKR_Msk         (_U_(0x1) << OSCCTRL_INTFLAG_DPLL1LCKR_Pos)          /**< (OSCCTRL_INTFLAG) DPLL1 Lock Rise Mask */
@@ -367,8 +367,8 @@
 #define OSCCTRL_INTFLAG_DPLL1LTO_Pos          _U_(26)                                              /**< (OSCCTRL_INTFLAG) DPLL1 Lock Timeout Position */
 #define OSCCTRL_INTFLAG_DPLL1LTO_Msk          (_U_(0x1) << OSCCTRL_INTFLAG_DPLL1LTO_Pos)           /**< (OSCCTRL_INTFLAG) DPLL1 Lock Timeout Mask */
 #define OSCCTRL_INTFLAG_DPLL1LTO(value)       (OSCCTRL_INTFLAG_DPLL1LTO_Msk & ((value) << OSCCTRL_INTFLAG_DPLL1LTO_Pos))
-#define OSCCTRL_INTFLAG_DPLL1LDRTO_Pos        _U_(27)                                              /**< (OSCCTRL_INTFLAG) DPLL1 Loop Divider Ratio Up2025-05-21 Complete Position */
-#define OSCCTRL_INTFLAG_DPLL1LDRTO_Msk        (_U_(0x1) << OSCCTRL_INTFLAG_DPLL1LDRTO_Pos)         /**< (OSCCTRL_INTFLAG) DPLL1 Loop Divider Ratio Up2025-05-21 Complete Mask */
+#define OSCCTRL_INTFLAG_DPLL1LDRTO_Pos        _U_(27)                                              /**< (OSCCTRL_INTFLAG) DPLL1 Loop Divider Ratio Update Complete Position */
+#define OSCCTRL_INTFLAG_DPLL1LDRTO_Msk        (_U_(0x1) << OSCCTRL_INTFLAG_DPLL1LDRTO_Pos)         /**< (OSCCTRL_INTFLAG) DPLL1 Loop Divider Ratio Update Complete Mask */
 #define OSCCTRL_INTFLAG_DPLL1LDRTO(value)     (OSCCTRL_INTFLAG_DPLL1LDRTO_Msk & ((value) << OSCCTRL_INTFLAG_DPLL1LDRTO_Pos))
 #define OSCCTRL_INTFLAG_Msk                   _U_(0x0F0F1F0F)                                      /**< (OSCCTRL_INTFLAG) Register Mask  */
 
@@ -424,8 +424,8 @@
 #define OSCCTRL_STATUS_DPLL0TO_Pos            _U_(18)                                              /**< (OSCCTRL_STATUS) DPLL0 Timeout Position */
 #define OSCCTRL_STATUS_DPLL0TO_Msk            (_U_(0x1) << OSCCTRL_STATUS_DPLL0TO_Pos)             /**< (OSCCTRL_STATUS) DPLL0 Timeout Mask */
 #define OSCCTRL_STATUS_DPLL0TO(value)         (OSCCTRL_STATUS_DPLL0TO_Msk & ((value) << OSCCTRL_STATUS_DPLL0TO_Pos))
-#define OSCCTRL_STATUS_DPLL0LDRTO_Pos         _U_(19)                                              /**< (OSCCTRL_STATUS) DPLL0 Loop Divider Ratio Up2025-05-21 Complete Position */
-#define OSCCTRL_STATUS_DPLL0LDRTO_Msk         (_U_(0x1) << OSCCTRL_STATUS_DPLL0LDRTO_Pos)          /**< (OSCCTRL_STATUS) DPLL0 Loop Divider Ratio Up2025-05-21 Complete Mask */
+#define OSCCTRL_STATUS_DPLL0LDRTO_Pos         _U_(19)                                              /**< (OSCCTRL_STATUS) DPLL0 Loop Divider Ratio Update Complete Position */
+#define OSCCTRL_STATUS_DPLL0LDRTO_Msk         (_U_(0x1) << OSCCTRL_STATUS_DPLL0LDRTO_Pos)          /**< (OSCCTRL_STATUS) DPLL0 Loop Divider Ratio Update Complete Mask */
 #define OSCCTRL_STATUS_DPLL0LDRTO(value)      (OSCCTRL_STATUS_DPLL0LDRTO_Msk & ((value) << OSCCTRL_STATUS_DPLL0LDRTO_Pos))
 #define OSCCTRL_STATUS_DPLL1LCKR_Pos          _U_(24)                                              /**< (OSCCTRL_STATUS) DPLL1 Lock Rise Position */
 #define OSCCTRL_STATUS_DPLL1LCKR_Msk          (_U_(0x1) << OSCCTRL_STATUS_DPLL1LCKR_Pos)           /**< (OSCCTRL_STATUS) DPLL1 Lock Rise Mask */
@@ -436,8 +436,8 @@
 #define OSCCTRL_STATUS_DPLL1TO_Pos            _U_(26)                                              /**< (OSCCTRL_STATUS) DPLL1 Timeout Position */
 #define OSCCTRL_STATUS_DPLL1TO_Msk            (_U_(0x1) << OSCCTRL_STATUS_DPLL1TO_Pos)             /**< (OSCCTRL_STATUS) DPLL1 Timeout Mask */
 #define OSCCTRL_STATUS_DPLL1TO(value)         (OSCCTRL_STATUS_DPLL1TO_Msk & ((value) << OSCCTRL_STATUS_DPLL1TO_Pos))
-#define OSCCTRL_STATUS_DPLL1LDRTO_Pos         _U_(27)                                              /**< (OSCCTRL_STATUS) DPLL1 Loop Divider Ratio Up2025-05-21 Complete Position */
-#define OSCCTRL_STATUS_DPLL1LDRTO_Msk         (_U_(0x1) << OSCCTRL_STATUS_DPLL1LDRTO_Pos)          /**< (OSCCTRL_STATUS) DPLL1 Loop Divider Ratio Up2025-05-21 Complete Mask */
+#define OSCCTRL_STATUS_DPLL1LDRTO_Pos         _U_(27)                                              /**< (OSCCTRL_STATUS) DPLL1 Loop Divider Ratio Update Complete Position */
+#define OSCCTRL_STATUS_DPLL1LDRTO_Msk         (_U_(0x1) << OSCCTRL_STATUS_DPLL1LDRTO_Pos)          /**< (OSCCTRL_STATUS) DPLL1 Loop Divider Ratio Update Complete Mask */
 #define OSCCTRL_STATUS_DPLL1LDRTO(value)      (OSCCTRL_STATUS_DPLL1LDRTO_Msk & ((value) << OSCCTRL_STATUS_DPLL1LDRTO_Pos))
 #define OSCCTRL_STATUS_Msk                    _U_(0x0F0F1F3F)                                      /**< (OSCCTRL_STATUS) Register Mask  */
 
