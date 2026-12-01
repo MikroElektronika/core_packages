@@ -196,6 +196,16 @@ __Vectors:
 
 Reset_Handler:
 
+/* Note: Added for MikroE implementation.
+ * Only SRAM bank 0 is clocked after reset (CLK->AHBCLK = 0x00108000), but the stack is placed at the
+ * top of SRAM, in bank 2. Writes to an unclocked bank are lost, so enable the SRAM bank 1/2 clocks
+ * before anything is pushed onto the stack (SystemInit saves its return address there).
+ * CLK->AHBCLK is not write-protected, so no register unlock is needed. */
+    ldr r0, =0x40000204         /* CLK->AHBCLK */
+    ldr r1, [r0]
+    ldr r2, =0x00600000         /* SRAM1CKEN (bit 21) | SRAM2CKEN (bit 22) */
+    orrs r1, r2
+    str r1, [r0]
 
 #ifndef __NO_SYSTEM_INIT
     bl  SystemInit

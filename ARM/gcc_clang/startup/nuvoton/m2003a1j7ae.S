@@ -162,6 +162,31 @@ __Vectors:
 	.globl	Reset_Handler
 	.type	Reset_Handler, %function
 Reset_Handler:
+/* Note: Added for MikroE implementation (as the BSP system_M2003J.c SystemInit).
+ * Only SRAM bank 0 (0x20000000 - 0x20007FFF) is clocked after reset (CLK->SRAMCTL = 0x00000001), but the
+ * stack is placed at the top of SRAM, in bank 1 (0x20008000 and up). Writes to an unclocked bank are lost,
+ * so enable the SRAM bank 1 clock before anything is pushed onto the stack. CLK->SRAMCTL is write-protected. */
+	ldr	r0, =0x40000100         /* SYS->REGLCTL */
+	ldr	r3, [r0]                /* 1 = registers already unlocked */
+.L_unlock:
+	movs	r1, #0x59
+	str	r1, [r0]
+	movs	r1, #0x16
+	str	r1, [r0]
+	movs	r1, #0x88
+	str	r1, [r0]
+	ldr	r1, [r0]
+	cmp	r1, #0
+	beq	.L_unlock
+	ldr	r1, =0x400010A0         /* CLK->SRAMCTL */
+	ldr	r2, [r1]
+	movs	r4, #0x2                /* SRAM1CKEN */
+	orrs	r2, r4
+	str	r2, [r1]
+	cmp	r3, #0
+	bne	.L_sram_done
+	str	r3, [r0]                /* lock the registers again if they were locked */
+.L_sram_done:
 /*  Firstly it copies data from read only memory to RAM. There are two schemes
  *  to copy. One can copy more than one sections. Another can only copy
  *  one section.  The former scheme needs more instructions and read-only
