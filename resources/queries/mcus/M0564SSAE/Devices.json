@@ -1,7 +1,7 @@
 {
     "def_file": "M0564SSAE.json",
     "family_uid": "M0564",
-    "flash": "266240",
+    "flash": "262144",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "72.000",
     "name": "M0564SSAE",

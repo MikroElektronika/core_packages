@@ -142,7 +142,7 @@
 #elif defined ( __TASKING__ )
   /*
    * The CMSIS functions have been implemented as intrinsics in the compiler.
-   * Please use "carm -?i" to get an up to 2025-06-23 list of all intrinsics,
+   * Please use "carm -?i" to get an up to date list of all intrinsics,
    * Including the CMSIS ones.
    */
 

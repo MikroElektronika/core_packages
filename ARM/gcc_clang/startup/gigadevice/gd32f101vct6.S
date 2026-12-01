@@ -109,7 +109,7 @@ __gVectors:
                     .word CAN0_EWMC_IRQHandler                    /* Vector Number 38,CAN0 EWMC */
                     .word EXTI5_9_IRQHandler                      /* Vector Number 39,EXTI Line 5 to EXTI Line 9 */
                     .word TIMER0_BRK_TIMER8_IRQHandler            /* Vector Number 40,TIMER0 Break and TIMER8 global */
-                    .word TIMER0_UP_TIMER9_IRQHandler             /* Vector Number 41,TIMER0 Up2026-03-05 and TIMER9 global */
+                    .word TIMER0_UP_TIMER9_IRQHandler             /* Vector Number 41,TIMER0 Update and TIMER9 global */
                     .word TIMER0_TRG_CMT_TIMER10_IRQHandler       /* Vector Number 42,TIMER0 Trigger and Commutation and TIMER10 global */
                     .word TIMER0_Channel_IRQHandler               /* Vector Number 43,TIMER0 Channel Capture Compare */
                     .word TIMER1_IRQHandler                       /* Vector Number 44,TIMER1 */
@@ -128,7 +128,7 @@ __gVectors:
                     .word RTC_Alarm_IRQHandler                    /* Vector Number 57,RTC Alarm through EXTI Line */
                     .word USBD_WKUP_IRQHandler                    /* Vector Number 58,USBD WakeUp from suspend through EXTI Line */
                     .word TIMER7_BRK_TIMER11_IRQHandler           /* Vector Number 59,TIMER7 Break Interrupt and TIMER11 global */
-                    .word TIMER7_UP_TIMER12_IRQHandler            /* Vector Number 60,TIMER7 Up2026-03-05 Interrupt and TIMER12 global */
+                    .word TIMER7_UP_TIMER12_IRQHandler            /* Vector Number 60,TIMER7 Update Interrupt and TIMER12 global */
                     .word TIMER7_TRG_CMT_TIMER13_IRQHandler       /* Vector Number 61,TIMER7 Trigger and Commutation Interrupt and TIMER13 global */
                     .word TIMER7_Channel_IRQHandler               /* Vector Number 62,TIMER7 Channel Capture Compare */
                     .word ADC2_IRQHandler                         /* Vector Number 63,ADC2 */

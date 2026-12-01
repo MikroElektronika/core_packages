@@ -1,5 +1,6 @@
 if(${MCU_NAME} MATCHES "^NUC029LAN$|^NUC029NAN$|^NUC029TAN$|^NUC029ZAN$")
     set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/nuc029_an/init_clock.c)
     set(${thirdpartyInstall} nuc029_an/thirdparty/nuc029_an PARENT_SCOPE)
 endif()

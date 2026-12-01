@@ -42,7 +42,7 @@
 /*!
  * @file FRO192M.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for FRO192M
  *
  * CMSIS Peripheral Access Layer for FRO192M

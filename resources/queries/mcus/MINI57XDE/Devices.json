@@ -1,7 +1,7 @@
 {
     "def_file": "MINI57XDE.json",
     "family_uid": "Mini57",
-    "flash": "32256",
+    "flash": "30208",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "48.000",
     "name": "MINI57XDE",

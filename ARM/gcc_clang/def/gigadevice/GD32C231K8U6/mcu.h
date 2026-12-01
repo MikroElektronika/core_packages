@@ -85,7 +85,7 @@ extern "C" {
 #define __GD32C2X1_STDPERIPH_VERSION_MAIN   (0x01) /*!< [31:24] main version     */
 #define __GD32C2X1_STDPERIPH_VERSION_SUB1   (0x01) /*!< [23:16] sub1 version     */
 #define __GD32C2X1_STDPERIPH_VERSION_SUB2   (0x00) /*!< [15:8]  sub2 version     */
-#define __GD32C2X1_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candi2026-03-02 */
+#define __GD32C2X1_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candidate */
 #define __GD32C2X1_STDPERIPH_VERSION        ((__GD32C2X1_STDPERIPH_VERSION_MAIN << 24)\
         |(__GD32C2X1_STDPERIPH_VERSION_SUB1 << 16)\
         |(__GD32C2X1_STDPERIPH_VERSION_SUB2 << 8)\
@@ -132,7 +132,7 @@ typedef enum IRQn {
     SPI1_IRQn                    = 22,     /*!< SPI1 interrupt                                           */
     RTC_Alarm_IRQn               = 23,     /*!< RTC Alarm interrupt                                      */
     EXTI5_9_IRQn                 = 24,     /*!< EXTI line 5 to 9 interrupts                              */
-    TIMER0_TRG_CMT_UP_BRK_IRQn   = 25,     /*!< TIMER0 Trigger, commutation, Up2026-03-02, Break interrupt   */
+    TIMER0_TRG_CMT_UP_BRK_IRQn   = 25,     /*!< TIMER0 Trigger, commutation, Update, Break interrupt   */
     TIMER0_Channel_IRQn          = 26,     /*!< TIMER0 capture compare interrupt                         */
     TIMER2_IRQn                  = 27,     /*!< TIMER2 interrupt                                         */
     TIMER13_IRQn                 = 28,     /*!< TIMER13 interrupt                                        */

@@ -76,18 +76,18 @@ typedef enum CCM_OP_FINFO {
  * \brief Cache CCM Command Types
  */
 typedef enum CCM_CMD {
-    CCM_DC_INVAL = 0x0,                 /*!< Unlock and invali2026-03-06 D-Cache line specified by CSR CCM_XBEGINADDR */
+    CCM_DC_INVAL = 0x0,                 /*!< Unlock and invalidate D-Cache line specified by CSR CCM_XBEGINADDR */
     CCM_DC_WB = 0x1,                    /*!< Flush the specific D-Cache line specified by CSR CCM_XBEGINADDR */
-    CCM_DC_WBINVAL = 0x2,               /*!< Unlock, flush and invali2026-03-06 the specific D-Cache line specified by CSR CCM_XBEGINADDR */
+    CCM_DC_WBINVAL = 0x2,               /*!< Unlock, flush and invalidate the specific D-Cache line specified by CSR CCM_XBEGINADDR */
     CCM_DC_LOCK = 0x3,                  /*!< Lock the specific D-Cache line specified by CSR CCM_XBEGINADDR */
     CCM_DC_UNLOCK = 0x4,                /*!< Unlock the specific D-Cache line specified by CSR CCM_XBEGINADDR */
-    CCM_DC_WBINVAL_ALL = 0x6,           /*!< Unlock and flush and invali2026-03-06 all the valid and dirty D-Cache lines */
+    CCM_DC_WBINVAL_ALL = 0x6,           /*!< Unlock and flush and invalidate all the valid and dirty D-Cache lines */
     CCM_DC_WB_ALL = 0x7,                /*!< Flush all the valid and dirty D-Cache lines */
-    CCM_DC_INVAL_ALL = 0x17,            /*!< Unlock and invali2026-03-06 all the D-Cache lines */
-    CCM_IC_INVAL = 0x8,                 /*!< Unlock and invali2026-03-06 I-Cache line specified by CSR CCM_XBEGINADDR */
+    CCM_DC_INVAL_ALL = 0x17,            /*!< Unlock and invalidate all the D-Cache lines */
+    CCM_IC_INVAL = 0x8,                 /*!< Unlock and invalidate I-Cache line specified by CSR CCM_XBEGINADDR */
     CCM_IC_LOCK = 0xb,                  /*!< Lock the specific I-Cache line specified by CSR CCM_XBEGINADDR */
     CCM_IC_UNLOCK = 0xc,                /*!< Unlock the specific I-Cache line specified by CSR CCM_XBEGINADDR */
-    CCM_IC_INVAL_ALL = 0xd              /*!< Unlock and invali2026-03-06 all the I-Cache lines */
+    CCM_IC_INVAL_ALL = 0xd              /*!< Unlock and invalidate all the I-Cache lines */
 } CCM_CMD_Type;
 
 /**
@@ -269,14 +269,14 @@ __STATIC_FORCEINLINE int32_t GetICacheInfo(CacheInfo_Type *info)
 }
 
 /**
- * \brief  Invali2026-03-06 one I-Cache line specified by address in M-Mode
+ * \brief  Invalidate one I-Cache line specified by address in M-Mode
  * \details
- * This function unlock and invali2026-03-06 one I-Cache line specified
+ * This function unlock and invalidate one I-Cache line specified
  * by the address.
  * Command \ref CCM_IC_INVAL is written to CSR \ref CSR_CCM_MCOMMAND.
  * \remarks
  * This function must be executed in M-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void MInvalICacheLine(unsigned long addr)
 {
@@ -285,15 +285,15 @@ __STATIC_FORCEINLINE void MInvalICacheLine(unsigned long addr)
 }
 
 /**
- * \brief  Invali2026-03-06 several I-Cache lines specified by address in M-Mode
+ * \brief  Invalidate several I-Cache lines specified by address in M-Mode
  * \details
- * This function unlock and invali2026-03-06 several I-Cache lines specified
+ * This function unlock and invalidate several I-Cache lines specified
  * by the address and line count.
  * Command \ref CCM_IC_INVAL is written to CSR \ref CSR_CCM_MCOMMAND.
  * \remarks
  * This function must be executed in M-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
- * \param [in]    cnt     count of cache lines to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
+ * \param [in]    cnt     count of cache lines to be invalidated
  */
 __STATIC_FORCEINLINE void MInvalICacheLines(unsigned long addr, unsigned long cnt)
 {
@@ -307,14 +307,14 @@ __STATIC_FORCEINLINE void MInvalICacheLines(unsigned long addr, unsigned long cn
 }
 
 /**
- * \brief  Invali2026-03-06 one I-Cache line specified by address in S-Mode
+ * \brief  Invalidate one I-Cache line specified by address in S-Mode
  * \details
- * This function unlock and invali2026-03-06 one I-Cache line specified
+ * This function unlock and invalidate one I-Cache line specified
  * by the address.
  * Command \ref CCM_IC_INVAL is written to CSR \ref CSR_CCM_SCOMMAND.
  * \remarks
  * This function must be executed in M/S-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void SInvalICacheLine(unsigned long addr)
 {
@@ -323,15 +323,15 @@ __STATIC_FORCEINLINE void SInvalICacheLine(unsigned long addr)
 }
 
 /**
- * \brief  Invali2026-03-06 several I-Cache lines specified by address in S-Mode
+ * \brief  Invalidate several I-Cache lines specified by address in S-Mode
  * \details
- * This function unlock and invali2026-03-06 several I-Cache lines specified
+ * This function unlock and invalidate several I-Cache lines specified
  * by the address and line count.
  * Command \ref CCM_IC_INVAL is written to CSR \ref CSR_CCM_SCOMMAND.
  * \remarks
  * This function must be executed in M/S-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
- * \param [in]    cnt     count of cache lines to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
+ * \param [in]    cnt     count of cache lines to be invalidated
  */
 __STATIC_FORCEINLINE void SInvalICacheLines(unsigned long addr, unsigned long cnt)
 {
@@ -345,14 +345,14 @@ __STATIC_FORCEINLINE void SInvalICacheLines(unsigned long addr, unsigned long cn
 }
 
 /**
- * \brief  Invali2026-03-06 one I-Cache line specified by address in U-Mode
+ * \brief  Invalidate one I-Cache line specified by address in U-Mode
  * \details
- * This function unlock and invali2026-03-06 one I-Cache line specified
+ * This function unlock and invalidate one I-Cache line specified
  * by the address.
  * Command \ref CCM_IC_INVAL is written to CSR \ref CSR_CCM_UCOMMAND.
  * \remarks
  * This function must be executed in M/S/U-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void UInvalICacheLine(unsigned long addr)
 {
@@ -361,15 +361,15 @@ __STATIC_FORCEINLINE void UInvalICacheLine(unsigned long addr)
 }
 
 /**
- * \brief  Invali2026-03-06 several I-Cache lines specified by address in U-Mode
+ * \brief  Invalidate several I-Cache lines specified by address in U-Mode
  * \details
- * This function unlock and invali2026-03-06 several I-Cache lines specified
+ * This function unlock and invalidate several I-Cache lines specified
  * by the address and line count.
  * Command \ref CCM_IC_INVAL is written to CSR \ref CSR_CCM_UCOMMAND.
  * \remarks
  * This function must be executed in M/S/U-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
- * \param [in]    cnt     count of cache lines to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
+ * \param [in]    cnt     count of cache lines to be invalidated
  */
 __STATIC_FORCEINLINE void UInvalICacheLines(unsigned long addr, unsigned long cnt)
 {
@@ -635,13 +635,13 @@ __STATIC_FORCEINLINE void UUnlockICacheLines(unsigned long addr, unsigned long c
 }
 
 /**
- * \brief  Invali2026-03-06 all I-Cache lines in M-Mode
+ * \brief  Invalidate all I-Cache lines in M-Mode
  * \details
- * This function invali2026-03-06 all I-Cache lines.
+ * This function invalidate all I-Cache lines.
  * Command \ref CCM_IC_INVAL_ALL is written to CSR \ref CSR_CCM_MCOMMAND.
  * \remarks
  * This function must be executed in M-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void MInvalICache(void)
 {
@@ -649,13 +649,13 @@ __STATIC_FORCEINLINE void MInvalICache(void)
 }
 
 /**
- * \brief  Invali2026-03-06 all I-Cache lines in S-Mode
+ * \brief  Invalidate all I-Cache lines in S-Mode
  * \details
- * This function invali2026-03-06 all I-Cache lines.
+ * This function invalidate all I-Cache lines.
  * Command \ref CCM_IC_INVAL_ALL is written to CSR \ref CSR_CCM_SCOMMAND.
  * \remarks
  * This function must be executed in M/S-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void SInvalICache(void)
 {
@@ -663,13 +663,13 @@ __STATIC_FORCEINLINE void SInvalICache(void)
 }
 
 /**
- * \brief  Invali2026-03-06 all I-Cache lines in U-Mode
+ * \brief  Invalidate all I-Cache lines in U-Mode
  * \details
- * This function invali2026-03-06 all I-Cache lines.
+ * This function invalidate all I-Cache lines.
  * Command \ref CCM_IC_INVAL_ALL is written to CSR \ref CSR_CCM_UCOMMAND.
  * \remarks
  * This function must be executed in M/S/U-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void UInvalICache(void)
 {
@@ -793,14 +793,14 @@ __STATIC_FORCEINLINE int32_t GetDCacheInfo(CacheInfo_Type *info)
 }
 
 /**
- * \brief  Invali2026-03-06 one D-Cache line specified by address in M-Mode
+ * \brief  Invalidate one D-Cache line specified by address in M-Mode
  * \details
- * This function unlock and invali2026-03-06 one D-Cache line specified
+ * This function unlock and invalidate one D-Cache line specified
  * by the address.
  * Command \ref CCM_DC_INVAL is written to CSR \ref CSR_CCM_MCOMMAND.
  * \remarks
  * This function must be executed in M-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void MInvalDCacheLine(unsigned long addr)
 {
@@ -809,15 +809,15 @@ __STATIC_FORCEINLINE void MInvalDCacheLine(unsigned long addr)
 }
 
 /**
- * \brief  Invali2026-03-06 several D-Cache lines specified by address in M-Mode
+ * \brief  Invalidate several D-Cache lines specified by address in M-Mode
  * \details
- * This function unlock and invali2026-03-06 several D-Cache lines specified
+ * This function unlock and invalidate several D-Cache lines specified
  * by the address and line count.
  * Command \ref CCM_DC_INVAL is written to CSR \ref CSR_CCM_MCOMMAND.
  * \remarks
  * This function must be executed in M-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
- * \param [in]    cnt     count of cache lines to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
+ * \param [in]    cnt     count of cache lines to be invalidated
  */
 __STATIC_FORCEINLINE void MInvalDCacheLines(unsigned long addr, unsigned long cnt)
 {
@@ -831,14 +831,14 @@ __STATIC_FORCEINLINE void MInvalDCacheLines(unsigned long addr, unsigned long cn
 }
 
 /**
- * \brief  Invali2026-03-06 one D-Cache line specified by address in S-Mode
+ * \brief  Invalidate one D-Cache line specified by address in S-Mode
  * \details
- * This function unlock and invali2026-03-06 one D-Cache line specified
+ * This function unlock and invalidate one D-Cache line specified
  * by the address.
  * Command \ref CCM_DC_INVAL is written to CSR \ref CSR_CCM_MCOMMAND.
  * \remarks
  * This function must be executed in M/S-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void SInvalDCacheLine(unsigned long addr)
 {
@@ -847,15 +847,15 @@ __STATIC_FORCEINLINE void SInvalDCacheLine(unsigned long addr)
 }
 
 /**
- * \brief  Invali2026-03-06 several D-Cache lines specified by address in S-Mode
+ * \brief  Invalidate several D-Cache lines specified by address in S-Mode
  * \details
- * This function unlock and invali2026-03-06 several D-Cache lines specified
+ * This function unlock and invalidate several D-Cache lines specified
  * by the address and line count.
  * Command \ref CCM_DC_INVAL is written to CSR \ref CSR_CCM_SCOMMAND.
  * \remarks
  * This function must be executed in M/S-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
- * \param [in]    cnt     count of cache lines to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
+ * \param [in]    cnt     count of cache lines to be invalidated
  */
 __STATIC_FORCEINLINE void SInvalDCacheLines(unsigned long addr, unsigned long cnt)
 {
@@ -869,14 +869,14 @@ __STATIC_FORCEINLINE void SInvalDCacheLines(unsigned long addr, unsigned long cn
 }
 
 /**
- * \brief  Invali2026-03-06 one D-Cache line specified by address in U-Mode
+ * \brief  Invalidate one D-Cache line specified by address in U-Mode
  * \details
- * This function unlock and invali2026-03-06 one D-Cache line specified
+ * This function unlock and invalidate one D-Cache line specified
  * by the address.
  * Command \ref CCM_DC_INVAL is written to CSR \ref CSR_CCM_UCOMMAND.
  * \remarks
  * This function must be executed in M/S/U-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void UInvalDCacheLine(unsigned long addr)
 {
@@ -885,15 +885,15 @@ __STATIC_FORCEINLINE void UInvalDCacheLine(unsigned long addr)
 }
 
 /**
- * \brief  Invali2026-03-06 several D-Cache lines specified by address in U-Mode
+ * \brief  Invalidate several D-Cache lines specified by address in U-Mode
  * \details
- * This function unlock and invali2026-03-06 several D-Cache lines specified
+ * This function unlock and invalidate several D-Cache lines specified
  * by the address and line count.
  * Command \ref CCM_DC_INVAL is written to CSR \ref CSR_CCM_UCOMMAND.
  * \remarks
  * This function must be executed in M/S/U-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
- * \param [in]    cnt     count of cache lines to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
+ * \param [in]    cnt     count of cache lines to be invalidated
  */
 __STATIC_FORCEINLINE void UInvalDCacheLines(unsigned long addr, unsigned long cnt)
 {
@@ -1018,13 +1018,13 @@ __STATIC_FORCEINLINE void UFlushDCacheLines(unsigned long addr, unsigned long cn
 }
 
 /**
- * \brief  Flush and invali2026-03-06 one D-Cache line specified by address in M-Mode
+ * \brief  Flush and invalidate one D-Cache line specified by address in M-Mode
  * \details
- * This function flush and invali2026-03-06 one D-Cache line specified by the address.
+ * This function flush and invalidate one D-Cache line specified by the address.
  * Command \ref CCM_DC_WBINVAL is written to CSR \ref CSR_CCM_MCOMMAND.
  * \remarks
  * This function must be executed in M-Mode only.
- * \param [in]    addr    start address to be flushed and invali2026-03-06d
+ * \param [in]    addr    start address to be flushed and invalidated
  */
 __STATIC_FORCEINLINE void MFlushInvalDCacheLine(unsigned long addr)
 {
@@ -1033,15 +1033,15 @@ __STATIC_FORCEINLINE void MFlushInvalDCacheLine(unsigned long addr)
 }
 
 /**
- * \brief  Flush and invali2026-03-06 several D-Cache lines specified by address in M-Mode
+ * \brief  Flush and invalidate several D-Cache lines specified by address in M-Mode
  * \details
- * This function flush and invali2026-03-06 several D-Cache lines specified
+ * This function flush and invalidate several D-Cache lines specified
  * by the address and line count.
  * Command \ref CCM_DC_WBINVAL is written to CSR \ref CSR_CCM_MCOMMAND.
  * \remarks
  * This function must be executed in M-Mode only.
- * \param [in]    addr    start address to be flushed and invali2026-03-06d
- * \param [in]    cnt     count of cache lines to be flushed and invali2026-03-06d
+ * \param [in]    addr    start address to be flushed and invalidated
+ * \param [in]    cnt     count of cache lines to be flushed and invalidated
  */
 __STATIC_FORCEINLINE void MFlushInvalDCacheLines(unsigned long addr, unsigned long cnt)
 {
@@ -1055,13 +1055,13 @@ __STATIC_FORCEINLINE void MFlushInvalDCacheLines(unsigned long addr, unsigned lo
 }
 
 /**
- * \brief  Flush and invali2026-03-06 one D-Cache line specified by address in S-Mode
+ * \brief  Flush and invalidate one D-Cache line specified by address in S-Mode
  * \details
- * This function flush and invali2026-03-06 one D-Cache line specified by the address.
+ * This function flush and invalidate one D-Cache line specified by the address.
  * Command \ref CCM_DC_WBINVAL is written to CSR \ref CSR_CCM_SCOMMAND.
  * \remarks
  * This function must be executed in M/S-Mode only.
- * \param [in]    addr    start address to be flushed and invali2026-03-06d
+ * \param [in]    addr    start address to be flushed and invalidated
  */
 __STATIC_FORCEINLINE void SFlushInvalDCacheLine(unsigned long addr)
 {
@@ -1070,15 +1070,15 @@ __STATIC_FORCEINLINE void SFlushInvalDCacheLine(unsigned long addr)
 }
 
 /**
- * \brief  Flush and invali2026-03-06 several D-Cache lines specified by address in S-Mode
+ * \brief  Flush and invalidate several D-Cache lines specified by address in S-Mode
  * \details
- * This function flush and invali2026-03-06 several D-Cache lines specified
+ * This function flush and invalidate several D-Cache lines specified
  * by the address and line count.
  * Command \ref CCM_DC_WBINVAL is written to CSR \ref CSR_CCM_SCOMMAND.
  * \remarks
  * This function must be executed in M/S-Mode only.
- * \param [in]    addr    start address to be flushed and invali2026-03-06d
- * \param [in]    cnt     count of cache lines to be flushed and invali2026-03-06d
+ * \param [in]    addr    start address to be flushed and invalidated
+ * \param [in]    cnt     count of cache lines to be flushed and invalidated
  */
 __STATIC_FORCEINLINE void SFlushInvalDCacheLines(unsigned long addr, unsigned long cnt)
 {
@@ -1092,13 +1092,13 @@ __STATIC_FORCEINLINE void SFlushInvalDCacheLines(unsigned long addr, unsigned lo
 }
 
 /**
- * \brief  Flush and invali2026-03-06 one D-Cache line specified by address in U-Mode
+ * \brief  Flush and invalidate one D-Cache line specified by address in U-Mode
  * \details
- * This function flush and invali2026-03-06 one D-Cache line specified by the address.
+ * This function flush and invalidate one D-Cache line specified by the address.
  * Command \ref CCM_DC_WBINVAL is written to CSR \ref CSR_CCM_UCOMMAND.
  * \remarks
  * This function must be executed in M/S/U-Mode only.
- * \param [in]    addr    start address to be flushed and invali2026-03-06d
+ * \param [in]    addr    start address to be flushed and invalidated
  */
 __STATIC_FORCEINLINE void UFlushInvalDCacheLine(unsigned long addr)
 {
@@ -1107,15 +1107,15 @@ __STATIC_FORCEINLINE void UFlushInvalDCacheLine(unsigned long addr)
 }
 
 /**
- * \brief  Flush and invali2026-03-06 several D-Cache lines specified by address in U-Mode
+ * \brief  Flush and invalidate several D-Cache lines specified by address in U-Mode
  * \details
- * This function flush and invali2026-03-06 several D-Cache lines specified
+ * This function flush and invalidate several D-Cache lines specified
  * by the address and line count.
  * Command \ref CCM_DC_WBINVAL is written to CSR \ref CSR_CCM_UCOMMAND.
  * \remarks
  * This function must be executed in M/S/U-Mode only.
- * \param [in]    addr    start address to be flushed and invali2026-03-06d
- * \param [in]    cnt     count of cache lines to be flushed and invali2026-03-06d
+ * \param [in]    addr    start address to be flushed and invalidated
+ * \param [in]    cnt     count of cache lines to be flushed and invalidated
  */
 __STATIC_FORCEINLINE void UFlushInvalDCacheLines(unsigned long addr, unsigned long cnt)
 {
@@ -1381,13 +1381,13 @@ __STATIC_FORCEINLINE void UUnlockDCacheLines(unsigned long addr, unsigned long c
 }
 
 /**
- * \brief  Invali2026-03-06 all D-Cache lines in M-Mode
+ * \brief  Invalidate all D-Cache lines in M-Mode
  * \details
- * This function invali2026-03-06 all D-Cache lines.
+ * This function invalidate all D-Cache lines.
  * Command \ref CCM_DC_INVAL_ALL is written to CSR \ref CSR_CCM_MCOMMAND.
  * \remarks
  * This function must be executed in M-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void MInvalDCache(void)
 {
@@ -1395,13 +1395,13 @@ __STATIC_FORCEINLINE void MInvalDCache(void)
 }
 
 /**
- * \brief  Invali2026-03-06 all D-Cache lines in S-Mode
+ * \brief  Invalidate all D-Cache lines in S-Mode
  * \details
- * This function invali2026-03-06 all D-Cache lines.
+ * This function invalidate all D-Cache lines.
  * Command \ref CCM_DC_INVAL_ALL is written to CSR \ref CSR_CCM_SCOMMAND.
  * \remarks
  * This function must be executed in M/S-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void SInvalDCache(void)
 {
@@ -1409,15 +1409,15 @@ __STATIC_FORCEINLINE void SInvalDCache(void)
 }
 
 /**
- * \brief  Invali2026-03-06 all D-Cache lines in U-Mode
+ * \brief  Invalidate all D-Cache lines in U-Mode
  * \details
- * This function invali2026-03-06 all D-Cache lines.
+ * This function invalidate all D-Cache lines.
  * In U-Mode, this operation will be automatically
- * translated to flush and invali2026-03-06 operations by hardware.
+ * translated to flush and invalidate operations by hardware.
  * Command \ref CCM_DC_INVAL_ALL is written to CSR \ref CSR_CCM_UCOMMAND.
  * \remarks
  * This function must be executed in M/S/U-Mode only.
- * \param [in]    addr    start address to be invali2026-03-06d
+ * \param [in]    addr    start address to be invalidated
  */
 __STATIC_FORCEINLINE void UInvalDCache(void)
 {
@@ -1467,9 +1467,9 @@ __STATIC_FORCEINLINE void UFlushDCache(void)
 }
 
 /**
- * \brief  Flush and invali2026-03-06 all D-Cache lines in M-Mode
+ * \brief  Flush and invalidate all D-Cache lines in M-Mode
  * \details
- * This function flush and invali2026-03-06 all D-Cache lines.
+ * This function flush and invalidate all D-Cache lines.
  * Command \ref CCM_DC_WBINVAL_ALL is written to CSR \ref CSR_CCM_MCOMMAND.
  * \remarks
  * This function must be executed in M-Mode only.
@@ -1481,9 +1481,9 @@ __STATIC_FORCEINLINE void MFlushInvalDCache(void)
 }
 
 /**
- * \brief  Flush and invali2026-03-06 all D-Cache lines in S-Mode
+ * \brief  Flush and invalidate all D-Cache lines in S-Mode
  * \details
- * This function flush and invali2026-03-06 all D-Cache lines.
+ * This function flush and invalidate all D-Cache lines.
  * Command \ref CCM_DC_WBINVAL_ALL is written to CSR \ref CSR_CCM_SCOMMAND.
  * \remarks
  * This function must be executed in M/S-Mode only.
@@ -1495,9 +1495,9 @@ __STATIC_FORCEINLINE void SFlushInvalDCache(void)
 }
 
 /**
- * \brief  Flush and invali2026-03-06 all D-Cache lines in U-Mode
+ * \brief  Flush and invalidate all D-Cache lines in U-Mode
  * \details
- * This function flush and invali2026-03-06 all D-Cache lines.
+ * This function flush and invalidate all D-Cache lines.
  * Command \ref CCM_DC_WBINVAL_ALL is written to CSR \ref CSR_CCM_UCOMMAND.
  * \remarks
  * This function must be executed in M/S/U-Mode only.

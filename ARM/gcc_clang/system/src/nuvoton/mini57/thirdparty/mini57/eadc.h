@@ -121,8 +121,8 @@ extern "C"
 #define EADC_WCMP_MIDDLE_ENABLE     (EADC_WCMPCTL_WCMPMIDEN_Msk)    /*!< EADC Window Comparator Enable Control: match count if conversion result <  High Bound and >= Low Bound.    */
 #define EADC_WCMP_LOW_ENABLE        (EADC_WCMPCTL_WCMPLOWEN_Msk)    /*!< EADC Window Comparator Enable Control: match count if conversion result <  Low Bound.                      */
 
-#define EADC_WCMP_FLAG_AUTO_UPDATE  (0)                             /*!< EADC Window Comparator Flag Control: Auto up2025-07-03 the Window Comparator flag in EADC_STATUS register        */
-#define EADC_WCMP_FLAG_NONE         (EADC_WCMPCTL_WFLAGCTL_Msk)     /*!< EADC Window Comparator Flag Control: No up2025-07-03 the Window Comparator flag in EADC_STATUS register          */
+#define EADC_WCMP_FLAG_AUTO_UPDATE  (0)                             /*!< EADC Window Comparator Flag Control: Auto update the Window Comparator flag in EADC_STATUS register        */
+#define EADC_WCMP_FLAG_NONE         (EADC_WCMPCTL_WFLAGCTL_Msk)     /*!< EADC Window Comparator Flag Control: No update the Window Comparator flag in EADC_STATUS register          */
 
 /*@}*/ /* end of group Mini57_EADC_EXPORTED_CONSTANTS */
 

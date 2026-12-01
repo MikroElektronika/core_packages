@@ -1,6 +1,496 @@
 {
+    "config_registers": [
+        {
+            "address": "40021000",
+            "default": "00000083",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HEXTEN",
+                    "label": "HEXT (external crystal 4-25 MHz) enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HEXTBYPS",
+                    "label": "HEXT bypass (external clock on HEXT_IN)",
+                    "mask": "00040000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00040000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CRM_CTRL",
+            "label": "CRM clock control register (HEXT enable / bypass)",
+            "unused": "FFFAFFFF"
+        },
+        {
+            "address": "40021004",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "SCLKSEL",
+                    "label": "SCLK (system clock) source select",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "HICK (8 MHz internal RC)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HEXT (external crystal)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "PLL",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "AHBDIV",
+                    "label": "HCLK (core clock) divider: HCLK = SCLK / n",
+                    "mask": "000000F0",
+                    "settings": [
+                        {
+                            "label": "HCLK = SCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK = SCLK / 2",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "HCLK = SCLK / 4",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "HCLK = SCLK / 8",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "HCLK = SCLK / 16",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "HCLK = SCLK / 64",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "HCLK = SCLK / 128",
+                            "value": "000000D0"
+                        },
+                        {
+                            "label": "HCLK = SCLK / 256",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "HCLK = SCLK / 512",
+                            "value": "000000F0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000400",
+                    "key": "APB1DIV",
+                    "label": "PCLK1 (APB1) divider: PCLK1 = HCLK / n (max 100 MHz)",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "PCLK1 = HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PCLK1 = HCLK / 2",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "PCLK1 = HCLK / 4",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "PCLK1 = HCLK / 8",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "PCLK1 = HCLK / 16",
+                            "value": "00000700"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00002000",
+                    "key": "APB2DIV",
+                    "label": "PCLK2 (APB2) divider: PCLK2 = HCLK / n (max 100 MHz)",
+                    "mask": "00003800",
+                    "settings": [
+                        {
+                            "label": "PCLK2 = HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PCLK2 = HCLK / 2",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "PCLK2 = HCLK / 4",
+                            "value": "00002800"
+                        },
+                        {
+                            "label": "PCLK2 = HCLK / 8",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "PCLK2 = HCLK / 16",
+                            "value": "00003800"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLRCS",
+                    "label": "PLL clock source select",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "HICK / 2 (4 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HEXT",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLHEXTDIV",
+                    "label": "HEXT to PLL divider",
+                    "mask": "00020000",
+                    "settings": [
+                        {
+                            "label": "HEXT / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HEXT / 2",
+                            "value": "00020000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "403C0000",
+                    "key": "PLLMULT",
+                    "label": "PLL multiplication factor (PLL = input x n, max 200 MHz)",
+                    "mask": "603C0000",
+                    "settings": [
+                        {
+                            "label": "PLL = input x 2",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLL = input x 3",
+                            "value": "00040000"
+                        },
+                        {
+                            "label": "PLL = input x 4",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "PLL = input x 5",
+                            "value": "000C0000"
+                        },
+                        {
+                            "label": "PLL = input x 6",
+                            "value": "00100000"
+                        },
+                        {
+                            "label": "PLL = input x 7",
+                            "value": "00140000"
+                        },
+                        {
+                            "label": "PLL = input x 8",
+                            "value": "00180000"
+                        },
+                        {
+                            "label": "PLL = input x 9",
+                            "value": "001C0000"
+                        },
+                        {
+                            "label": "PLL = input x 10",
+                            "value": "00200000"
+                        },
+                        {
+                            "label": "PLL = input x 11",
+                            "value": "00240000"
+                        },
+                        {
+                            "label": "PLL = input x 12",
+                            "value": "00280000"
+                        },
+                        {
+                            "label": "PLL = input x 13",
+                            "value": "002C0000"
+                        },
+                        {
+                            "label": "PLL = input x 14",
+                            "value": "00300000"
+                        },
+                        {
+                            "label": "PLL = input x 15",
+                            "value": "00340000"
+                        },
+                        {
+                            "label": "PLL = input x 16",
+                            "value": "00380000"
+                        },
+                        {
+                            "label": "PLL = input x 17",
+                            "value": "20000000"
+                        },
+                        {
+                            "label": "PLL = input x 18",
+                            "value": "20040000"
+                        },
+                        {
+                            "label": "PLL = input x 19",
+                            "value": "20080000"
+                        },
+                        {
+                            "label": "PLL = input x 20",
+                            "value": "200C0000"
+                        },
+                        {
+                            "label": "PLL = input x 21",
+                            "value": "20100000"
+                        },
+                        {
+                            "label": "PLL = input x 22",
+                            "value": "20140000"
+                        },
+                        {
+                            "label": "PLL = input x 23",
+                            "value": "20180000"
+                        },
+                        {
+                            "label": "PLL = input x 24",
+                            "value": "201C0000"
+                        },
+                        {
+                            "label": "PLL = input x 25",
+                            "value": "20200000"
+                        },
+                        {
+                            "label": "PLL = input x 26",
+                            "value": "20240000"
+                        },
+                        {
+                            "label": "PLL = input x 27",
+                            "value": "20280000"
+                        },
+                        {
+                            "label": "PLL = input x 28",
+                            "value": "202C0000"
+                        },
+                        {
+                            "label": "PLL = input x 29",
+                            "value": "20300000"
+                        },
+                        {
+                            "label": "PLL = input x 30",
+                            "value": "20340000"
+                        },
+                        {
+                            "label": "PLL = input x 31",
+                            "value": "20380000"
+                        },
+                        {
+                            "label": "PLL = input x 32",
+                            "value": "203C0000"
+                        },
+                        {
+                            "label": "PLL = input x 33",
+                            "value": "40000000"
+                        },
+                        {
+                            "label": "PLL = input x 34",
+                            "value": "40040000"
+                        },
+                        {
+                            "label": "PLL = input x 35",
+                            "value": "40080000"
+                        },
+                        {
+                            "label": "PLL = input x 36",
+                            "value": "400C0000"
+                        },
+                        {
+                            "label": "PLL = input x 37",
+                            "value": "40100000"
+                        },
+                        {
+                            "label": "PLL = input x 38",
+                            "value": "40140000"
+                        },
+                        {
+                            "label": "PLL = input x 39",
+                            "value": "40180000"
+                        },
+                        {
+                            "label": "PLL = input x 40",
+                            "value": "401C0000"
+                        },
+                        {
+                            "label": "PLL = input x 41",
+                            "value": "40200000"
+                        },
+                        {
+                            "label": "PLL = input x 42",
+                            "value": "40240000"
+                        },
+                        {
+                            "label": "PLL = input x 43",
+                            "value": "40280000"
+                        },
+                        {
+                            "label": "PLL = input x 44",
+                            "value": "402C0000"
+                        },
+                        {
+                            "label": "PLL = input x 45",
+                            "value": "40300000"
+                        },
+                        {
+                            "label": "PLL = input x 46",
+                            "value": "40340000"
+                        },
+                        {
+                            "label": "PLL = input x 47",
+                            "value": "40380000"
+                        },
+                        {
+                            "label": "PLL = input x 48",
+                            "value": "403C0000"
+                        },
+                        {
+                            "label": "PLL = input x 49",
+                            "value": "60000000"
+                        },
+                        {
+                            "label": "PLL = input x 50",
+                            "value": "60040000"
+                        },
+                        {
+                            "label": "PLL = input x 51",
+                            "value": "60080000"
+                        },
+                        {
+                            "label": "PLL = input x 52",
+                            "value": "600C0000"
+                        },
+                        {
+                            "label": "PLL = input x 53",
+                            "value": "60100000"
+                        },
+                        {
+                            "label": "PLL = input x 54",
+                            "value": "60140000"
+                        },
+                        {
+                            "label": "PLL = input x 55",
+                            "value": "60180000"
+                        },
+                        {
+                            "label": "PLL = input x 56",
+                            "value": "601C0000"
+                        },
+                        {
+                            "label": "PLL = input x 57",
+                            "value": "60200000"
+                        },
+                        {
+                            "label": "PLL = input x 58",
+                            "value": "60240000"
+                        },
+                        {
+                            "label": "PLL = input x 59",
+                            "value": "60280000"
+                        },
+                        {
+                            "label": "PLL = input x 60",
+                            "value": "602C0000"
+                        },
+                        {
+                            "label": "PLL = input x 61",
+                            "value": "60300000"
+                        },
+                        {
+                            "label": "PLL = input x 62",
+                            "value": "60340000"
+                        },
+                        {
+                            "label": "PLL = input x 63",
+                            "value": "60380000"
+                        },
+                        {
+                            "label": "PLL = input x 64",
+                            "value": "603C0000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "80000000",
+                    "key": "PLLRANGE",
+                    "label": "PLL output frequency range",
+                    "mask": "80000000",
+                    "settings": [
+                        {
+                            "label": "PLL output <= 72 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLL output > 72 MHz",
+                            "value": "80000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CRM_CFG",
+            "label": "CRM clock configuration register (system clock, dividers, PLL)",
+            "unused": "1FC0C00C"
+        }
+    ],
     "core": "M4",
-    "delay_src_path": "delays/M4/__lib_delays.c",
+    "delay_src_path": "delays/m4/__lib_delays.c",
     "mcu": "AT32F413RCT7",
-    "clock": "1"
+    "clock": 192
 }

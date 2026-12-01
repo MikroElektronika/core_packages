@@ -463,10 +463,10 @@ typedef struct
      * |        |          |10 = Trim value calculation is based on average difference in 16 32.768 kHz clock.
      * |        |          |11 = Trim value calculation is based on average difference in 32 32.768 kHz clock.
      * |        |          |Note: For example, if LOOPSEL is set as 00, auto trim circuit will calculate trim value based on the average frequency difference in 4 32.768 kHz clock.
-     * |[7:6]   |RETRYCNT  |Trim Value Up2025-07-03 Limitation Count
-     * |        |          |This field defines that how many times the auto trim circuit will try to up2025-07-03 the HIRC trim value before the frequency of HIRC locked.
-     * |        |          |Once the HIRC locked, the internal trim value up2025-07-03 counter will be reset.
-     * |        |          |If the trim value up2025-07-03 counter reached this limitation value and frequency of HIRC still doesn't lock, the auto trim operation will be disabled and FREQSEL will be cleared to 00.
+     * |[7:6]   |RETRYCNT  |Trim Value Update Limitation Count
+     * |        |          |This field defines that how many times the auto trim circuit will try to update the HIRC trim value before the frequency of HIRC locked.
+     * |        |          |Once the HIRC locked, the internal trim value update counter will be reset.
+     * |        |          |If the trim value update counter reached this limitation value and frequency of HIRC still doesn't lock, the auto trim operation will be disabled and FREQSEL will be cleared to 00.
      * |        |          |00 = Trim retry count limitation is 64 loops.
      * |        |          |01 = Trim retry count limitation is 128 loops.
      * |        |          |10 = Trim retry count limitation is 256 loops.
@@ -477,8 +477,8 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[1]     |TFAILIEN  |Trim Failure Interrupt Enable Bit
-     * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value up2025-07-03 limitation count reached and HIRC frequency still not locked on target frequency set by FREQSEL(SYS_IRCTCTL[1:0]).
-     * |        |          |If this bit is high and TFAILIF(SYS_IRCTSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC trim value up2025-07-03 limitation count was reached.
+     * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value update limitation count reached and HIRC frequency still not locked on target frequency set by FREQSEL(SYS_IRCTCTL[1:0]).
+     * |        |          |If this bit is high and TFAILIF(SYS_IRCTSTS[1]) is set during auto trim operation, an interrupt will be triggered to notify that HIRC trim value update limitation count was reached.
      * |        |          |0 = Disable TFAILIF(SYS_IRCTSTS[1]) status to trigger an interrupt to CPU.
      * |        |          |1 = Enable TFAILIF(SYS_IRCTSTS[1]) status to trigger an interrupt to CPU.
      * |[2]     |CLKEIEN   |Clock Error Interrupt Enable Bit
@@ -497,12 +497,12 @@ typedef struct
      * |        |          |0 = The internal high-speed oscillator frequency doesn't lock at 48 MHz yet.
      * |        |          |1 = The internal high-speed oscillator frequency locked at 48 MHz.
      * |[1]     |TFAILIF   |Trim Failure Interrupt Status
-     * |        |          |This bit indicates that HIRC trim value up2025-07-03 limitation count reached and the HIRC clock frequency still doesn't be locked
+     * |        |          |This bit indicates that HIRC trim value update limitation count reached and the HIRC clock frequency still doesn't be locked
      * |        |          |Once this bit is set, the auto trim operation stopped and FREQSEL(SYS_iRCTCTL[1:0]) will be cleared to 00 by hardware automatically.
-     * |        |          |If this bit is set and TFAILIEN(SYS_IRCTIEN[1]) is high, an interrupt will be triggered to notify that HIRC trim value up2025-07-03 limitation count was reached
+     * |        |          |If this bit is set and TFAILIEN(SYS_IRCTIEN[1]) is high, an interrupt will be triggered to notify that HIRC trim value update limitation count was reached
      * |        |          |Write 1 to clear this to 0.
-     * |        |          |0 = Trim value up2025-07-03 limitation count does not reach.
-     * |        |          |1 = Trim value up2025-07-03 limitation count reached and HIRC frequency still not locked.
+     * |        |          |0 = Trim value update limitation count does not reach.
+     * |        |          |1 = Trim value update limitation count reached and HIRC frequency still not locked.
      * |[2]     |CLKERRIF  |Clock Error Interrupt Status
      * |        |          |When the frequency of 32.768 kHz external low speed crystal oscillator (LXT) or 48 MHz internal high speed RC oscillator (HIRC) is shift larger to unreasonable value, this bit will be set and to be an indicate that clock frequency is inaccuracy
      * |        |          |Once this bit is set to 1, the auto trim operation stopped and FREQSEL(SYS_IRCTCL[1:0]) will be cleared to 00 by hardware automatically if CESTOPEN(SYS_IRCTCTL[8]) is set to 1.
@@ -983,7 +983,7 @@ typedef struct
      * |        |          |0 = 48 MHz internal high speed RC oscillator (HIRC) clock is not stable or disabled.
      * |        |          |1 = 48 MHz internal high speed RC oscillator (HIRC) clock is stable and enabled.
      * |[7]     |CLKSFAIL  |Clock Switching Fail Flag (Read Only)
-     * |        |          |This bit is up2025-07-03d when software switches system clock source
+     * |        |          |This bit is updated when software switches system clock source
      * |        |          |If switch target clock is stable, this bit will be set to 0
      * |        |          |If switch target clock is not stable, this bit will be set to 1.
      * |        |          |0 = Clock switching success.
@@ -1414,7 +1414,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -1426,7 +1426,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -1438,7 +1438,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -1450,7 +1450,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -1462,7 +1462,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -1474,7 +1474,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -1486,7 +1486,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note2:
@@ -2698,9 +2698,9 @@ typedef struct
      * |        |          |Timer input clock source is divided by (PSC+1) before it is fed to the Timer up counter
      * |        |          |If this field is 0 (PSC = 0), then there is no scaling.
      * |[16]    |CNTDATEN  |Data Load Enable Control
-     * |        |          |When CNTDATEN is set, CNT (TIMERx_CNT[23:0]) (Timer Data Register) will be up2025-07-03d continuously with the 24-bit up-timer value as the timer is counting.
-     * |        |          |0 = Timer Data Register up2025-07-03 Disabled.
-     * |        |          |1 = Timer Data Register up2025-07-03 Enabled while Timer counter is active.
+     * |        |          |When CNTDATEN is set, CNT (TIMERx_CNT[23:0]) (Timer Data Register) will be updated continuously with the 24-bit up-timer value as the timer is counting.
+     * |        |          |0 = Timer Data Register update Disabled.
+     * |        |          |1 = Timer Data Register update Enabled while Timer counter is active.
      * |[17]    |CMPCTL    |TIMERx_CMP Mode Control
      * |        |          |0 = In One-shot or Periodic mode, when write new CMPDAT, timer counter will reset.
      * |        |          |1 = In One-shot or Periodic mode, when write new CMPDAT if new CMPDAT > CNT (TIMERx_CNT[23:0])(current counter) , timer counter keep counting and will not reset
@@ -2781,7 +2781,7 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[23:0]  |CNT       |Timer Data Register
-     * |        |          |If CNTDATEN is set to 1, CNT register value will be up2025-07-03d continuously to monitor 24-bit up counter value.
+     * |        |          |If CNTDATEN is set to 1, CNT register value will be updated continuously to monitor 24-bit up counter value.
      * @var TIMER_T::CAP
      * Offset: 0x10  Timer Capture Data Register
      * ---------------------------------------------------------------------------------------------------
@@ -3553,7 +3553,7 @@ typedef struct
      * |        |          |Note: The maximum value of DSCNT is 0xF on UART mode and suggest to set over 4 to confirm the receiver data is sampled in right value
      * |[25:16] |CLKDIV    |Clock Divider
      * |        |          |This bit field defines the ratio between the protocol clock frequency fPROT_CLK and the clock divider frequency fDIV_CLK (fDIV_CLK = fPROT_CLK / (CLKDIV+1) ).
-     * |        |          |Note: In UART function, it can be up2025-07-03d by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(UUART_PROTCTL[6])) is enabled
+     * |        |          |Note: In UART function, it can be updated by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(UUART_PROTCTL[6])) is enabled
      * |        |          |The revised value is the average bit time between bit 5 and bit 6
      * |        |          |The user can use revised CLKDIV and new BRDETITV (UUART_PROTCTL[24:16]) to calculate the precise baud rate.
      * @var UUART_T::DATIN0
@@ -4141,7 +4141,7 @@ typedef struct
      * |        |          |1 = Time measurement counter with fDIV_CLK.
      * |[25:16] |CLKDIV    |Clock Divider
      * |        |          |This bit field defines the ratio between the protocol clock frequency fPROT_CLK and the clock divider frequency fDIV_CLK (fDIV_CLK = fPROT_CLK / (CLKDIV+1) ).
-     * |        |          |Note: In UART function, it can be up2025-07-03d by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(USPI_PROTCTL[6])) is enabled
+     * |        |          |Note: In UART function, it can be updated by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(USPI_PROTCTL[6])) is enabled
      * |        |          |The revised value is the average bit time between bit 5 and bit 6
      * |        |          |The user can use revised CLKDIV and new BRDETITV (USPI_PROTCTL[24:16]) to calculate the precise baud rate.
      * @var USPI_T::DATIN0
@@ -4733,7 +4733,7 @@ typedef struct
      * |        |          |Note: The maximum value of DSCNT is 0xF on UART mode and suggest to set over 4 to confirm the receiver data is sampled in right value
      * |[25:16] |CLKDIV    |Clock Divider
      * |        |          |This bit field defines the ratio between the protocol clock frequency fPROT_CLK and the clock divider frequency fDIV_CLK (fDIV_CLK = fPROT_CLK / (CLKDIV+1) ).
-     * |        |          |Note: In UART function, it can be up2025-07-03d by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(UI2C_PROTCTL[6])) is enabled
+     * |        |          |Note: In UART function, it can be updated by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(UI2C_PROTCTL[6])) is enabled
      * |        |          |The revised value is the average bit time between bit 5 and bit 6
      * |        |          |The user can use revised CLKDIV and new BRDETITV (UI2C_PROTCTL[24:16]) to calculate the precise baud rate.
      * @var UI2C_T::LINECTL
@@ -5204,7 +5204,7 @@ typedef struct
      * |[1]     |DIVBYZERO |Divisor Zero Warning
      * |        |          |0 = The divisor is not 0.
      * |        |          |1 = The divisor is 0.
-     * |        |          |Note: The DIVBYZERO flag is used to indicate divide-by-zero situation and up2025-07-03d whenever HDIV_DIVISOR is written
+     * |        |          |Note: The DIVBYZERO flag is used to indicate divide-by-zero situation and updated whenever HDIV_DIVISOR is written
      * |        |          |This register is read only
      */
     __IO uint32_t DIVIDEND;              /*!< [0x0000] Dividend Source Register                                         */
@@ -5322,11 +5322,11 @@ typedef struct
      * |[8]     |CNTMODE   |PWM-timer Auto-reload/One-shot Mode
      * |        |          |0 = One-shot mode.
      * |        |          |1 = Auto-reload mode.
-     * |[17:16] |HCUPDT    |Half Cycle Up2025-07-03 Enable for Center-aligned Type
-     * |        |          |00= Up2025-07-03 PERIOD & CMP at pwm_counter = PERIOD (Period).
-     * |        |          |01 = Up2025-07-03 PERIOD & CMP at pwm_counter = 0.
-     * |        |          |10 = Up2025-07-03 PERIOD & CMP at half cycle (counter = 0 & PERIOD, both up2025-07-03).
-     * |        |          |11 = Up2025-07-03 PERIOD & CMP at pwm_counter = PERIOD (Period).
+     * |[17:16] |HCUPDT    |Half Cycle Update Enable for Center-aligned Type
+     * |        |          |00= Update PERIOD & CMP at pwm_counter = PERIOD (Period).
+     * |        |          |01 = Update PERIOD & CMP at pwm_counter = 0.
+     * |        |          |10 = Update PERIOD & CMP at half cycle (counter = 0 & PERIOD, both update).
+     * |        |          |11 = Update PERIOD & CMP at pwm_counter = PERIOD (Period).
      * |[20]    |ASYMEN    |Asymmetric Mode in Center-aligned Type
      * |        |          |0 = Symmetric mode in center-aligned type.
      * |        |          |1 = Asymmetric mode in center-aligned type.
@@ -7184,7 +7184,7 @@ typedef struct
      * |        |          |1 = Enable.
      * |[7]     |WFLAGCTL  |Window Comparator Flag Control
      * |        |          |When the ADC conversion result matches the compare condition
-     * |        |          |0 = auto-up2025-07-03.
+     * |        |          |0 = auto-update.
      * |        |          |1 = none.
      * |[11:8]  |WCMPMCNT  |Window Compare Match Count
      * |        |          |When the ADC conversion result matches the compare condition
@@ -7411,19 +7411,19 @@ typedef struct
      * |        |          |This bit is initiated with the inversed value of CBS in CONFIG0 after any reset is happened except CPU reset (CPURF is 1) or system reset (SYSRF) is happened.
      * |        |          |0 = Boot from APROM.
      * |        |          |1 = Boot from LDROM.
-     * |[2]     |SPUEN     |SPROM Up2025-07-03 Enable Control (Write Protect)
-     * |        |          |0 = SPROM cannot be up2025-07-03d.
-     * |        |          |1 = SPROM can be up2025-07-03d when the MCU runs in APROM.
-     * |[3]     |APUEN     |APROM Up2025-07-03 Enable Control (Write Protect)
-     * |        |          |0 = APROM cannot be up2025-07-03d when chip runs in APROM.
-     * |        |          |1 = APROM can be up2025-07-03d when chip runs in APROM.
-     * |[4]     |CFGUEN    |CONFIG Up2025-07-03 Enable Control (Write Protect)
-     * |        |          |Writing this bit to 1 enables software to up2025-07-03 CONFIG value by ISP register control procedure regardless of program code is running in APROM or LDROM.
-     * |        |          |0 = ISP up2025-07-03 User Configuration Disabled.
-     * |        |          |1 = ISP up2025-07-03 User Configuration Enabled.
-     * |[5]     |LDUEN     |LDROM Up2025-07-03 Enable Control (Write Protect)
-     * |        |          |0 = LDROM cannot be up2025-07-03d.
-     * |        |          |1 = LDROM can be up2025-07-03d when the MCU runs in APROM.
+     * |[2]     |SPUEN     |SPROM Update Enable Control (Write Protect)
+     * |        |          |0 = SPROM cannot be updated.
+     * |        |          |1 = SPROM can be updated when the MCU runs in APROM.
+     * |[3]     |APUEN     |APROM Update Enable Control (Write Protect)
+     * |        |          |0 = APROM cannot be updated when chip runs in APROM.
+     * |        |          |1 = APROM can be updated when chip runs in APROM.
+     * |[4]     |CFGUEN    |CONFIG Update Enable Control (Write Protect)
+     * |        |          |Writing this bit to 1 enables software to update CONFIG value by ISP register control procedure regardless of program code is running in APROM or LDROM.
+     * |        |          |0 = ISP update User Configuration Disabled.
+     * |        |          |1 = ISP update User Configuration Enabled.
+     * |[5]     |LDUEN     |LDROM Update Enable Control (Write Protect)
+     * |        |          |0 = LDROM cannot be updated.
+     * |        |          |1 = LDROM can be updated when the MCU runs in APROM.
      * |[6]     |ISPFF     |ISP Fail Flag (Write Protect)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
      * |        |          |(1) APROM writes to itself if APUEN is set to 0.

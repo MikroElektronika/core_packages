@@ -1,11 +1,11 @@
 {
     "def_file": "M3351KICAE.json",
     "family_uid": "M3351",
-    "flash": "1064960",
+    "flash": "524288",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "144.000",
     "name": "M3351KICAE",
-    "ram": "262144",
+    "ram": "131072",
     "sdk_config": "{\"MCU_NAME\":\"M3351KICAE\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "M3351KICAE",

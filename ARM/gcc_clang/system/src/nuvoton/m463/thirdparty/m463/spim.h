@@ -399,7 +399,7 @@ E_MFGID;
 #define SPIM_IS_CCM_EN()           ((SPIM->CTL1 & SPIM_CTL1_CCMEN_Msk) >> SPIM_CTL1_CCMEN_Pos)
 
 /**
- * @details    Invali2025-06-12 cache.
+ * @details    Invalidate cache.
  * \hideinitializer
  */
 #define SPIM_INVALID_CACHE()       (SPIM->CTL1 |= SPIM_CTL1_CDINVAL_Msk)

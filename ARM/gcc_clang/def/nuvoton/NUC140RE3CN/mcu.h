@@ -889,7 +889,7 @@ typedef struct
  * |        |          |The LEC field holds a code, which indicates the type of the last error to occur on the CAN bus.
  * |        |          |This field will be cleared to '0' when a message has been transferred (reception or
  * |        |          |transmission) without error.
- * |        |          |The unused code '7' may be written by the CPU to check for up2025-07-01s.
+ * |        |          |The unused code '7' may be written by the CPU to check for updates.
  * |        |          |The following table describes the error code.
  * |[3]     |TxOK      |Transmitted A Message Successfully
  * |        |          |0 = Since this bit was reset by the CPU, no message has been successfully transmitted.
@@ -2696,15 +2696,15 @@ typedef struct
  * |        |          |on reset; It keeps the same value at other reset.
  * |        |          |1 = boot from LDROM
  * |        |          |0 = boot from APROM
- * |[4]     |CFGUEN    |Config Up2025-07-01 Enable
- * |        |          |Writing this bit to 1 enables s/w to up2025-07-01 Config value by ISP procedure regardless of program
+ * |[4]     |CFGUEN    |Config Update Enable
+ * |        |          |Writing this bit to 1 enables s/w to update Config value by ISP procedure regardless of program
  * |        |          |code is running in APROM or LDROM.
- * |        |          |1 = Config up2025-07-01 enable
- * |        |          |0 = Config up2025-07-01 disable
- * |[5]     |LDUEN     |LDROM Up2025-07-01 Enable
- * |        |          |LDROM up2025-07-01 enable bit.
- * |        |          |1 = LDROM can be up2025-07-01d when the MCU runs in APROM.
- * |        |          |0 = LDROM cannot be up2025-07-01d
+ * |        |          |1 = Config update enable
+ * |        |          |0 = Config update disable
+ * |[5]     |LDUEN     |LDROM Update Enable
+ * |        |          |LDROM update enable bit.
+ * |        |          |1 = LDROM can be updated when the MCU runs in APROM.
+ * |        |          |0 = LDROM cannot be updated
  * |[6]     |ISPFF     |ISP Fail Flag
  * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
  * |        |          |(1) APROM writes to itself.
@@ -2993,7 +2993,7 @@ typedef struct
  * |        |          |These bits are used to protect the corresponding register of GPIOx_DOUT bit[n].
  * |        |          |When the DMASK bit[n] is set to 1, the corresponding GPIOx_DOUT[n] bit is protected.
  * |        |          |If the write signal is masked, write data to the protect bit is ignored.
- * |        |          |0 = Corresponding GPIOx_DOUT[n] bit can be up2025-07-01d.
+ * |        |          |0 = Corresponding GPIOx_DOUT[n] bit can be updated.
  * |        |          |1 = Corresponding GPIOx_DOUT[n] bit protected.
  * |        |          |Note1: This function only protects the corresponding GPIOx_DOUT[n] bit, and will not protect the
  * |        |          |corresponding bit control register (PAn_PDIO, PBn_PDIO, PCn_PDIO, PDn_PDIO, PEn_PDIO and
@@ -5277,7 +5277,7 @@ typedef struct
  * |        |          |1 = Capture function on PWM group channel 0 Enabled.
  * |        |          |When Enabled, Capture latched the PWM-counter value and saved to CRLR (Rising latch) and CFLR
  * |        |          |(Falling latch).
- * |        |          |When Disabled, Capture does not up2025-07-01 CRLR and CFLR, and disable PWM group channel 0 Interrupt.
+ * |        |          |When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 0 Interrupt.
  * |[4]     |CAPIF0    |Channel 0 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 0 rising latch interrupt is enabled (CRL_IE0 = 1), a rising transition
  * |        |          |occurs at PWM group channel 0 will result in CAPIF0 to high; Similarly, a falling transition
@@ -5312,7 +5312,7 @@ typedef struct
  * |        |          |1 = Capture function on PWM group channel 1 Enabled.
  * |        |          |When Enabled, Capture latched the PWM-counter and saved to CRLR (Rising latch) and CFLR (Falling
  * |        |          |latch).
- * |        |          |When Disabled, Capture does not up2025-07-01 CRLR and CFLR, and disable PWM group channel 1 Interrupt.
+ * |        |          |When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 1 Interrupt.
  * |[20]    |CAPIF1    |Channel 1 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 1 rising latch interrupt is enabled (CRL_IE1 = 1), a rising transition
  * |        |          |occurs at PWM group channel 1 will result in CAPIF1 to high; Similarly, a falling transition
@@ -5352,7 +5352,7 @@ typedef struct
  * |        |          |1 = Capture function on PWM group channel 2 Enabled.
  * |        |          |When Enabled, Capture latched the PWM-counter value and saved to CRLR (Rising latch) and CFLR
  * |        |          |(Falling latch).
- * |        |          |When Disabled, Capture does not up2025-07-01 CRLR and CFLR, and disable PWM group channel 2 Interrupt.
+ * |        |          |When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 2 Interrupt.
  * |[4]     |CAPIF2    |Channel 2 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 2 rising latch interrupt is enabled (CRL_IE2=1), a rising transition occurs
  * |        |          |at PWM group channel 2 will result in CAPIF2 to high; Similarly, a falling transition will cause
@@ -5386,7 +5386,7 @@ typedef struct
  * |        |          |1 = Capture function on PWM group channel 3 Enabled.
  * |        |          |When Enabled, Capture latched the PWM-counter and saved to CRLR (Rising latch) and CFLR (Falling
  * |        |          |latch).
- * |        |          |When Disabled, Capture does not up2025-07-01 CRLR and CFLR, and disable PWM group channel 3 Interrupt.
+ * |        |          |When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 3 Interrupt.
  * |[20]    |CAPIF3    |Channel 3 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 3 rising latch interrupt is enabled (CRL_IE3=1), a rising transition occurs
  * |        |          |at PWM group channel 3 will result in CAPIF3 to high; Similarly, a falling transition will cause
@@ -5573,12 +5573,12 @@ typedef struct
  * | :----: | :----:   | :---- |
  * |[0]     |S_BUSY    |PWM Synchronous Busy
  * |        |          |When software writes CNR0/CMR0/PPR or switches PWM0 operation mode (PCR[3]), PWM will have a
- * |        |          |busy time to up2025-07-01 these values completely because PWM clock may be different from system clock
+ * |        |          |busy time to update these values completely because PWM clock may be different from system clock
  * |        |          |domain.
  * |        |          |Software needs to check this busy status before writing CNR0/CMR0/PPR or switching PWM0
- * |        |          |operation mode (PCR[3]) to make sure previous setting has been up2025-07-01d completely.
+ * |        |          |operation mode (PCR[3]) to make sure previous setting has been updated completely.
  * |        |          |This bit will be set when software writes CNR0/CMR0/PPR or switches PWM0 operation mode (PCR[3])
- * |        |          |and will be cleared by hardware automatically when PWM up2025-07-01 these value completely.
+ * |        |          |and will be cleared by hardware automatically when PWM update these value completely.
  * @var PWM_T::SYNCBUSY1
  * Offset: 0x8C  PWM1 Synchronous Busy Status Register
  * ---------------------------------------------------------------------------------------------------
@@ -5586,12 +5586,12 @@ typedef struct
  * | :----: | :----:   | :---- |
  * |[0]     |S_BUSY    |PWM Synchronous Busy
  * |        |          |When Software writes CNR1/CMR1/PPR or switches PWM1 operation mode (PCR[11]), PWM will have a
- * |        |          |busy time to up2025-07-01 these values completely because PWM clock may be different from system clock
+ * |        |          |busy time to update these values completely because PWM clock may be different from system clock
  * |        |          |domain.
  * |        |          |Software needs to check this busy status before writing CNR1/CMR1/PPR or switching PWM1
- * |        |          |operation mode (PCR[11]) to make sure previous setting has been up2025-07-01d completely.
+ * |        |          |operation mode (PCR[11]) to make sure previous setting has been updated completely.
  * |        |          |This bit will be set when software writes CNR1/CMR1/PPR or switches PWM1 operation mode
- * |        |          |(PCR[11]) and will be cleared by hardware automatically when PWM up2025-07-01 these value completely.
+ * |        |          |(PCR[11]) and will be cleared by hardware automatically when PWM update these value completely.
  * @var PWM_T::SYNCBUSY2
  * Offset: 0x90  PWM2 Synchronous Busy Status Register
  * ---------------------------------------------------------------------------------------------------
@@ -5599,12 +5599,12 @@ typedef struct
  * | :----: | :----:   | :---- |
  * |[0]     |S_BUSY    |PWM Synchronous Busy
  * |        |          |When Software writes CNR2/CMR2/PPR or switch PWM2 operation mode (PCR[19]), PWM will have a busy
- * |        |          |time to up2025-07-01 these values completely because PWM clock may be different from system clock
+ * |        |          |time to update these values completely because PWM clock may be different from system clock
  * |        |          |domain.
  * |        |          |Software needs to check this busy status before writing CNR2/CMR2/PPR or switching PWM2
- * |        |          |operation mode (PCR[19]) to make sure previous setting has been up2025-07-01d completely.
+ * |        |          |operation mode (PCR[19]) to make sure previous setting has been updated completely.
  * |        |          |This bit will be set when software writes CNR2/CMR2/PPR or switch PWM2 operation mode (PCR[19])
- * |        |          |and will be cleared by hardware automatically when PWM up2025-07-01 these value completely.
+ * |        |          |and will be cleared by hardware automatically when PWM update these value completely.
  * @var PWM_T::SYNCBUSY3
  * Offset: 0x94  PWM3 Synchronous Busy Status Register
  * ---------------------------------------------------------------------------------------------------
@@ -5612,12 +5612,12 @@ typedef struct
  * | :----: | :----:   | :---- |
  * |[0]     |S_BUSY    |PWM Synchronous Busy
  * |        |          |When Software writes CNR3/CMR3/PPR or switch PWM3 operation mode (PCR[27]), PWM will have a busy
- * |        |          |time to up2025-07-01 these values completely because PWM clock may be different from system clock
+ * |        |          |time to update these values completely because PWM clock may be different from system clock
  * |        |          |domain.
  * |        |          |Software need to check this busy status before writing CNR3/CMR3/PPR or switching PWM3 operation
- * |        |          |mode (PCR[27]) to make sure previous setting has been up2025-07-01d completely.
+ * |        |          |mode (PCR[27]) to make sure previous setting has been updated completely.
  * |        |          |This bit will be set when Software writes CNR3/CMR3/PPR or switch PWM3 operation mode (PCR[27])
- * |        |          |and will be cleared by hardware automatically when PWM up2025-07-01 these value completely.
+ * |        |          |and will be cleared by hardware automatically when PWM update these value completely.
  */
 
     __IO uint32_t PPR;           /* Offset: 0x00  PWM Prescaler Register                                             */
@@ -6214,9 +6214,9 @@ typedef struct
  * |[7]     |SPRRDY    |SPR Register Ready
  * |        |          |This bit indicates if the registers SPRCTL, SPR0 ~ SPR19 are ready to be accessed.
  * |        |          |After user writing registers SPRCTL, SPR0 ~ SPR19, read this bit to check if these registers are
- * |        |          |up2025-07-01d done is necessary.
+ * |        |          |updated done is necessary.
  * |        |          |0 = SPRCTL, SPR0 ~ SPR19 updating is in progress.
- * |        |          |1 = SPRCTL, SPR0 ~ SPR19 are up2025-07-01d done and ready to be accessed.
+ * |        |          |1 = SPRCTL, SPR0 ~ SPR19 are updated done and ready to be accessed.
  * |        |          |Note: This bit is read only and any write to it won't take any effect.
  * @var RTC_T::SPR
  * Offset: 0x40  RTC Spare Register 0 ~ 19
@@ -7670,7 +7670,7 @@ typedef struct
  * |        |          |If TX_BIT_LEN is set to 0x00, the SPI controller will perform a 32-bit transfer.
  * |        |          |Note 1: When the SPI controller is configured as a slave device and FIFO mode is disabled, if
  * |        |          |the SPI
- * |        |          | controller attempts to transmit data to a master, the transmit data register should be up2025-07-01d
+ * |        |          | controller attempts to transmit data to a master, the transmit data register should be updated
  * |        |          |        by software before setting the GO_BUSY bit to 1.
  * |        |          |Note 2: In Master mode, SPI controller will start to transfer after 5 peripheral clock cycles
  * |        |          |after user writes to this register.
@@ -9236,11 +9236,11 @@ typedef struct
  * |        |          |01 = Trim value calculation is based on average difference in 8 clocks.
  * |        |          |10 = Trim value calculation is based on average difference in 16 clocks.
  * |        |          |11 = Trim value calculation is based on average difference in 32 clocks.
- * |[7:6]   |TRIM_RETRY_CNT|Trim Value Up2025-07-01 Limitation Count
- * |        |          |The field defines that how many times of HIRC trim value is up2025-07-01d by auto trim circuit before
+ * |[7:6]   |TRIM_RETRY_CNT|Trim Value Update Limitation Count
+ * |        |          |The field defines that how many times of HIRC trim value is updated by auto trim circuit before
  * |        |          |the HIRC frequency locked.
- * |        |          |Once the HIRC locked, the internal trim value up2025-07-01 counter will be reset.
- * |        |          |If the trim value up2025-07-01 counter reached this limitation value and frequency of HIRC still
+ * |        |          |Once the HIRC locked, the internal trim value update counter will be reset.
+ * |        |          |If the trim value update counter reached this limitation value and frequency of HIRC still
  * |        |          |doesn't lock, the auto trim operation will be disabled and TRIM_SEL will be cleared to 00.
  * |        |          |00 = Trim retry count limitation is 64.
  * |        |          |01 = Trim retry count limitation is 128.
@@ -9255,11 +9255,11 @@ typedef struct
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
  * |[1]     |TRIM_FAIL_IEN|Trim Failure Interrupt Enable
- * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value up2025-07-01 limitation
+ * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value update limitation
  * |        |          |count reached and HIRC frequency still not locked on target frequency set by TRIM_SEL
  * |        |          |(IRCTRIMCTL[1:0]).
  * |        |          |If this bit is high and TRIM_FAIL_INT (IRCTRIMINT[1]) is set during auto trim operation.
- * |        |          |An interrupt will be triggered to notify that HIRC trim value up2025-07-01 limitation count was
+ * |        |          |An interrupt will be triggered to notify that HIRC trim value update limitation count was
  * |        |          |reached.
  * |        |          |0 = TRIM_FAIL_INT (IRCTRIMINT[1]) status to trigger an interrupt to CPU Disabled.
  * |        |          |1 = TRIM_FAIL_INT (IRCTRIMINT[1]) status to trigger an interrupt to CPU Enabled.
@@ -9279,16 +9279,16 @@ typedef struct
  * |        |          |This bit indicates the internal 22.1184 MHz high speed oscillator frequency is locked.
  * |        |          |This is a status bit and doesn't trigger any interrupt.
  * |[1]     |TRIM_FAIL_INT|Trim Failure Interrupt Status
- * |        |          |This bit indicates that internal 22.1184 MHz high speed oscillator trim value up2025-07-01 limitation
+ * |        |          |This bit indicates that internal 22.1184 MHz high speed oscillator trim value update limitation
  * |        |          |count reached and the internal 22.1184 MHz high speed oscillator clock frequency still doesn't
  * |        |          |be locked.
  * |        |          |Once this bit is set, the auto trim operation stopped and TRIM_SEL (IRCTRIMCTL [1:0]) will be
  * |        |          |cleared to 00 by hardware automatically.
  * |        |          |If this bit is set and TRIM_FAIL_IEN (IRCTRIMIEN[1]) is high, an interrupt will be triggered to
- * |        |          |notify that HIRC trim value up2025-07-01 limitation count was reached.
+ * |        |          |notify that HIRC trim value update limitation count was reached.
  * |        |          |Write 1 to clear this to 0.
- * |        |          |0 = Trim value up2025-07-01 limitation count did not reach.
- * |        |          |1 = Trim value up2025-07-01 limitation count reached and internal 22.1184 MHz high speed oscillator
+ * |        |          |0 = Trim value update limitation count did not reach.
+ * |        |          |1 = Trim value update limitation count reached and internal 22.1184 MHz high speed oscillator
  * |        |          |frequency was still not locked.
  * |[2]     |CLKERR_INT|Clock Error Interrupt Status
  * |        |          |When the frequency of external 32.768 kHz low speed crystal or internal 22.1184 MHz high speed
@@ -9898,10 +9898,10 @@ typedef struct
  * |        |          |Timer input clock source is divided by (PRESCALE+1) before it is fed to the Timer up counter.
  * |        |          |If this field is 0 (PRESCALE = 0), then there is no scaling.
  * |[16]    |TDR_EN    |Data Load Enable Control
- * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be up2025-07-01d continuously with the 24-bit
+ * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be updated continuously with the 24-bit
  * |        |          |up-timer value as the timer is counting.
- * |        |          |0 = Timer Data Register up2025-07-01 Disabled.
- * |        |          |1 = Timer Data Register up2025-07-01 Enabled while Timer counter is active.
+ * |        |          |0 = Timer Data Register update Disabled.
+ * |        |          |1 = Timer Data Register update Enabled while Timer counter is active.
  * |[23]    |WAKE_EN   |Wake Up Function Enable Control
  * |        |          |0 = Wake-up trigger event Disabled.
  * |        |          |1 = Wake-up trigger event Enabled.
@@ -9975,7 +9975,7 @@ typedef struct
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
  * |[23:0]  |TDR       |Timer Data Register
- * |        |          |If TDR_EN (TCSR[16]) is set to 1, TDR register will be up2025-07-01d continuously to monitor 24-bit up
+ * |        |          |If TDR_EN (TCSR[16]) is set to 1, TDR register will be updated continuously to monitor 24-bit up
  * |        |          |counter value.
  * @var TIMER_T::TCAP
  * Offset: 0x10  Timer Capture Data Register
@@ -10693,10 +10693,10 @@ typedef struct
  * |        |          |Note2: When operation in Automatic Resynchronization mode, the baud rate setting must be mode2
  * |        |          |(BAUD_M1 (UA_BAUD [29]) and BAUD_M0 (UA_BAUD [28]) must be 1).
  * |        |          |(Slave mode with automatic resynchronization).
- * |[3]     |LINS_DUM_EN|LIN Slave Divider Up2025-07-01 Method Enable Control
- * |        |          |0 = UA_BAUD up2025-07-01d is written by software (if no automatic resynchronization up2025-07-01 occurs at
+ * |[3]     |LINS_DUM_EN|LIN Slave Divider Update Method Enable Control
+ * |        |          |0 = UA_BAUD updated is written by software (if no automatic resynchronization update occurs at
  * |        |          |the same time).
- * |        |          |1 = UA_BAUD is up2025-07-01d at the next received character. User must set the bit before checksum
+ * |        |          |1 = UA_BAUD is updated at the next received character. User must set the bit before checksum
  * |        |          |reception.
  * |        |          |Note1: This bit only valid when in LIN slave mode (LINS_EN (UA_LIN_CTL[0]) = 1).
  * |        |          |Note2: This bit used for LIN Slave Automatic Resynchronization mode.
@@ -11328,8 +11328,8 @@ typedef struct
  * |        |          |1 = USB wake-up function Enabled.
  * |[15]    |INNAK_EN  |Active NAK Function And Its Status In IN Token
  * |        |          |0 = When device responds NAK after receiving IN token, IN NAK status will not be
- * |        |          |    up2025-07-01d to USBD_EPSTS register, so that the USB interrupt event will not be asserted.
- * |        |          |1 = IN NAK status will be up2025-07-01d to USBD_EPSTS register and the USB interrupt event
+ * |        |          |    updated to USBD_EPSTS register, so that the USB interrupt event will not be asserted.
+ * |        |          |1 = IN NAK status will be updated to USBD_EPSTS register and the USB interrupt event
  * |        |          |    will be asserted, when the device responds NAK after receiving IN token.
  * @var USBD_T::INTSTS
  * Offset: 0x04  USB Interrupt Event Status Register
@@ -11956,7 +11956,7 @@ typedef struct
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
  * |[5:0]   |WWDTCVAL  |WWDT Counter Value
- * |        |          |WWDTCVAL will be up2025-07-01d continuously to monitor 6-bit down counter value.
+ * |        |          |WWDTCVAL will be updated continuously to monitor 6-bit down counter value.
  */
 
     __IO uint32_t WWDTRLD;       /* Offset: 0x00  Window Watchdog Timer Reload Counter Register                      */

@@ -1,4 +1,4 @@
-if(${MCU_NAME} MATCHES "^AT32F435VCT7$|^AT32F435VDT7$|^AT32F435VGT7$|^AT32F435VMT7$")
+if(${MCU_NAME} MATCHES "^AT32F435VCT7$|^AT32F435VCH7$|^AT32F435VDT7$|^AT32F435VDH7$|^AT32F435VGT7$|^AT32F435VPT7$|^AT32F435VPH7$|^AT32F435VGH7$|^AT32F435VMT7$|^AT32F435VIT7$|^AT32F435VIH7$|^AT32F435VMH7$")
     set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
     set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/at32f435v/init_clock.c)

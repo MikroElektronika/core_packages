@@ -52,20 +52,20 @@ extern uint32_t PllClock;            /*!< PLL Output Clock Frequency           *
  * @return none
  *
  * @brief  Setup the micro controller system.
- *         Initialize the System and up2025-06-06 the SystemCoreClock variable.
+ *         Initialize the System and update the SystemCoreClock variable.
  */
 extern void SystemInit (void);
 
 /**
- * Up2025-06-06 SystemCoreClock variable
+ * Update SystemCoreClock variable
  *
  * @param  none
  * @return none
  *
- * @brief  Up2025-06-06s the SystemCoreClock with current core Clock
+ * @brief  Updates the SystemCoreClock with current core Clock
  *         retrieved from cpu registers.
  */
-extern void SystemCoreClockUp2025-06-06 (void);
+extern void SystemCoreClockUpdate (void);
 
 #ifdef __cplusplus
 }

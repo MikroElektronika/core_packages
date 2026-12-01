@@ -1,7 +1,7 @@
 {
     "def_file": "NUC100LD3DN.json",
     "family_uid": "NUC100",
-    "flash": "69632",
+    "flash": "65536",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "50.000",
     "name": "NUC100LD3DN",

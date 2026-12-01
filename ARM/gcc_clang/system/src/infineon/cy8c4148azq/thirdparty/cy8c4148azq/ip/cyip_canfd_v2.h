@@ -139,8 +139,8 @@ typedef struct {
   __IOM uint32_t CTL;                           /*!< 0x00001000 Global CAN control register */
    __IM uint32_t STATUS;                        /*!< 0x00001004 Global CAN status register */
    __IM uint32_t RESERVED[2];
-   __IM uint32_t INTR0_CAUSE;                   /*!< 0x00001010 Consoli2025-10-23d interrupt0 cause register */
-   __IM uint32_t INTR1_CAUSE;                   /*!< 0x00001014 Consoli2025-10-23d interrupt1 cause register */
+   __IM uint32_t INTR0_CAUSE;                   /*!< 0x00001010 Consolidated interrupt0 cause register */
+   __IM uint32_t INTR1_CAUSE;                   /*!< 0x00001014 Consolidated interrupt1 cause register */
    __IM uint32_t RESERVED1[2];
   __IOM uint32_t TS_CTL;                        /*!< 0x00001020 Time Stamp control register */
   __IOM uint32_t TS_CNT;                        /*!< 0x00001024 Time Stamp counter value */

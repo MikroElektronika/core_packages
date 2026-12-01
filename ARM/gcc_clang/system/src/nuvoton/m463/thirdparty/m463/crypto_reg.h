@@ -338,13 +338,13 @@ typedef struct
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
  * |[31:0]  |FBADDR    |AES DMA Feedback Address
- * |        |          |In DMA cascade mode, software can up2025-06-12 DMA feedback address register for automatically reading and writing feedback values via DMA
+ * |        |          |In DMA cascade mode, software can update DMA feedback address register for automatically reading and writing feedback values via DMA
  * |        |          |The FBADDR keeps the feedback address of the feedback data for the next cascade operation
  * |        |          |Based on the feedback address, the AES accelerator can read the feedback data of the last cascade operation from SRAM memory space and write the feedback data of the current cascade operation to SRAM memory space
  * |        |          |The start of feedback address should be located at word boundary
  * |        |          |In other words, bit 1 and 0 of FBADDR are ignored.
  * |        |          |FBADDR can be read and written.
- * |        |          |In DMA mode, software can up2025-06-12 the next CRPT_AES_FBADDR before triggering START.
+ * |        |          |In DMA mode, software can update the next CRPT_AES_FBADDR before triggering START.
  * @var CRPT_T::AES_CTL
  * Offset: 0x100  AES Control Register
  * ---------------------------------------------------------------------------------------------------
@@ -371,7 +371,7 @@ typedef struct
  * |        |          |This bit is always 0 when it is read back, and must be written again once START is triggered.
  * |[6]     |DMACSCAD  |AES Engine DMA with Cascade Mode
  * |        |          |0 = DMA cascade function Disabled.
- * |        |          |1 = In DMA cascade mode, software can up2025-06-12 DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
+ * |        |          |1 = In DMA cascade mode, software can update DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
  * |        |          |Note: The last two blocks of AES-CBC-CS1/2/3 must be in the last cascade operation.
  * |[7]     |DMAEN     |AES Engine DMA Enable Bit
  * |        |          |0 = AES DMA engine Disabled.
@@ -623,9 +623,9 @@ typedef struct
  * |        |          |In other words, bit 1 and 0 of SADDR are ignored.
  * |        |          |SADDR can be read and written
  * |        |          |Writing to SADDR while the AES accelerator is operating doesnu2019t affect the current AES operation
- * |        |          |But the value of SADDR will be up2025-06-12d later on
+ * |        |          |But the value of SADDR will be updated later on
  * |        |          |Consequently, software can prepare the DMA source address for the next AES operation.
- * |        |          |In DMA mode, software can up2025-06-12 the next CRPT_AES_SADDR before triggering START.
+ * |        |          |In DMA mode, software can update the next CRPT_AES_SADDR before triggering START.
  * |        |          |The value of CRPT_AES_SADDR and CRPT_AES_DADDR can be the same.
  * @var CRPT_T::AES_DADDR
  * Offset: 0x144  AES DMA Destination Address Register
@@ -640,9 +640,9 @@ typedef struct
  * |        |          |In other words, bit 1 and 0 of DADDR are ignored.
  * |        |          |DADDR can be read and written
  * |        |          |Writing to DADDR while the AES accelerator is operating doesnu2019t affect the current AES operation
- * |        |          |But the value of DADDR will be up2025-06-12d later on
+ * |        |          |But the value of DADDR will be updated later on
  * |        |          |Consequently, software can prepare the destination address for the next AES operation.
- * |        |          |In DMA mode, software can up2025-06-12 the next CRPT_AES_DADDR before triggering START.
+ * |        |          |In DMA mode, software can update the next CRPT_AES_DADDR before triggering START.
  * |        |          |The value of CRPT_AES_SADDR and CRPT_AES_DADDR can be the same.
  * @var CRPT_T::AES_CNT
  * Offset: 0x148  AES Byte Count Register
@@ -654,7 +654,7 @@ typedef struct
  * |        |          |The CRPT_AES_CNT is 32-bit and the maximum of byte   count is 4G bytes.
  * |        |          |CRPT_AES_CNT   can be read and written
  * |        |          |Writing to CRPT_AES_CNT while the AES accelerator   is operating doesnu2019t affect the current AES operation
- * |        |          |But the value of   CRPT_AES_CNT will be up2025-06-12d later on
+ * |        |          |But the value of   CRPT_AES_CNT will be updated later on
  * |        |          |Consequently, software can prepare   the byte count of data for the next AES operation.
  * |        |          |According to   CBC-CS1, CBC-CS2, and CBC-CS3 standard, the count of operation data must be more   than 16 bytes
  * |        |          |Operations that are qual or less than one block will output   unexpected result.
@@ -685,7 +685,7 @@ typedef struct
  * |        |          |This bit must be set as feeding in last byte of data.
  * |[6]     |DMACSCAD  |SHA/HMAC Engine DMA with Cascade Mode
  * |        |          |0 = DMA cascade function Disabled.
- * |        |          |1 = In DMA cascade mode, software can up2025-06-12 DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
+ * |        |          |1 = In DMA cascade mode, software can update DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
  * |[7]     |DMAEN     |SHA/HMAC Engine DMA Enable Bit
  * |        |          |0 = SHA/HMAC DMA engine Disabled.
  * |        |          |SHA/HMAC engine operates in Non-DMA mode. The data need to be written in CRPT_HMAC_DATIN.
@@ -940,7 +940,7 @@ typedef struct
  * |        |          |The register is 32-bit and the maximum byte count is 4G bytes
  * |        |          |It can be read and written.
  * |        |          |Writing to the register CRPT_HMAC_KEYCNT as the SHA/HMAC accelerator operating doesnu2019t affect the current SHA/HMAC operation
- * |        |          |But the value of CRPT_HMAC_KEYCNT will be up2025-06-12d later on
+ * |        |          |But the value of CRPT_HMAC_KEYCNT will be updated later on
  * |        |          |Consequently, software can prepare the key count for the next SHA/HMAC operation.
  * @var CRPT_T::HMAC_SADDR
  * Offset: 0x34C  SHA/HMAC DMA Source Address Register
@@ -955,9 +955,9 @@ typedef struct
  * |        |          |In other words, bit 1 and 0 of CRPT_HMAC_SADDR are ignored.
  * |        |          |CRPT_HMAC_SADDR can be read and written
  * |        |          |Writing to CRPT_HMAC_SADDR while the SHA/HMAC accelerator is operating doesnu2019t affect the current SHA/HMAC operation
- * |        |          |But the value of CRPT_HMAC_SADDR will be up2025-06-12d later on
+ * |        |          |But the value of CRPT_HMAC_SADDR will be updated later on
  * |        |          |Consequently, software can prepare the DMA source address for the next SHA/HMAC operation.
- * |        |          |In DMA mode, software can up2025-06-12 the next CRPT_HMAC_SADDR before triggering START.
+ * |        |          |In DMA mode, software can update the next CRPT_HMAC_SADDR before triggering START.
  * |        |          |CRPT_HMAC_SADDR and CRPT_HMAC_DADDR can be the same in the value.
  * @var CRPT_T::HMAC_DMACNT
  * Offset: 0x350  SHA/HMAC Byte Count Register
@@ -969,7 +969,7 @@ typedef struct
  * |        |          |The CRPT_HMAC_DMACNT is 32-bit and the maximum of byte count is 4G bytes.
  * |        |          |CRPT_HMAC_DMACNT can be read and written
  * |        |          |Writing to CRPT_HMAC_DMACNT while the SHA/HMAC accelerator is operating doesnu2019t affect the current SHA/HMAC operation
- * |        |          |But the value of CRPT_HMAC_DMACNT will be up2025-06-12d later on
+ * |        |          |But the value of CRPT_HMAC_DMACNT will be updated later on
  * |        |          |Consequently, software can prepare the byte count of data for the next SHA/HMAC operation.
  * |        |          |In Non-DMA mode, CRPT_HMAC_DMACNT must be set as the byte count of the last block before feeding in the last block of data.
  * @var CRPT_T::HMAC_DATIN
@@ -1966,13 +1966,13 @@ typedef struct
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
  * |[31:0]  |FBADDR    |SHA/HMAC DMA Feedback Address
- * |        |          |In DMA cascade mode, software can up2025-06-12 DMA feedback address register for automatically reading and writing feedback values via DMA
+ * |        |          |In DMA cascade mode, software can update DMA feedback address register for automatically reading and writing feedback values via DMA
  * |        |          |The FBADDR keeps the feedback address of the feedback data for the next cascade operation
  * |        |          |Based on the feedback address, the SHA/HMAC accelerator can read the feedback data of the last cascade operation from SRAM memory space and write the feedback data of the current cascade operation to SRAM memory space
  * |        |          |The start of feedback address should be located at word boundary
  * |        |          |In other words, bit 1 and 0 of FBADDR are ignored.
  * |        |          |FBADDR can be read and written.
- * |        |          |In DMA mode, software can up2025-06-12 the next CRPT_HMAC_FBADDR before triggering START.
+ * |        |          |In DMA mode, software can update the next CRPT_HMAC_FBADDR before triggering START.
  * @var CRPT_T::HMAC_SHAKEDGST0
  * Offset: 0x500  SHA/HMAC SHAKE Digest Message 0
  * ---------------------------------------------------------------------------------------------------
@@ -4822,16 +4822,16 @@ typedef struct
  * |        |          |The start of destination address should be located at word boundary
  * |        |          |That is, bit 1 and 0 of DADDR are ignored
  * |        |          |DADDR can be read and written
- * |        |          |In DMA mode, software must up2025-06-12 the CRPT_ECC_DADDR before triggering START
+ * |        |          |In DMA mode, software must update the CRPT_ECC_DADDR before triggering START
  * @var CRPT_T::ECC_STARTREG
- * Offset: 0xA50  ECC Starting Address of Up2025-06-12d Registers
+ * Offset: 0xA50  ECC Starting Address of Updated Registers
  * ---------------------------------------------------------------------------------------------------
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
- * |[31:0]  |STARTREG  |ECC Starting Address of Up2025-06-12d Registers
- * |        |          |The address of the up2025-06-12d registers that DMA feeds the first data or parameter to ECC engine
+ * |[31:0]  |STARTREG  |ECC Starting Address of Updated Registers
+ * |        |          |The address of the updated registers that DMA feeds the first data or parameter to ECC engine
  * |        |          |When ECC engine is active, ECC accelerator does not allow users to modify STARTRE.G
- * |        |          |For example, to up2025-06-12 input data from register CRPT_ECC POINTX1
+ * |        |          |For example, to update input data from register CRPT_ECC POINTX1
  * |        |          |Thus, the value of STARTREG is 0x808.
  * @var CRPT_T::ECC_WORDCNT
  * Offset: 0xA54  ECC DMA Word Count
@@ -5269,7 +5269,7 @@ typedef struct
     __O  uint32_t ECC_K[18];              /*!< [0x0a00 - 0x0a44] ECC the Scalar SCALARK Word0 of Point Multiplication             */
     __IO uint32_t ECC_SADDR;             /*!< [0x0a48] ECC DMA Source Address Register                                  */
     __IO uint32_t ECC_DADDR;             /*!< [0x0a4c] ECC DMA Destination Address Register                             */
-    __IO uint32_t ECC_STARTREG;          /*!< [0x0a50] ECC Starting Address of Up2025-06-12d Registers                        */
+    __IO uint32_t ECC_STARTREG;          /*!< [0x0a50] ECC Starting Address of Updated Registers                        */
     __IO uint32_t ECC_WORDCNT;           /*!< [0x0a54] ECC DMA Word Count                                               */
     __I  uint32_t RESERVE7[42];
     __IO uint32_t RSA_CTL;               /*!< [0x0b00] RSA Control Register                                             */

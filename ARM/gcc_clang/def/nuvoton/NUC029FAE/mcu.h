@@ -772,13 +772,13 @@ typedef struct
      * |        |          |of CBS in Config0 after power-on reset; It keeps the same value at other reset.
      * |        |          |1 = Boot from LDROM
      * |        |          |0 = Boot from APROM
-     * |[4]     |CFGUEN    |Enable Config-bits Up2025-06-13 by ISP
-     * |        |          |1 = Enable ISP can up2025-06-13 config-bits
-     * |        |          |0 = Disable ISP can up2025-06-13 config-bits.
-     * |[5]     |LDUEN     |LDROM Up2025-06-13 Enable
-     * |        |          |LDROM up2025-06-13 enable bit.
-     * |        |          |1 = LDROM can be up2025-06-13d when the MCU runs in APROM.
-     * |        |          |0 = LDROM cannot be up2025-06-13d
+     * |[4]     |CFGUEN    |Enable Config-bits Update by ISP
+     * |        |          |1 = Enable ISP can update config-bits
+     * |        |          |0 = Disable ISP can update config-bits.
+     * |[5]     |LDUEN     |LDROM Update Enable
+     * |        |          |LDROM update enable bit.
+     * |        |          |1 = LDROM can be updated when the MCU runs in APROM.
+     * |        |          |0 = LDROM cannot be updated
      * |[6]     |ISPFF     |ISP Fail Flag
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
      * |        |          |(1) APROM writes to itself.
@@ -2495,10 +2495,10 @@ typedef struct
      * |        |          |1 = HIRC auto trim function Enabled and HIRC trimmed to 22.1184 MHz.
      * |[5:4]   |TRIM_LOOP |Trim Calculation Loop
      * |        |          |This field defines trim value calculation based on the number of 32.768 KHz clock.
-     * |        |          |This field also defines how many times the auto trim circuit will try to up2025-06-13 the
+     * |        |          |This field also defines how many times the auto trim circuit will try to update the
      * |        |          |HIRC trim value before the frequency of HIRC is locked.
-     * |        |          |Once the HIRC is locked, the internal trim value up2025-06-13 counter will be reset
-     * |        |          |If the trim value up2025-06-13 counter reaches this limitation value and frequency of HIRC
+     * |        |          |Once the HIRC is locked, the internal trim value update counter will be reset
+     * |        |          |If the trim value update counter reaches this limitation value and frequency of HIRC
      * |        |          |is still not locked, the auto trim operation will be disabled and TRIM_SEL will be cleared to "0".
      * |        |          |00 = Trim value calculation is based on average difference in 4 32.768 KHz clock and trim retry count limitation is 64.
      * |        |          |01 = Trim value calculation is based on average difference in 8 32.768 KHz clock and trim retry count limitation is 128.
@@ -2515,10 +2515,10 @@ typedef struct
      * |Bits    |Field         |Descriptions
      * | :----: | :----:       | :---- |
      * |[1]     |TRIM_FAIL_IEN |Trim Failure Interrupt Enable
-     * |        |              |This bit controls if an interrupt will be triggered while HIRC trim value up2025-06-13 limitation
+     * |        |              |This bit controls if an interrupt will be triggered while HIRC trim value update limitation
      * |        |              |count is reached and HIRC frequency is still not locked on target frequency set by TRIM_SEL.
      * |        |              |If this bit is high and TRIM_FAIL_INT is set during auto trim operation, an interrupt will be
-     * |        |              |triggered to notify that HFIRC trim value up2025-06-13 limitation count is reached.
+     * |        |              |triggered to notify that HFIRC trim value update limitation count is reached.
      * |        |              |0 = TRIM_FAIL_INT status Disabled to trigger an interrupt to CPU.
      * |        |              |1 = TRIM_FAIL_INT status Enabled to trigger an interrupt to CPU.
      * |[2]     |32K_ERR_IEN   |32.768 KHz Clock Error Interrupt Enable
@@ -2541,13 +2541,13 @@ typedef struct
      * |[0]     |FREQ_LOCK     |HIRC Frequency Lock Status
      * |        |              |1 = This bit indicates the HIRC frequency lock.
      * |[1]     |TRIM_FAIL_INT |Trim Failure Interrupt Status
-     * |        |              |This bit indicates that HIRC trim value up2025-06-13 limitation count reached and HIRC
+     * |        |              |This bit indicates that HIRC trim value update limitation count reached and HIRC
      * |        |              |clock frequency still doesn't lock. Once this bit is set, the auto trim operation
      * |        |              |stopped and TRIM_SEL will be cleared to "0" by hardware automatically.
      * |        |              |If this bit is set and TRIM_FAIL_IEN is high, an interrupt will be triggered to notify
-     * |        |              |that HIRC trim value up2025-06-13 limitation count was reached. Write "1" to clear this to zero.
-     * |        |              |0 = Trim value up2025-06-13 limitation count is not reached.
-     * |        |              |1 = Trim value up2025-06-13 limitation count is reached and HFIRC frequency is still not locked.
+     * |        |              |that HIRC trim value update limitation count was reached. Write "1" to clear this to zero.
+     * |        |              |0 = Trim value update limitation count is not reached.
+     * |        |              |1 = Trim value update limitation count is reached and HFIRC frequency is still not locked.
      * |[2]     |32K_ERR_INT   |32.768 KHz Clock Error Interrupt Status
      * |        |              |This bit indicates that 32.768 KHz clock frequency is inaccuracy. Once this bit is set, the
      * |        |              |auto trim operation stopped and TRIM_SEL will be cleared to "0" by hardware automatically.

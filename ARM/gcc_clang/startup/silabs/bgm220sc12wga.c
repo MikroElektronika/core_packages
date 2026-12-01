@@ -3,7 +3,7 @@
 * @brief    CMSIS-Core(M) Device Startup File for
 *           Device BGM22
 * @version  V2.1.0
-* @2026-04-22     16. December 2020
+* @date     16. December 2020
 ******************************************************************************/
 /*
  * Copyright (c) 2009-2021 Arm Limited. All rights reserved.

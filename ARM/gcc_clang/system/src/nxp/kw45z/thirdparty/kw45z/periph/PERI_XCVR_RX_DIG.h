@@ -42,7 +42,7 @@
 /*!
  * @file XCVR_RX_DIG.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for XCVR_RX_DIG
  *
  * CMSIS Peripheral Access Layer for XCVR_RX_DIG
@@ -2967,14 +2967,14 @@ typedef struct {
 #define XCVR_RX_DIG_DC_RESID_CTRL_DC_RESID_ALPHA_MASK (0x7000U)
 #define XCVR_RX_DIG_DC_RESID_CTRL_DC_RESID_ALPHA_SHIFT (12U)
 /*! DC_RESID_ALPHA - DC Residual Alpha
- *  0b000..Up2025-05-16 factor is 1
- *  0b001..Up2025-05-16 factor is 1/2
- *  0b010..Up2025-05-16 factor is 1/4 + 1/8
- *  0b011..Up2025-05-16 factor is 1/4
- *  0b100..Up2025-05-16 factor is 1/8 + 16
- *  0b101..Up2025-05-16 factor is 1/8
- *  0b110..Up2025-05-16 factor is 1/16 + 1/32
- *  0b111..Up2025-05-16 factor is 1/16
+ *  0b000..Update factor is 1
+ *  0b001..Update factor is 1/2
+ *  0b010..Update factor is 1/4 + 1/8
+ *  0b011..Update factor is 1/4
+ *  0b100..Update factor is 1/8 + 16
+ *  0b101..Update factor is 1/8
+ *  0b110..Update factor is 1/16 + 1/32
+ *  0b111..Update factor is 1/16
  */
 #define XCVR_RX_DIG_DC_RESID_CTRL_DC_RESID_ALPHA(x) (((uint32_t)(((uint32_t)(x)) << XCVR_RX_DIG_DC_RESID_CTRL_DC_RESID_ALPHA_SHIFT)) & XCVR_RX_DIG_DC_RESID_CTRL_DC_RESID_ALPHA_MASK)
 
@@ -3046,14 +3046,14 @@ typedef struct {
 #define XCVR_RX_DIG_DC_RESID_CTRL2_DC_RESID_ALPHA2_MASK (0x7000U)
 #define XCVR_RX_DIG_DC_RESID_CTRL2_DC_RESID_ALPHA2_SHIFT (12U)
 /*! DC_RESID_ALPHA2 - DC Residual Alpha, for Second Run
- *  0b000..Up2025-05-16 factor is 1
- *  0b001..Up2025-05-16 factor is 1/2
- *  0b010..Up2025-05-16 factor is 1/4 + 1/8
- *  0b011..Up2025-05-16 factor is 1/4
- *  0b100..Up2025-05-16 factor is 1/8 + 16
- *  0b101..Up2025-05-16 factor is 1/8
- *  0b110..Up2025-05-16 factor is 1/16 + 1/32
- *  0b111..Up2025-05-16 factor is 1/16
+ *  0b000..Update factor is 1
+ *  0b001..Update factor is 1/2
+ *  0b010..Update factor is 1/4 + 1/8
+ *  0b011..Update factor is 1/4
+ *  0b100..Update factor is 1/8 + 16
+ *  0b101..Update factor is 1/8
+ *  0b110..Update factor is 1/16 + 1/32
+ *  0b111..Update factor is 1/16
  */
 #define XCVR_RX_DIG_DC_RESID_CTRL2_DC_RESID_ALPHA2(x) (((uint32_t)(((uint32_t)(x)) << XCVR_RX_DIG_DC_RESID_CTRL2_DC_RESID_ALPHA2_SHIFT)) & XCVR_RX_DIG_DC_RESID_CTRL2_DC_RESID_ALPHA2_MASK)
 
