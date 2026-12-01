@@ -955,7 +955,7 @@ static psa_hash_operation_t psa_hash_operation_init(void);
  * -# Initialize the operation object with one of the methods described in the
  *    documentation for #psa_hash_operation_t, e.g. #PSA_HASH_OPERATION_INIT.
  * -# Call psa_hash_setup() to specify the algorithm.
- * -# Call psa_hash_up2025-06-13() zero, one or more times, passing a fragment
+ * -# Call psa_hash_update() zero, one or more times, passing a fragment
  *    of the message each time. The hash that is calculated is the hash
  *    of the concatenation of these messages in order.
  * -# To calculate the hash, call psa_hash_finish().
@@ -1022,7 +1022,7 @@ psa_status_t psa_hash_setup(psa_hash_operation_t *operation,
  *         It is implementation-dependent whether a failure to initialize
  *         results in this error code.
  */
-psa_status_t psa_hash_up2025-06-13(psa_hash_operation_t *operation,
+psa_status_t psa_hash_update(psa_hash_operation_t *operation,
                              const uint8_t *input,
                              size_t input_length);
 
@@ -1030,7 +1030,7 @@ psa_status_t psa_hash_up2025-06-13(psa_hash_operation_t *operation,
  *
  * The application must call psa_hash_setup() before calling this function.
  * This function calculates the hash of the message formed by concatenating
- * the inputs passed to preceding calls to psa_hash_up2025-06-13().
+ * the inputs passed to preceding calls to psa_hash_update().
  *
  * When this function returns successfuly, the operation becomes inactive.
  * If this function returns an error status, the operation enters an error
@@ -1079,7 +1079,7 @@ psa_status_t psa_hash_finish(psa_hash_operation_t *operation,
  *
  * The application must call psa_hash_setup() before calling this function.
  * This function calculates the hash of the message formed by concatenating
- * the inputs passed to preceding calls to psa_hash_up2025-06-13(). It then
+ * the inputs passed to preceding calls to psa_hash_update(). It then
  * compares the calculated hash with the expected hash passed as a
  * parameter to this function.
  *
@@ -1148,7 +1148,7 @@ psa_status_t psa_hash_abort(psa_hash_operation_t *operation);
  * a new operation object. In other words, this function is equivalent
  * to calling psa_hash_setup() on \p target_operation with the same
  * algorithm that \p source_operation was set up for, then
- * psa_hash_up2025-06-13() on \p target_operation with the same input that
+ * psa_hash_update() on \p target_operation with the same input that
  * that was passed to \p source_operation. After this function returns, the
  * two objects are independent, i.e. subsequent calls involving one of
  * the objects do not affect the other object.
@@ -1324,7 +1324,7 @@ static psa_mac_operation_t psa_mac_operation_init(void);
  * -# Initialize the operation object with one of the methods described in the
  *    documentation for #psa_mac_operation_t, e.g. #PSA_MAC_OPERATION_INIT.
  * -# Call psa_mac_sign_setup() to specify the algorithm and key.
- * -# Call psa_mac_up2025-06-13() zero, one or more times, passing a fragment
+ * -# Call psa_mac_update() zero, one or more times, passing a fragment
  *    of the message each time. The MAC that is calculated is the MAC
  *    of the concatenation of these messages in order.
  * -# At the end of the message, call psa_mac_sign_finish() to finish
@@ -1385,7 +1385,7 @@ psa_status_t psa_mac_sign_setup(psa_mac_operation_t *operation,
  * -# Initialize the operation object with one of the methods described in the
  *    documentation for #psa_mac_operation_t, e.g. #PSA_MAC_OPERATION_INIT.
  * -# Call psa_mac_verify_setup() to specify the algorithm and key.
- * -# Call psa_mac_up2025-06-13() zero, one or more times, passing a fragment
+ * -# Call psa_mac_update() zero, one or more times, passing a fragment
  *    of the message each time. The MAC that is calculated is the MAC
  *    of the concatenation of these messages in order.
  * -# At the end of the message, call psa_mac_verify_finish() to finish
@@ -1464,7 +1464,7 @@ psa_status_t psa_mac_verify_setup(psa_mac_operation_t *operation,
  *         It is implementation-dependent whether a failure to initialize
  *         results in this error code.
  */
-psa_status_t psa_mac_up2025-06-13(psa_mac_operation_t *operation,
+psa_status_t psa_mac_update(psa_mac_operation_t *operation,
                             const uint8_t *input,
                             size_t input_length);
 
@@ -1472,7 +1472,7 @@ psa_status_t psa_mac_up2025-06-13(psa_mac_operation_t *operation,
  *
  * The application must call psa_mac_sign_setup() before calling this function.
  * This function calculates the MAC of the message formed by concatenating
- * the inputs passed to preceding calls to psa_mac_up2025-06-13().
+ * the inputs passed to preceding calls to psa_mac_update().
  *
  * When this function returns successfuly, the operation becomes inactive.
  * If this function returns an error status, the operation enters an error
@@ -1524,7 +1524,7 @@ psa_status_t psa_mac_sign_finish(psa_mac_operation_t *operation,
  *
  * The application must call psa_mac_verify_setup() before calling this function.
  * This function calculates the MAC of the message formed by concatenating
- * the inputs passed to preceding calls to psa_mac_up2025-06-13(). It then
+ * the inputs passed to preceding calls to psa_mac_update(). It then
  * compares the calculated MAC with the expected MAC passed as a
  * parameter to this function.
  *
@@ -1743,7 +1743,7 @@ static psa_cipher_operation_t psa_cipher_operation_init(void);
  *    generate or set the IV (initialization vector). You should use
  *    psa_cipher_generate_iv() unless the protocol you are implementing
  *    requires a specific IV value.
- * -# Call psa_cipher_up2025-06-13() zero, one or more times, passing a fragment
+ * -# Call psa_cipher_update() zero, one or more times, passing a fragment
  *    of the message each time.
  * -# Call psa_cipher_finish().
  *
@@ -1805,9 +1805,9 @@ psa_status_t psa_cipher_encrypt_setup(psa_cipher_operation_t *operation,
  * -# Call psa_cipher_decrypt_setup() to specify the algorithm and key.
  * -# Call psa_cipher_set_iv() with the IV (initialization vector) for the
  *    decryption. If the IV is prepended to the ciphertext, you can call
- *    psa_cipher_up2025-06-13() on a buffer containing the IV followed by the
+ *    psa_cipher_update() on a buffer containing the IV followed by the
  *    beginning of the message.
- * -# Call psa_cipher_up2025-06-13() zero, one or more times, passing a fragment
+ * -# Call psa_cipher_update() zero, one or more times, passing a fragment
  *    of the message each time.
  * -# Call psa_cipher_finish().
  *
@@ -1975,7 +1975,7 @@ psa_status_t psa_cipher_set_iv(psa_cipher_operation_t *operation,
  *         It is implementation-dependent whether a failure to initialize
  *         results in this error code.
  */
-psa_status_t psa_cipher_up2025-06-13(psa_cipher_operation_t *operation,
+psa_status_t psa_cipher_update(psa_cipher_operation_t *operation,
                                const uint8_t *input,
                                size_t input_length,
                                uint8_t *output,
@@ -1991,7 +1991,7 @@ psa_status_t psa_cipher_up2025-06-13(psa_cipher_operation_t *operation,
  *
  * This function finishes the encryption or decryption of the message
  * formed by concatenating the inputs passed to preceding calls to
- * psa_cipher_up2025-06-13().
+ * psa_cipher_update().
  *
  * When this function returns successfuly, the operation becomes inactive.
  * If this function returns an error status, the operation enters an error
@@ -2263,16 +2263,16 @@ static psa_aead_operation_t psa_aead_operation_init(void);
  *    #PSA_AEAD_OPERATION_INIT.
  * -# Call psa_aead_encrypt_setup() to specify the algorithm and key.
  * -# If needed, call psa_aead_set_lengths() to specify the length of the
- *    inputs to the subsequent calls to psa_aead_up2025-06-13_ad() and
- *    psa_aead_up2025-06-13(). See the documentation of psa_aead_set_lengths()
+ *    inputs to the subsequent calls to psa_aead_update_ad() and
+ *    psa_aead_update(). See the documentation of psa_aead_set_lengths()
  *    for details.
  * -# Call either psa_aead_generate_nonce() or psa_aead_set_nonce() to
  *    generate or set the nonce. You should use
  *    psa_aead_generate_nonce() unless the protocol you are implementing
  *    requires a specific nonce value.
- * -# Call psa_aead_up2025-06-13_ad() zero, one or more times, passing a fragment
+ * -# Call psa_aead_update_ad() zero, one or more times, passing a fragment
  *    of the non-encrypted additional authenticated data each time.
- * -# Call psa_aead_up2025-06-13() zero, one or more times, passing a fragment
+ * -# Call psa_aead_update() zero, one or more times, passing a fragment
  *    of the message to encrypt each time.
  * -# Call psa_aead_finish().
  *
@@ -2333,13 +2333,13 @@ psa_status_t psa_aead_encrypt_setup(psa_aead_operation_t *operation,
  *    #PSA_AEAD_OPERATION_INIT.
  * -# Call psa_aead_decrypt_setup() to specify the algorithm and key.
  * -# If needed, call psa_aead_set_lengths() to specify the length of the
- *    inputs to the subsequent calls to psa_aead_up2025-06-13_ad() and
- *    psa_aead_up2025-06-13(). See the documentation of psa_aead_set_lengths()
+ *    inputs to the subsequent calls to psa_aead_update_ad() and
+ *    psa_aead_update(). See the documentation of psa_aead_set_lengths()
  *    for details.
  * -# Call psa_aead_set_nonce() with the nonce for the decryption.
- * -# Call psa_aead_up2025-06-13_ad() zero, one or more times, passing a fragment
+ * -# Call psa_aead_update_ad() zero, one or more times, passing a fragment
  *    of the non-encrypted additional authenticated data each time.
- * -# Call psa_aead_up2025-06-13() zero, one or more times, passing a fragment
+ * -# Call psa_aead_update() zero, one or more times, passing a fragment
  *    of the ciphertext to decrypt each time.
  * -# Call psa_aead_verify().
  *
@@ -2473,7 +2473,7 @@ psa_status_t psa_aead_set_nonce(psa_aead_operation_t *operation,
 /** Declare the lengths of the message and additional data for AEAD.
  *
  * The application must call this function before calling
- * psa_aead_up2025-06-13_ad() or psa_aead_up2025-06-13() if the algorithm for
+ * psa_aead_update_ad() or psa_aead_update() if the algorithm for
  * the operation requires it. If the algorithm does not require it,
  * calling this function is optional, but if this function is called
  * then the implementation must enforce the lengths.
@@ -2498,7 +2498,7 @@ psa_status_t psa_aead_set_nonce(psa_aead_operation_t *operation,
  *         Success.
  * \retval #PSA_ERROR_BAD_STATE
  *         The operation state is not valid (it must be active, and
- *         psa_aead_up2025-06-13_ad() and psa_aead_up2025-06-13() must not have been
+ *         psa_aead_update_ad() and psa_aead_update() must not have been
  *         called yet).
  * \retval #PSA_ERROR_INVALID_ARGUMENT
  *         At least one of the lengths is not acceptable for the chosen
@@ -2522,7 +2522,7 @@ psa_status_t psa_aead_set_lengths(psa_aead_operation_t *operation,
  *
  * You may call this function multiple times to pass successive fragments
  * of the additional data. You may not call this function after passing
- * data to encrypt or decrypt with psa_aead_up2025-06-13().
+ * data to encrypt or decrypt with psa_aead_update().
  *
  * Before calling this function, you must:
  * 1. Call either psa_aead_encrypt_setup() or psa_aead_decrypt_setup().
@@ -2547,7 +2547,7 @@ psa_status_t psa_aead_set_lengths(psa_aead_operation_t *operation,
  * \retval #PSA_ERROR_BAD_STATE
  *         The operation state is not valid (it must be active, have a nonce
  *         set, have lengths set if required by the algorithm, and
- *         psa_aead_up2025-06-13() must not have been called yet).
+ *         psa_aead_update() must not have been called yet).
  * \retval #PSA_ERROR_INVALID_ARGUMENT
  *         The total input length overflows the additional data length that
  *         was previously specified with psa_aead_set_lengths().
@@ -2561,7 +2561,7 @@ psa_status_t psa_aead_set_lengths(psa_aead_operation_t *operation,
  *         It is implementation-dependent whether a failure to initialize
  *         results in this error code.
  */
-psa_status_t psa_aead_up2025-06-13_ad(psa_aead_operation_t *operation,
+psa_status_t psa_aead_update_ad(psa_aead_operation_t *operation,
                                 const uint8_t *input,
                                 size_t input_length);
 
@@ -2572,7 +2572,7 @@ psa_status_t psa_aead_up2025-06-13_ad(psa_aead_operation_t *operation,
  *    The choice of setup function determines whether this function
  *    encrypts or decrypts its input.
  * 2. Set the nonce with psa_aead_generate_nonce() or psa_aead_set_nonce().
- * 3. Call psa_aead_up2025-06-13_ad() to pass all the additional data.
+ * 3. Call psa_aead_update_ad() to pass all the additional data.
  *
  * If this function returns an error status, the operation enters an error
  * state and must be aborted by calling psa_aead_abort().
@@ -2595,7 +2595,7 @@ psa_status_t psa_aead_up2025-06-13_ad(psa_aead_operation_t *operation,
  * particular block boundary. If the implementation can only process
  * a whole block at a time, it must consume all the input provided, but
  * it may delay the end of the corresponding output until a subsequent
- * call to psa_aead_up2025-06-13(), psa_aead_finish() or psa_aead_verify()
+ * call to psa_aead_update(), psa_aead_finish() or psa_aead_verify()
  * provides sufficient input. The amount of data that can be delayed
  * in this way is bounded by #PSA_AEAD_UPDATE_OUTPUT_SIZE.
  *
@@ -2631,7 +2631,7 @@ psa_status_t psa_aead_up2025-06-13_ad(psa_aead_operation_t *operation,
  *         #PSA_AEAD_UPDATE_OUTPUT_MAX_SIZE(\p input_length) can be used to
  *         determine the required buffer size.
  * \retval #PSA_ERROR_INVALID_ARGUMENT
- *         The total length of input to psa_aead_up2025-06-13_ad() so far is
+ *         The total length of input to psa_aead_update_ad() so far is
  *         less than the additional data length that was previously
  *         specified with psa_aead_set_lengths().
  * \retval #PSA_ERROR_INVALID_ARGUMENT
@@ -2647,7 +2647,7 @@ psa_status_t psa_aead_up2025-06-13_ad(psa_aead_operation_t *operation,
  *         It is implementation-dependent whether a failure to initialize
  *         results in this error code.
  */
-psa_status_t psa_aead_up2025-06-13(psa_aead_operation_t *operation,
+psa_status_t psa_aead_update(psa_aead_operation_t *operation,
                              const uint8_t *input,
                              size_t input_length,
                              uint8_t *output,
@@ -2660,12 +2660,12 @@ psa_status_t psa_aead_up2025-06-13(psa_aead_operation_t *operation,
  *
  * This function finishes the authentication of the additional data
  * formed by concatenating the inputs passed to preceding calls to
- * psa_aead_up2025-06-13_ad() with the plaintext formed by concatenating the
- * inputs passed to preceding calls to psa_aead_up2025-06-13().
+ * psa_aead_update_ad() with the plaintext formed by concatenating the
+ * inputs passed to preceding calls to psa_aead_update().
  *
  * This function has two output buffers:
  * - \p ciphertext contains trailing ciphertext that was buffered from
- *   preceding calls to psa_aead_up2025-06-13().
+ *   preceding calls to psa_aead_update().
  * - \p tag contains the authentication tag.
  *
  * When this function returns successfuly, the operation becomes inactive.
@@ -2718,11 +2718,11 @@ psa_status_t psa_aead_up2025-06-13(psa_aead_operation_t *operation,
  *         \c key_bits, \c alg) or #PSA_AEAD_TAG_MAX_SIZE can be used to
  *         determine the required \p tag buffer size.
  * \retval #PSA_ERROR_INVALID_ARGUMENT
- *         The total length of input to psa_aead_up2025-06-13_ad() so far is
+ *         The total length of input to psa_aead_update_ad() so far is
  *         less than the additional data length that was previously
  *         specified with psa_aead_set_lengths().
  * \retval #PSA_ERROR_INVALID_ARGUMENT
- *         The total length of input to psa_aead_up2025-06-13() so far is
+ *         The total length of input to psa_aead_update() so far is
  *         less than the plaintext length that was previously
  *         specified with psa_aead_set_lengths().
  * \retval #PSA_ERROR_INSUFFICIENT_MEMORY
@@ -2751,9 +2751,9 @@ psa_status_t psa_aead_finish(psa_aead_operation_t *operation,
  * components:
  *
  * -  The additional data consisting of the concatenation of the inputs
- *    passed to preceding calls to psa_aead_up2025-06-13_ad().
+ *    passed to preceding calls to psa_aead_update_ad().
  * -  The ciphertext consisting of the concatenation of the inputs passed to
- *    preceding calls to psa_aead_up2025-06-13().
+ *    preceding calls to psa_aead_update().
  * -  The tag passed to this function call.
  *
  * If the authentication tag is correct, this function outputs any remaining
@@ -2771,7 +2771,7 @@ psa_status_t psa_aead_finish(psa_aead_operation_t *operation,
  * \param[in,out] operation     Active AEAD operation.
  * \param[out] plaintext        Buffer where the last part of the plaintext
  *                              is to be written. This is the remaining data
- *                              from previous calls to psa_aead_up2025-06-13()
+ *                              from previous calls to psa_aead_update()
  *                              that could not be processed until the end
  *                              of the input.
  * \param plaintext_size        Size of the \p plaintext buffer in bytes.
@@ -2803,11 +2803,11 @@ psa_status_t psa_aead_finish(psa_aead_operation_t *operation,
  *         #PSA_AEAD_VERIFY_OUTPUT_MAX_SIZE can be used to determine the
  *         required buffer size.
  * \retval #PSA_ERROR_INVALID_ARGUMENT
- *         The total length of input to psa_aead_up2025-06-13_ad() so far is
+ *         The total length of input to psa_aead_update_ad() so far is
  *         less than the additional data length that was previously
  *         specified with psa_aead_set_lengths().
  * \retval #PSA_ERROR_INVALID_ARGUMENT
- *         The total length of input to psa_aead_up2025-06-13() so far is
+ *         The total length of input to psa_aead_update() so far is
  *         less than the plaintext length that was previously
  *         specified with psa_aead_set_lengths().
  * \retval #PSA_ERROR_INSUFFICIENT_MEMORY
@@ -2981,7 +2981,7 @@ psa_status_t psa_verify_message( mbedtls_svc_key_id_t key,
  * \brief Sign a hash or short message with a private key.
  *
  * Note that to perform a hash-and-sign signature algorithm, you must
- * first calculate the hash by calling psa_hash_setup(), psa_hash_up2025-06-13()
+ * first calculate the hash by calling psa_hash_setup(), psa_hash_update()
  * and psa_hash_finish(), or alternatively by calling psa_hash_compute().
  * Then pass the resulting hash as the \p hash
  * parameter to this function. You can use #PSA_ALG_SIGN_GET_HASH(\p alg)
@@ -3035,7 +3035,7 @@ psa_status_t psa_sign_hash(mbedtls_svc_key_id_t key,
  * \brief Verify the signature of a hash or short message using a public key.
  *
  * Note that to perform a hash-and-sign signature algorithm, you must
- * first calculate the hash by calling psa_hash_setup(), psa_hash_up2025-06-13()
+ * first calculate the hash by calling psa_hash_setup(), psa_hash_update()
  * and psa_hash_finish(), or alternatively by calling psa_hash_compute().
  * Then pass the resulting hash as the \p hash
  * parameter to this function. You can use #PSA_ALG_SIGN_GET_HASH(\p alg)
@@ -3733,7 +3733,7 @@ psa_status_t psa_key_derivation_output_bytes(
  *       or the order of the curve's base point for ECC).
  *       Add 1 to the resulting integer and use this as the private key *x*.
  *       This method allows compliance to NIST standards, specifically
- *       the methods titled "key-pair generation by testing candi2025-06-13s"
+ *       the methods titled "key-pair generation by testing candidates"
  *       in NIST SP 800-56A &sect;5.6.1.1.4 for Diffie-Hellman,
  *       in FIPS 186-4 &sect;B.1.2 for DSA, and
  *       in NIST SP 800-56A &sect;5.6.1.2.2 or

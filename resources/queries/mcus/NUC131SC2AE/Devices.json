@@ -1,7 +1,7 @@
 {
     "def_file": "NUC131SC2AE.json",
     "family_uid": "NUVOTON",
-    "flash": "32768",
+    "flash": "36864",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "50.000",
     "name": "NUC131SC2AE",

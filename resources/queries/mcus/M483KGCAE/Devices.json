@@ -5,7 +5,7 @@
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "192.000",
     "name": "M483KGCAE",
-    "ram": "131072",
+    "ram": "65536",
     "sdk_config": "{\"MCU_NAME\": \"M483KGCAE\", \"CORE_NAME\": \"M4\", \"_MSDK_HAL_LOW_LEVEL_TARGET_\": \"mikroe\", \"_MSDK_ETH_PHY_CHIP_\": \"NULL\"}",
     "necto_config": "",
     "uid": "M483KGCAE",

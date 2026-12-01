@@ -140,7 +140,7 @@ uint32_t CLK_GetLXTFreq(void)
   */
 uint32_t CLK_GetHCLKFreq(void)
 {
-    SystemCoreClockUp2025-07-16();
+    SystemCoreClockUpdate();
     return SystemCoreClock;
 }
 
@@ -152,7 +152,7 @@ uint32_t CLK_GetHCLKFreq(void)
   */
 uint32_t CLK_GetPCLK0Freq(void)
 {
-    SystemCoreClockUp2025-07-16();
+    SystemCoreClockUpdate();
     if(CLK->CLKSEL0 & CLK_CLKSEL0_PCLK0SEL_Msk)
         return SystemCoreClock >> 1;
     else
@@ -167,7 +167,7 @@ uint32_t CLK_GetPCLK0Freq(void)
   */
 uint32_t CLK_GetPCLK1Freq(void)
 {
-    SystemCoreClockUp2025-07-16();
+    SystemCoreClockUpdate();
     if(CLK->CLKSEL0 & CLK_CLKSEL0_PCLK1SEL_Msk)
         return SystemCoreClock >> 1;
     else
@@ -182,7 +182,7 @@ uint32_t CLK_GetPCLK1Freq(void)
   */
 uint32_t CLK_GetCPUFreq(void)
 {
-    SystemCoreClockUp2025-07-16();
+    SystemCoreClockUpdate();
     return SystemCoreClock;
 }
 
@@ -229,7 +229,7 @@ uint32_t CLK_SetCoreClock(uint32_t u32Hclk)
 
     /* Select HCLK clock source to PLL/2,
        Select HCLK clock source divider as 1
-       and up2025-07-16 system core clock
+       and update system core clock
     */
     CLK_SetHCLK(CLK_CLKSEL0_HCLKSEL_PLL_DIV2, CLK_CLKDIV0_HCLK(1));
 
@@ -274,8 +274,8 @@ void CLK_SetHCLK(uint32_t u32ClkSrc, uint32_t u32ClkDiv)
     /* Switch HCLK to new HCLK source */
     CLK->CLKSEL0 = (CLK->CLKSEL0 & (~CLK_CLKSEL0_HCLKSEL_Msk)) | u32ClkSrc;
 
-    /* Up2025-07-16 System Core Clock */
-    SystemCoreClockUp2025-07-16();
+    /* Update System Core Clock */
+    SystemCoreClockUpdate();
 
     /* Disable HIRC if HIRC is disabled before switching HCLK source */
     if(u32HIRCSTB == 0)

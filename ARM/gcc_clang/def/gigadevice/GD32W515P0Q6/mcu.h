@@ -67,7 +67,7 @@
 #define __GD32W51X_STDPERIPH_VERSION_MAIN   (0x01) /*!< [31:24] main version */
 #define __GD32W51X_STDPERIPH_VERSION_SUB1   (0x04) /*!< [23:16] sub1 version */
 #define __GD32W51X_STDPERIPH_VERSION_SUB2   (0x00) /*!< [15:8]  sub2 version */
-#define __GD32W51X_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candi2026-03-06 */ 
+#define __GD32W51X_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candidate */ 
 #define __GD32W51X_STDPERIPH_VERSION        ((__GD32W51X_STDPERIPH_VERSION_MAIN << 24)\
                                             |(__GD32W51X_STDPERIPH_VERSION_SUB1 << 16)\
                                             |(__GD32W51X_STDPERIPH_VERSION_SUB2 << 8)\
@@ -125,7 +125,7 @@ typedef enum IRQn
     RTC_Alarm_S_IRQn            = 22,     /*!< RTC Alarm security interrupt */
     EXTI5_9_IRQn                = 23,     /*!< EXTI[9:5] interrupts */
     TIMER0_BRK_IRQn             = 24,     /*!< TIMER0 break interrupts */
-    TIMER0_UP_IRQn              = 25,     /*!< TIMER0 up2026-03-06 interrupts */
+    TIMER0_UP_IRQn              = 25,     /*!< TIMER0 update interrupts */
     TIMER0_CMT_IRQn             = 26,     /*!< TIMER0 commutation interrupts */
     TIMER0_Channel_IRQn         = 27,     /*!< TIMER0 channel capture compare interrupt */
     TIMER1_IRQn                 = 28,     /*!< TIMER1 interrupt */

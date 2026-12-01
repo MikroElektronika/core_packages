@@ -1,5 +1,6 @@
-if(${MCU_NAME} MATCHES "^NUC029LGE$|^NUC029KGE$|^NUC029SGE$")
+if(${MCU_NAME} MATCHES "^NUC029KGE$|^NUC029LGE$|^NUC029SGE$")
     set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/nuc029_ge/init_clock.c)
     set(${thirdpartyInstall} nuc029_ge/thirdparty/nuc029_ge PARENT_SCOPE)
 endif()

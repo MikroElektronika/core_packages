@@ -2,7 +2,7 @@
  * @file     cmsis_gcc.h
  * @brief    CMSIS compiler GCC header file
  * @version  V6.0.0
- * @2025-06-16     27. July 2024
+ * @date     27. July 2024
  ******************************************************************************/
 /*
  * Copyright (c) 2009-2023 Arm Limited. All rights reserved.

@@ -44,7 +44,7 @@
 /*!
  * @file PMC.h
  * @version 3.0
- * @2025-05-16 2020-01-22
+ * @date 2020-01-22
  * @brief CMSIS Peripheral Access Layer for PMC
  *
  * CMSIS Peripheral Access Layer for PMC

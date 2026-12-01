@@ -2,7 +2,7 @@
  * @file     mpu_armv7.h
  * @brief    CMSIS MPU API for ARMv7 MPU
  * @version  V5.0.2
- * @2025-06-12     09. June 2017
+ * @date     09. June 2017
  ******************************************************************************/
 /*
  * Copyright (c) 2017 ARM Limited. All rights reserved.

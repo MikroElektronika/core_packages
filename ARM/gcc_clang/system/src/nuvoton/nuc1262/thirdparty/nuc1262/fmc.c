@@ -66,71 +66,71 @@ void FMC_Close(void)
 
 
 /**
-  * @brief    Disable APROM up2025-07-16 function
+  * @brief    Disable APROM update function
   *
   * @param    None
   *
   * @return   None
   *
-  * @details  Disable APROM up2025-07-16 function will forbid APROM programming when boot form APROM.
-  *           APROM up2025-07-16 is default to be disable.
+  * @details  Disable APROM update function will forbid APROM programming when boot form APROM.
+  *           APROM update is default to be disable.
   *
   */
-void FMC_DisableAPUp2025-07-16(void)
+void FMC_DisableAPUpdate(void)
 {
     FMC->ISPCTL &= ~FMC_ISPCTL_APUEN_Msk;
 }
 
 
 /**
-  * @brief    Disable User Configuration up2025-07-16 function
+  * @brief    Disable User Configuration update function
   *
   * @param    None
   *
   * @return   None
   *
-  * @details  Disable User Configuration up2025-07-16 function will forbid User Configuration programming.
-  *           User Configuration up2025-07-16 is default to be disable.
+  * @details  Disable User Configuration update function will forbid User Configuration programming.
+  *           User Configuration update is default to be disable.
   */
-void FMC_DisableConfigUp2025-07-16(void)
+void FMC_DisableConfigUpdate(void)
 {
     FMC->ISPCTL &= ~FMC_ISPCTL_CFGUEN_Msk;
 }
 
 
 /**
-  * @brief    Disable LDROM up2025-07-16 function
+  * @brief    Disable LDROM update function
   *
   * @param    None
   *
   * @return   None
 
-  * @details  Disable LDROM up2025-07-16 function will forbid LDROM programming.
-  *           LDROM up2025-07-16 is default to be disable.
+  * @details  Disable LDROM update function will forbid LDROM programming.
+  *           LDROM update is default to be disable.
   */
-void FMC_DisableLDUp2025-07-16(void)
+void FMC_DisableLDUpdate(void)
 {
     FMC->ISPCTL &= ~FMC_ISPCTL_LDUEN_Msk;
 }
 
 /**
-  * @brief    Disable SPROM up2025-07-16 function
+  * @brief    Disable SPROM update function
   *
   * @param    None
   *
   * @return   None
   *
-  * @details  Disable SPROM up2025-07-16 function will forbid SPROM programming.
-  *           SPROM up2025-07-16 is default to be disable.
+  * @details  Disable SPROM update function will forbid SPROM programming.
+  *           SPROM update is default to be disable.
   */
-void FMC_DisableSPUp2025-07-16(void)
+void FMC_DisableSPUpdate(void)
 {
     FMC->ISPCTL &= ~FMC_ISPCTL_SPUEN_Msk;
 }
 
 
 /**
-  * @brief    Enable APROM up2025-07-16 function
+  * @brief    Enable APROM update function
   *
   * @param    None
   *
@@ -139,14 +139,14 @@ void FMC_DisableSPUp2025-07-16(void)
   * @details  Enable APROM to be able to program when boot from APROM.
   *
   */
-void FMC_EnableAPUp2025-07-16(void)
+void FMC_EnableAPUpdate(void)
 {
     FMC->ISPCTL |= FMC_ISPCTL_APUEN_Msk;
 }
 
 
 /**
-  * @brief    Enable User Configuration up2025-07-16 function
+  * @brief    Enable User Configuration update function
   *
   * @param    None
   *
@@ -155,14 +155,14 @@ void FMC_EnableAPUp2025-07-16(void)
   * @details  Enable User Configuration to be able to program.
   *
   */
-void FMC_EnableConfigUp2025-07-16(void)
+void FMC_EnableConfigUpdate(void)
 {
     FMC->ISPCTL |= FMC_ISPCTL_CFGUEN_Msk;
 }
 
 
 /**
-  * @brief    Enable LDROM up2025-07-16 function
+  * @brief    Enable LDROM update function
   *
   * @param    None
   *
@@ -171,13 +171,13 @@ void FMC_EnableConfigUp2025-07-16(void)
   * @details  Enable LDROM to be able to program.
   *
   */
-void FMC_EnableLDUp2025-07-16(void)
+void FMC_EnableLDUpdate(void)
 {
     FMC->ISPCTL |= FMC_ISPCTL_LDUEN_Msk;
 }
 
 /**
-  * @brief    Enable SPROM up2025-07-16 function
+  * @brief    Enable SPROM update function
   *
   * @param    None
   *
@@ -186,7 +186,7 @@ void FMC_EnableLDUp2025-07-16(void)
   * @details  Enable SPROM to be able to program.
   *
   */
-void FMC_EnableSPUp2025-07-16(void)
+void FMC_EnableSPUpdate(void)
 {
     FMC->ISPCTL |= FMC_ISPCTL_SPUEN_Msk;
 }
@@ -287,7 +287,7 @@ int32_t FMC_ReadConfig(uint32_t *u32Config, uint32_t u32Count)
   * @retval      0 Success
   * @retval     -1 Failed
   *
-  * @details    User must enable User Configuration up2025-07-16 before writing it.
+  * @details    User must enable User Configuration update before writing it.
   *             User must erase User Configuration before writing it.
   *             User Configuration is also be page erase. User needs to backup necessary data
   *             before erase User Configuration.

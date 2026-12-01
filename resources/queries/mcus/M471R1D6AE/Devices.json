@@ -1,9 +1,9 @@
 {
     "def_file": "M471R1D6AE.json",
     "family_uid": "M471M_R1_S",
-    "flash": "69632",
+    "flash": "65536",
     "icon": "images/mcu/nuvoton.png",
-    "max_speed": "50.000",
+    "max_speed": "72.000",
     "name": "M471R1D6AE",
     "ram": "32768",
     "sdk_config": "{\"MCU_NAME\":\"M471R1D6AE\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

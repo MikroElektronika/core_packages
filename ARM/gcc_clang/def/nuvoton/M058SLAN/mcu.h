@@ -117,7 +117,7 @@ typedef enum IRQn
  * @return none
  *
  * @brief  Setup the microcontroller system
- *         Initialize the PLL and up2025-06-27 the SystemFrequency variable
+ *         Initialize the PLL and update the SystemFrequency variable
  */
 extern void SystemInit(void);
 
@@ -472,20 +472,20 @@ typedef struct
  * |        |          |0 = boot from APROM
  * |        |          |1 = boot from LDROM
  * |        |          |Note: This bit is write protected.
- * |[3]     |APUEN     |APROM Up2025-06-27 Enable
- * |        |          |0 = APROM cannot be up2025-06-27d when the chip runs in APROM
- * |        |          |1 = APROM can be up2025-06-27d when the chip runs in APROM
+ * |[3]     |APUEN     |APROM Update Enable
+ * |        |          |0 = APROM cannot be updated when the chip runs in APROM
+ * |        |          |1 = APROM can be updated when the chip runs in APROM
  * |        |          |Note: This bit is write protected.
- * |[4]     |CFGUEN    |Config Up2025-06-27 Enable
- * |        |          |Writing this bit to 1 enables s/w to up2025-06-27 Config value by ISP procedure regardless of program
+ * |[4]     |CFGUEN    |Config Update Enable
+ * |        |          |Writing this bit to 1 enables s/w to update Config value by ISP procedure regardless of program
  * |        |          |code is running in APROM or LDROM.
- * |        |          |0 = Config up2025-06-27 disable
- * |        |          |1 = Config up2025-06-27 enable
+ * |        |          |0 = Config update disable
+ * |        |          |1 = Config update enable
  * |        |          |Note: This bit is write protected.
- * |[5]     |LDUEN     |LDROM Up2025-06-27 Enable
- * |        |          |LDROM up2025-06-27 enable bit.
- * |        |          |0 = LDROM cannot be up2025-06-27d
- * |        |          |1 = LDROM can be up2025-06-27d.
+ * |[5]     |LDUEN     |LDROM Update Enable
+ * |        |          |LDROM update enable bit.
+ * |        |          |0 = LDROM cannot be updated
+ * |        |          |1 = LDROM can be updated.
  * |        |          |Note: This bit is write protected.
  * |[6]     |ISPFF     |ISP Fail Flag
  * |        |          |(1) APROM writes to itself.
@@ -1674,7 +1674,7 @@ typedef struct
  * | :----: | :----:   | :---- |
  * |[7:0]   |DMASK[n]  |Port 0-7 Pin [n] Data Output Write Mask
  * |        |          |These bits are used to protect the corresponding Px_DOUT[n] bit. When the DMASK[n] bit is set to 1, the corresponding Px_DOUT[n] bit is protected. If the write signal is masked, writing data to the protect bit is ignored.
- * |        |          |0 = Corresponding Px_DOUT[n] bit can be up2025-06-27d.
+ * |        |          |0 = Corresponding Px_DOUT[n] bit can be updated.
  * |        |          |1 = Corresponding Px_DOUT[n] bit protected.
  * |        |          |Note1: x = 0~7, n = 0~7.
  * |        |          |Note2: This function only protects the corresponding Px_DOUT[n] bit, and will not protect the corresponding Pxn_PDIO bit.
@@ -2624,7 +2624,7 @@ typedef struct
  * |        |          |0 = Capture function on PWM group channel 0 Disabled.
  * |        |          |1 = Capture function on PWM group channel 0 Enabled.
  * |        |          |Note1: When Enabled, Capture latches the PWM-counter value and saved to CRLR (Rising latch) and CFLR (Falling latch).
- * |        |          |Note2: When Disabled, Capture does not up2025-06-27 CRLR and CFLR, and disable PWM group channel 0 Interrupt.
+ * |        |          |Note2: When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 0 Interrupt.
  * |[4]     |CAPIF0    |Channel 0 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 0 rising latch interrupt is enabled (CRL_IE0 = 1), a rising transition occurs at PWM group channel 0 will result in CAPIF0 to high;
  * |        |          |Similarly, a falling transition will cause CAPIF0 to be set high if PWM group channel 0 falling latch interrupt is enabled (CFL_IE0 = 1).
@@ -2652,7 +2652,7 @@ typedef struct
  * |        |          |0 = Capture function on PWM group channel 1 Disabled.
  * |        |          |1 = Capture function on PWM group channel 1 Enabled.
  * |        |          |Note1: When Enabled, Capture latched the PWM-counter and saved to CRLR (Rising latch) and CFLR (Falling latch).
- * |        |          |Note2: When Disabled, Capture does not up2025-06-27 CRLR and CFLR, and disable PWM group channel 1 Interrupt.
+ * |        |          |Note2: When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 1 Interrupt.
  * |[20]    |CAPIF1    |Channel 1 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 1 rising latch interrupt is enabled (CRL_IE1 = 1), a rising transition occurs at PWM group channel 1 will result in CAPIF1 to high;
  * |        |          |Similarly, a falling transition will cause CAPIF1 to be set high if PWM group channel 1 falling latch interrupt is enabled (CFL_IE1 = 1).
@@ -2685,7 +2685,7 @@ typedef struct
  * |        |          |0 = Capture function on PWM group channel 2 Disabled.
  * |        |          |1 = Capture function on PWM group channel 2 Enabled.
  * |        |          |Note1: When Enabled, Capture latched the PWM-counter value and saved to CRLR (Rising latch) and CFLR (Falling latch).
- * |        |          |Note2: When Disabled, Capture does not up2025-06-27 CRLR and CFLR, and disable PWM group channel 2 Interrupt.
+ * |        |          |Note2: When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 2 Interrupt.
  * |[4]     |CAPIF2    |Channel 2 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 2 rising latch interrupt is enabled (CRL_IE2=1), a rising transition occurs at PWM group channel 2 will result in CAPIF2 to high;
  * |        |          |Similarly, a falling transition will cause CAPIF2 to be set high if PWM group channel 2 falling latch interrupt is enabled (CFL_IE2=1).
@@ -2713,7 +2713,7 @@ typedef struct
  * |        |          |0 = Capture function on PWM group channel 3 Disabled.
  * |        |          |1 = Capture function on PWM group channel 3 Enabled.
  * |        |          |Note1: When Enabled, Capture latched the PWM-counter and saved to CRLR (Rising latch) and CFLR (Falling latch).
- * |        |          |Note2: When Disabled, Capture does not up2025-06-27 CRLR and CFLR, and disable PWM group channel 3 Interrupt.
+ * |        |          |Note2: When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 3 Interrupt.
  * |[20]    |CAPIF3    |Channel 3 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 3 rising latch interrupt is enabled (CRL_IE3=1), a rising transition occurs at PWM group channel 3 will result in CAPIF3 to high;
  * |        |          |Similarly, a falling transition will cause CAPIF3 to be set high if PWM group channel 3 falling latch interrupt is enabled (CFL_IE3=1).
@@ -3442,7 +3442,7 @@ typedef struct
  * |        |          |transfer. If TX_BIT_LEN is set to 0x00, the SPI controller will perform a 32-bit transfer.
  * |        |          |Note: when the SPI controller is configured as a slave device and the FIFO mode is
  * |        |          |disabled, if the SPI controller attempts to transmit data to a master, the software must
- * |        |          |up2025-06-27 the transmit data register before setting the GO_BUSY bit to 1.
+ * |        |          |update the transmit data register before setting the GO_BUSY bit to 1.
  * @var SPI_T::CNTRL2
  * Offset: 0x3C  SPI Control and Status Register 2
  * ---------------------------------------------------------------------------------------------------
@@ -4251,9 +4251,9 @@ typedef struct
  * |        |          |Timer input clock source is divided by (PRESCALE+1) before it is fed to the Timer up counter.
  * |        |          |If this field is 0 (PRESCALE = 0), then there is no scaling.
  * |[16]    |TDR_EN    |Data Load Enable Control
- * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be up2025-06-27d continuously with the 24-bit up-timer value as the timer is counting.
- * |        |          |0 = Timer Data Register up2025-06-27 Disabled.
- * |        |          |1 = Timer Data Register up2025-06-27 Enabled while Timer counter is active.
+ * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be updated continuously with the 24-bit up-timer value as the timer is counting.
+ * |        |          |0 = Timer Data Register update Disabled.
+ * |        |          |1 = Timer Data Register update Enabled while Timer counter is active.
  * |[19]    |INTR_TRG_EN|Inter-Timer Trigger Mode Enable Control
  * |        |          |Setting this bit will enable the inter-timer trigger capture function.
  * |        |          |The Timer0/2 will be in counter mode and counting with external clock source or event.
@@ -4263,12 +4263,12 @@ typedef struct
  * |        |          |Note: For Timer1/3, this bit is ignored and the read back value is always 0.
  * |[20]    |PERIODIC_SEL|Periodic Mode Behavior Selection Enable
  * |        |          |0 = The behavior selection in periodic mode is Disabled.
- * |        |          |When user up2025-06-27s TCMP while timer is running in periodic mode, TDR will be reset to default value.
+ * |        |          |When user updates TCMP while timer is running in periodic mode, TDR will be reset to default value.
  * |        |          |1 = The behavior selection in periodic mode is Enabled.
- * |        |          |When user up2025-06-27 TCMP while timer is running in periodic mode, the limitations as bellows list,
- * |        |          |If up2025-06-27d TCMP value > TDR, TCMP will be up2025-06-27d and TDR keep running continually.
- * |        |          |If up2025-06-27d TCMP value = TDR, timer time-out interrupt will be asserted immediately.
- * |        |          |If up2025-06-27d TCMP value < TDR, TDR will be reset to default value.
+ * |        |          |When user update TCMP while timer is running in periodic mode, the limitations as bellows list,
+ * |        |          |If updated TCMP value > TDR, TCMP will be updated and TDR keep running continually.
+ * |        |          |If updated TCMP value = TDR, timer time-out interrupt will be asserted immediately.
+ * |        |          |If updated TCMP value < TDR, TDR will be reset to default value.
  * |[21]    |TOUT_SEL  |Toggle-output Pin Selection
  * |        |          |0 = Toggle-output pin is from Tx pin.
  * |        |          |1 = Toggle-output pin is from TxEx pin.
@@ -4339,7 +4339,7 @@ typedef struct
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
  * |[23:0]  |TDR       |Timer Data Register
- * |        |          |If TDR_EN (TCSR[16]) is set to 1, TDR register will be up2025-06-27d continuously to monitor 24-bit up counter value.
+ * |        |          |If TDR_EN (TCSR[16]) is set to 1, TDR register will be updated continuously to monitor 24-bit up counter value.
  * @var TIMER_T::TCAP
  * Offset: 0x10  Timer Capture Data Register
  * ---------------------------------------------------------------------------------------------------
@@ -5380,7 +5380,7 @@ typedef struct
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
  * |[5:0]   |WWDTCVAL  |WWDT Counter Value
- * |        |          |WWDTCVAL will be up2025-06-27d continuously to monitor 6-bit down counter value.
+ * |        |          |WWDTCVAL will be updated continuously to monitor 6-bit down counter value.
  */
 
     __IO uint32_t WWDTRLD;       /* Offset: 0x00  Window Watchdog Timer Reload Counter Register                      */

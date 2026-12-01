@@ -1619,7 +1619,7 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[7:0]   |WAITDACCONV|Wait DAC Conversion Complete
-     * |        |          |The DAC needs at least 2 us to settle down every time when each data deliver to DAC, which means user cannot up2025-06-20 each DACx_data register faster than 2 us; otherwise data will lost.
+     * |        |          |The DAC needs at least 2 us to settle down every time when each data deliver to DAC, which means user cannot update each DACx_data register faster than 2 us; otherwise data will lost.
      * |        |          |Setting this register can adjust the time interval in PCLK unit between each DACx_data into DAC in order to meet the 2 us requirement.
      * |[8]     |DAC01GRP  |Group DAC0 And DAC1
      * |        |          |0 = Not grouped.
@@ -1817,17 +1817,17 @@ typedef struct
      * |        |          |This bit is initiated with the inversed value of CBS in Config0 after power-on reset; It keeps the same value at other reset.
      * |        |          |0 = boot from APROM.
      * |        |          |1 = boot from LDROM.
-     * |[3]     |APUEN     |APROM Up2025-06-20 Enable (Write-Protection Bit)
-     * |        |          |APROM up2025-06-20 enable bit.
-     * |        |          |0 = APROM can not be up2025-06-20d.
-     * |        |          |1 = APROM can be up2025-06-20d when the MCU runs in APROM.
-     * |[4]     |CFGUEN    |Enable Config-Bits Up2025-06-20 By ISP (Write-Protection Bit)
-     * |        |          |0 = Disabling ISP can up2025-06-20 config-bits.
-     * |        |          |1 = Enabling ISP can up2025-06-20 config-bits.
-     * |[5]     |LDUEN     |LDROM Up2025-06-20 Enable (Write-Protection Bit)
-     * |        |          |LDROM up2025-06-20 enable bit.
-     * |        |          |0 = LDROM cannot be up2025-06-20d.
-     * |        |          |1 = LDROM can be up2025-06-20d when the chip runs in APROM.
+     * |[3]     |APUEN     |APROM Update Enable (Write-Protection Bit)
+     * |        |          |APROM update enable bit.
+     * |        |          |0 = APROM can not be updated.
+     * |        |          |1 = APROM can be updated when the MCU runs in APROM.
+     * |[4]     |CFGUEN    |Enable Config-Bits Update By ISP (Write-Protection Bit)
+     * |        |          |0 = Disabling ISP can update config-bits.
+     * |        |          |1 = Enabling ISP can update config-bits.
+     * |[5]     |LDUEN     |LDROM Update Enable (Write-Protection Bit)
+     * |        |          |LDROM update enable bit.
+     * |        |          |0 = LDROM cannot be updated.
+     * |        |          |1 = LDROM can be updated when the chip runs in APROM.
      * |[6]     |ISPFF     |ISP Fail Flag (Write-Protection Bit)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
      * |        |          |(1) APROM writes to itself
@@ -2868,10 +2868,10 @@ typedef struct
      * |        |          |01 = 8 32.768 kHz clock
      * |        |          |10 = 16 32.768 kHz clock
      * |        |          |11 = 32 32.768 kHz clock
-     * |[7:6]   |TRIM_RETRY_CNT|Trim Value Up2025-06-20 Limitation Count
-     * |        |          |This field defines that how many times the auto trim circuit will try to up2025-06-20 the HIRC trim value before the frequency of HIRC locked.
-     * |        |          |Once the HIRC locked, the internal trim value up2025-06-20 counter will be reset.
-     * |        |          |If the trim value up2025-06-20 counter reached this limitation value and frequency of HIRC still doesn't lock, the auto trim operation will be disabled and TRIM_SEL will be cleared to 00.
+     * |[7:6]   |TRIM_RETRY_CNT|Trim Value Update Limitation Count
+     * |        |          |This field defines that how many times the auto trim circuit will try to update the HIRC trim value before the frequency of HIRC locked.
+     * |        |          |Once the HIRC locked, the internal trim value update counter will be reset.
+     * |        |          |If the trim value update counter reached this limitation value and frequency of HIRC still doesn't lock, the auto trim operation will be disabled and TRIM_SEL will be cleared to 00.
      * |        |          |00 = Trim retry count limitation is 64
      * |        |          |01 = Trim retry count limitation is 128
      * |        |          |10 = Trim retry count limitation is 256
@@ -2893,8 +2893,8 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[1]     |TRIM_FAIL_IEN|Trim Failure Interrupt Enable
-     * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value up2025-06-20 limitation count reached and HIRC frequency still not locked on target frequency set by TRIM_SEL.
-     * |        |          |If this bit is high and TRIM_FAIL_INT is set during auto trim operation, an interrupt will be triggered to notify that HIRC trim value up2025-06-20 limitation count was reached.
+     * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value update limitation count reached and HIRC frequency still not locked on target frequency set by TRIM_SEL.
+     * |        |          |If this bit is high and TRIM_FAIL_INT is set during auto trim operation, an interrupt will be triggered to notify that HIRC trim value update limitation count was reached.
      * |        |          |0 = TRIM_FAIL_INT status Disabled to trigger an interrupt to CPU.
      * |        |          |1 = TRIM_FAIL_INT status Enabled to trigger an interrupt to CPU.
      * |[2]     |32K_ERR_IEN|32.768 KHz Clock Error Interrupt Enable
@@ -2916,12 +2916,12 @@ typedef struct
      * |        |          |This bit indicates the HIRC frequency lock.
      * |        |          |This is a status bit and doesn't trigger any interrupt.
      * |[1]     |TRIM_FAIL_INT|Trim Failure Interrupt Status
-     * |        |          |This bit indicates that HIRC trim value up2025-06-20 limitation count reached and HIRC clock frequency still doesn't lock.
+     * |        |          |This bit indicates that HIRC trim value update limitation count reached and HIRC clock frequency still doesn't lock.
      * |        |          |Once this bit is set, the auto trim operation stopped and TRIM_SEL will be cleared to 00 by hardware automatically.
-     * |        |          |If this bit is set and TRIM_FAIL_IEN is high, an interrupt will be triggered to notify that HIRC trim value up2025-06-20 limitation count was reached.
+     * |        |          |If this bit is set and TRIM_FAIL_IEN is high, an interrupt will be triggered to notify that HIRC trim value update limitation count was reached.
      * |        |          |Write 1 to clear this to zero.
-     * |        |          |0 = Trim value up2025-06-20 limitation count doesn't reach.
-     * |        |          |1 = Trim value up2025-06-20 limitation count reached and HIRC frequency still doesn't lock.
+     * |        |          |0 = Trim value update limitation count doesn't reach.
+     * |        |          |1 = Trim value update limitation count reached and HIRC frequency still doesn't lock.
      * |[2]     |32K_ERR_INT|32.768 KHz Clock Error Interrupt Status
      * |        |          |This bit indicates that 32.768 kHz clock frequency is inaccuracy.
      * |        |          |Once this bit is set, the auto trim operation stopped and TRIM_SEL will be cleared to 00 by hardware automatically.
@@ -3584,7 +3584,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding register of GPIOx_DOUT bit [n].
      * |        |          |When set the DMASK[n] to "1", the corresponding DOUT[n] bit is protected.
      * |        |          |The write signal is masked, write data to the protect bit is ignored.
-     * |        |          |0 = The corresponding GPIO_DOUT bit [n] can be up2025-06-20d.
+     * |        |          |0 = The corresponding GPIO_DOUT bit [n] can be updated.
      * |        |          |1 = The corresponding GPIO_DOUT bit [n] is protected.
      * |        |          |Note: For GPIOF_DMASK, bits [15:6] are reserved.
      * |        |          |Note: These mask bits only take effect while CPU is doing write operation to register GPIOx_DOUT.
@@ -4245,7 +4245,7 @@ typedef struct
      * |        |          |0 = Will be cleared by hardware automatically if a STOP condition is detected.
      * |        |          |1 = Sends a STOP condition to bus in Master mode or reset the controller to "not addressed" in Slave mode.
      * |[3]     |START     |I2C START Command
-     * |        |          |Setting this bit to 1 to enter Master mode, the device sends a START or repeat START condition to bus when the bus is free and it will be cleared to 0 after the START command is active and the STATUS has been up2025-06-20d.
+     * |        |          |Setting this bit to 1 to enter Master mode, the device sends a START or repeat START condition to bus when the bus is free and it will be cleared to 0 after the START command is active and the STATUS has been updated.
      * |        |          |0 = After START or repeat START is active.
      * |        |          |1 = Sends a START or repeat START condition to bus.
      * |[4]     |I2C_STS   |I2C Status
@@ -5938,14 +5938,14 @@ typedef struct
      * |        |          |00 = Transfer Source address is incremented successively.
      * |        |          |01 = Reserved.
      * |        |          |10 = Transfer Source address is fixed (This feature can be used when data where transferred from a single source to multiple destinations).
-     * |        |          |11 = Transfer Source address is wrap around (When the PDMA_CBCR is equal to zero, the PDMA_CSAR and PDMA_CBCR register will be up2025-06-20d by PDMA_SAR and PDMA_BCR automatically.
+     * |        |          |11 = Transfer Source address is wrap around (When the PDMA_CBCR is equal to zero, the PDMA_CSAR and PDMA_CBCR register will be updated by PDMA_SAR and PDMA_BCR automatically.
      * |        |          |PDMA will start another transfer without software trigger until PDMA_EN disabled.
      * |        |          |When the PDMA_EN is disabled, the PDMA will complete the active transfer but the remained data which in the PDMA_BUF will not transfer to destination address).
      * |[7:6]   |DAD_SEL   |Transfer Destination Address Direction Selection
      * |        |          |00 = Transfer Destination address is incremented successively
      * |        |          |01 = Reserved.
      * |        |          |10 = Transfer Destination address is fixed (This feature can be used when data where transferred from multiple sources to a single destination)
-     * |        |          |11 = Transfer Destination address is wrapped around (When the PDMA_CBCR is equal to zero, the PDMA_CDAR and PDMA_CBCR register will be up2025-06-20d by PDMA_DAR and PDMA_BCR automatically.
+     * |        |          |11 = Transfer Destination address is wrapped around (When the PDMA_CBCR is equal to zero, the PDMA_CDAR and PDMA_CBCR register will be updated by PDMA_DAR and PDMA_BCR automatically.
      * |        |          |PDMA will start another transfer without software trigger until PDMA_EN disabled.
      * |        |          |When the PDMA_EN is disabled, the PDMA will complete the active transfer but the remained data which in the PDMA_BUF will not transfer to destination address).
      * |[12]    |TO_EN     |Time-Out Enable
@@ -7001,7 +7001,7 @@ typedef struct
      * |        |          |0 = Capture function on channel 0 Disabled.
      * |        |          |1 = Capture function on channel 0 Enabled.
      * |        |          |When Enabled, Capture latched the PWM-timer value and saved to PWM_CRL0 (Rising latch) and PWM_CFL0 (Falling latch).
-     * |        |          |When Disabled, Capture does not up2025-06-20 PWM_CRL0 and PWM_CFL0, and disable Channel 0 Interrupt.
+     * |        |          |When Disabled, Capture does not update PWM_CRL0 and PWM_CFL0, and disable Channel 0 Interrupt.
      * |[2]     |CAPCH0PADEN|Capture Input Enable
      * |        |          |0 = OFF.
      * |        |          |1 = ON.
@@ -7026,7 +7026,7 @@ typedef struct
      * |        |          |0 = Capture function on channel 1 Disabled.
      * |        |          |1 = Capture function on channel 1 Enabled.
      * |        |          |When Enabled, Capture latched the PMW-counter and saved to PWM_CRL1 (Rising latch) and PWM_CFL1 (Falling latch).
-     * |        |          |When Disabled, Capture does not up2025-06-20 PWM_CRL1 and PWM_CFL1, and disable Channel 1 Interrupt.
+     * |        |          |When Disabled, Capture does not update PWM_CRL1 and PWM_CFL1, and disable Channel 1 Interrupt.
      * |[10]    |CAPCH1PADEN|Capture Input Enable
      * |        |          |0 = OFF.
      * |        |          |1 = ON.
@@ -7048,7 +7048,7 @@ typedef struct
      * |        |          |0 = Capture function on channel 2 Disabled.
      * |        |          |1 = Capture function on channel 2 Enabled.
      * |        |          |When Enabled, Capture latched the PWM-timer value and saved to PWM_CRL2 (Rising latch) and PWM_CFL2 (Falling latch).
-     * |        |          |When Disabled, Capture does not up2025-06-20 PWM_CRL2 and PWM_CFL2, and disable Channel 2 Interrupt.
+     * |        |          |When Disabled, Capture does not update PWM_CRL2 and PWM_CFL2, and disable Channel 2 Interrupt.
      * |[18]    |CAPCH2PADEN|Capture Input Enable
      * |        |          |0 = OFF.
      * |        |          |1 = ON.
@@ -7073,7 +7073,7 @@ typedef struct
      * |        |          |0 = Capture function on channel 3 Disabled.
      * |        |          |1 = Capture function on channel 3 Enabled.
      * |        |          |When Enabled, Capture latched the PMW-timer and saved to PWM_CRL3 (Rising latch) and PWM_CFL3 (Falling latch).
-     * |        |          |When Disabled, Capture does not up2025-06-20 PWM_CRL3 and PWM_CFL3, and disable Channel 3 Interrupt.
+     * |        |          |When Disabled, Capture does not update PWM_CRL3 and PWM_CFL3, and disable Channel 3 Interrupt.
      * |[26]    |CAPCH3PADEN|Capture Input Enable
      * |        |          |0 = OFF.
      * |        |          |1 = ON.
@@ -7148,10 +7148,10 @@ typedef struct
      * |[2]     |CFLRI0    |PWM_CFL0 Latched Indicator Bit
      * |        |          |When input channel 0 has a falling transition, PWM0_CFL0 was latched with the value of PWM down-counter and this bit is set by hardware, software can clear this bit by writing 1 to it.
      * |[3]     |CAPOVR0   |Capture Rising Flag Over Run For Channel 0
-     * |        |          |This flag indicate CRL0 up2025-06-20 faster than software reading it when it is set
+     * |        |          |This flag indicate CRL0 update faster than software reading it when it is set
      * |        |          |This bit will be cleared automatically when user clears CRLI0 bit 1 of PWM_CAPINTSTS.
      * |[4]     |CAPOVF0   |Capture Falling Flag Over Run For Channel 0
-     * |        |          |This flag indicate CFL0 up2025-06-20 faster than software read it when it is set
+     * |        |          |This flag indicate CFL0 update faster than software read it when it is set
      * |        |          |This bit will be cleared automatically when user clear CFLI0 bit 2 of PWM_CAPINTSTS
      * |[8]     |CAPIF1    |Capture1 Interrupt Indication Flag
      * |        |          |If channel 1 rising latch interrupt is enabled (CRL_IE1 =1), a rising transition occurs at input channel 1 will result in CAPIF1 to high; Similarly, a falling transition will cause CAPIF1 to be set high if channel 1 falling latch interrupt is enabled (CFL_IE1 =1).
@@ -7161,10 +7161,10 @@ typedef struct
      * |[10]    |CFLI1     |PWM_CFL1 Latched Indicator Bit
      * |        |          |When input channel 1 has a falling transition, PWM_CFL1 was latched with the value of PWM down-counter and this bit is set by hardware, software can clear this bit by writing 1 to it.
      * |[11]    |CAPOVR1   |Capture Rising Flag Over Run For Channel 1
-     * |        |          |This flag indicate CRL1 up2025-06-20 faster than software reading it when it is set
+     * |        |          |This flag indicate CRL1 update faster than software reading it when it is set
      * |        |          |This bit will be cleared automatically when user clear CRLI1 bit 9 of PWM_CAPINTSTS
      * |[12]    |CAPOVF1   |Capture Falling Flag Over Run For Channel 1
-     * |        |          |This flag indicate CFL1 up2025-06-20 faster than software reading it when it is set
+     * |        |          |This flag indicate CFL1 update faster than software reading it when it is set
      * |        |          |This bit will be cleared automatically when user clear CFLI1 bit 10 of PWM_CAPINTSTS
      * |[16]    |CAPIF2    |Capture2 Interrupt Indication Flag
      * |        |          |If channel 2 rising latch interrupt is enabled (CRL_IE2=1), a rising transition occurs at input channel 2 will result in CAPIF2 to high; Similarly, a falling transition will cause CAPIF2 to be set high if channel 2 falling latch interrupt is enabled (CFL_IE2=1).
@@ -7174,10 +7174,10 @@ typedef struct
      * |[18]    |CFLI2     |PWM_CFL2 Latched Indicator Bit
      * |        |          |When input channel 2 has a falling transition, PWM0_CFL2 was latched with the value of PWM down-counter and this bit is set by hardware, software can clear this bit by writing 1 to it.
      * |[19]    |CAPOVR2   |Capture Rising Flag Over Run For Channel 2
-     * |        |          |This flag indicate CRL2 up2025-06-20 faster than software reading it when it is set
+     * |        |          |This flag indicate CRL2 update faster than software reading it when it is set
      * |        |          |This bit will be cleared automatically when user clear CRLI2 bit 17 of PWM_CAPINTSTS
      * |[20]    |CAPOVF2   |Capture Falling Flag Over Run For Channel 2
-     * |        |          |This flag indicate CFL2 up2025-06-20 faster than software reading it when it is set
+     * |        |          |This flag indicate CFL2 update faster than software reading it when it is set
      * |        |          |This bit will be cleared automatically when user clear CFLI2 bit 18 of PWM_CAPINTSTS
      * |[24]    |CAPIF3    |Capture3 Interrupt Indication Flag
      * |        |          |If channel 3 rising latch interrupt is enabled (CRL_IE3 =1), a rising transition occurs at input channel 3 will result in CAPIF3 to high; Similarly, a falling transition will cause CAPIF3 to be set high if channel 3 falling latch interrupt is enabled (CFL_IE3=1).
@@ -7187,10 +7187,10 @@ typedef struct
      * |[26]    |CFLI3     |PWM_CFL3 Latched Indicator Bit
      * |        |          |When input channel 3 has a falling transition, PWM_CFL3 was latched with the value of PWM down-counter and this bit is set by hardware, software can clear this bit by writing 1 to it.
      * |[27]    |CAPOVR3   |Capture Rising Flag Over Run For Channel 3
-     * |        |          |This flag indicate CRL3up2025-06-20 faster than software reading it when it is set
+     * |        |          |This flag indicate CRL3update faster than software reading it when it is set
      * |        |          |This bit will be cleared automatically when user clear CRLI3 bit 25 of PWM_CAPINTSTS
      * |[28]    |CAPOVF3   |Capture Falling Flag Over Run For Channel 3
-     * |        |          |This flag indicate CFL3 up2025-06-20 faster than software reading it when it is set
+     * |        |          |This flag indicate CFL3 update faster than software reading it when it is set
      * |        |          |This bit will be cleared automatically when user clear CFLI3 bit 26 of PWM_CAPINTSTS
     */
     __IO uint32_t CAPINTSTS;
@@ -8048,10 +8048,10 @@ typedef struct
      * |        |          |1 = Falling edge of snooper pin generates snooper pin detected event.
      * |[7]     |SPRRDY    |SPR Register Ready
      * |        |          |This bit indicates if the registers SPR0 ~ SPR19 are ready to read.
-     * |        |          |After CPU writing registers SPR0 ~ SPR19, polling this bit to check if SP0 ~ SPR19 are up2025-06-20d done is necessary.
+     * |        |          |After CPU writing registers SPR0 ~ SPR19, polling this bit to check if SP0 ~ SPR19 are updated done is necessary.
      * |        |          |This it is read only and any write to this bit won't take any effect.
      * |        |          |0 = SPR0 ~ SPR19 updating is in progress.
-     * |        |          |1 = SPR0 ~ SPR19 are up2025-06-20d done and ready to read.
+     * |        |          |1 = SPR0 ~ SPR19 are updated done and ready to read.
     */
     __IO uint32_t SPRCTL;
 
@@ -9465,7 +9465,7 @@ typedef struct
      * |        |          |The number of valid bits depends on the setting of transmit bit length field of the SPI_CTL register.
      * |        |          |For example, if TX_BIT_LEN is set to 0x08, the bit SPI_TX[7:0] will be transmitted in next transfer.
      * |        |          |If TX_BIT_LEN is set to 0x00, the SPI controller will perform a 32-bit transfer.
-     * |        |          |Note: When the SPI controller is configured as a slave device and the FIFO mode is disabled, if the SPI controller attempts to transmit data to a master, the software must up2025-06-20 the transmit data register before setting the GO_BUSY bit to 1
+     * |        |          |Note: When the SPI controller is configured as a slave device and the FIFO mode is disabled, if the SPI controller attempts to transmit data to a master, the software must update the transmit data register before setting the GO_BUSY bit to 1
     */
     __O  uint32_t TX0;
 
@@ -9481,7 +9481,7 @@ typedef struct
      * |        |          |The number of valid bits depends on the setting of transmit bit length field of the SPI_CTL register.
      * |        |          |For example, if TX_BIT_LEN is set to 0x08, the bit SPI_TX[7:0] will be transmitted in next transfer.
      * |        |          |If TX_BIT_LEN is set to 0x00, the SPI controller will perform a 32-bit transfer.
-     * |        |          |Note: When the SPI controller is configured as a slave device and the FIFO mode is disabled, if the SPI controller attempts to transmit data to a master, the software must up2025-06-20 the transmit data register before setting the GO_BUSY bit to 1
+     * |        |          |Note: When the SPI controller is configured as a slave device and the FIFO mode is disabled, if the SPI controller attempts to transmit data to a master, the software must update the transmit data register before setting the GO_BUSY bit to 1
     */
     __O  uint32_t TX1;
     uint32_t RESERVE1[3];

@@ -1,0 +1,1140 @@
+{
+    "config_registers": [
+        {
+            "address": "40000200",
+            "default": "0000001C",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HXTEN",
+                    "label": "External high-speed crystal (HXT) enable",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000004",
+                    "key": "HIRCEN",
+                    "label": "Internal high-speed RC oscillator (HIRC 24 MHz) enable",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LIRCEN",
+                    "label": "Internal low-speed RC oscillator (LIRC 10 kHz) enable",
+                    "mask": "00000008",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000008"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_PWRCTL",
+            "unused": "FFFFFFF2",
+            "label": "System power-down control register (oscillator enables)"
+        },
+        {
+            "address": "40000210",
+            "default": "0000003F",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000005",
+                    "key": "HCLKSEL",
+                    "label": "HCLK clock source select",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "Clock source from HXT (external crystal)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Clock source from LIRC 10 kHz",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "Clock source from HIRC 24 MHz",
+                            "value": "00000005"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_CLKSEL0",
+            "unused": "FFFFFFF8",
+            "label": "Clock source select control register 0"
+        },
+        {
+            "address": "40000220",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLKDIV",
+                    "label": "HCLK clock divide number (HCLK = source / (HCLKDIV + 1))",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "HCLK = source / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK = source / 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HCLK = source / 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HCLK = source / 4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "HCLK = source / 5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "HCLK = source / 6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "HCLK = source / 7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "HCLK = source / 8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "HCLK = source / 9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "HCLK = source / 10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "HCLK = source / 11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "HCLK = source / 12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "HCLK = source / 13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "HCLK = source / 14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "HCLK = source / 15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "HCLK = source / 16",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "HCLK = source / 17",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "HCLK = source / 18",
+                            "value": "00000011"
+                        },
+                        {
+                            "label": "HCLK = source / 19",
+                            "value": "00000012"
+                        },
+                        {
+                            "label": "HCLK = source / 20",
+                            "value": "00000013"
+                        },
+                        {
+                            "label": "HCLK = source / 21",
+                            "value": "00000014"
+                        },
+                        {
+                            "label": "HCLK = source / 22",
+                            "value": "00000015"
+                        },
+                        {
+                            "label": "HCLK = source / 23",
+                            "value": "00000016"
+                        },
+                        {
+                            "label": "HCLK = source / 24",
+                            "value": "00000017"
+                        },
+                        {
+                            "label": "HCLK = source / 25",
+                            "value": "00000018"
+                        },
+                        {
+                            "label": "HCLK = source / 26",
+                            "value": "00000019"
+                        },
+                        {
+                            "label": "HCLK = source / 27",
+                            "value": "0000001A"
+                        },
+                        {
+                            "label": "HCLK = source / 28",
+                            "value": "0000001B"
+                        },
+                        {
+                            "label": "HCLK = source / 29",
+                            "value": "0000001C"
+                        },
+                        {
+                            "label": "HCLK = source / 30",
+                            "value": "0000001D"
+                        },
+                        {
+                            "label": "HCLK = source / 31",
+                            "value": "0000001E"
+                        },
+                        {
+                            "label": "HCLK = source / 32",
+                            "value": "0000001F"
+                        },
+                        {
+                            "label": "HCLK = source / 33",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "HCLK = source / 34",
+                            "value": "00000021"
+                        },
+                        {
+                            "label": "HCLK = source / 35",
+                            "value": "00000022"
+                        },
+                        {
+                            "label": "HCLK = source / 36",
+                            "value": "00000023"
+                        },
+                        {
+                            "label": "HCLK = source / 37",
+                            "value": "00000024"
+                        },
+                        {
+                            "label": "HCLK = source / 38",
+                            "value": "00000025"
+                        },
+                        {
+                            "label": "HCLK = source / 39",
+                            "value": "00000026"
+                        },
+                        {
+                            "label": "HCLK = source / 40",
+                            "value": "00000027"
+                        },
+                        {
+                            "label": "HCLK = source / 41",
+                            "value": "00000028"
+                        },
+                        {
+                            "label": "HCLK = source / 42",
+                            "value": "00000029"
+                        },
+                        {
+                            "label": "HCLK = source / 43",
+                            "value": "0000002A"
+                        },
+                        {
+                            "label": "HCLK = source / 44",
+                            "value": "0000002B"
+                        },
+                        {
+                            "label": "HCLK = source / 45",
+                            "value": "0000002C"
+                        },
+                        {
+                            "label": "HCLK = source / 46",
+                            "value": "0000002D"
+                        },
+                        {
+                            "label": "HCLK = source / 47",
+                            "value": "0000002E"
+                        },
+                        {
+                            "label": "HCLK = source / 48",
+                            "value": "0000002F"
+                        },
+                        {
+                            "label": "HCLK = source / 49",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "HCLK = source / 50",
+                            "value": "00000031"
+                        },
+                        {
+                            "label": "HCLK = source / 51",
+                            "value": "00000032"
+                        },
+                        {
+                            "label": "HCLK = source / 52",
+                            "value": "00000033"
+                        },
+                        {
+                            "label": "HCLK = source / 53",
+                            "value": "00000034"
+                        },
+                        {
+                            "label": "HCLK = source / 54",
+                            "value": "00000035"
+                        },
+                        {
+                            "label": "HCLK = source / 55",
+                            "value": "00000036"
+                        },
+                        {
+                            "label": "HCLK = source / 56",
+                            "value": "00000037"
+                        },
+                        {
+                            "label": "HCLK = source / 57",
+                            "value": "00000038"
+                        },
+                        {
+                            "label": "HCLK = source / 58",
+                            "value": "00000039"
+                        },
+                        {
+                            "label": "HCLK = source / 59",
+                            "value": "0000003A"
+                        },
+                        {
+                            "label": "HCLK = source / 60",
+                            "value": "0000003B"
+                        },
+                        {
+                            "label": "HCLK = source / 61",
+                            "value": "0000003C"
+                        },
+                        {
+                            "label": "HCLK = source / 62",
+                            "value": "0000003D"
+                        },
+                        {
+                            "label": "HCLK = source / 63",
+                            "value": "0000003E"
+                        },
+                        {
+                            "label": "HCLK = source / 64",
+                            "value": "0000003F"
+                        },
+                        {
+                            "label": "HCLK = source / 65",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "HCLK = source / 66",
+                            "value": "00000041"
+                        },
+                        {
+                            "label": "HCLK = source / 67",
+                            "value": "00000042"
+                        },
+                        {
+                            "label": "HCLK = source / 68",
+                            "value": "00000043"
+                        },
+                        {
+                            "label": "HCLK = source / 69",
+                            "value": "00000044"
+                        },
+                        {
+                            "label": "HCLK = source / 70",
+                            "value": "00000045"
+                        },
+                        {
+                            "label": "HCLK = source / 71",
+                            "value": "00000046"
+                        },
+                        {
+                            "label": "HCLK = source / 72",
+                            "value": "00000047"
+                        },
+                        {
+                            "label": "HCLK = source / 73",
+                            "value": "00000048"
+                        },
+                        {
+                            "label": "HCLK = source / 74",
+                            "value": "00000049"
+                        },
+                        {
+                            "label": "HCLK = source / 75",
+                            "value": "0000004A"
+                        },
+                        {
+                            "label": "HCLK = source / 76",
+                            "value": "0000004B"
+                        },
+                        {
+                            "label": "HCLK = source / 77",
+                            "value": "0000004C"
+                        },
+                        {
+                            "label": "HCLK = source / 78",
+                            "value": "0000004D"
+                        },
+                        {
+                            "label": "HCLK = source / 79",
+                            "value": "0000004E"
+                        },
+                        {
+                            "label": "HCLK = source / 80",
+                            "value": "0000004F"
+                        },
+                        {
+                            "label": "HCLK = source / 81",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "HCLK = source / 82",
+                            "value": "00000051"
+                        },
+                        {
+                            "label": "HCLK = source / 83",
+                            "value": "00000052"
+                        },
+                        {
+                            "label": "HCLK = source / 84",
+                            "value": "00000053"
+                        },
+                        {
+                            "label": "HCLK = source / 85",
+                            "value": "00000054"
+                        },
+                        {
+                            "label": "HCLK = source / 86",
+                            "value": "00000055"
+                        },
+                        {
+                            "label": "HCLK = source / 87",
+                            "value": "00000056"
+                        },
+                        {
+                            "label": "HCLK = source / 88",
+                            "value": "00000057"
+                        },
+                        {
+                            "label": "HCLK = source / 89",
+                            "value": "00000058"
+                        },
+                        {
+                            "label": "HCLK = source / 90",
+                            "value": "00000059"
+                        },
+                        {
+                            "label": "HCLK = source / 91",
+                            "value": "0000005A"
+                        },
+                        {
+                            "label": "HCLK = source / 92",
+                            "value": "0000005B"
+                        },
+                        {
+                            "label": "HCLK = source / 93",
+                            "value": "0000005C"
+                        },
+                        {
+                            "label": "HCLK = source / 94",
+                            "value": "0000005D"
+                        },
+                        {
+                            "label": "HCLK = source / 95",
+                            "value": "0000005E"
+                        },
+                        {
+                            "label": "HCLK = source / 96",
+                            "value": "0000005F"
+                        },
+                        {
+                            "label": "HCLK = source / 97",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "HCLK = source / 98",
+                            "value": "00000061"
+                        },
+                        {
+                            "label": "HCLK = source / 99",
+                            "value": "00000062"
+                        },
+                        {
+                            "label": "HCLK = source / 100",
+                            "value": "00000063"
+                        },
+                        {
+                            "label": "HCLK = source / 101",
+                            "value": "00000064"
+                        },
+                        {
+                            "label": "HCLK = source / 102",
+                            "value": "00000065"
+                        },
+                        {
+                            "label": "HCLK = source / 103",
+                            "value": "00000066"
+                        },
+                        {
+                            "label": "HCLK = source / 104",
+                            "value": "00000067"
+                        },
+                        {
+                            "label": "HCLK = source / 105",
+                            "value": "00000068"
+                        },
+                        {
+                            "label": "HCLK = source / 106",
+                            "value": "00000069"
+                        },
+                        {
+                            "label": "HCLK = source / 107",
+                            "value": "0000006A"
+                        },
+                        {
+                            "label": "HCLK = source / 108",
+                            "value": "0000006B"
+                        },
+                        {
+                            "label": "HCLK = source / 109",
+                            "value": "0000006C"
+                        },
+                        {
+                            "label": "HCLK = source / 110",
+                            "value": "0000006D"
+                        },
+                        {
+                            "label": "HCLK = source / 111",
+                            "value": "0000006E"
+                        },
+                        {
+                            "label": "HCLK = source / 112",
+                            "value": "0000006F"
+                        },
+                        {
+                            "label": "HCLK = source / 113",
+                            "value": "00000070"
+                        },
+                        {
+                            "label": "HCLK = source / 114",
+                            "value": "00000071"
+                        },
+                        {
+                            "label": "HCLK = source / 115",
+                            "value": "00000072"
+                        },
+                        {
+                            "label": "HCLK = source / 116",
+                            "value": "00000073"
+                        },
+                        {
+                            "label": "HCLK = source / 117",
+                            "value": "00000074"
+                        },
+                        {
+                            "label": "HCLK = source / 118",
+                            "value": "00000075"
+                        },
+                        {
+                            "label": "HCLK = source / 119",
+                            "value": "00000076"
+                        },
+                        {
+                            "label": "HCLK = source / 120",
+                            "value": "00000077"
+                        },
+                        {
+                            "label": "HCLK = source / 121",
+                            "value": "00000078"
+                        },
+                        {
+                            "label": "HCLK = source / 122",
+                            "value": "00000079"
+                        },
+                        {
+                            "label": "HCLK = source / 123",
+                            "value": "0000007A"
+                        },
+                        {
+                            "label": "HCLK = source / 124",
+                            "value": "0000007B"
+                        },
+                        {
+                            "label": "HCLK = source / 125",
+                            "value": "0000007C"
+                        },
+                        {
+                            "label": "HCLK = source / 126",
+                            "value": "0000007D"
+                        },
+                        {
+                            "label": "HCLK = source / 127",
+                            "value": "0000007E"
+                        },
+                        {
+                            "label": "HCLK = source / 128",
+                            "value": "0000007F"
+                        },
+                        {
+                            "label": "HCLK = source / 129",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "HCLK = source / 130",
+                            "value": "00000081"
+                        },
+                        {
+                            "label": "HCLK = source / 131",
+                            "value": "00000082"
+                        },
+                        {
+                            "label": "HCLK = source / 132",
+                            "value": "00000083"
+                        },
+                        {
+                            "label": "HCLK = source / 133",
+                            "value": "00000084"
+                        },
+                        {
+                            "label": "HCLK = source / 134",
+                            "value": "00000085"
+                        },
+                        {
+                            "label": "HCLK = source / 135",
+                            "value": "00000086"
+                        },
+                        {
+                            "label": "HCLK = source / 136",
+                            "value": "00000087"
+                        },
+                        {
+                            "label": "HCLK = source / 137",
+                            "value": "00000088"
+                        },
+                        {
+                            "label": "HCLK = source / 138",
+                            "value": "00000089"
+                        },
+                        {
+                            "label": "HCLK = source / 139",
+                            "value": "0000008A"
+                        },
+                        {
+                            "label": "HCLK = source / 140",
+                            "value": "0000008B"
+                        },
+                        {
+                            "label": "HCLK = source / 141",
+                            "value": "0000008C"
+                        },
+                        {
+                            "label": "HCLK = source / 142",
+                            "value": "0000008D"
+                        },
+                        {
+                            "label": "HCLK = source / 143",
+                            "value": "0000008E"
+                        },
+                        {
+                            "label": "HCLK = source / 144",
+                            "value": "0000008F"
+                        },
+                        {
+                            "label": "HCLK = source / 145",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "HCLK = source / 146",
+                            "value": "00000091"
+                        },
+                        {
+                            "label": "HCLK = source / 147",
+                            "value": "00000092"
+                        },
+                        {
+                            "label": "HCLK = source / 148",
+                            "value": "00000093"
+                        },
+                        {
+                            "label": "HCLK = source / 149",
+                            "value": "00000094"
+                        },
+                        {
+                            "label": "HCLK = source / 150",
+                            "value": "00000095"
+                        },
+                        {
+                            "label": "HCLK = source / 151",
+                            "value": "00000096"
+                        },
+                        {
+                            "label": "HCLK = source / 152",
+                            "value": "00000097"
+                        },
+                        {
+                            "label": "HCLK = source / 153",
+                            "value": "00000098"
+                        },
+                        {
+                            "label": "HCLK = source / 154",
+                            "value": "00000099"
+                        },
+                        {
+                            "label": "HCLK = source / 155",
+                            "value": "0000009A"
+                        },
+                        {
+                            "label": "HCLK = source / 156",
+                            "value": "0000009B"
+                        },
+                        {
+                            "label": "HCLK = source / 157",
+                            "value": "0000009C"
+                        },
+                        {
+                            "label": "HCLK = source / 158",
+                            "value": "0000009D"
+                        },
+                        {
+                            "label": "HCLK = source / 159",
+                            "value": "0000009E"
+                        },
+                        {
+                            "label": "HCLK = source / 160",
+                            "value": "0000009F"
+                        },
+                        {
+                            "label": "HCLK = source / 161",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "HCLK = source / 162",
+                            "value": "000000A1"
+                        },
+                        {
+                            "label": "HCLK = source / 163",
+                            "value": "000000A2"
+                        },
+                        {
+                            "label": "HCLK = source / 164",
+                            "value": "000000A3"
+                        },
+                        {
+                            "label": "HCLK = source / 165",
+                            "value": "000000A4"
+                        },
+                        {
+                            "label": "HCLK = source / 166",
+                            "value": "000000A5"
+                        },
+                        {
+                            "label": "HCLK = source / 167",
+                            "value": "000000A6"
+                        },
+                        {
+                            "label": "HCLK = source / 168",
+                            "value": "000000A7"
+                        },
+                        {
+                            "label": "HCLK = source / 169",
+                            "value": "000000A8"
+                        },
+                        {
+                            "label": "HCLK = source / 170",
+                            "value": "000000A9"
+                        },
+                        {
+                            "label": "HCLK = source / 171",
+                            "value": "000000AA"
+                        },
+                        {
+                            "label": "HCLK = source / 172",
+                            "value": "000000AB"
+                        },
+                        {
+                            "label": "HCLK = source / 173",
+                            "value": "000000AC"
+                        },
+                        {
+                            "label": "HCLK = source / 174",
+                            "value": "000000AD"
+                        },
+                        {
+                            "label": "HCLK = source / 175",
+                            "value": "000000AE"
+                        },
+                        {
+                            "label": "HCLK = source / 176",
+                            "value": "000000AF"
+                        },
+                        {
+                            "label": "HCLK = source / 177",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "HCLK = source / 178",
+                            "value": "000000B1"
+                        },
+                        {
+                            "label": "HCLK = source / 179",
+                            "value": "000000B2"
+                        },
+                        {
+                            "label": "HCLK = source / 180",
+                            "value": "000000B3"
+                        },
+                        {
+                            "label": "HCLK = source / 181",
+                            "value": "000000B4"
+                        },
+                        {
+                            "label": "HCLK = source / 182",
+                            "value": "000000B5"
+                        },
+                        {
+                            "label": "HCLK = source / 183",
+                            "value": "000000B6"
+                        },
+                        {
+                            "label": "HCLK = source / 184",
+                            "value": "000000B7"
+                        },
+                        {
+                            "label": "HCLK = source / 185",
+                            "value": "000000B8"
+                        },
+                        {
+                            "label": "HCLK = source / 186",
+                            "value": "000000B9"
+                        },
+                        {
+                            "label": "HCLK = source / 187",
+                            "value": "000000BA"
+                        },
+                        {
+                            "label": "HCLK = source / 188",
+                            "value": "000000BB"
+                        },
+                        {
+                            "label": "HCLK = source / 189",
+                            "value": "000000BC"
+                        },
+                        {
+                            "label": "HCLK = source / 190",
+                            "value": "000000BD"
+                        },
+                        {
+                            "label": "HCLK = source / 191",
+                            "value": "000000BE"
+                        },
+                        {
+                            "label": "HCLK = source / 192",
+                            "value": "000000BF"
+                        },
+                        {
+                            "label": "HCLK = source / 193",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "HCLK = source / 194",
+                            "value": "000000C1"
+                        },
+                        {
+                            "label": "HCLK = source / 195",
+                            "value": "000000C2"
+                        },
+                        {
+                            "label": "HCLK = source / 196",
+                            "value": "000000C3"
+                        },
+                        {
+                            "label": "HCLK = source / 197",
+                            "value": "000000C4"
+                        },
+                        {
+                            "label": "HCLK = source / 198",
+                            "value": "000000C5"
+                        },
+                        {
+                            "label": "HCLK = source / 199",
+                            "value": "000000C6"
+                        },
+                        {
+                            "label": "HCLK = source / 200",
+                            "value": "000000C7"
+                        },
+                        {
+                            "label": "HCLK = source / 201",
+                            "value": "000000C8"
+                        },
+                        {
+                            "label": "HCLK = source / 202",
+                            "value": "000000C9"
+                        },
+                        {
+                            "label": "HCLK = source / 203",
+                            "value": "000000CA"
+                        },
+                        {
+                            "label": "HCLK = source / 204",
+                            "value": "000000CB"
+                        },
+                        {
+                            "label": "HCLK = source / 205",
+                            "value": "000000CC"
+                        },
+                        {
+                            "label": "HCLK = source / 206",
+                            "value": "000000CD"
+                        },
+                        {
+                            "label": "HCLK = source / 207",
+                            "value": "000000CE"
+                        },
+                        {
+                            "label": "HCLK = source / 208",
+                            "value": "000000CF"
+                        },
+                        {
+                            "label": "HCLK = source / 209",
+                            "value": "000000D0"
+                        },
+                        {
+                            "label": "HCLK = source / 210",
+                            "value": "000000D1"
+                        },
+                        {
+                            "label": "HCLK = source / 211",
+                            "value": "000000D2"
+                        },
+                        {
+                            "label": "HCLK = source / 212",
+                            "value": "000000D3"
+                        },
+                        {
+                            "label": "HCLK = source / 213",
+                            "value": "000000D4"
+                        },
+                        {
+                            "label": "HCLK = source / 214",
+                            "value": "000000D5"
+                        },
+                        {
+                            "label": "HCLK = source / 215",
+                            "value": "000000D6"
+                        },
+                        {
+                            "label": "HCLK = source / 216",
+                            "value": "000000D7"
+                        },
+                        {
+                            "label": "HCLK = source / 217",
+                            "value": "000000D8"
+                        },
+                        {
+                            "label": "HCLK = source / 218",
+                            "value": "000000D9"
+                        },
+                        {
+                            "label": "HCLK = source / 219",
+                            "value": "000000DA"
+                        },
+                        {
+                            "label": "HCLK = source / 220",
+                            "value": "000000DB"
+                        },
+                        {
+                            "label": "HCLK = source / 221",
+                            "value": "000000DC"
+                        },
+                        {
+                            "label": "HCLK = source / 222",
+                            "value": "000000DD"
+                        },
+                        {
+                            "label": "HCLK = source / 223",
+                            "value": "000000DE"
+                        },
+                        {
+                            "label": "HCLK = source / 224",
+                            "value": "000000DF"
+                        },
+                        {
+                            "label": "HCLK = source / 225",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "HCLK = source / 226",
+                            "value": "000000E1"
+                        },
+                        {
+                            "label": "HCLK = source / 227",
+                            "value": "000000E2"
+                        },
+                        {
+                            "label": "HCLK = source / 228",
+                            "value": "000000E3"
+                        },
+                        {
+                            "label": "HCLK = source / 229",
+                            "value": "000000E4"
+                        },
+                        {
+                            "label": "HCLK = source / 230",
+                            "value": "000000E5"
+                        },
+                        {
+                            "label": "HCLK = source / 231",
+                            "value": "000000E6"
+                        },
+                        {
+                            "label": "HCLK = source / 232",
+                            "value": "000000E7"
+                        },
+                        {
+                            "label": "HCLK = source / 233",
+                            "value": "000000E8"
+                        },
+                        {
+                            "label": "HCLK = source / 234",
+                            "value": "000000E9"
+                        },
+                        {
+                            "label": "HCLK = source / 235",
+                            "value": "000000EA"
+                        },
+                        {
+                            "label": "HCLK = source / 236",
+                            "value": "000000EB"
+                        },
+                        {
+                            "label": "HCLK = source / 237",
+                            "value": "000000EC"
+                        },
+                        {
+                            "label": "HCLK = source / 238",
+                            "value": "000000ED"
+                        },
+                        {
+                            "label": "HCLK = source / 239",
+                            "value": "000000EE"
+                        },
+                        {
+                            "label": "HCLK = source / 240",
+                            "value": "000000EF"
+                        },
+                        {
+                            "label": "HCLK = source / 241",
+                            "value": "000000F0"
+                        },
+                        {
+                            "label": "HCLK = source / 242",
+                            "value": "000000F1"
+                        },
+                        {
+                            "label": "HCLK = source / 243",
+                            "value": "000000F2"
+                        },
+                        {
+                            "label": "HCLK = source / 244",
+                            "value": "000000F3"
+                        },
+                        {
+                            "label": "HCLK = source / 245",
+                            "value": "000000F4"
+                        },
+                        {
+                            "label": "HCLK = source / 246",
+                            "value": "000000F5"
+                        },
+                        {
+                            "label": "HCLK = source / 247",
+                            "value": "000000F6"
+                        },
+                        {
+                            "label": "HCLK = source / 248",
+                            "value": "000000F7"
+                        },
+                        {
+                            "label": "HCLK = source / 249",
+                            "value": "000000F8"
+                        },
+                        {
+                            "label": "HCLK = source / 250",
+                            "value": "000000F9"
+                        },
+                        {
+                            "label": "HCLK = source / 251",
+                            "value": "000000FA"
+                        },
+                        {
+                            "label": "HCLK = source / 252",
+                            "value": "000000FB"
+                        },
+                        {
+                            "label": "HCLK = source / 253",
+                            "value": "000000FC"
+                        },
+                        {
+                            "label": "HCLK = source / 254",
+                            "value": "000000FD"
+                        },
+                        {
+                            "label": "HCLK = source / 255",
+                            "value": "000000FE"
+                        },
+                        {
+                            "label": "HCLK = source / 256",
+                            "value": "000000FF"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_CLKDIV0",
+            "unused": "FFFFFF00",
+            "label": "Clock divider number register"
+        }
+    ],
+    "core": "M23",
+    "delay_src_path": "delays/M23/__lib_delays.c",
+    "mcu": "CM2003DL8AE",
+    "clock": 24
+}

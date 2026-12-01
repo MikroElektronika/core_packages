@@ -63,7 +63,7 @@ extern "C"
   *
   * @details    This macro is used to set timer compared value to adjust timer time-out interval.
   * @note       Never write 0x0 or 0x1 in this field, or the core will run into unknown state. \n
-  *             If up2025-06-27 timer compared value in continuous counting mode, timer counter value will keep counting continuously. \n
+  *             If update timer compared value in continuous counting mode, timer counter value will keep counting continuously. \n
   *             But if timer is operating at other modes, the timer up counter will restart counting and start from 0.
   */
 #define TIMER_SET_CMP_VALUE(timer, u32Value)        ((timer)->TCMPR = (u32Value))

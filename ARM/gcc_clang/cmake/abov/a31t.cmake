@@ -1,4 +1,4 @@
-if(${MCU_NAME} MATCHES "^A31T214CLN$|^A31T214IUN$|^A31T214RLN$|^A31T214SNN$|^A31T216CLN$|^A31T216RLN$|^A31T216SNN$")
+if(${MCU_NAME} MATCHES "^A31T214CLN$|^A31T214CL2N$|^A31T214IUN$|^A31T214RLN$|^A31T214RL2N$|^A31T214SNN$|^A31T214SN2N$|^A31T216CLN$|^A31T216CL2N$|^A31T216RLN$|^A31T216RL2N$|^A31T216SNN$|^A31T216SN2N$")
     set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
     set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/a31t/init_clock.c)

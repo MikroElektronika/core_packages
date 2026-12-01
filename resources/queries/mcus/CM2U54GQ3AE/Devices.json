@@ -1,7 +1,7 @@
 {
     "def_file": "CM2U54GQ3AE.json",
     "family_uid": "CM2U51",
-    "flash": "266240",
+    "flash": "262144",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "40.000",
     "name": "CM2U54GQ3AE",

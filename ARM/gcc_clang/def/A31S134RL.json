@@ -1,6 +1,216 @@
 {
+    "config_registers": [
+        {
+            "address": "40001800",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MCLKSEL",
+                    "label": "MCLK (main clock) source select",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "HSI (32 MHz internal RC, after the HSI divider)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE (external main crystal)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "LSE (external 32.768 kHz crystal)",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "LSI (40 kHz internal WDT RC)",
+                            "value": "00000003"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCUCG_SCCR",
+            "label": "System clock control register (MCLK source)",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "40001804",
+            "default": "0000000C",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HIRCSEL",
+                    "label": "HSI frequency select",
+                    "mask": "00003000",
+                    "settings": [
+                        {
+                            "label": "HSI = 32 MHz (internal RC / 1)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSI = 16 MHz (internal RC / 2)",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "HSI = 8 MHz (internal RC / 4)",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "HSI = 4 MHz (internal RC / 8)",
+                            "value": "00003000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000008",
+                    "key": "WDTRCEN",
+                    "label": "LSI (40 kHz internal WDT RC) enable",
+                    "mask": "00000008",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000008"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000004",
+                    "key": "HIRCEN",
+                    "label": "HSI (32 MHz internal RC) enable",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "XMOSCEN",
+                    "label": "HSE (external main crystal) enable",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "XSOSCEN",
+                    "label": "LSE (external 32.768 kHz crystal) enable",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCUCG_CLKSRCR",
+            "label": "Clock source control register (oscillator enables, HSI divider)",
+            "unused": "FFFFCFF0"
+        },
+        {
+            "address": "40001808",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000004",
+                    "key": "HDIV",
+                    "label": "HCLK (core clock) divider: HCLK = MCLK / n",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "HCLK = MCLK / 1",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "HCLK = MCLK / 2",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "HCLK = MCLK / 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HCLK = MCLK / 8",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HCLK = MCLK / 16",
+                            "value": "00000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCUCG_SCDIVR1",
+            "label": "System clock divide register 1 (HCLK divider)",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "4000180C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PDIV",
+                    "label": "PCLK (peripheral clock) divider: PCLK = HCLK / n",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "PCLK = HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PCLK = HCLK / 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "PCLK = HCLK / 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "PCLK = HCLK / 8",
+                            "value": "00000003"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCUCG_SCDIVR2",
+            "label": "System clock divide register 2 (PCLK divider)",
+            "unused": "FFFFFFFC"
+        }
+    ],
     "core": "M0+",
-    "delay_src_path": "delays/M0+/__lib_delays.c",
+    "delay_src_path": "delays/m0+/__lib_delays.c",
     "mcu": "A31S134RL",
-    "clock": "1"
+    "clock": 32
 }

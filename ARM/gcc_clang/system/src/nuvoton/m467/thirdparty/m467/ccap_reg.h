@@ -55,9 +55,9 @@ typedef struct {
      * |        |          |0 = Color/Monochrome CMOS sensor Luma-Y-One bit Disabled.
      * |        |          |1 = Color/Monochrome CMOS sensor Luma-Y-One bit Enabled.
      * |        |          |Note: Color CMOS sensor U/V components are ignored when the Luma_Y_One is enabled.
-     * |[20]    |UPDATE    |Up2025-06-13 Register at New Frame
-     * |        |          |0 = Up2025-06-13 register at new frame Disabled.
-     * |        |          |1 = Up2025-06-13 register at new frame Enabled (Auto clear to 0 when register up2025-06-13d).
+     * |[20]    |UPDATE    |Update Register at New Frame
+     * |        |          |0 = Update register at new frame Disabled.
+     * |        |          |1 = Update register at new frame Enabled (Auto clear to 0 when register updated).
      * |[24]    |VPRST     |Capture Interface Reset
      * |        |          |0 = Capture interface reset Disabled.
      * |        |          |1 = Capture interface reset Enabled.
