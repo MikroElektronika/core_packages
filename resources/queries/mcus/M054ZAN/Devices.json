@@ -1,7 +1,7 @@
 {
     "def_file": "M054ZAN.json",
     "family_uid": "M051",
-    "flash": "20480",
+    "flash": "16384",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "50.000",
     "name": "M054ZAN",

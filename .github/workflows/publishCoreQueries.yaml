@@ -46,3 +46,44 @@ jobs:
           gh release upload "$tag" core_queries.7z --clobber
           echo "Published core_queries.7z to $tag."
           echo "This asset is internal-only and is intentionally absent from metadata.json."
+
+      # Run from a branch other than main: open a pull request into main (same approach as MCUsReleaseLive).
+      # An open pull request from the branch is reused, so the workflow can be run again.
+      - name: Create Pull Request
+        id: create_pr
+        if: ${{ github.ref_name != 'main' }}
+        env:
+          TOKEN: ${{ steps.app-token.outputs.token }}
+          BRANCH: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          OWNER="${REPO%%/*}"
+          EXISTING=$(curl -s \
+            -H "Authorization: token ${TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${REPO}/pulls?state=open&base=main&head=${OWNER}:${BRANCH}" | jq -r '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            echo "Pull request #${EXISTING} from ${BRANCH} into main is already open."
+            echo "pull_request_number=$EXISTING" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          BODY=$(jq -n --arg branch "$BRANCH" '{
+            title: "Merge branch \($branch) into main",
+            head: $branch,
+            base: "main",
+            body: "Automatically created pull request to merge branch \($branch) into main (Publish Internal Core Queries)."
+          }')
+          PR_RESPONSE=$(curl -s -X POST \
+            -H "Authorization: token ${TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${REPO}/pulls" \
+            -d "$BODY")
+          PR_NUMBER=$(echo "$PR_RESPONSE" | jq -r '.number // empty')
+          if [ -z "$PR_NUMBER" ]; then
+            echo "::error::Could not create the pull request: $(echo "$PR_RESPONSE" | jq -r '.message // .')"
+            echo "$PR_RESPONSE" | jq -r '.errors // empty'
+            exit 1
+          fi
+          echo "Created pull request #${PR_NUMBER}: $(echo "$PR_RESPONSE" | jq -r '.html_url')"
+          echo "pull_request_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"

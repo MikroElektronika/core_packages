@@ -1,7 +1,7 @@
 {
     "def_file": "CM3033HN8AE.json",
     "family_uid": "CM3031",
-    "flash": "532480",
+    "flash": "524288",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "180.000",
     "name": "CM3033HN8AE",

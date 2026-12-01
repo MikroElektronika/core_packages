@@ -1,3 +1,4 @@
+/* Note: Nuvoton BSP GCC startup (GCC/startup_M031Series.S), installed for MikroE by scripts/nuvoton_mcus.py. */
 /**************************************************************************//**
  * @file     startup_m031series.s
  * @version  V2.00
@@ -285,6 +286,27 @@ Default_Handler:
 	b	.
 	.size	Default_Handler, . - Default_Handler
 
+	.align	1
+	.thumb_func
+	.weak	ProcessHardFault
+	.weak	HardFault_Handler
+	.type	HardFault_Handler, %function
+HardFault_Handler:
+	ldr	r3, =ProcessHardFault
+	cmp	r3, #0
+	bne	.L_HardFault_Process
+
+	ldr	r3, =Default_Handler
+	bx	r3
+
+.L_HardFault_Process:
+	mov	r0, lr
+	mrs	r1, msp
+	mrs	r2, psp
+	blx	r3
+	bx	r0
+	.size	HardFault_Handler, . - HardFault_Handler
+
 /*    Macro to define default handlers. Default handler
  *    will be weak symbol and just dead loops. They can be
  *    overwritten by other handlers */
@@ -294,7 +316,6 @@ Default_Handler:
 	.endm
 
     def_irq_handler	NMI_Handler
-    def_irq_handler	HardFault_Handler
     def_irq_handler	SVC_Handler
     def_irq_handler	PendSV_Handler
     def_irq_handler	SysTick_Handler
@@ -329,6 +350,17 @@ Default_Handler:
     def_irq_handler	ADC_IRQHandler
     def_irq_handler	CKFAIL_IRQHandler
     def_irq_handler	RTC_IRQHandler
+
+/* Note: Added for MikroE implementation.
+ * Weak defaults for the handlers the Nuvoton BSP implements in retarget.c (not part of NECTO). */
+    .text
+    .align  1
+    .thumb_func
+    .weak   ProcessHardFault
+    .type   ProcessHardFault, %function
+ProcessHardFault:
+    b       .                   /* hard fault: stop here */
+    .size   ProcessHardFault, . - ProcessHardFault
 
 
     .end

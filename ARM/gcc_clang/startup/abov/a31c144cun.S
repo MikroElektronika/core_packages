@@ -1,419 +1,191 @@
-/**************************************************************************//**
- * @file     startup_ARMCM0plus.S
- * @brief    CMSIS-Core(M) Device Startup File for Cortex-M0plus Device
- * @version  V2.2.0
- * @date     26. May 2021
- ******************************************************************************/
-/*
- * Copyright (c) 2009-2021 Arm Limited. All rights reserved.
- *
- * SPDX-License-Identifier: Apache-2.0
- *
- * Licensed under the Apache License, Version 2.0 (the License); you may
- * not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- * www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an AS IS BASIS, WITHOUT
- * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+/* Note: MikroE GCC startup for A31C144CUN (A31C14x): CMSIS 5 GCC startup with the vector table of the ABOV
+ * A31C14x device header (IRQn), generated for MikroE implementation (gen_abov). */
+	.syntax	unified
+	.arch	armv6-m
 
-                .syntax  unified
-                .arch    armv6-m
+	.section .stack
+	.align	3
+#ifdef __STACK_SIZE
+	.equ	Stack_Size, __STACK_SIZE
+#else
+	.equ	Stack_Size, 0x00000400
+#endif
+	.globl	__StackTop
+	.globl	__StackLimit
+__StackLimit:
+	.space	Stack_Size
+	.size	__StackLimit, . - __StackLimit
+__StackTop:
+	.size	__StackTop, . - __StackTop
 
-                .section .vectors
-                .align   2
-                .globl   __Vectors
-                .globl   __Vectors_End
-                .globl   __Vectors_Size
+	.section .heap
+	.align	3
+#ifdef __HEAP_SIZE
+	.equ	Heap_Size, __HEAP_SIZE
+#else
+	.equ	Heap_Size, 0x00000200
+#endif
+	.globl	__HeapBase
+	.globl	__HeapLimit
+__HeapBase:
+	.if	Heap_Size
+	.space	Heap_Size
+	.endif
+	.size	__HeapBase, . - __HeapBase
+__HeapLimit:
+	.size	__HeapLimit, . - __HeapLimit
+
+	.section .vectors
+	.align	2
+	.globl	__Vectors
 __Vectors:
-                .long    __StackTop                         /*     Top of Stack */
-                .long    Reset_Handler                      /*     Reset Handler */
-                .long    NMI_Handler                        /* -14 NMI Handler */
-                .long    HardFault_Handler                  /* -13 Hard Fault Handler */
-                .long    0                                  /*     Reserved */
-                .long    0                                  /*     Reserved */
-                .long    0                                  /*     Reserved */
-                .long    0                                  /*     Reserved */
-                .long    0                                  /*     Reserved */
-                .long    0                                  /*     Reserved */
-                .long    0                                  /*     Reserved */
-                .long    SVC_Handler                        /*  -5 SVCall Handler */
-                .long    0                                  /*     Reserved */
-                .long    0                                  /*     Reserved */
-                .long    PendSV_Handler                     /*  -2 PendSV Handler */
-                .long    SysTick_Handler                    /*  -1 SysTick Handler */
+	.long	__StackTop                /*   0 */
+	.long	Reset_Handler             /*   1 */
+	.long	NMI_Handler               /*   2 */
+	.long	HardFault_Handler         /*   3 */
+	.long	0                         /*   4 */
+	.long	0                         /*   5 */
+	.long	0                         /*   6 */
+	.long	0                         /*   7 */
+	.long	0                         /*   8 */
+	.long	0                         /*   9 */
+	.long	0                         /*  10 */
+	.long	SVC_Handler               /*  11 */
+	.long	0                         /*  12 */
+	.long	0                         /*  13 */
+	.long	PendSV_Handler            /*  14 */
+	.long	SysTick_Handler           /*  15 */
+	.long	LVI_IRQHandler            /*  16 */
+	.long	SYSCLKFAIL_IRQHandler     /*  17 */
+	.long	HSEFAIL_IRQHandler        /*  18 */
+	.long	LSEFAIL_IRQHandler        /*  19 */
+	.long	WDT_IRQHandler            /*  20 */
+	.long	FRT_IRQHandler            /*  21 */
+	.long	CFMC_IRQHandler           /*  22 */
+	.long	TIMER0_IRQHandler         /*  23 */
+	.long	TIMER1_IRQHandler         /*  24 */
+	.long	TIMER2_IRQHandler         /*  25 */
+	.long	TIMER3_IRQHandler         /*  26 */
+	.long	GPIOAB_IRQHandler         /*  27 */
+	.long	GPIOCD_IRQHandler         /*  28 */
+	.long	GPIOEF_IRQHandler         /*  29 */
+	.long	TIMER4_IRQHandler         /*  30 */
+	.long	TIMER5_IRQHandler         /*  31 */
+	.long	USART10_IRQHandler        /*  32 */
+	.long	USART11_IRQHandler        /*  33 */
+	.long	USART12_IRQHandler        /*  34 */
+	.long	I2C0_IRQHandler           /*  35 */
+	.long	UART0_IRQHandler          /*  36 */
+	.long	UART1_IRQHandler          /*  37 */
+	.long	ADC_IRQHandler            /*  38 */
+	.long	CRC_IRQHandler            /*  39 */
+	.long	CMP0_IRQHandler           /*  40 */
+	.long	CMP1_IRQHandler           /*  41 */
+	.long	I2C1_IRQHandler           /*  42 */
+	.long	I2C2_IRQHandler           /*  43 */
+	.long	TIMER6_IRQHandler         /*  44 */
+	.long	TIMER7_IRQHandler         /*  45 */
+	.long	TIMER8_IRQHandler         /*  46 */
+	.long	TIMER9_IRQHandler         /*  47 */
+	.size	__Vectors, . - __Vectors
 
-                /* Interrupts */
-                .long    ioss_interrupts_gpio_0_Handler
-                .long    ioss_interrupts_gpio_1_Handler
-                .long    ioss_interrupts_gpio_2_Handler
-                .long    ioss_interrupts_gpio_3_Handler
-                .long    ioss_interrupt_gpio_Handler
-                .long    lpcomp_interrupt_Handler
-                .long    srss_interrupt_wdt_Handler
-                .long    scb_0_interrupt_Handler
-                .long    scb_1_interrupt_Handler
-                .long    cpuss_interrupt_spcif_Handler
-                .long    csd_interrupt_Handler
-                .long    tcpwm_interrupts_0_Handler
-                .long    tcpwm_interrupts_1_Handler
-                .long    tcpwm_interrupts_2_Handler
-                .long    tcpwm_interrupts_3_Handler
-                .long    tcpwm_interrupts_4_Handler
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    0
-                .long    unconnected_Handler
-
-                .space   ( 22 * 4)                          /* Interrupts 10 .. 31 are left out */
-__Vectors_End:
-                .equ     __Vectors_Size, __Vectors_End - __Vectors
-                .size    __Vectors, . - __Vectors
-
-
-                .thumb
-                .section .text
-                .align   2
-
-                .thumb_func
-                .type    Reset_Handler, %function
-                .globl   Reset_Handler
-                .fnstart
+	.text
+	.thumb
+	.thumb_func
+	.align	2
+	.globl	Reset_Handler
+	.type	Reset_Handler, %function
 Reset_Handler:
-                bl       SystemInit
+/* Copy .data from flash to RAM (__etext -> __data_start__ .. __data_end__) */
+	ldr	r1, =__etext
+	ldr	r2, =__data_start__
+	ldr	r3, =__data_end__
+	subs	r3, r2
+	ble	.L_copy_done
+.L_copy:
+	subs	r3, #4
+	ldr	r0, [r1, r3]
+	str	r0, [r2, r3]
+	bgt	.L_copy
+.L_copy_done:
+/* Clear .bss */
+	ldr	r1, =__bss_start__
+	ldr	r2, =__bss_end__
+	movs	r0, 0
+	subs	r2, r1
+	ble	.L_zero_done
+.L_zero:
+	subs	r2, #4
+	str	r0, [r1, r2]
+	bgt	.L_zero
+.L_zero_done:
+#ifndef __NO_SYSTEM_INIT
+	bl	SystemInit
+#endif
+#ifndef __START
+#define __START _start
+#endif
+	bl	__START
+	.pool
+	.size	Reset_Handler, . - Reset_Handler
 
-                ldr      r4, =__copy_table_start__
-                ldr      r5, =__copy_table_end__
-
-.L_loop0:
-                cmp      r4, r5
-                bge      .L_loop0_done
-                ldr      r1, [r4]                /* source address */
-                ldr      r2, [r4, #4]            /* destination address */
-                ldr      r3, [r4, #8]            /* word count */
-                lsls     r3, r3, #2              /* byte count */
-
-.L_loop0_0:
-                subs     r3, #4                  /* decrement byte count */
-                blt      .L_loop0_0_done
-                ldr      r0, [r1, r3]
-                str      r0, [r2, r3]
-                b        .L_loop0_0
-
-.L_loop0_0_done:
-                adds     r4, #12
-                b        .L_loop0
-
-.L_loop0_done:
-
-                ldr      r3, =__zero_table_start__
-                ldr      r4, =__zero_table_end__
-
-.L_loop2:
-                cmp      r3, r4
-                bge      .L_loop2_done
-                ldr      r1, [r3]                /* destination address */
-                ldr      r2, [r3, #4]            /* word count */
-                lsls     r2, r2, #2              /* byte count */
-                movs     r0, 0
-
-.L_loop2_0:
-                subs     r2, #4                  /* decrement byte count */
-                blt      .L_loop2_0_done
-                str      r0, [r1, r2]
-                b        .L_loop2_0
-.L_loop2_0_done:
-
-                adds     r3, #8
-                b        .L_loop2
-.L_loop2_done:
-
-                bl       _start
-
-                .fnend
-                .size    Reset_Handler, . - Reset_Handler
-
-/* The default macro is not used for HardFault_Handler
- * because this results in a poor debug illusion.
- */
-                .thumb_func
-                .type    HardFault_Handler, %function
-                .weak    HardFault_Handler
-                .fnstart
-HardFault_Handler:
-                b        .
-                .fnend
-                .size    HardFault_Handler, . - HardFault_Handler
-
-                .thumb_func
-                .type    Default_Handler, %function
-                .weak    Default_Handler
-                .fnstart
+	.align	1
+	.thumb_func
+	.weak	Default_Handler
+	.type	Default_Handler, %function
 Default_Handler:
-                b        .
-                .fnend
-                .size    Default_Handler, . - Default_Handler
+	b	.
+	.size	Default_Handler, . - Default_Handler
 
-/* Macro to define default exception/interrupt handlers.
- * Default handler are weak symbols with an endless loop.
- * They can be overwritten by real handlers.
- */
-                .macro   Set_Default_Handler  Handler_Name
-                .weak    \Handler_Name
-                .set     \Handler_Name, Default_Handler
-                .endm
+	.align	1
+	.thumb_func
+	.weak	HardFault_Handler
+	.type	HardFault_Handler, %function
+HardFault_Handler:
+	b	.
+	.size	HardFault_Handler, . - HardFault_Handler
 
+/*  Weak default handlers: dead loops, overridden by the application */
+	.macro	def_irq_handler	handler_name
+	.weak	\handler_name
+	.set	\handler_name, Default_Handler
+	.endm
 
-/* Default exception/interrupt handler */
+	def_irq_handler	NMI_Handler
+	def_irq_handler	SVC_Handler
+	def_irq_handler	PendSV_Handler
+	def_irq_handler	SysTick_Handler
+	def_irq_handler	LVI_IRQHandler
+	def_irq_handler	SYSCLKFAIL_IRQHandler
+	def_irq_handler	HSEFAIL_IRQHandler
+	def_irq_handler	LSEFAIL_IRQHandler
+	def_irq_handler	WDT_IRQHandler
+	def_irq_handler	FRT_IRQHandler
+	def_irq_handler	CFMC_IRQHandler
+	def_irq_handler	TIMER0_IRQHandler
+	def_irq_handler	TIMER1_IRQHandler
+	def_irq_handler	TIMER2_IRQHandler
+	def_irq_handler	TIMER3_IRQHandler
+	def_irq_handler	GPIOAB_IRQHandler
+	def_irq_handler	GPIOCD_IRQHandler
+	def_irq_handler	GPIOEF_IRQHandler
+	def_irq_handler	TIMER4_IRQHandler
+	def_irq_handler	TIMER5_IRQHandler
+	def_irq_handler	USART10_IRQHandler
+	def_irq_handler	USART11_IRQHandler
+	def_irq_handler	USART12_IRQHandler
+	def_irq_handler	I2C0_IRQHandler
+	def_irq_handler	UART0_IRQHandler
+	def_irq_handler	UART1_IRQHandler
+	def_irq_handler	ADC_IRQHandler
+	def_irq_handler	CRC_IRQHandler
+	def_irq_handler	CMP0_IRQHandler
+	def_irq_handler	CMP1_IRQHandler
+	def_irq_handler	I2C1_IRQHandler
+	def_irq_handler	I2C2_IRQHandler
+	def_irq_handler	TIMER6_IRQHandler
+	def_irq_handler	TIMER7_IRQHandler
+	def_irq_handler	TIMER8_IRQHandler
+	def_irq_handler	TIMER9_IRQHandler
 
-                Set_Default_Handler  NMI_Handler
-                Set_Default_Handler  SVC_Handler
-                Set_Default_Handler  PendSV_Handler
-                Set_Default_Handler  SysTick_Handler
-
-                Set_Default_Handler   ioss_interrupts_gpio_0_Handler
-                Set_Default_Handler   ioss_interrupts_gpio_1_Handler
-                Set_Default_Handler   ioss_interrupts_gpio_2_Handler
-                Set_Default_Handler   ioss_interrupts_gpio_3_Handler
-                Set_Default_Handler   ioss_interrupt_gpio_Handler
-                Set_Default_Handler   lpcomp_interrupt_Handler
-                Set_Default_Handler   srss_interrupt_wdt_Handler
-                Set_Default_Handler   scb_0_interrupt_Handler
-                Set_Default_Handler   scb_1_interrupt_Handler
-                Set_Default_Handler   cpuss_interrupt_spcif_Handler
-                Set_Default_Handler   csd_interrupt_Handler
-                Set_Default_Handler   tcpwm_interrupts_0_Handler
-                Set_Default_Handler   tcpwm_interrupts_1_Handler
-                Set_Default_Handler   tcpwm_interrupts_2_Handler
-                Set_Default_Handler   tcpwm_interrupts_3_Handler
-                Set_Default_Handler   tcpwm_interrupts_4_Handler
-                Set_Default_Handler   unconnected_Handler
-
-
-                .end
+	.end

@@ -59,7 +59,7 @@ typedef struct
     * |        |          |0 = Reset value, Loop Back Mode is disabled.
     * |        |          |1 = Loop Back Mode is enabled (refer to 1.1.5.1 TEST Mode).
     * |[6:5]   |TX        |Control of Transmit Pin
-    * |        |          |00 = Reset value, CANx_TXD controlled by the CAN Core, up2025-06-13d at the end of the CAN bit time.
+    * |        |          |00 = Reset value, CANx_TXD controlled by the CAN Core, updated at the end of the CAN bit time.
     * |        |          |01 = Sample Point can be monitored at pin CANx_TXD.
     * |        |          |10 = Dominant ('0') level at pin CANx_TXD.
     * |        |          |11 = Recessive ('1') level at pin CANx_TXD.
@@ -363,7 +363,7 @@ typedef struct
     * |        |          |Has not completed acceptance filtering or storage of an accepted message until the arbitration field of the following message has been received.
     * |        |          |In this case acceptance filtering or message storage is aborted and the Rx Handler starts processing of the following message.
     * |        |          |Was not able to write a message to the Message RAM. In this case message storage is aborted.
-    * |        |          |In both cases the FIFO put index is not up2025-06-13d resp.
+    * |        |          |In both cases the FIFO put index is not updated resp.
     * |        |          |The New Data flag for a dedicated Rx Buffer is not set, a partly stored message is overwritten when the next message is stored to this location.
     * |        |          |The flag is also set when the Tx Handler was not able to read a message from the Message RAM in time.
     * |        |          |In this case message transmission is aborted.
@@ -376,7 +376,7 @@ typedef struct
     * |        |          |1 = Timeout reached.
     * |[19]    |DRX       |Message stored to Dedicated Rx Buffer
     * |        |          |The flag is set whenever a received message has been stored into a dedicated Rx Buffer.
-    * |        |          |0 = No Rx Buffer up2025-06-13d.
+    * |        |          |0 = No Rx Buffer updated.
     * |        |          |1 = At least one received message stored into an Rx Buffer.
     * |[22]    |ELO       |Error Logging Overflow
     * |        |          |0= CAN Error Logging Counter did not overflow.
@@ -679,12 +679,12 @@ typedef struct
     * | :----: | :----:   | :---- |
     * |[31:0]  |NDn       |New Data
     * |        |          |The register holds the New Data flags of Rx Buffers 0 to 31.
-    * |        |          |The flags are set when the respective Rx Buffer has been up2025-06-13d from a received frame.
+    * |        |          |The flags are set when the respective Rx Buffer has been updated from a received frame.
     * |        |          |The flags remain set until the Host clears them.
     * |        |          |A flag is cleared by writing a 1 to the corresponding bit position.
     * |        |          |Writing a 0 has no effect.A hard reset will clear the register.
-    * |        |          |0 = Rx Buffer not up2025-06-13d.
-    * |        |          |1 = Rx Buffer up2025-06-13d from new message.
+    * |        |          |0 = Rx Buffer not updated.
+    * |        |          |1 = Rx Buffer updated from new message.
     * @var CANFD_T::NDAT2
     * Offset: 0x9C  New Data 2
     * ---------------------------------------------------------------------------------------------------
@@ -692,12 +692,12 @@ typedef struct
     * | :----: | :----:   | :---- |
     * |[31:0]  |NDn       |New Data
     * |        |          |The register holds the New Data flags of Rx Buffers 32 to 63.
-    * |        |          |The flags are set when the respective Rx Buffer has been up2025-06-13d from a received frame.
+    * |        |          |The flags are set when the respective Rx Buffer has been updated from a received frame.
     * |        |          |The flags remain set until the Host clears them.
     * |        |          |A flag is cleared by writing a 1 to the corresponding bit position.
     * |        |          |Writing a 0 has no effect.A hard reset will clear the register.
-    * |        |          |0 = Rx Buffer not up2025-06-13d.
-    * |        |          |1 = Rx Buffer up2025-06-13d from new message.
+    * |        |          |0 = Rx Buffer not updated.
+    * |        |          |1 = Rx Buffer updated from new message.
     * @var CANFD_T::RXF0C
     * Offset: 0xA0  Rx FIFO 0 Configuration
     * ---------------------------------------------------------------------------------------------------
@@ -745,7 +745,7 @@ typedef struct
     * | :----: | :----:   | :---- |
     * |[5:0]   |F0A       |Rx FIFO 0 Acknowledge Index
     * |        |          |After the Host has read a message or a sequence of messages from Rx FIFO 0 it has to write the buffer index of the last element read from Rx FIFO 0 to F0AI.
-    * |        |          |This will set the Rx FIFO 0 Get Index F0GI (CANFD_RXF0S[13:8]) to F0AI (CANFD_RXF0A[5:0]) + 1 and up2025-06-13 the FIFO 0 Fill Level CANFD_RXF0S.F0FL.
+    * |        |          |This will set the Rx FIFO 0 Get Index F0GI (CANFD_RXF0S[13:8]) to F0AI (CANFD_RXF0A[5:0]) + 1 and update the FIFO 0 Fill Level CANFD_RXF0S.F0FL.
     * @var CANFD_T::RXBC
     * Offset: 0xAC  Rx Buffer Configuration
     * ---------------------------------------------------------------------------------------------------
@@ -800,7 +800,7 @@ typedef struct
     * | :----: | :----:   | :---- |
     * |[5:0]   |F1A       |Rx FIFO 1 Acknowledge Index
     * |        |          |After the Host has read a message or a sequence of messages from Rx FIFO 1 it has to write the buffer index of the last element read from Rx FIFO 1 to F1AI.
-    * |        |          |This will set the Rx FIFO 1 Get Index F1GI (CANFD_RXF1S[13:8]) to F1AI (CANFD_RXF1A[5:0]) + 1 and up2025-06-13 the FIFO 1 Fill Level F1FL (CANFD_RXF1S[6:0]).
+    * |        |          |This will set the Rx FIFO 1 Get Index F1GI (CANFD_RXF1S[13:8]) to F1AI (CANFD_RXF1A[5:0]) + 1 and update the FIFO 1 Fill Level F1FL (CANFD_RXF1S[6:0]).
     * @var CANFD_T::RXESC
     * Offset: 0xBC  Rx Buffer / FIFO Element Size Configuration
     * ---------------------------------------------------------------------------------------------------
@@ -1017,7 +1017,7 @@ typedef struct
     * | :----: | :----:   | :---- |
     * |[4:0]   |EFA       |Event FIFO Acknowledge Index
     * |        |          |After the Host has read an element or a sequence of elements from the Tx Event FIFO it has to write the index of the last element read from Tx Event FIFO to EFAI.
-    * |        |          |This will set the Tx Event FIFO Get Index EFGI (CANFD_TXEFS[12:8]) to EFAI + 1 and up2025-06-13 the Event FIFO Fill Level EFFL (CANFD_TXEFS[5:0]).
+    * |        |          |This will set the Tx Event FIFO Get Index EFGI (CANFD_TXEFS[12:8]) to EFAI + 1 and update the Event FIFO Fill Level EFFL (CANFD_TXEFS[5:0]).
     */
     /// @cond HIDDEN_SYMBOLS
     __I  uint32_t RESERVE0[3];

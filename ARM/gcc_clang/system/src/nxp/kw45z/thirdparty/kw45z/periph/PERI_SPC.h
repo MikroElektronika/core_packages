@@ -42,7 +42,7 @@
 /*!
  * @file SPC.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for SPC
  *
  * CMSIS Peripheral Access Layer for SPC
@@ -367,7 +367,7 @@ typedef struct {
 
 #define SPC_SRAMCTL_REQ_MASK                     (0x40000000U)
 #define SPC_SRAMCTL_REQ_SHIFT                    (30U)
-/*! REQ - SRAM Voltage Up2025-05-16 Request
+/*! REQ - SRAM Voltage Update Request
  *  0b0..Do not request
  *  0b1..Request
  */
@@ -375,7 +375,7 @@ typedef struct {
 
 #define SPC_SRAMCTL_ACK_MASK                     (0x80000000U)
 #define SPC_SRAMCTL_ACK_SHIFT                    (31U)
-/*! ACK - SRAM Voltage Up2025-05-16 Request Acknowledge
+/*! ACK - SRAM Voltage Update Request Acknowledge
  *  0b0..Not acknowledged
  *  0b1..Acknowledged
  */

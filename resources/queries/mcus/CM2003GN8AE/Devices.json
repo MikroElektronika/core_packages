@@ -1,7 +1,7 @@
 {
     "def_file": "CM2003GN8AE.json",
     "family_uid": "CM2003",
-    "flash": "267264",
+    "flash": "262144",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "24.000",
     "name": "CM2003GN8AE",

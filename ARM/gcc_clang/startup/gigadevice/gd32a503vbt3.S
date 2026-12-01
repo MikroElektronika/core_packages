@@ -126,10 +126,10 @@ __gVectors:
                     .word CAN0_TEC_IRQHandler               /* 39:CAN0 Interrupt for transmit warning */
                     .word CAN0_REC_IRQHandler               /* 40:CAN0 Interrupt for receive warning */
                     .word CAN0_WKUP_IRQHandler              /* 41:CAN0 wakeup through EXTI Line detection interrupt */
-                    .word TIMER0_BRK_UP_TRG_CMT_IRQHandler  /* 42:TIMER0 Break Up2026-01-21 Trigger and Commutation */
+                    .word TIMER0_BRK_UP_TRG_CMT_IRQHandler  /* 42:TIMER0 Break Update Trigger and Commutation */
                     .word TIMER0_Channel_IRQHandler         /* 43:TIMER0 Channel Capture Compare */
                     .word TIMER1_IRQHandler                 /* 44:TIMER1 */
-                    .word TIMER19_BRK_UP_TRG_CMT_IRQHandler /* 45:TIMER19 Break Up2026-01-21 Trigger and Commutation */
+                    .word TIMER19_BRK_UP_TRG_CMT_IRQHandler /* 45:TIMER19 Break Update Trigger and Commutation */
                     .word TIMER19_Channel_IRQHandler        /* 46:TIMER19 Channel Capture Compare */
                     .word I2C0_EV_IRQHandler                /* 47:I2C0 Event */
                     .word I2C0_ER_IRQHandler                /* 48:I2C0 Error */
@@ -143,9 +143,9 @@ __gVectors:
                     .word EXTI10_15_IRQHandler              /* 56:EXTI Line10-15 */
                     .word EXTI5_9_IRQHandler                /* 57:EXTI Line5-9 */
                     .word TAMPER_IRQHandler                 /* 58:BKP Tamper */
-                    .word TIMER20_BRK_UP_TRG_CMT_IRQHandler /* 59:TIMER20 Break Up2026-01-21 Trigger and Commutation */
+                    .word TIMER20_BRK_UP_TRG_CMT_IRQHandler /* 59:TIMER20 Break Update Trigger and Commutation */
                     .word TIMER20_Channel_IRQHandler        /* 60:TIMER20 Channel Capture Compare */
-                    .word TIMER7_BRK_UP_TRG_CMT_IRQHandler  /* 61:TIMER7 Break Up2026-01-21 Trigger and Commutation */
+                    .word TIMER7_BRK_UP_TRG_CMT_IRQHandler  /* 61:TIMER7 Break Update Trigger and Commutation */
                     .word TIMER7_Channel_IRQHandler         /* 62:TIMER7 Channel Capture Compare */
                     .word DMAMUX_IRQHandler                 /* 63:DMANUX */
                     .word SRAMC_ECCSE_IRQHandler            /* 64:Syscfg interrupt(sramc eccse) */

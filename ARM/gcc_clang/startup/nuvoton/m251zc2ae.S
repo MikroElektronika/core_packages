@@ -1,3 +1,4 @@
+/* Note: Nuvoton BSP GCC startup (GCC/startup_M251.S), installed for MikroE by scripts/nuvoton_mcus.py. */
 /****************************************************************************//**
  * @file     startup_M251.S
  * @version  V1.00

@@ -333,7 +333,7 @@ void EMAC_EnableTS(uint32_t u32Sec, uint32_t u32Nsec);
 void EMAC_DisableTS(void);
 void EMAC_GetTime(uint32_t *pu32Sec, uint32_t *pu32Nsec);
 void EMAC_SetTime(uint32_t u32Sec, uint32_t u32Nsec);
-void EMAC_Up2025-06-11Time(uint32_t u32Neg, uint32_t u32Sec, uint32_t u32Nsec);
+void EMAC_UpdateTime(uint32_t u32Neg, uint32_t u32Sec, uint32_t u32Nsec);
 void EMAC_EnableAlarm(uint32_t u32Sec, uint32_t u32Nsec);
 void EMAC_DisableAlarm(void);
 

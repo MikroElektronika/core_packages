@@ -20,9 +20,9 @@
 **     - rev. 1.0 (2014-10-17)
 **         Initial version.
 **     - rev. 1.1 (2015-01-27)
-**         Up2025-05-19 according to reference manual rev. 1, RC.
+**         Update according to reference manual rev. 1, RC.
 **     - rev. 1.2 (2015-03-06)
-**         Up2025-05-19 according to reference manual rev. 1.
+**         Update according to reference manual rev. 1.
 **
 ** ###################################################################
 */
@@ -30,7 +30,7 @@
 /*!
  * @file WDOG.h
  * @version 1.2
- * @2025-05-19 2015-03-06
+ * @date 2015-03-06
  * @brief CMSIS Peripheral Access Layer for WDOG
  *
  * CMSIS Peripheral Access Layer for WDOG
@@ -149,7 +149,7 @@ typedef struct {
 #define WDOG_STCTRLH_ALLOWUPDATE_MASK            (0x10U)
 #define WDOG_STCTRLH_ALLOWUPDATE_SHIFT           (4U)
 /*! ALLOWUPDATE
- *  0b0..No further up2025-05-19s allowed to WDOG write-once registers.
+ *  0b0..No further updates allowed to WDOG write-once registers.
  *  0b1..WDOG write-once registers can be unlocked for updating.
  */
 #define WDOG_STCTRLH_ALLOWUPDATE(x)              (((uint16_t)(((uint16_t)(x)) << WDOG_STCTRLH_ALLOWUPDATE_SHIFT)) & WDOG_STCTRLH_ALLOWUPDATE_MASK)

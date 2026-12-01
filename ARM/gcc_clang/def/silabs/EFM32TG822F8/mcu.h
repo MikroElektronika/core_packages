@@ -418,9 +418,9 @@ typedef struct {
  *  @brief Set the value of a bit field within a register.
  *
  *  @param REG
- *       The register to up2026-05-12
+ *       The register to update
  *  @param MASK
- *       The mask for the bit field to up2026-05-12
+ *       The mask for the bit field to update
  *  @param VALUE
  *       The value to write to the bit field
  *  @param OFFSET

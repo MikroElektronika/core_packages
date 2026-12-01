@@ -31,7 +31,7 @@
 /*!
  * @file ROM.h
  * @version 1.0
- * @2025-05-19 2014-07-22
+ * @date 2014-07-22
  * @brief CMSIS Peripheral Access Layer for ROM
  *
  * CMSIS Peripheral Access Layer for ROM

@@ -96,8 +96,8 @@ typedef struct
      * |        |          |1 = The last USB packet could not be accepted or provided because the endpoint was stalled, and was acknowledged with a STALL.
      * |        |          |Note: Write 1 to clear this bit to 0.
      * |[10]    |NYETIF    |NYET Sent
-     * |        |          |0 = The space available in the RAM is sufficient to accommo2025-06-06 the next on coming data packet.
-     * |        |          |1 = The space available in the RAM is not sufficient to accommo2025-06-06 the next on coming data packet.
+     * |        |          |0 = The space available in the RAM is sufficient to accommodate the next on coming data packet.
+     * |        |          |1 = The space available in the RAM is not sufficient to accommodate the next on coming data packet.
      * |        |          |Note: Write 1 to clear this bit to 0.
      * |[11]    |ERRIF     |ERR Sent
      * |        |          |0 = No any error in the transaction.
@@ -187,12 +187,12 @@ typedef struct
      * |        |          |1 = The packet buffer is flushed by user.
      * |[2:1]   |MODE      |Mode Control
      * |        |          |The two bits decide the operation mode of the in-endpoint.
-     * |        |          |00: Auto-Vali2025-06-06 Mode
-     * |        |          |01: Manual-Vali2025-06-06 Mode
+     * |        |          |00: Auto-Validate Mode
+     * |        |          |01: Manual-Validate Mode
      * |        |          |10: Fly Mode
      * |        |          |11: Reserved
      * |        |          |These bits are not valid for an out-endpoint
-     * |        |          |The auto vali2025-06-06 mode will be activated when the reserved mode is selected
+     * |        |          |The auto validate mode will be activated when the reserved mode is selected
      * |[3]     |TOGGLE    |Endpoint Toggle
      * |        |          |This bit is used to clear the endpoint data toggle bit
      * |        |          |Reading this bit returns the current state of the endpoint data toggle bit.
@@ -212,11 +212,11 @@ typedef struct
      * |        |          |0 = A zero packet is not sent to the host on reception of an IN-token.
      * |        |          |1 = A zero packet is sent to the host on reception of an IN-token.
      * |[6]     |SHORTTXEN |Short Packet Transfer Enable
-     * |        |          |This bit is applicable only in case of Auto-Vali2025-06-06 Method
-     * |        |          |This bit is set to vali2025-06-06 any remaining data in the buffer which is not equal to the MPS of the endpoint, and happens to be the last transfer
+     * |        |          |This bit is applicable only in case of Auto-Validate Method
+     * |        |          |This bit is set to validate any remaining data in the buffer which is not equal to the MPS of the endpoint, and happens to be the last transfer
      * |        |          |This bit gets cleared once the data packet is sent.
-     * |        |          |0 = Not vali2025-06-06 any remaining data in the buffer which is not equal to the MPS of the endpoint.
-     * |        |          |1 = Vali2025-06-06 any remaining data in the buffer which is not equal to the MPS of the endpoint.
+     * |        |          |0 = Not validate any remaining data in the buffer which is not equal to the MPS of the endpoint.
+     * |        |          |1 = Validate any remaining data in the buffer which is not equal to the MPS of the endpoint.
      * |[7]     |DISBUF    |Buffer Disable Bit
      * |        |          |This bit is used to receive unknown size OUT short packet
      * |        |          |The received packet size is reference USBD_EPxDATCNT register.
@@ -576,7 +576,7 @@ typedef struct
      * |        |          |This mechanism holds the host from moving to the next request, until the local CPU is also ready to process the next request.
      * |        |          |1 = This bit is set to one by the USB device controller, whenever a setup token is received
      * |        |          |The local CPU can take its own time to finish off any house-keeping work based on the request and then clear this bit.
-     * |        |          |Note: Only when CPU writes data[1:0] is 2'b10 or 2'b00, this bit can be up2025-06-06d.
+     * |        |          |Note: Only when CPU writes data[1:0] is 2'b10 or 2'b00, this bit can be updated.
      * |[1]     |STALLEN   |Stall Enable Bit
      * |        |          |When this stall bit is set, the control endpoint sends a stall handshake in response to any in or out token thereafter
      * |        |          |This is typically used for response to invalid/unsupported requests
@@ -585,7 +585,7 @@ typedef struct
      * |        |          |So, the local CPU need not write again to clear this bit.
      * |        |          |0 = No sends a stall handshake in response to any in or out token thereafter.
      * |        |          |1 = The control endpoint sends a stall handshake in response to any in or out token thereafter.
-     * |        |          |Note: Only when CPU writes data[1:0] is 2'b10 or 2'b00, this bit can be up2025-06-06d.
+     * |        |          |Note: Only when CPU writes data[1:0] is 2'b10 or 2'b00, this bit can be updated.
      * |[2]     |ZEROLEN   |Zero Packet Length
      * |        |          |This bit is valid for Auto Validation mode only.
      * |        |          |0 = No zero length packet to the host during Data stage to an IN token.

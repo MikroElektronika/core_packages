@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^AT32F408CCU7$|^AT32F408CEU7$|^AT32F408RCT7_7$|^AT32F408RCT7_7R$|^AT32F408RET7_7$|^AT32F408RET7_7R$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/at32f408/init_clock.c)
+endif()
