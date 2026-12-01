@@ -1,7 +1,9 @@
 /****************************************************************************
 **
-** Copyright (C) ${COPYRIGHT_YEAR_MIKROE} MikroElektronika d.o.o.
+** Copyright (C) 2025 MikroElektronika d.o.o.
 ** Contact: https://www.mikroe.com/contact
+**
+** This file is part of the mikroSDK package
 **
 ** Commercial License Usage
 **
@@ -35,14 +37,37 @@
 **
 ****************************************************************************/
 /*!
- * @file  init_clock.c
- * @brief Mikroe clock initialization API.
- */
+* @file  interrupts_mcu.h
+* @brief A31C111AEN MCU specific interrupt per module definitions.
+*/
 
-#include "core_header.h"
-#include "mcu.h"
+#ifndef _INTERRUPTS_MCU_H_
+#define _INTERRUPTS_MCU_H_
 
-void SystemInit(void)
-{
+// Interrupt table
+static const int INTERRUPTS_LVI = 16;
+static const int INTERRUPTS_WDT = 20;
+static const int INTERRUPTS_CFMC = 22;
+static const int INTERRUPTS_TIMER0 = 23;
+static const int INTERRUPTS_TIMER1 = 24;
+static const int INTERRUPTS_TIMER2 = 25;
+static const int INTERRUPTS_TIMER3 = 26;
+static const int INTERRUPTS_GPIOAB = 27;
+static const int INTERRUPTS_GPIOCD = 28;
+static const int INTERRUPTS_GPIOEF = 29;
+static const int INTERRUPTS_USART10 = 32;
+static const int INTERRUPTS_I2C0 = 35;
+static const int INTERRUPTS_UART0 = 36;
+static const int INTERRUPTS_ADC = 38;
+// EOF Interrupt table
 
-}
+// Interrupt addresses
+// No interrupt registers for A31C111AEN.
+// EOF Interrupt addresses
+
+// Interrupt register bit values
+// No interrupt bits for A31C111AEN.
+// EOF Interrupt register bit values
+
+#endif // _INTERRUPTS_MCU_H_
+// ------------------------------------------------------------------------- END
