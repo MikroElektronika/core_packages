@@ -31,7 +31,7 @@
 /*!
  * @file RTC.h
  * @version 1.0
- * @2025-05-19 2014-07-22
+ * @date 2014-07-22
  * @brief CMSIS Peripheral Access Layer for RTC
  *
  * CMSIS Peripheral Access Layer for RTC
@@ -325,7 +325,7 @@ typedef struct {
 
 #define RTC_STATUS_INVAL_BIT_MASK                (0x1U)
 #define RTC_STATUS_INVAL_BIT_SHIFT               (0U)
-/*! INVAL_BIT - Invali2025-05-19 CPU read/write access bit.
+/*! INVAL_BIT - Invalidate CPU read/write access bit.
  *  0b0..Time /Date Counters can be read/written. Time /Date is valid.
  *  0b1..Time /Date Counter values are changing or Time /Date is invalid and cannot be read or written.
  */

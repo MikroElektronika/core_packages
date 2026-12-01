@@ -1,10 +1,10 @@
 /*
 *****************************************************************************
 **
-**  File        : AT32L021x4_FLASH.ld
+**  File        : AT32L021x6_FLASH.ld
 **
-**  Abstract    : Linker script for AT32L021x4 Device with
-**                16KByte FLASH, 9KByte RAM
+**  Abstract    : Linker script for AT32L021x6 Device with
+**                32KByte FLASH, 9KByte RAM
 **
 **                Set heap size, stack size and stack location according
 **                to application requirements.
@@ -30,8 +30,8 @@ _Min_Stack_Size = 0x400; /* required amount of stack */
 /* Specify the memory areas */
 MEMORY
 {
-FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 16K
-RAM (xrw)       : ORIGIN = 0x20000000, LENGTH = 8K
+FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 32K
+RAM (xrw)       : ORIGIN = 0x20000000, LENGTH = 9K
 }
 
 /* Define output sections */

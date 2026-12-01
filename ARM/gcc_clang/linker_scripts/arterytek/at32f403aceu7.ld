@@ -1,10 +1,10 @@
 /*
 *****************************************************************************
 **
-**  File        : AT32F403AxC_FLASH.ld
+**  File        : AT32F403AxE_FLASH.ld
 **
-**  Abstract    : Linker script for AT32F403AxC Device with
-**                256KByte FLASH, 96KByte RAM
+**  Abstract    : Linker script for AT32F403AxE Device with
+**                512KByte FLASH, 96KByte RAM
 **
 **                Set heap size, stack size and stack location according
 **                to application requirements.
@@ -31,7 +31,7 @@ _Min_Stack_Size = 0x400; /* required amount of stack */
 /* Specify the memory areas */
 MEMORY
 {
-FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 256K
+FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 512K
 RAM (xrw)       : ORIGIN = 0x20000000, LENGTH = 96K
 SPIM (rx)       : ORIGIN = 0x08400000, LENGTH = 16384K
 }

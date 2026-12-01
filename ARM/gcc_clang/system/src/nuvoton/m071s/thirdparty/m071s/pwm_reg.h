@@ -464,7 +464,7 @@ typedef struct
  * |        |          |1 = Capture function on PWM group channel 0 Enabled.
  * |        |          |When Enabled, Capture latched the PWM-counter value and saved to CRLR (Rising latch) and CFLR
  * |        |          |(Falling latch).
- * |        |          |When Disabled, Capture does not up2025-07-04 CRLR and CFLR, and disable PWM group channel 0 Interrupt.
+ * |        |          |When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 0 Interrupt.
  * |[4]     |CAPIF0    |Channel 0 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 0 rising latch interrupt is enabled (CRL_IE0 = 1), a rising transition
  * |        |          |occurs at PWM group channel 0 will result in CAPIF0 to high; Similarly, a falling transition
@@ -499,7 +499,7 @@ typedef struct
  * |        |          |1 = Capture function on PWM group channel 1 Enabled.
  * |        |          |When Enabled, Capture latched the PWM-counter and saved to CRLR (Rising latch) and CFLR (Falling
  * |        |          |latch).
- * |        |          |When Disabled, Capture does not up2025-07-04 CRLR and CFLR, and disable PWM group channel 1 Interrupt.
+ * |        |          |When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 1 Interrupt.
  * |[20]    |CAPIF1    |Channel 1 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 1 rising latch interrupt is enabled (CRL_IE1 = 1), a rising transition
  * |        |          |occurs at PWM group channel 1 will result in CAPIF1 to high; Similarly, a falling transition
@@ -539,7 +539,7 @@ typedef struct
  * |        |          |1 = Capture function on PWM group channel 2 Enabled.
  * |        |          |When Enabled, Capture latched the PWM-counter value and saved to CRLR (Rising latch) and CFLR
  * |        |          |(Falling latch).
- * |        |          |When Disabled, Capture does not up2025-07-04 CRLR and CFLR, and disable PWM group channel 2 Interrupt.
+ * |        |          |When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 2 Interrupt.
  * |[4]     |CAPIF2    |Channel 2 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 2 rising latch interrupt is enabled (CRL_IE2=1), a rising transition occurs
  * |        |          |at PWM group channel 2 will result in CAPIF2 to high; Similarly, a falling transition will cause
@@ -573,7 +573,7 @@ typedef struct
  * |        |          |1 = Capture function on PWM group channel 3 Enabled.
  * |        |          |When Enabled, Capture latched the PWM-counter and saved to CRLR (Rising latch) and CFLR (Falling
  * |        |          |latch).
- * |        |          |When Disabled, Capture does not up2025-07-04 CRLR and CFLR, and disable PWM group channel 3 Interrupt.
+ * |        |          |When Disabled, Capture does not update CRLR and CFLR, and disable PWM group channel 3 Interrupt.
  * |[20]    |CAPIF3    |Channel 3 Capture Interrupt Indication Flag
  * |        |          |If PWM group channel 3 rising latch interrupt is enabled (CRL_IE3=1), a rising transition occurs
  * |        |          |at PWM group channel 3 will result in CAPIF3 to high; Similarly, a falling transition will cause
@@ -760,12 +760,12 @@ typedef struct
  * | :----: | :----:   | :---- |
  * |[0]     |S_BUSY    |PWM Synchronous Busy
  * |        |          |When software writes CNR0/CMR0/PPR or switches PWM0 operation mode (PCR[3]), PWM will have a
- * |        |          |busy time to up2025-07-04 these values completely because PWM clock may be different from system clock
+ * |        |          |busy time to update these values completely because PWM clock may be different from system clock
  * |        |          |domain.
  * |        |          |Software needs to check this busy status before writing CNR0/CMR0/PPR or switching PWM0
- * |        |          |operation mode (PCR[3]) to make sure previous setting has been up2025-07-04d completely.
+ * |        |          |operation mode (PCR[3]) to make sure previous setting has been updated completely.
  * |        |          |This bit will be set when software writes CNR0/CMR0/PPR or switches PWM0 operation mode (PCR[3])
- * |        |          |and will be cleared by hardware automatically when PWM up2025-07-04 these value completely.
+ * |        |          |and will be cleared by hardware automatically when PWM update these value completely.
  * @var PWM_T::SYNCBUSY1
  * Offset: 0x8C  PWM1 Synchronous Busy Status Register
  * ---------------------------------------------------------------------------------------------------
@@ -773,12 +773,12 @@ typedef struct
  * | :----: | :----:   | :---- |
  * |[0]     |S_BUSY    |PWM Synchronous Busy
  * |        |          |When Software writes CNR1/CMR1/PPR or switches PWM1 operation mode (PCR[11]), PWM will have a
- * |        |          |busy time to up2025-07-04 these values completely because PWM clock may be different from system clock
+ * |        |          |busy time to update these values completely because PWM clock may be different from system clock
  * |        |          |domain.
  * |        |          |Software needs to check this busy status before writing CNR1/CMR1/PPR or switching PWM1
- * |        |          |operation mode (PCR[11]) to make sure previous setting has been up2025-07-04d completely.
+ * |        |          |operation mode (PCR[11]) to make sure previous setting has been updated completely.
  * |        |          |This bit will be set when software writes CNR1/CMR1/PPR or switches PWM1 operation mode
- * |        |          |(PCR[11]) and will be cleared by hardware automatically when PWM up2025-07-04 these value completely.
+ * |        |          |(PCR[11]) and will be cleared by hardware automatically when PWM update these value completely.
  * @var PWM_T::SYNCBUSY2
  * Offset: 0x90  PWM2 Synchronous Busy Status Register
  * ---------------------------------------------------------------------------------------------------
@@ -786,12 +786,12 @@ typedef struct
  * | :----: | :----:   | :---- |
  * |[0]     |S_BUSY    |PWM Synchronous Busy
  * |        |          |When Software writes CNR2/CMR2/PPR or switch PWM2 operation mode (PCR[19]), PWM will have a busy
- * |        |          |time to up2025-07-04 these values completely because PWM clock may be different from system clock
+ * |        |          |time to update these values completely because PWM clock may be different from system clock
  * |        |          |domain.
  * |        |          |Software needs to check this busy status before writing CNR2/CMR2/PPR or switching PWM2
- * |        |          |operation mode (PCR[19]) to make sure previous setting has been up2025-07-04d completely.
+ * |        |          |operation mode (PCR[19]) to make sure previous setting has been updated completely.
  * |        |          |This bit will be set when software writes CNR2/CMR2/PPR or switch PWM2 operation mode (PCR[19])
- * |        |          |and will be cleared by hardware automatically when PWM up2025-07-04 these value completely.
+ * |        |          |and will be cleared by hardware automatically when PWM update these value completely.
  * @var PWM_T::SYNCBUSY3
  * Offset: 0x94  PWM3 Synchronous Busy Status Register
  * ---------------------------------------------------------------------------------------------------
@@ -799,12 +799,12 @@ typedef struct
  * | :----: | :----:   | :---- |
  * |[0]     |S_BUSY    |PWM Synchronous Busy
  * |        |          |When Software writes CNR3/CMR3/PPR or switch PWM3 operation mode (PCR[27]), PWM will have a busy
- * |        |          |time to up2025-07-04 these values completely because PWM clock may be different from system clock
+ * |        |          |time to update these values completely because PWM clock may be different from system clock
  * |        |          |domain.
  * |        |          |Software need to check this busy status before writing CNR3/CMR3/PPR or switching PWM3 operation
- * |        |          |mode (PCR[27]) to make sure previous setting has been up2025-07-04d completely.
+ * |        |          |mode (PCR[27]) to make sure previous setting has been updated completely.
  * |        |          |This bit will be set when Software writes CNR3/CMR3/PPR or switch PWM3 operation mode (PCR[27])
- * |        |          |and will be cleared by hardware automatically when PWM up2025-07-04 these value completely.
+ * |        |          |and will be cleared by hardware automatically when PWM update these value completely.
  */
 
     __IO uint32_t PPR;           /* Offset: 0x00  PWM Prescaler Register                                             */

@@ -2,7 +2,7 @@
  * @file     mpu_armv8.h
  * @brief    CMSIS MPU API for Armv8-M and Armv8.1-M MPU
  * @version  V5.1.3
- * @2025-07-16     03. February 2021
+ * @date     03. February 2021
  ******************************************************************************/
 /*
  * Copyright (c) 2017-2021 Arm Limited. All rights reserved.
@@ -39,7 +39,7 @@
 
 /** \brief Attribute for normal memory (outer and inner)
 * \param NT Non-Transient: Set to 1 for non-transient data.
-* \param WB Write-Back: Set to 1 to use write-back up2025-07-16 policy.
+* \param WB Write-Back: Set to 1 to use write-back update policy.
 * \param RA Read Allocation: Set to 1 to use cache allocation on read miss.
 * \param WA Write Allocation: Set to 1 to use cache allocation on write miss.
 */

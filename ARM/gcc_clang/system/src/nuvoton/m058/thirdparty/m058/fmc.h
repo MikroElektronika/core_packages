@@ -107,14 +107,14 @@ extern int32_t g_FMC_i32ErrCode;
 
 
 /**
- * @brief      Enable LDROM Up2025-06-27 Function
+ * @brief      Enable LDROM Update Function
  *
  * @param      None
  *
  * @return     None
  *
- * @details    This function will set LDUEN bit of ISPCON control register to enable LDROM up2025-06-27 function.
- *             User needs to set LDUEN bit before they can up2025-06-27 LDROM.
+ * @details    This function will set LDUEN bit of ISPCON control register to enable LDROM update function.
+ *             User needs to set LDUEN bit before they can update LDROM.
  *
  */
 #define FMC_ENABLE_LD_UPDATE()    (FMC->ISPCON |=  FMC_ISPCON_LDUEN_Msk)
@@ -122,70 +122,70 @@ extern int32_t g_FMC_i32ErrCode;
 
 
 /**
- * @brief      Disable LDROM Up2025-06-27 Function
+ * @brief      Disable LDROM Update Function
  *
  * @param      None
  *
  * @return     None
  *
- * @details    This function will clear LDUEN bit of ISPCON control register to disable LDROM up2025-06-27 function.
+ * @details    This function will clear LDUEN bit of ISPCON control register to disable LDROM update function.
  *
  */
-#define FMC_DISABLE_LD_UPDATE()   (FMC->ISPCON &= ~FMC_ISPCON_LDUEN_Msk)  /*!< Disable LDROM Up2025-06-27 Function  */
+#define FMC_DISABLE_LD_UPDATE()   (FMC->ISPCON &= ~FMC_ISPCON_LDUEN_Msk)  /*!< Disable LDROM Update Function  */
 
 
 
 /**
- * @brief      Enable User Configuration Up2025-06-27 Function
+ * @brief      Enable User Configuration Update Function
  *
  * @param      None
  *
  * @return     None
  *
- * @details    This function will set CFGUEN bit of ISPCON control register to enable User Configuration up2025-06-27 function.
- *             User needs to set CFGUEN bit before they can up2025-06-27 User Configuration area.
+ * @details    This function will set CFGUEN bit of ISPCON control register to enable User Configuration update function.
+ *             User needs to set CFGUEN bit before they can update User Configuration area.
  *
  */
 #define FMC_ENABLE_CFG_UPDATE()   (FMC->ISPCON |=  FMC_ISPCON_CFGUEN_Msk)
 
 /**
- * @brief      Disable User Configuration Up2025-06-27 Function
+ * @brief      Disable User Configuration Update Function
  *
  * @param      None
  *
  * @return     None
  *
- * @details    This function will clear CFGUEN bit of ISPCON control register to disable User Configuration up2025-06-27 function.
+ * @details    This function will clear CFGUEN bit of ISPCON control register to disable User Configuration update function.
  *
  */
-#define FMC_DISABLE_CFG_UPDATE()  (FMC->ISPCON &= ~FMC_ISPCON_CFGUEN_Msk) /*!< Disable CONFIG Up2025-06-27 Function */
+#define FMC_DISABLE_CFG_UPDATE()  (FMC->ISPCON &= ~FMC_ISPCON_CFGUEN_Msk) /*!< Disable CONFIG Update Function */
 
 
 /**
- * @brief      Enable APROM Up2025-06-27 Function
+ * @brief      Enable APROM Update Function
  *
  * @param      None
  *
  * @return     None
  *
- * @details    This function will set APUEN bit of ISPCON control register to enable APROM up2025-06-27 function.
- *             User needs to set APUEN bit before they can up2025-06-27 APROM in APROM boot mode.
+ * @details    This function will set APUEN bit of ISPCON control register to enable APROM update function.
+ *             User needs to set APUEN bit before they can update APROM in APROM boot mode.
  *
  */
 #define FMC_ENABLE_AP_UPDATE()    (FMC->ISPCON |=  FMC_ISPCON_APUEN_Msk)
 
 
 /**
- * @brief      Disable APROM Up2025-06-27 Function
+ * @brief      Disable APROM Update Function
  *
  * @param      None
  *
  * @return     None
  *
- * @details    This function will clear APUEN bit of ISPCON control register to disable APROM up2025-06-27 function.
+ * @details    This function will clear APUEN bit of ISPCON control register to disable APROM update function.
  *
  */
-#define FMC_DISABLE_AP_UPDATE()   (FMC->ISPCON &= ~FMC_ISPCON_APUEN_Msk)  /*!< Disable APROM Up2025-06-27 Function  */
+#define FMC_DISABLE_AP_UPDATE()   (FMC->ISPCON &= ~FMC_ISPCON_APUEN_Msk)  /*!< Disable APROM Update Function  */
 
 /**
  * @brief      Get ISP fail flag
@@ -576,12 +576,12 @@ static __INLINE uint32_t FMC_GetVECMAP(void)
 
 extern void FMC_Open(void);
 extern void FMC_Close(void);
-extern void FMC_EnableAPUp2025-06-27(void);
-extern void FMC_DisableAPUp2025-06-27(void);
-extern void FMC_EnableConfigUp2025-06-27(void);
-extern void FMC_DisableConfigUp2025-06-27(void);
-extern void FMC_EnableLDUp2025-06-27(void);
-extern void FMC_DisableLDUp2025-06-27(void);
+extern void FMC_EnableAPUpdate(void);
+extern void FMC_DisableAPUpdate(void);
+extern void FMC_EnableConfigUpdate(void);
+extern void FMC_DisableConfigUpdate(void);
+extern void FMC_EnableLDUpdate(void);
+extern void FMC_DisableLDUpdate(void);
 extern int32_t FMC_ReadConfig(uint32_t *u32Config, uint32_t u32Count);
 extern int32_t FMC_WriteConfig(uint32_t *u32Config, uint32_t u32Count);
 extern void FMC_SetBootSource(int32_t i32BootSrc);

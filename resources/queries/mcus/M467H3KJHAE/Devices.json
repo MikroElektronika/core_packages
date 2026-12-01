@@ -1,7 +1,7 @@
 {
     "def_file": "M467H3KJHAE.json",
     "family_uid": "M460",
-    "flash": "1056768",
+    "flash": "1048576",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "200.000",
     "name": "M467H3KJHAE",

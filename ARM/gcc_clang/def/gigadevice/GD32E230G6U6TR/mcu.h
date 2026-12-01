@@ -93,7 +93,7 @@
 #define __GD32E23x_STDPERIPH_VERSION_MAIN   (0x02) /*!< [31:24] main version     */
 #define __GD32E23x_STDPERIPH_VERSION_SUB1   (0x03) /*!< [23:16] sub1 version     */
 #define __GD32E23x_STDPERIPH_VERSION_SUB2   (0x00) /*!< [15:8]  sub2 version     */
-#define __GD32E23x_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candi2026-01-26 */
+#define __GD32E23x_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candidate */
 #define __GD32E23x_STDPERIPH_VERSION        ((__GD32E23x_STDPERIPH_VERSION_MAIN << 24)\
                                             |(__GD32E23x_STDPERIPH_VERSION_SUB1 << 16)\
                                             |(__GD32E23x_STDPERIPH_VERSION_SUB2 << 8)\
@@ -131,7 +131,7 @@ typedef enum IRQn
     DMA_Channel1_2_IRQn          = 10,     /*!< DMA channel 1 and channel 2 interrupts                   */
     DMA_Channel3_4_IRQn          = 11,     /*!< DMA channel 3 and channel 4 interrupts                   */
     ADC_CMP_IRQn                 = 12,     /*!< ADC, CMP interrupts                            */
-    TIMER0_BRK_UP_TRG_COM_IRQn   = 13,     /*!< TIMER0 break, up2026-01-26, trigger and commutation interrupts */
+    TIMER0_BRK_UP_TRG_COM_IRQn   = 13,     /*!< TIMER0 break, update, trigger and commutation interrupts */
     TIMER0_Channel_IRQn          = 14,     /*!< TIMER0 channel capture compare interrupts                */
     TIMER2_IRQn                  = 16,     /*!< TIMER2 interrupt                                         */
     TIMER5_IRQn                  = 17,     /*!< TIMER5 interrupt                                         */
