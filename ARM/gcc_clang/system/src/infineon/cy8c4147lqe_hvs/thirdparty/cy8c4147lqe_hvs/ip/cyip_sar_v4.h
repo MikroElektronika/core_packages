@@ -54,8 +54,8 @@ typedef struct {
   __IOM uint32_t CHAN_CONFIG[32];               /*!< 0x00000080 Channel configuration register. */
    __IM uint32_t CHAN_WORK[32];                 /*!< 0x00000100 Channel working data register */
    __IM uint32_t CHAN_RESULT[32];               /*!< 0x00000180 Channel result data register */
-   __IM uint32_t CHAN_WORK_UPDATED;             /*!< 0x00000200 Channel working data register 'up2025-10-23d' bits */
-   __IM uint32_t CHAN_RESULT_UPDATED;           /*!< 0x00000204 Channel result data register 'up2025-10-23d' bits */
+   __IM uint32_t CHAN_WORK_UPDATED;             /*!< 0x00000200 Channel working data register 'updated' bits */
+   __IM uint32_t CHAN_RESULT_UPDATED;           /*!< 0x00000204 Channel result data register 'updated' bits */
    __IM uint32_t RESERVED3[2];
   __IOM uint32_t INTR;                          /*!< 0x00000210 Interrupt request register. */
   __IOM uint32_t INTR_SET;                      /*!< 0x00000214 Interrupt set request register */

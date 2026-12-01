@@ -209,7 +209,7 @@ typedef union {
 #if !(defined(__ASSEMBLY__) || defined(__IAR_SYSTEMS_ASM__))
 typedef union {
   struct {
-    uint32_t INVALL:1;         /*!< bit:      0  Cache Controller invali2025-05-30 All    */
+    uint32_t INVALL:1;         /*!< bit:      0  Cache Controller invalidate All    */
     uint32_t :31;              /*!< bit:  1..31  Reserved                           */
   } bit;                       /*!< Structure used for bit  access                  */
   uint32_t reg;                /*!< Type      used for register access              */
@@ -219,7 +219,7 @@ typedef union {
 #define CMCC_MAINT0_OFFSET          0x20         /**< \brief (CMCC_MAINT0 offset) Cache Maintenance Register 0 */
 #define CMCC_MAINT0_RESETVALUE      _U_(0x00000000) /**< \brief (CMCC_MAINT0 reset_value) Cache Maintenance Register 0 */
 
-#define CMCC_MAINT0_INVALL_Pos      0            /**< \brief (CMCC_MAINT0) Cache Controller invali2025-05-30 All */
+#define CMCC_MAINT0_INVALL_Pos      0            /**< \brief (CMCC_MAINT0) Cache Controller invalidate All */
 #define CMCC_MAINT0_INVALL          (_U_(0x1) << CMCC_MAINT0_INVALL_Pos)
 #define CMCC_MAINT0_MASK            _U_(0x00000001) /**< \brief (CMCC_MAINT0) MASK Register */
 
@@ -228,9 +228,9 @@ typedef union {
 typedef union {
   struct {
     uint32_t :4;               /*!< bit:  0.. 3  Reserved                           */
-    uint32_t INDEX:8;          /*!< bit:  4..11  Invali2025-05-30 Index                   */
+    uint32_t INDEX:8;          /*!< bit:  4..11  Invalidate Index                   */
     uint32_t :16;              /*!< bit: 12..27  Reserved                           */
-    uint32_t WAY:4;            /*!< bit: 28..31  Invali2025-05-30 Way                     */
+    uint32_t WAY:4;            /*!< bit: 28..31  Invalidate Way                     */
   } bit;                       /*!< Structure used for bit  access                  */
   uint32_t reg;                /*!< Type      used for register access              */
 } CMCC_MAINT1_Type;
@@ -239,10 +239,10 @@ typedef union {
 #define CMCC_MAINT1_OFFSET          0x24         /**< \brief (CMCC_MAINT1 offset) Cache Maintenance Register 1 */
 #define CMCC_MAINT1_RESETVALUE      _U_(0x00000000) /**< \brief (CMCC_MAINT1 reset_value) Cache Maintenance Register 1 */
 
-#define CMCC_MAINT1_INDEX_Pos       4            /**< \brief (CMCC_MAINT1) Invali2025-05-30 Index */
+#define CMCC_MAINT1_INDEX_Pos       4            /**< \brief (CMCC_MAINT1) Invalidate Index */
 #define CMCC_MAINT1_INDEX_Msk       (_U_(0xFF) << CMCC_MAINT1_INDEX_Pos)
 #define CMCC_MAINT1_INDEX(value)    (CMCC_MAINT1_INDEX_Msk & ((value) << CMCC_MAINT1_INDEX_Pos))
-#define CMCC_MAINT1_WAY_Pos         28           /**< \brief (CMCC_MAINT1) Invali2025-05-30 Way */
+#define CMCC_MAINT1_WAY_Pos         28           /**< \brief (CMCC_MAINT1) Invalidate Way */
 #define CMCC_MAINT1_WAY_Msk         (_U_(0xF) << CMCC_MAINT1_WAY_Pos)
 #define CMCC_MAINT1_WAY(value)      (CMCC_MAINT1_WAY_Msk & ((value) << CMCC_MAINT1_WAY_Pos))
 #define   CMCC_MAINT1_WAY_WAY0_Val        _U_(0x0)   /**< \brief (CMCC_MAINT1) Way 0 is selection for index invalidation */

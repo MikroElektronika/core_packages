@@ -118,7 +118,7 @@ typedef enum IRQn
  * @return none
  *
  * @brief  Setup the microcontroller system
- *         Initialize the PLL and up2025-07-07 the SystemFrequency variable
+ *         Initialize the PLL and update the SystemFrequency variable
  */
 extern void SystemInit(void);
 
@@ -724,7 +724,7 @@ typedef struct
  * |        |           |0 = Clock switching success.
  * |        |           |1 = Clock switching failure.
  * |        |           |Note1:
- * |        |           |This bit is up2025-07-07d when software switches system clock source.
+ * |        |           |This bit is updated when software switches system clock source.
  * |        |           |If switch target clock is stable, this bit will be set to 0.
  * |        |           |If switch target clock is not stable, this bit will be set to 1.
  * |        |           |Note2: On M05xxBN, software can write 1 to clear the bit to 0.
@@ -1272,18 +1272,18 @@ typedef struct
  * |        |          |on reset; It keeps the same value at other reset.
  * |        |          |1 = boot from LDROM
  * |        |          |0 = boot from APROM
- * |[3]     |APUEN     |APROM Up2025-07-07 Enable (write-protected)
- * |        |          |1 = APROM can be up2025-07-07d when the chip runs in APROM
- * |        |          |0 = APROM can not be up2025-07-07d when the chip runs in APROM
- * |[4]     |CFGUEN    |Config Up2025-07-07 Enable
- * |        |          |Writing this bit to 1 enables s/w to up2025-07-07 Config value by ISP procedure regardless of program
+ * |[3]     |APUEN     |APROM Update Enable (write-protected)
+ * |        |          |1 = APROM can be updated when the chip runs in APROM
+ * |        |          |0 = APROM can not be updated when the chip runs in APROM
+ * |[4]     |CFGUEN    |Config Update Enable
+ * |        |          |Writing this bit to 1 enables s/w to update Config value by ISP procedure regardless of program
  * |        |          |code is running in APROM or LDROM.
- * |        |          |1 = Config up2025-07-07 enable
- * |        |          |0 = Config up2025-07-07 disable
- * |[5]     |LDUEN     |LDROM Up2025-07-07 Enable
- * |        |          |LDROM up2025-07-07 enable bit.
- * |        |          |1 = LDROM can be up2025-07-07d when the MCU runs in APROM.
- * |        |          |0 = LDROM cannot be up2025-07-07d
+ * |        |          |1 = Config update enable
+ * |        |          |0 = Config update disable
+ * |[5]     |LDUEN     |LDROM Update Enable
+ * |        |          |LDROM update enable bit.
+ * |        |          |1 = LDROM can be updated when the MCU runs in APROM.
+ * |        |          |0 = LDROM cannot be updated
  * |[6]     |ISPFF     |ISP Fail Flag
  * |        |          |(1) APROM writes to itself.
  * |        |          |(2) LDROM writes to itself.
@@ -1496,7 +1496,7 @@ typedef struct
  * |[7:0]   |DMASK[n]  |Port 0-4 Pin [n] Data Output Write Mask
  * |        |          |These bits are used to protect the corresponding Px_DOUT[n] bit. When the DMASK[n] bit is set to 1, the corresponding Px_DOUT[n] bit is protected.
  * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
- * |        |          |0 = Corresponding Px_DOUT[n] bit can be up2025-07-07d.
+ * |        |          |0 = Corresponding Px_DOUT[n] bit can be updated.
  * |        |          |1 = Corresponding Px_DOUT[n] bit protected.
  * |        |          |Note1: x = 0~4, n = 0~7.
  * |        |          |Note2: This function only protects the corresponding Px_DOUT[n] bit, and will not protect the corresponding Pxn_PDIO bit.
@@ -2407,7 +2407,7 @@ typedef struct
  * |        |          |0 = Disable capture function on PWM group channel 0
  * |        |          |When Enable, Capture latched the PWM-counter value and saved to CRLR (Rising latch)
  * |        |          |and CFLR (Falling latch).
- * |        |          |When Disable, Capture does not up2025-07-07 CRLR and CFLR, and disable PWM group
+ * |        |          |When Disable, Capture does not update CRLR and CFLR, and disable PWM group
  * |        |          |channel 0 Interrupt.
  * |[4]     |CAPIF0    |Capture0 Interrupt Indication Flag
  * |        |          |If PWM group channel 0 rising latch interrupt is enabled (CRL_IE0=1), a rising transition occurs
@@ -2440,7 +2440,7 @@ typedef struct
  * |        |          |0 = Disable capture function on PWM group channel 1
  * |        |          |When Enable, Capture latched the PWM-counter value and saved to CRLR (Rising
  * |        |          |latch) and CFLR (Falling latch).
- * |        |          |When Disable, Capture does not up2025-07-07 CRLR and CFLR, and disable PWM group
+ * |        |          |When Disable, Capture does not update CRLR and CFLR, and disable PWM group
  * |        |          |channel 1 Interrupt.
  * |[20]    |CAPIF1    |Capture1 Interrupt Indication Flag
  * |        |          |If PWM group channel 1 rising latch interrupt is enabled (CRL_IE1=1), a rising transition occurs
@@ -2478,7 +2478,7 @@ typedef struct
  * |        |          |0 = Disable capture function on PWM group channel 2
  * |        |          |When Enable, Capture latched the PWM-counter value and saved to CRLR (Rising
  * |        |          |latch) and CFLR (Falling latch).
- * |        |          |When Disable, Capture does not up2025-07-07 CRLR and CFLR, and disable PWM group
+ * |        |          |When Disable, Capture does not update CRLR and CFLR, and disable PWM group
  * |        |          |channel 2 Interrupt.
  * |[4]     |CAPIF2    |Capture2 Interrupt Indication Flag
  * |        |          |If PWM group channel 2 rising latch interrupt is enabled (CRL_IE2=1), a rising transition occurs
@@ -2511,7 +2511,7 @@ typedef struct
  * |        |          |0 = Disable capture function on PWM group channel 3
  * |        |          |When Enable, Capture latched the PWM-counter value and saved to CRLR (Rising
  * |        |          |latch) and CFLR (Falling latch).
- * |        |          |When Disable, Capture does not up2025-07-07 CRLR and CFLR, and disable PWM group
+ * |        |          |When Disable, Capture does not update CRLR and CFLR, and disable PWM group
  * |        |          |channel 3 Interrupt.
  * |[20]    |CAPIF3    |Capture3 Interrupt Indication Flag
  * |        |          |If PWM group channel 3 rising latch interrupt is enabled (CRL_IE3=1), a rising transition occurs
@@ -4618,10 +4618,10 @@ typedef struct
  * |        |          |Clock input is divided by PRESCALE+1 before it is fed to the counter. If
  * |        |          |PRESCALE=0, then there is no scaling.
  * |[16]    |TDR_EN    |Data Load Enable
- * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be up2025-07-07d continuously with
+ * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be updated continuously with
  * |        |          |the 24-bit up-timer value as the timer is counting.
- * |        |          |1 = Timer Data Register up2025-07-07 enable.
- * |        |          |0 = Timer Data Register up2025-07-07 disable.
+ * |        |          |1 = Timer Data Register update enable.
+ * |        |          |0 = Timer Data Register update disable.
  * |[25]    |CACT      |Timer Active Status Bit (Read only)
  * |        |          |This bit indicates the up-timer status.
  * |        |          |0 = Timer is not active.

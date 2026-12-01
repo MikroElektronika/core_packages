@@ -1,7 +1,7 @@
 {
     "def_file": "NUC029TAE.json",
     "family_uid": "NUC029AN",
-    "flash": "36864",
+    "flash": "32768",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "50.000",
     "name": "NUC029TAE",

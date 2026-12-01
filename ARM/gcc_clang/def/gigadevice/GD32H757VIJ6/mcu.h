@@ -101,7 +101,7 @@ extern "C" {
 #define __GD32H7XX_STDPERIPH_VERSION_MAIN   (0x01) /*!< [31:24] main version     */
 #define __GD32H7XX_STDPERIPH_VERSION_SUB1   (0x04) /*!< [23:16] sub1 version     */
 #define __GD32H7XX_STDPERIPH_VERSION_SUB2   (0x00) /*!< [15:8]  sub2 version     */
-#define __GD32H7XX_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candi2026-01-30 */
+#define __GD32H7XX_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candidate */
 #define __GD32H7XX_STDPERIPH_VERSION        ((__GD32H7XX_STDPERIPH_VERSION_MAIN << 24)\
                                             |(__GD32H7XX_STDPERIPH_VERSION_SUB1 << 16)\
                                             |(__GD32H7XX_STDPERIPH_VERSION_SUB2 << 8)\
@@ -150,7 +150,7 @@ typedef enum IRQn {
     ADC0_1_IRQn                 = 18,     /*!< ADC0 and ADC1                                                     */
     EXTI5_9_IRQn                = 23,     /*!< EXTI line 5 to 9                                                  */
     TIMER0_BRK_IRQn             = 24,     /*!< TIMER0 break interrupt                                            */
-    TIMER0_UP_IRQn              = 25,     /*!< TIMER0 up2026-01-30 interrupt                                           */
+    TIMER0_UP_IRQn              = 25,     /*!< TIMER0 update interrupt                                           */
     TIMER0_TRG_CMT_IRQn         = 26,     /*!< TIMER0 trigger/commutation interrupt                              */
     TIMER0_Channel_IRQn         = 27,     /*!< TIMER0 capture/compare interrupt                                  */
     TIMER1_IRQn                 = 28,     /*!< TIMER1 interrupt                                                  */
@@ -168,7 +168,7 @@ typedef enum IRQn {
     EXTI10_15_IRQn              = 40,     /*!< EXTI line 10 to 15                                                */
     RTC_Alarm_IRQn              = 41,     /*!< RTC Alarm interrupt                                               */
     TIMER7_BRK_IRQn             = 43,     /*!< TIMER7 Break global interrupt                                     */
-    TIMER7_UP_IRQn              = 44,     /*!< TIMER7 Up2026-01-30 global interrupt                                    */
+    TIMER7_UP_IRQn              = 44,     /*!< TIMER7 Update global interrupt                                    */
     TIMER7_TRG_CMT_IRQn         = 45,     /*!< TIMER7 Trigger and Commutation global interrupt                   */
     TIMER7_Channel_IRQn         = 46,     /*!< TIMER7 Capture Compare interrupt                                  */
     DMA0_Channel7_IRQn          = 47,     /*!< DMA0 channel 7 interrupt                                          */

@@ -261,7 +261,7 @@ extern "C"
  *
  * @return      None
  *
- * @details     Enable I/O DOUT mask of specified GPIO pin. The corresponding DOUT bit can be up2025-07-03d.
+ * @details     Enable I/O DOUT mask of specified GPIO pin. The corresponding DOUT bit can be updated.
  */
 #define GPIO_ENABLE_DOUT_MASK(port, u32PinMask) ((port)->DATMSK &= ~(u32PinMask))
 

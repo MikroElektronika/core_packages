@@ -76,7 +76,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding DOUT (Px_DOUT[n]) bit
      * |        |          |When the DATMSK (Px_DATMSK[n]) bit is set to 1, the corresponding DOUT (Px_DOUT[n]) bit is protected
      * |        |          |If the write signal is masked, writing data to the protect bit is ineffective.
-     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be up2025-06-27d.
+     * |        |          |0 = Corresponding DOUT (Px_DOUT[n]) bit can be updated.
      * |        |          |1 = Corresponding DOUT (Px_DOUT[n]) bit protected.
      * |        |          |Note 1: This function only protects the corresponding DOUT (Px_DOUT[n]) bit, and will not protect the corresponding PDIO (Pxn_PDIO[0]) bit.
      * |        |          |Note 2: The PA.6~PA.15/PB.0~PB.3/PB.8~PB.15/PC.8~15/PD.8~15 pin is ineffective.

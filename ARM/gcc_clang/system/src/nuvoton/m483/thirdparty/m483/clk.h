@@ -635,7 +635,7 @@ __STATIC_INLINE void CLK_SysTickDelay(uint32_t us)
   * @return     None
   * @details    Use the SysTick to generate the long delay time and the UNIT is in us.
   *             The SysTick clock source is from HCLK, i.e the same as system core clock.
-  *             User can use SystemCoreClockUp2025-06-16() to calculate CyclesPerUs automatically before using this function.
+  *             User can use SystemCoreClockUpdate() to calculate CyclesPerUs automatically before using this function.
   */
 __STATIC_INLINE void CLK_SysTickLongDelay(uint32_t us)
 {

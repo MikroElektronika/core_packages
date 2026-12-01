@@ -5068,12 +5068,12 @@ typedef struct
      * |[20]    |TXDMAEN   |TX DMA Enable Control (Transmit Path)
      * |        |          |0 = TX DMA mode Disabled.
      * |        |          |1 = TX DMA mode Enabled.
-     * |        |          |Note: The I2S_TXSTADDR will be up2025-06-16d to new setting only when TXDMAEN is from low to high.
+     * |        |          |Note: The I2S_TXSTADDR will be updated to new setting only when TXDMAEN is from low to high.
      * |        |          |Therefore, if you want to change I2S_TXSTADDR, you should confirm TXDMAEN is disable.
      * |[21]    |RXDMAEN   |RX DMA Enable Control (Record Path)
      * |        |          |0 = RX DMA mode Disabled.
      * |        |          |1 = RX DMA mode Enabled.
-     * |        |          |Note: The I2S_RXSTADDR will be up2025-06-16d to new setting only when RXDMAEN is from low to high.
+     * |        |          |Note: The I2S_RXSTADDR will be updated to new setting only when RXDMAEN is from low to high.
      * |        |          |Therefore, if you want to change I2S_RXSTADDR, you should confirm RXDMAEN is disable.
      * |[23]    |RXLCH     |Receive Left Channel Enable Control
      * |        |          |When monaural format is selected (MONO = 1), I2S will receive right channel data if.
@@ -6129,7 +6129,7 @@ typedef struct
      * |        |          |0 = Capture function Disabled.
      * |        |          |1 = Capture function Enabled.
      * |        |          |Note1: When Enabled, Capture latched the PWM-counter value and saved to PWM_RCAPDAT0 (Rising latch) and PWM_FCAPDAT0 (Falling latch).
-     * |        |          |Note2: When Disabled, Capture does not up2025-06-16 PWM_RCAPDAT0 and PWM_FCAPDAT0, and disable Channel 0 Interrupt.
+     * |        |          |Note2: When Disabled, Capture does not update PWM_RCAPDAT0 and PWM_FCAPDAT0, and disable Channel 0 Interrupt.
      * |[4]     |CAPIF0    |Capture 0 Interrupt Indication
      * |        |          |0 = Interrupt Flag OFF.
      * |        |          |1 = Interrupt Flag ON.
@@ -6158,7 +6158,7 @@ typedef struct
      * |        |          |0 = Capture function Disabled.
      * |        |          |1 = Capture function Enabled.
      * |        |          |Note1: When Enabled, Capture latched the PMW-counter 1 and saved to PWM_RCAPDAT1 (Rising latch) and PWM_FCAPDAT1 (Falling latch).
-     * |        |          |Note2: When Disabled, Capture does not up2025-06-16 PWM_RCAPDAT1 and PWM_FCAPDAT1, and disable Channel 1 Interrupt.
+     * |        |          |Note2: When Disabled, Capture does not update PWM_RCAPDAT1 and PWM_FCAPDAT1, and disable Channel 1 Interrupt.
      * |[20]    |CAPIF1    |Capture 1 Interrupt Indication
      * |        |          |0 = Interrupt Flag OFF.
      * |        |          |1 = Interrupt Flag ON.
@@ -6197,7 +6197,7 @@ typedef struct
      * |        |          |0 = Capture function Disabled.
      * |        |          |1 = Capture function Enabled.
      * |        |          |Note: When Enabled, Capture latched the PMW-counter value and saved to PWM_RCAPDAT2 (Rising latch) and PWM_FCAPDAT2 (Falling latch).
-     * |        |          |When Disabled, Capture does not up2025-06-16 PWM_RCAPDAT2 and PWM_FCAPDAT2, and disable Channel 2 Interrup.
+     * |        |          |When Disabled, Capture does not update PWM_RCAPDAT2 and PWM_FCAPDAT2, and disable Channel 2 Interrup.
      * |[4]     |CAPIF2    |Capture 2 Interrupt Indication
      * |        |          |0 = Interrupt Flag OFF.
      * |        |          |1 = Interrupt Flag ON.
@@ -6225,7 +6225,7 @@ typedef struct
      * |        |          |0 = Capture function Disabled.
      * |        |          |1 = Capture function Enabled.
      * |        |          |Note: When Enabled, Capture latched the PMW-counter and saved to PWM_RCAPDAT3 (Rising latch) and PWM_FCAPDAT3 (Falling latch).
-     * |        |          |When Disabled, Capture does not up2025-06-16 PWM_RCAPDAT3 and PWM_FCAPDAT3, and disable Channel 3 Interrup.
+     * |        |          |When Disabled, Capture does not update PWM_RCAPDAT3 and PWM_FCAPDAT3, and disable Channel 3 Interrup.
      * |[20]    |CAPIF3    |Capture 3 Interrupt Indication
      * |        |          |0 = Interrupt Flag OFF.
      * |        |          |1 = Interrupt Flag ON.
@@ -7963,7 +7963,7 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[0]     |VALIDSTS  |Validation Status Bit
-     * |        |          |This bit will be up2025-06-16d when the VALIDEN bit changes.
+     * |        |          |This bit will be updated when the VALIDEN bit changes.
      * |        |          |0 = Code in SPI Flash is not valid.
      * |        |          |1 = Code in SPI Flash is valid.
      * |        |          |Note: Write 0 to clear it to 0.
@@ -7971,7 +7971,7 @@ typedef struct
      * |        |          |Setting this bit to enable the validation function.
      * |        |          |The function can check whether the code in SPI Flash is valid or no.
      * |        |          |0=>1 (Rising Edge) = Enable the validation and clear the VALIDSTS bit.
-     * |        |          |1=>0 (Falling Edge) = Disable the validation and up2025-06-16 the VALIDSTS bit.
+     * |        |          |1=>0 (Falling Edge) = Disable the validation and update the VALIDSTS bit.
     */
     __IO uint32_t VALIDCTL;
 
@@ -8845,9 +8845,9 @@ typedef struct
      * |        |          |Timer input clock source is divided by (PSC+1) before it is fed to the timer up counter.
      * |        |          |If this field is 0 (PSC = 0), then there is no scalin.
      * |[16]    |CNTDATEN  |Data Load Enable Control
-     * |        |          |When this bit is set, timer counter value (TIMERx_CNT) will be up2025-06-16d continuously to monitor internal 24-bit up counter value as the counter is counting.
-     * |        |          |0 = Timer Data Register up2025-06-16 Disabled.
-     * |        |          |1 = Timer Data Register up2025-06-16 Enabled while timer counter is active.
+     * |        |          |When this bit is set, timer counter value (TIMERx_CNT) will be updated continuously to monitor internal 24-bit up counter value as the counter is counting.
+     * |        |          |0 = Timer Data Register update Disabled.
+     * |        |          |1 = Timer Data Register update Enabled while timer counter is active.
      * |[23]    |WKEN      |Wake-Up Enable Control
      * |        |          |If this bit is set to 1, while timer interrupt flag TIF (TIMERx_INTSTS[0]) is 1 and INTEN (TIMERx_CTL[29]) is enabled, the timer interrupt signal will generate a wake-up trigger event to CPU.
      * |        |          |0 = Wake-up trigger event Disabled if timer interrupt signal generated.
@@ -9662,9 +9662,9 @@ typedef struct
      * |        |          |Note1: This bit is only valid in LIN Slave mode (SLVEN (UART_LINCTL[0]) = 1).
      * |        |          |Note2: When operating in Automatic Resynchronization mode, the baud rate setting must be mode2 (BAUDM1 (UART_BAUD [29]) and BAUDM0 (UART_BAUD [28]) must be 1).
      * |        |          |Note3: The control and interactions of this field are explained in 6.10.5.9(Slave mode with automatic resynchronization).
-     * |[3]     |SLVDUEN   |LIN Slave Divider Up2025-06-16 Method Enable Control
-     * |        |          |0 = UART_BAUD up2025-06-16d is written by software (if no automatic resynchronization up2025-06-16 occurs at the same time).
-     * |        |          |1 = UART_BAUD is up2025-06-16d at the next received character
+     * |[3]     |SLVDUEN   |LIN Slave Divider Update Method Enable Control
+     * |        |          |0 = UART_BAUD updated is written by software (if no automatic resynchronization update occurs at the same time).
+     * |        |          |1 = UART_BAUD is updated at the next received character
      * |        |          |User must set the bit before checksum reception.
      * |        |          |Note1: This bit is only valid in LIN Slave mode (SLVEN (UART_LINCTL[0]) = 1).
      * |        |          |Note2: This bit is used for LIN Slave Automatic Resynchronization mode
@@ -10193,8 +10193,8 @@ typedef struct
         * |        |          |1 = The last USB packet could not be accepted or provided because the endpoint was stalled, and was acknowledged with a STALL.
         * |        |          |Write 1 to clear this bit to 0.
         * |[10]    |NYETIF    |NYET Sent
-        * |        |          |0 = The space available in the RAM is sufficient to accommo2025-06-16 the next on coming data packet.
-        * |        |          |1 = The space available in the RAM is not sufficient to accommo2025-06-16 the next on coming data packet.
+        * |        |          |0 = The space available in the RAM is sufficient to accommodate the next on coming data packet.
+        * |        |          |1 = The space available in the RAM is not sufficient to accommodate the next on coming data packet.
         * |        |          |Write 1 to clear this bit to 0.
         * |[11]    |ERRIF     |ERR Sent
         * |        |          |0 = No any error in the transaction.
@@ -10297,12 +10297,12 @@ typedef struct
      * |        |          |1 = The packet buffer is flushed by user.
      * |[2:1]   |MODE      |Mode Control
      * |        |          |The two bits determine the operation mode of the in-endpoint.
-     * |        |          |00 = Auto-Vali2025-06-16 Mode.
-     * |        |          |01 = Manual-Vali2025-06-16 Mode.
+     * |        |          |00 = Auto-Validate Mode.
+     * |        |          |01 = Manual-Validate Mode.
      * |        |          |10 = Fly Mode.
      * |        |          |11 = Reserved.
      * |        |          |Note: These bits are not valid for an out-endpoint.
-     * |        |          |The auto vali2025-06-16 mode will be activated when the reserved mode is selected.
+     * |        |          |The auto validate mode will be activated when the reserved mode is selected.
      * |[3]     |TOGGLE    |Endpoint Toggle
      * |        |          |This bit is used to clear the endpoint data toggle bit.
      * |        |          |Reading this bit returns the current state of the endpoint data toggle bi.
@@ -10322,11 +10322,11 @@ typedef struct
      * |        |          |0 = A zero packet is not sent to the host on reception of an IN-token.
      * |        |          |1 = A zero packet is sent to the host on reception of an IN-token.
      * |[6]     |SHORTTXEN |Short Packet Transfer Enable Bit
-     * |        |          |This bit is applicable only in case of Auto-Vali2025-06-16 Method.
-     * |        |          |This bit is set to vali2025-06-16 any remaining data in the buffer which is not equal to the MPS of the endpoint, and happens to be the last transfer.
+     * |        |          |This bit is applicable only in case of Auto-Validate Method.
+     * |        |          |This bit is set to validate any remaining data in the buffer which is not equal to the MPS of the endpoint, and happens to be the last transfer.
      * |        |          |This bit gets cleared once the data packet is sen.
-     * |        |          |0 = Not vali2025-06-16 any remaining data in the buffer which is not equal to the MPS of the endpoint.
-     * |        |          |1 = Vali2025-06-16 any remaining data in the buffer which is not equal to the MPS of the endpoint.
+     * |        |          |0 = Not validate any remaining data in the buffer which is not equal to the MPS of the endpoint.
+     * |        |          |1 = Validate any remaining data in the buffer which is not equal to the MPS of the endpoint.
      * |[7]     |DISBUF    |Buffer Disable Bit
      * |        |          |This bit is used to receive unknown size OUT short packet.
      * |        |          |The received packet size is reference USBD_EPxDATCNT registe.
@@ -10750,7 +10750,7 @@ typedef struct
      * |        |          |This mechanism holds the host from moving to the next request, until the local CPU is also ready to process the next reques.
      * |        |          |1 = This bit is set to one by the USB device controller, whenever a setup token is received.
      * |        |          |The local CPU can take its own time to finish off any house-keeping work based on the request and then clear this bi.
-     * |        |          |Note: This bit can be up2025-06-16d only when CPU writes data[1:0] is 0x2 or 0x0.
+     * |        |          |Note: This bit can be updated only when CPU writes data[1:0] is 0x2 or 0x0.
      * |[1]     |STALLEN   |Stall Enable Control
      * |        |          |When this stall bit is set, the control endpoint sends a stall handshake in response to any in or out token thereafter.
      * |        |          |This is typically used for response to invalid/unsupported requests.
@@ -10759,7 +10759,7 @@ typedef struct
      * |        |          |Thus, the local CPU does not need to write again to clear this bi.
      * |        |          |0 = No sends a stall handshake in response to any in or out token thereafter.
      * |        |          |1 = The control endpoint sends a stall handshake in response to any in or out token thereafter.
-     * |        |          |Note: This bit can be up2025-06-16d only when CPU writes data[1:0] 0x2 or 0x0.
+     * |        |          |Note: This bit can be updated only when CPU writes data[1:0] 0x2 or 0x0.
      * |[2]     |ZEROLEN   |Zero Packet Length
      * |        |          |This bit is valid for Auto Validation mode only.
      * |        |          |0 = No zero length packet to the host during Data stage to an IN token.
@@ -13493,8 +13493,8 @@ typedef struct
      * |        |          |1 = Schedule Overrun has occurred.
      * |[1]     |WDH       |Write Back Done Head
      * |        |          |Set after the Host Controller has written HcDoneHead to HccaDoneHead.
-     * |        |          |Further up2025-06-16s of the HccaDoneHead will not occur until this bit has been cleare.
-     * |        |          |0 =.Host Controller didn't up2025-06-16 HccaDoneHead.
+     * |        |          |Further updates of the HccaDoneHead will not occur until this bit has been cleare.
+     * |        |          |0 =.Host Controller didn't update HccaDoneHead.
      * |        |          |1 =.Host Controller has written HcDoneHead to HccaDoneHead.
      * |[2]     |SF        |Start Of Frame
      * |        |          |Set when the Frame Management functional block signals a 'Start of Frame' event.

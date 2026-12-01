@@ -79,8 +79,8 @@
 #define   PWM_CMR_CES_DOUBLE_EVENT_Val        _U_(0x1)                                             /**< (PWM_CMR) At half of PWM period AND at the end of PWM period  */
 #define PWM_CMR_CES_SINGLE_EVENT              (PWM_CMR_CES_SINGLE_EVENT_Val << PWM_CMR_CES_Pos)    /**< (PWM_CMR) At the end of PWM period Position  */
 #define PWM_CMR_CES_DOUBLE_EVENT              (PWM_CMR_CES_DOUBLE_EVENT_Val << PWM_CMR_CES_Pos)    /**< (PWM_CMR) At half of PWM period AND at the end of PWM period Position  */
-#define PWM_CMR_UPDS_Pos                      _U_(11)                                              /**< (PWM_CMR) Up2025-05-20 Selection Position */
-#define PWM_CMR_UPDS_Msk                      (_U_(0x1) << PWM_CMR_UPDS_Pos)                       /**< (PWM_CMR) Up2025-05-20 Selection Mask */
+#define PWM_CMR_UPDS_Pos                      _U_(11)                                              /**< (PWM_CMR) Update Selection Position */
+#define PWM_CMR_UPDS_Msk                      (_U_(0x1) << PWM_CMR_UPDS_Pos)                       /**< (PWM_CMR) Update Selection Mask */
 #define PWM_CMR_UPDS(value)                   (PWM_CMR_UPDS_Msk & ((value) << PWM_CMR_UPDS_Pos))  
 #define   PWM_CMR_UPDS_UPDATE_AT_PERIOD_Val   _U_(0x0)                                             /**< (PWM_CMR) At the next end of PWM period  */
 #define   PWM_CMR_UPDS_UPDATE_AT_HALF_PERIOD_Val _U_(0x1)                                             /**< (PWM_CMR) At the next end of Half PWM period  */
@@ -114,9 +114,9 @@
 #define PWM_CDTY_Msk                          _U_(0x00FFFFFF)                                      /**< (PWM_CDTY) Register Mask  */
 
 
-/* -------- PWM_CDTYUPD : (PWM Offset: 0x08) ( /W 32) PWM Channel Duty Cycle Up2025-05-20 Register -------- */
-#define PWM_CDTYUPD_CDTYUPD_Pos               _U_(0)                                               /**< (PWM_CDTYUPD) Channel Duty-Cycle Up2025-05-20 Position */
-#define PWM_CDTYUPD_CDTYUPD_Msk               (_U_(0xFFFFFF) << PWM_CDTYUPD_CDTYUPD_Pos)           /**< (PWM_CDTYUPD) Channel Duty-Cycle Up2025-05-20 Mask */
+/* -------- PWM_CDTYUPD : (PWM Offset: 0x08) ( /W 32) PWM Channel Duty Cycle Update Register -------- */
+#define PWM_CDTYUPD_CDTYUPD_Pos               _U_(0)                                               /**< (PWM_CDTYUPD) Channel Duty-Cycle Update Position */
+#define PWM_CDTYUPD_CDTYUPD_Msk               (_U_(0xFFFFFF) << PWM_CDTYUPD_CDTYUPD_Pos)           /**< (PWM_CDTYUPD) Channel Duty-Cycle Update Mask */
 #define PWM_CDTYUPD_CDTYUPD(value)            (PWM_CDTYUPD_CDTYUPD_Msk & ((value) << PWM_CDTYUPD_CDTYUPD_Pos))
 #define PWM_CDTYUPD_Msk                       _U_(0x00FFFFFF)                                      /**< (PWM_CDTYUPD) Register Mask  */
 
@@ -128,9 +128,9 @@
 #define PWM_CPRD_Msk                          _U_(0x00FFFFFF)                                      /**< (PWM_CPRD) Register Mask  */
 
 
-/* -------- PWM_CPRDUPD : (PWM Offset: 0x10) ( /W 32) PWM Channel Period Up2025-05-20 Register -------- */
-#define PWM_CPRDUPD_CPRDUPD_Pos               _U_(0)                                               /**< (PWM_CPRDUPD) Channel Period Up2025-05-20 Position */
-#define PWM_CPRDUPD_CPRDUPD_Msk               (_U_(0xFFFFFF) << PWM_CPRDUPD_CPRDUPD_Pos)           /**< (PWM_CPRDUPD) Channel Period Up2025-05-20 Mask */
+/* -------- PWM_CPRDUPD : (PWM Offset: 0x10) ( /W 32) PWM Channel Period Update Register -------- */
+#define PWM_CPRDUPD_CPRDUPD_Pos               _U_(0)                                               /**< (PWM_CPRDUPD) Channel Period Update Position */
+#define PWM_CPRDUPD_CPRDUPD_Msk               (_U_(0xFFFFFF) << PWM_CPRDUPD_CPRDUPD_Pos)           /**< (PWM_CPRDUPD) Channel Period Update Mask */
 #define PWM_CPRDUPD_CPRDUPD(value)            (PWM_CPRDUPD_CPRDUPD_Msk & ((value) << PWM_CPRDUPD_CPRDUPD_Pos))
 #define PWM_CPRDUPD_Msk                       _U_(0x00FFFFFF)                                      /**< (PWM_CPRDUPD) Register Mask  */
 
@@ -152,12 +152,12 @@
 #define PWM_DT_Msk                            _U_(0xFFFFFFFF)                                      /**< (PWM_DT) Register Mask  */
 
 
-/* -------- PWM_DTUPD : (PWM Offset: 0x1C) ( /W 32) PWM Channel Dead Time Up2025-05-20 Register -------- */
-#define PWM_DTUPD_DTHUPD_Pos                  _U_(0)                                               /**< (PWM_DTUPD) Dead-Time Value Up2025-05-20 for PWMHx Output Position */
-#define PWM_DTUPD_DTHUPD_Msk                  (_U_(0xFFFF) << PWM_DTUPD_DTHUPD_Pos)                /**< (PWM_DTUPD) Dead-Time Value Up2025-05-20 for PWMHx Output Mask */
+/* -------- PWM_DTUPD : (PWM Offset: 0x1C) ( /W 32) PWM Channel Dead Time Update Register -------- */
+#define PWM_DTUPD_DTHUPD_Pos                  _U_(0)                                               /**< (PWM_DTUPD) Dead-Time Value Update for PWMHx Output Position */
+#define PWM_DTUPD_DTHUPD_Msk                  (_U_(0xFFFF) << PWM_DTUPD_DTHUPD_Pos)                /**< (PWM_DTUPD) Dead-Time Value Update for PWMHx Output Mask */
 #define PWM_DTUPD_DTHUPD(value)               (PWM_DTUPD_DTHUPD_Msk & ((value) << PWM_DTUPD_DTHUPD_Pos))
-#define PWM_DTUPD_DTLUPD_Pos                  _U_(16)                                              /**< (PWM_DTUPD) Dead-Time Value Up2025-05-20 for PWMLx Output Position */
-#define PWM_DTUPD_DTLUPD_Msk                  (_U_(0xFFFF) << PWM_DTUPD_DTLUPD_Pos)                /**< (PWM_DTUPD) Dead-Time Value Up2025-05-20 for PWMLx Output Mask */
+#define PWM_DTUPD_DTLUPD_Pos                  _U_(16)                                              /**< (PWM_DTUPD) Dead-Time Value Update for PWMLx Output Position */
+#define PWM_DTUPD_DTLUPD_Msk                  (_U_(0xFFFF) << PWM_DTUPD_DTLUPD_Pos)                /**< (PWM_DTUPD) Dead-Time Value Update for PWMLx Output Mask */
 #define PWM_DTUPD_DTLUPD(value)               (PWM_DTUPD_DTLUPD_Msk & ((value) << PWM_DTUPD_DTLUPD_Pos))
 #define PWM_DTUPD_Msk                         _U_(0xFFFFFFFF)                                      /**< (PWM_DTUPD) Register Mask  */
 
@@ -176,12 +176,12 @@
 #define PWM_CMPV_Msk                          _U_(0x01FFFFFF)                                      /**< (PWM_CMPV) Register Mask  */
 
 
-/* -------- PWM_CMPVUPD : (PWM Offset: 0x04) ( /W 32) PWM Comparison 0 Value Up2025-05-20 Register -------- */
-#define PWM_CMPVUPD_CVUPD_Pos                 _U_(0)                                               /**< (PWM_CMPVUPD) Comparison x Value Up2025-05-20 Position */
-#define PWM_CMPVUPD_CVUPD_Msk                 (_U_(0xFFFFFF) << PWM_CMPVUPD_CVUPD_Pos)             /**< (PWM_CMPVUPD) Comparison x Value Up2025-05-20 Mask */
+/* -------- PWM_CMPVUPD : (PWM Offset: 0x04) ( /W 32) PWM Comparison 0 Value Update Register -------- */
+#define PWM_CMPVUPD_CVUPD_Pos                 _U_(0)                                               /**< (PWM_CMPVUPD) Comparison x Value Update Position */
+#define PWM_CMPVUPD_CVUPD_Msk                 (_U_(0xFFFFFF) << PWM_CMPVUPD_CVUPD_Pos)             /**< (PWM_CMPVUPD) Comparison x Value Update Mask */
 #define PWM_CMPVUPD_CVUPD(value)              (PWM_CMPVUPD_CVUPD_Msk & ((value) << PWM_CMPVUPD_CVUPD_Pos))
-#define PWM_CMPVUPD_CVMUPD_Pos                _U_(24)                                              /**< (PWM_CMPVUPD) Comparison x Value Mode Up2025-05-20 Position */
-#define PWM_CMPVUPD_CVMUPD_Msk                (_U_(0x1) << PWM_CMPVUPD_CVMUPD_Pos)                 /**< (PWM_CMPVUPD) Comparison x Value Mode Up2025-05-20 Mask */
+#define PWM_CMPVUPD_CVMUPD_Pos                _U_(24)                                              /**< (PWM_CMPVUPD) Comparison x Value Mode Update Position */
+#define PWM_CMPVUPD_CVMUPD_Msk                (_U_(0x1) << PWM_CMPVUPD_CVMUPD_Pos)                 /**< (PWM_CMPVUPD) Comparison x Value Mode Update Mask */
 #define PWM_CMPVUPD_CVMUPD(value)             (PWM_CMPVUPD_CVMUPD_Msk & ((value) << PWM_CMPVUPD_CVMUPD_Pos))
 #define PWM_CMPVUPD_Msk                       _U_(0x01FFFFFF)                                      /**< (PWM_CMPVUPD) Register Mask  */
 
@@ -199,27 +199,27 @@
 #define PWM_CMPM_CPRCNT_Pos                   _U_(12)                                              /**< (PWM_CMPM) Comparison x Period Counter Position */
 #define PWM_CMPM_CPRCNT_Msk                   (_U_(0xF) << PWM_CMPM_CPRCNT_Pos)                    /**< (PWM_CMPM) Comparison x Period Counter Mask */
 #define PWM_CMPM_CPRCNT(value)                (PWM_CMPM_CPRCNT_Msk & ((value) << PWM_CMPM_CPRCNT_Pos))
-#define PWM_CMPM_CUPR_Pos                     _U_(16)                                              /**< (PWM_CMPM) Comparison x Up2025-05-20 Period Position */
-#define PWM_CMPM_CUPR_Msk                     (_U_(0xF) << PWM_CMPM_CUPR_Pos)                      /**< (PWM_CMPM) Comparison x Up2025-05-20 Period Mask */
+#define PWM_CMPM_CUPR_Pos                     _U_(16)                                              /**< (PWM_CMPM) Comparison x Update Period Position */
+#define PWM_CMPM_CUPR_Msk                     (_U_(0xF) << PWM_CMPM_CUPR_Pos)                      /**< (PWM_CMPM) Comparison x Update Period Mask */
 #define PWM_CMPM_CUPR(value)                  (PWM_CMPM_CUPR_Msk & ((value) << PWM_CMPM_CUPR_Pos))
-#define PWM_CMPM_CUPRCNT_Pos                  _U_(20)                                              /**< (PWM_CMPM) Comparison x Up2025-05-20 Period Counter Position */
-#define PWM_CMPM_CUPRCNT_Msk                  (_U_(0xF) << PWM_CMPM_CUPRCNT_Pos)                   /**< (PWM_CMPM) Comparison x Up2025-05-20 Period Counter Mask */
+#define PWM_CMPM_CUPRCNT_Pos                  _U_(20)                                              /**< (PWM_CMPM) Comparison x Update Period Counter Position */
+#define PWM_CMPM_CUPRCNT_Msk                  (_U_(0xF) << PWM_CMPM_CUPRCNT_Pos)                   /**< (PWM_CMPM) Comparison x Update Period Counter Mask */
 #define PWM_CMPM_CUPRCNT(value)               (PWM_CMPM_CUPRCNT_Msk & ((value) << PWM_CMPM_CUPRCNT_Pos))
 #define PWM_CMPM_Msk                          _U_(0x00FFFFF1)                                      /**< (PWM_CMPM) Register Mask  */
 
 
-/* -------- PWM_CMPMUPD : (PWM Offset: 0x0C) ( /W 32) PWM Comparison 0 Mode Up2025-05-20 Register -------- */
-#define PWM_CMPMUPD_CENUPD_Pos                _U_(0)                                               /**< (PWM_CMPMUPD) Comparison x Enable Up2025-05-20 Position */
-#define PWM_CMPMUPD_CENUPD_Msk                (_U_(0x1) << PWM_CMPMUPD_CENUPD_Pos)                 /**< (PWM_CMPMUPD) Comparison x Enable Up2025-05-20 Mask */
+/* -------- PWM_CMPMUPD : (PWM Offset: 0x0C) ( /W 32) PWM Comparison 0 Mode Update Register -------- */
+#define PWM_CMPMUPD_CENUPD_Pos                _U_(0)                                               /**< (PWM_CMPMUPD) Comparison x Enable Update Position */
+#define PWM_CMPMUPD_CENUPD_Msk                (_U_(0x1) << PWM_CMPMUPD_CENUPD_Pos)                 /**< (PWM_CMPMUPD) Comparison x Enable Update Mask */
 #define PWM_CMPMUPD_CENUPD(value)             (PWM_CMPMUPD_CENUPD_Msk & ((value) << PWM_CMPMUPD_CENUPD_Pos))
-#define PWM_CMPMUPD_CTRUPD_Pos                _U_(4)                                               /**< (PWM_CMPMUPD) Comparison x Trigger Up2025-05-20 Position */
-#define PWM_CMPMUPD_CTRUPD_Msk                (_U_(0xF) << PWM_CMPMUPD_CTRUPD_Pos)                 /**< (PWM_CMPMUPD) Comparison x Trigger Up2025-05-20 Mask */
+#define PWM_CMPMUPD_CTRUPD_Pos                _U_(4)                                               /**< (PWM_CMPMUPD) Comparison x Trigger Update Position */
+#define PWM_CMPMUPD_CTRUPD_Msk                (_U_(0xF) << PWM_CMPMUPD_CTRUPD_Pos)                 /**< (PWM_CMPMUPD) Comparison x Trigger Update Mask */
 #define PWM_CMPMUPD_CTRUPD(value)             (PWM_CMPMUPD_CTRUPD_Msk & ((value) << PWM_CMPMUPD_CTRUPD_Pos))
-#define PWM_CMPMUPD_CPRUPD_Pos                _U_(8)                                               /**< (PWM_CMPMUPD) Comparison x Period Up2025-05-20 Position */
-#define PWM_CMPMUPD_CPRUPD_Msk                (_U_(0xF) << PWM_CMPMUPD_CPRUPD_Pos)                 /**< (PWM_CMPMUPD) Comparison x Period Up2025-05-20 Mask */
+#define PWM_CMPMUPD_CPRUPD_Pos                _U_(8)                                               /**< (PWM_CMPMUPD) Comparison x Period Update Position */
+#define PWM_CMPMUPD_CPRUPD_Msk                (_U_(0xF) << PWM_CMPMUPD_CPRUPD_Pos)                 /**< (PWM_CMPMUPD) Comparison x Period Update Mask */
 #define PWM_CMPMUPD_CPRUPD(value)             (PWM_CMPMUPD_CPRUPD_Msk & ((value) << PWM_CMPMUPD_CPRUPD_Pos))
-#define PWM_CMPMUPD_CUPRUPD_Pos               _U_(16)                                              /**< (PWM_CMPMUPD) Comparison x Up2025-05-20 Period Up2025-05-20 Position */
-#define PWM_CMPMUPD_CUPRUPD_Msk               (_U_(0xF) << PWM_CMPMUPD_CUPRUPD_Pos)                /**< (PWM_CMPMUPD) Comparison x Up2025-05-20 Period Up2025-05-20 Mask */
+#define PWM_CMPMUPD_CUPRUPD_Pos               _U_(16)                                              /**< (PWM_CMPMUPD) Comparison x Update Period Update Position */
+#define PWM_CMPMUPD_CUPRUPD_Msk               (_U_(0xF) << PWM_CMPMUPD_CUPRUPD_Pos)                /**< (PWM_CMPMUPD) Comparison x Update Period Update Mask */
 #define PWM_CMPMUPD_CUPRUPD(value)            (PWM_CMPMUPD_CUPRUPD_Msk & ((value) << PWM_CMPMUPD_CUPRUPD_Pos))
 #define PWM_CMPMUPD_Msk                       _U_(0x000F0FF1)                                      /**< (PWM_CMPMUPD) Register Mask  */
 
@@ -498,15 +498,15 @@
 #define PWM_SCM_SYNC3_Pos                     _U_(3)                                               /**< (PWM_SCM) Synchronous Channel 3 Position */
 #define PWM_SCM_SYNC3_Msk                     (_U_(0x1) << PWM_SCM_SYNC3_Pos)                      /**< (PWM_SCM) Synchronous Channel 3 Mask */
 #define PWM_SCM_SYNC3(value)                  (PWM_SCM_SYNC3_Msk & ((value) << PWM_SCM_SYNC3_Pos))
-#define PWM_SCM_UPDM_Pos                      _U_(16)                                              /**< (PWM_SCM) Synchronous Channels Up2025-05-20 Mode Position */
-#define PWM_SCM_UPDM_Msk                      (_U_(0x3) << PWM_SCM_UPDM_Pos)                       /**< (PWM_SCM) Synchronous Channels Up2025-05-20 Mode Mask */
+#define PWM_SCM_UPDM_Pos                      _U_(16)                                              /**< (PWM_SCM) Synchronous Channels Update Mode Position */
+#define PWM_SCM_UPDM_Msk                      (_U_(0x3) << PWM_SCM_UPDM_Pos)                       /**< (PWM_SCM) Synchronous Channels Update Mode Mask */
 #define PWM_SCM_UPDM(value)                   (PWM_SCM_UPDM_Msk & ((value) << PWM_SCM_UPDM_Pos))  
-#define   PWM_SCM_UPDM_MODE0_Val              _U_(0x0)                                             /**< (PWM_SCM) Manual write of double buffer registers and manual up2025-05-20 of synchronous channels  */
-#define   PWM_SCM_UPDM_MODE1_Val              _U_(0x1)                                             /**< (PWM_SCM) Manual write of double buffer registers and automatic up2025-05-20 of synchronous channels  */
-#define   PWM_SCM_UPDM_MODE2_Val              _U_(0x2)                                             /**< (PWM_SCM) Automatic write of duty-cycle up2025-05-20 registers by the DMA Controller and automatic up2025-05-20 of synchronous channels  */
-#define PWM_SCM_UPDM_MODE0                    (PWM_SCM_UPDM_MODE0_Val << PWM_SCM_UPDM_Pos)         /**< (PWM_SCM) Manual write of double buffer registers and manual up2025-05-20 of synchronous channels Position  */
-#define PWM_SCM_UPDM_MODE1                    (PWM_SCM_UPDM_MODE1_Val << PWM_SCM_UPDM_Pos)         /**< (PWM_SCM) Manual write of double buffer registers and automatic up2025-05-20 of synchronous channels Position  */
-#define PWM_SCM_UPDM_MODE2                    (PWM_SCM_UPDM_MODE2_Val << PWM_SCM_UPDM_Pos)         /**< (PWM_SCM) Automatic write of duty-cycle up2025-05-20 registers by the DMA Controller and automatic up2025-05-20 of synchronous channels Position  */
+#define   PWM_SCM_UPDM_MODE0_Val              _U_(0x0)                                             /**< (PWM_SCM) Manual write of double buffer registers and manual update of synchronous channels  */
+#define   PWM_SCM_UPDM_MODE1_Val              _U_(0x1)                                             /**< (PWM_SCM) Manual write of double buffer registers and automatic update of synchronous channels  */
+#define   PWM_SCM_UPDM_MODE2_Val              _U_(0x2)                                             /**< (PWM_SCM) Automatic write of duty-cycle update registers by the DMA Controller and automatic update of synchronous channels  */
+#define PWM_SCM_UPDM_MODE0                    (PWM_SCM_UPDM_MODE0_Val << PWM_SCM_UPDM_Pos)         /**< (PWM_SCM) Manual write of double buffer registers and manual update of synchronous channels Position  */
+#define PWM_SCM_UPDM_MODE1                    (PWM_SCM_UPDM_MODE1_Val << PWM_SCM_UPDM_Pos)         /**< (PWM_SCM) Manual write of double buffer registers and automatic update of synchronous channels Position  */
+#define PWM_SCM_UPDM_MODE2                    (PWM_SCM_UPDM_MODE2_Val << PWM_SCM_UPDM_Pos)         /**< (PWM_SCM) Automatic write of duty-cycle update registers by the DMA Controller and automatic update of synchronous channels Position  */
 #define PWM_SCM_PTRM_Pos                      _U_(20)                                              /**< (PWM_SCM) DMA Controller Transfer Request Mode Position */
 #define PWM_SCM_PTRM_Msk                      (_U_(0x1) << PWM_SCM_PTRM_Pos)                       /**< (PWM_SCM) DMA Controller Transfer Request Mode Mask */
 #define PWM_SCM_PTRM(value)                   (PWM_SCM_PTRM_Msk & ((value) << PWM_SCM_PTRM_Pos))  
@@ -526,36 +526,36 @@
 #define PWM_DMAR_Msk                          _U_(0x00FFFFFF)                                      /**< (PWM_DMAR) Register Mask  */
 
 
-/* -------- PWM_SCUC : (PWM Offset: 0x28) (R/W 32) PWM Sync Channels Up2025-05-20 Control Register -------- */
-#define PWM_SCUC_UPDULOCK_Pos                 _U_(0)                                               /**< (PWM_SCUC) Synchronous Channels Up2025-05-20 Unlock Position */
-#define PWM_SCUC_UPDULOCK_Msk                 (_U_(0x1) << PWM_SCUC_UPDULOCK_Pos)                  /**< (PWM_SCUC) Synchronous Channels Up2025-05-20 Unlock Mask */
+/* -------- PWM_SCUC : (PWM Offset: 0x28) (R/W 32) PWM Sync Channels Update Control Register -------- */
+#define PWM_SCUC_UPDULOCK_Pos                 _U_(0)                                               /**< (PWM_SCUC) Synchronous Channels Update Unlock Position */
+#define PWM_SCUC_UPDULOCK_Msk                 (_U_(0x1) << PWM_SCUC_UPDULOCK_Pos)                  /**< (PWM_SCUC) Synchronous Channels Update Unlock Mask */
 #define PWM_SCUC_UPDULOCK(value)              (PWM_SCUC_UPDULOCK_Msk & ((value) << PWM_SCUC_UPDULOCK_Pos))
 #define PWM_SCUC_Msk                          _U_(0x00000001)                                      /**< (PWM_SCUC) Register Mask  */
 
 
-/* -------- PWM_SCUP : (PWM Offset: 0x2C) (R/W 32) PWM Sync Channels Up2025-05-20 Period Register -------- */
-#define PWM_SCUP_UPR_Pos                      _U_(0)                                               /**< (PWM_SCUP) Up2025-05-20 Period Position */
-#define PWM_SCUP_UPR_Msk                      (_U_(0xF) << PWM_SCUP_UPR_Pos)                       /**< (PWM_SCUP) Up2025-05-20 Period Mask */
+/* -------- PWM_SCUP : (PWM Offset: 0x2C) (R/W 32) PWM Sync Channels Update Period Register -------- */
+#define PWM_SCUP_UPR_Pos                      _U_(0)                                               /**< (PWM_SCUP) Update Period Position */
+#define PWM_SCUP_UPR_Msk                      (_U_(0xF) << PWM_SCUP_UPR_Pos)                       /**< (PWM_SCUP) Update Period Mask */
 #define PWM_SCUP_UPR(value)                   (PWM_SCUP_UPR_Msk & ((value) << PWM_SCUP_UPR_Pos))  
-#define PWM_SCUP_UPRCNT_Pos                   _U_(4)                                               /**< (PWM_SCUP) Up2025-05-20 Period Counter Position */
-#define PWM_SCUP_UPRCNT_Msk                   (_U_(0xF) << PWM_SCUP_UPRCNT_Pos)                    /**< (PWM_SCUP) Up2025-05-20 Period Counter Mask */
+#define PWM_SCUP_UPRCNT_Pos                   _U_(4)                                               /**< (PWM_SCUP) Update Period Counter Position */
+#define PWM_SCUP_UPRCNT_Msk                   (_U_(0xF) << PWM_SCUP_UPRCNT_Pos)                    /**< (PWM_SCUP) Update Period Counter Mask */
 #define PWM_SCUP_UPRCNT(value)                (PWM_SCUP_UPRCNT_Msk & ((value) << PWM_SCUP_UPRCNT_Pos))
 #define PWM_SCUP_Msk                          _U_(0x000000FF)                                      /**< (PWM_SCUP) Register Mask  */
 
 
-/* -------- PWM_SCUPUPD : (PWM Offset: 0x30) ( /W 32) PWM Sync Channels Up2025-05-20 Period Up2025-05-20 Register -------- */
-#define PWM_SCUPUPD_UPRUPD_Pos                _U_(0)                                               /**< (PWM_SCUPUPD) Up2025-05-20 Period Up2025-05-20 Position */
-#define PWM_SCUPUPD_UPRUPD_Msk                (_U_(0xF) << PWM_SCUPUPD_UPRUPD_Pos)                 /**< (PWM_SCUPUPD) Up2025-05-20 Period Up2025-05-20 Mask */
+/* -------- PWM_SCUPUPD : (PWM Offset: 0x30) ( /W 32) PWM Sync Channels Update Period Update Register -------- */
+#define PWM_SCUPUPD_UPRUPD_Pos                _U_(0)                                               /**< (PWM_SCUPUPD) Update Period Update Position */
+#define PWM_SCUPUPD_UPRUPD_Msk                (_U_(0xF) << PWM_SCUPUPD_UPRUPD_Pos)                 /**< (PWM_SCUPUPD) Update Period Update Mask */
 #define PWM_SCUPUPD_UPRUPD(value)             (PWM_SCUPUPD_UPRUPD_Msk & ((value) << PWM_SCUPUPD_UPRUPD_Pos))
 #define PWM_SCUPUPD_Msk                       _U_(0x0000000F)                                      /**< (PWM_SCUPUPD) Register Mask  */
 
 
 /* -------- PWM_IER2 : (PWM Offset: 0x34) ( /W 32) PWM Interrupt Enable Register 2 -------- */
-#define PWM_IER2_WRDY_Pos                     _U_(0)                                               /**< (PWM_IER2) Write Ready for Synchronous Channels Up2025-05-20 Interrupt Enable Position */
-#define PWM_IER2_WRDY_Msk                     (_U_(0x1) << PWM_IER2_WRDY_Pos)                      /**< (PWM_IER2) Write Ready for Synchronous Channels Up2025-05-20 Interrupt Enable Mask */
+#define PWM_IER2_WRDY_Pos                     _U_(0)                                               /**< (PWM_IER2) Write Ready for Synchronous Channels Update Interrupt Enable Position */
+#define PWM_IER2_WRDY_Msk                     (_U_(0x1) << PWM_IER2_WRDY_Pos)                      /**< (PWM_IER2) Write Ready for Synchronous Channels Update Interrupt Enable Mask */
 #define PWM_IER2_WRDY(value)                  (PWM_IER2_WRDY_Msk & ((value) << PWM_IER2_WRDY_Pos))
-#define PWM_IER2_UNRE_Pos                     _U_(3)                                               /**< (PWM_IER2) Synchronous Channels Up2025-05-20 Underrun Error Interrupt Enable Position */
-#define PWM_IER2_UNRE_Msk                     (_U_(0x1) << PWM_IER2_UNRE_Pos)                      /**< (PWM_IER2) Synchronous Channels Up2025-05-20 Underrun Error Interrupt Enable Mask */
+#define PWM_IER2_UNRE_Pos                     _U_(3)                                               /**< (PWM_IER2) Synchronous Channels Update Underrun Error Interrupt Enable Position */
+#define PWM_IER2_UNRE_Msk                     (_U_(0x1) << PWM_IER2_UNRE_Pos)                      /**< (PWM_IER2) Synchronous Channels Update Underrun Error Interrupt Enable Mask */
 #define PWM_IER2_UNRE(value)                  (PWM_IER2_UNRE_Msk & ((value) << PWM_IER2_UNRE_Pos))
 #define PWM_IER2_CMPM0_Pos                    _U_(8)                                               /**< (PWM_IER2) Comparison 0 Match Interrupt Enable Position */
 #define PWM_IER2_CMPM0_Msk                    (_U_(0x1) << PWM_IER2_CMPM0_Pos)                     /**< (PWM_IER2) Comparison 0 Match Interrupt Enable Mask */
@@ -581,45 +581,45 @@
 #define PWM_IER2_CMPM7_Pos                    _U_(15)                                              /**< (PWM_IER2) Comparison 7 Match Interrupt Enable Position */
 #define PWM_IER2_CMPM7_Msk                    (_U_(0x1) << PWM_IER2_CMPM7_Pos)                     /**< (PWM_IER2) Comparison 7 Match Interrupt Enable Mask */
 #define PWM_IER2_CMPM7(value)                 (PWM_IER2_CMPM7_Msk & ((value) << PWM_IER2_CMPM7_Pos))
-#define PWM_IER2_CMPU0_Pos                    _U_(16)                                              /**< (PWM_IER2) Comparison 0 Up2025-05-20 Interrupt Enable Position */
-#define PWM_IER2_CMPU0_Msk                    (_U_(0x1) << PWM_IER2_CMPU0_Pos)                     /**< (PWM_IER2) Comparison 0 Up2025-05-20 Interrupt Enable Mask */
+#define PWM_IER2_CMPU0_Pos                    _U_(16)                                              /**< (PWM_IER2) Comparison 0 Update Interrupt Enable Position */
+#define PWM_IER2_CMPU0_Msk                    (_U_(0x1) << PWM_IER2_CMPU0_Pos)                     /**< (PWM_IER2) Comparison 0 Update Interrupt Enable Mask */
 #define PWM_IER2_CMPU0(value)                 (PWM_IER2_CMPU0_Msk & ((value) << PWM_IER2_CMPU0_Pos))
-#define PWM_IER2_CMPU1_Pos                    _U_(17)                                              /**< (PWM_IER2) Comparison 1 Up2025-05-20 Interrupt Enable Position */
-#define PWM_IER2_CMPU1_Msk                    (_U_(0x1) << PWM_IER2_CMPU1_Pos)                     /**< (PWM_IER2) Comparison 1 Up2025-05-20 Interrupt Enable Mask */
+#define PWM_IER2_CMPU1_Pos                    _U_(17)                                              /**< (PWM_IER2) Comparison 1 Update Interrupt Enable Position */
+#define PWM_IER2_CMPU1_Msk                    (_U_(0x1) << PWM_IER2_CMPU1_Pos)                     /**< (PWM_IER2) Comparison 1 Update Interrupt Enable Mask */
 #define PWM_IER2_CMPU1(value)                 (PWM_IER2_CMPU1_Msk & ((value) << PWM_IER2_CMPU1_Pos))
-#define PWM_IER2_CMPU2_Pos                    _U_(18)                                              /**< (PWM_IER2) Comparison 2 Up2025-05-20 Interrupt Enable Position */
-#define PWM_IER2_CMPU2_Msk                    (_U_(0x1) << PWM_IER2_CMPU2_Pos)                     /**< (PWM_IER2) Comparison 2 Up2025-05-20 Interrupt Enable Mask */
+#define PWM_IER2_CMPU2_Pos                    _U_(18)                                              /**< (PWM_IER2) Comparison 2 Update Interrupt Enable Position */
+#define PWM_IER2_CMPU2_Msk                    (_U_(0x1) << PWM_IER2_CMPU2_Pos)                     /**< (PWM_IER2) Comparison 2 Update Interrupt Enable Mask */
 #define PWM_IER2_CMPU2(value)                 (PWM_IER2_CMPU2_Msk & ((value) << PWM_IER2_CMPU2_Pos))
-#define PWM_IER2_CMPU3_Pos                    _U_(19)                                              /**< (PWM_IER2) Comparison 3 Up2025-05-20 Interrupt Enable Position */
-#define PWM_IER2_CMPU3_Msk                    (_U_(0x1) << PWM_IER2_CMPU3_Pos)                     /**< (PWM_IER2) Comparison 3 Up2025-05-20 Interrupt Enable Mask */
+#define PWM_IER2_CMPU3_Pos                    _U_(19)                                              /**< (PWM_IER2) Comparison 3 Update Interrupt Enable Position */
+#define PWM_IER2_CMPU3_Msk                    (_U_(0x1) << PWM_IER2_CMPU3_Pos)                     /**< (PWM_IER2) Comparison 3 Update Interrupt Enable Mask */
 #define PWM_IER2_CMPU3(value)                 (PWM_IER2_CMPU3_Msk & ((value) << PWM_IER2_CMPU3_Pos))
-#define PWM_IER2_CMPU4_Pos                    _U_(20)                                              /**< (PWM_IER2) Comparison 4 Up2025-05-20 Interrupt Enable Position */
-#define PWM_IER2_CMPU4_Msk                    (_U_(0x1) << PWM_IER2_CMPU4_Pos)                     /**< (PWM_IER2) Comparison 4 Up2025-05-20 Interrupt Enable Mask */
+#define PWM_IER2_CMPU4_Pos                    _U_(20)                                              /**< (PWM_IER2) Comparison 4 Update Interrupt Enable Position */
+#define PWM_IER2_CMPU4_Msk                    (_U_(0x1) << PWM_IER2_CMPU4_Pos)                     /**< (PWM_IER2) Comparison 4 Update Interrupt Enable Mask */
 #define PWM_IER2_CMPU4(value)                 (PWM_IER2_CMPU4_Msk & ((value) << PWM_IER2_CMPU4_Pos))
-#define PWM_IER2_CMPU5_Pos                    _U_(21)                                              /**< (PWM_IER2) Comparison 5 Up2025-05-20 Interrupt Enable Position */
-#define PWM_IER2_CMPU5_Msk                    (_U_(0x1) << PWM_IER2_CMPU5_Pos)                     /**< (PWM_IER2) Comparison 5 Up2025-05-20 Interrupt Enable Mask */
+#define PWM_IER2_CMPU5_Pos                    _U_(21)                                              /**< (PWM_IER2) Comparison 5 Update Interrupt Enable Position */
+#define PWM_IER2_CMPU5_Msk                    (_U_(0x1) << PWM_IER2_CMPU5_Pos)                     /**< (PWM_IER2) Comparison 5 Update Interrupt Enable Mask */
 #define PWM_IER2_CMPU5(value)                 (PWM_IER2_CMPU5_Msk & ((value) << PWM_IER2_CMPU5_Pos))
-#define PWM_IER2_CMPU6_Pos                    _U_(22)                                              /**< (PWM_IER2) Comparison 6 Up2025-05-20 Interrupt Enable Position */
-#define PWM_IER2_CMPU6_Msk                    (_U_(0x1) << PWM_IER2_CMPU6_Pos)                     /**< (PWM_IER2) Comparison 6 Up2025-05-20 Interrupt Enable Mask */
+#define PWM_IER2_CMPU6_Pos                    _U_(22)                                              /**< (PWM_IER2) Comparison 6 Update Interrupt Enable Position */
+#define PWM_IER2_CMPU6_Msk                    (_U_(0x1) << PWM_IER2_CMPU6_Pos)                     /**< (PWM_IER2) Comparison 6 Update Interrupt Enable Mask */
 #define PWM_IER2_CMPU6(value)                 (PWM_IER2_CMPU6_Msk & ((value) << PWM_IER2_CMPU6_Pos))
-#define PWM_IER2_CMPU7_Pos                    _U_(23)                                              /**< (PWM_IER2) Comparison 7 Up2025-05-20 Interrupt Enable Position */
-#define PWM_IER2_CMPU7_Msk                    (_U_(0x1) << PWM_IER2_CMPU7_Pos)                     /**< (PWM_IER2) Comparison 7 Up2025-05-20 Interrupt Enable Mask */
+#define PWM_IER2_CMPU7_Pos                    _U_(23)                                              /**< (PWM_IER2) Comparison 7 Update Interrupt Enable Position */
+#define PWM_IER2_CMPU7_Msk                    (_U_(0x1) << PWM_IER2_CMPU7_Pos)                     /**< (PWM_IER2) Comparison 7 Update Interrupt Enable Mask */
 #define PWM_IER2_CMPU7(value)                 (PWM_IER2_CMPU7_Msk & ((value) << PWM_IER2_CMPU7_Pos))
 #define PWM_IER2_Msk                          _U_(0x00FFFF09)                                      /**< (PWM_IER2) Register Mask  */
 
 #define PWM_IER2_CMPM_Pos                     _U_(8)                                               /**< (PWM_IER2 Position) Comparison x Match Interrupt Enable */
 #define PWM_IER2_CMPM_Msk                     (_U_(0xFF) << PWM_IER2_CMPM_Pos)                     /**< (PWM_IER2 Mask) CMPM */
 #define PWM_IER2_CMPM(value)                  (PWM_IER2_CMPM_Msk & ((value) << PWM_IER2_CMPM_Pos)) 
-#define PWM_IER2_CMPU_Pos                     _U_(16)                                              /**< (PWM_IER2 Position) Comparison 7 Up2025-05-20 Interrupt Enable */
+#define PWM_IER2_CMPU_Pos                     _U_(16)                                              /**< (PWM_IER2 Position) Comparison 7 Update Interrupt Enable */
 #define PWM_IER2_CMPU_Msk                     (_U_(0xFF) << PWM_IER2_CMPU_Pos)                     /**< (PWM_IER2 Mask) CMPU */
 #define PWM_IER2_CMPU(value)                  (PWM_IER2_CMPU_Msk & ((value) << PWM_IER2_CMPU_Pos)) 
 
 /* -------- PWM_IDR2 : (PWM Offset: 0x38) ( /W 32) PWM Interrupt Disable Register 2 -------- */
-#define PWM_IDR2_WRDY_Pos                     _U_(0)                                               /**< (PWM_IDR2) Write Ready for Synchronous Channels Up2025-05-20 Interrupt Disable Position */
-#define PWM_IDR2_WRDY_Msk                     (_U_(0x1) << PWM_IDR2_WRDY_Pos)                      /**< (PWM_IDR2) Write Ready for Synchronous Channels Up2025-05-20 Interrupt Disable Mask */
+#define PWM_IDR2_WRDY_Pos                     _U_(0)                                               /**< (PWM_IDR2) Write Ready for Synchronous Channels Update Interrupt Disable Position */
+#define PWM_IDR2_WRDY_Msk                     (_U_(0x1) << PWM_IDR2_WRDY_Pos)                      /**< (PWM_IDR2) Write Ready for Synchronous Channels Update Interrupt Disable Mask */
 #define PWM_IDR2_WRDY(value)                  (PWM_IDR2_WRDY_Msk & ((value) << PWM_IDR2_WRDY_Pos))
-#define PWM_IDR2_UNRE_Pos                     _U_(3)                                               /**< (PWM_IDR2) Synchronous Channels Up2025-05-20 Underrun Error Interrupt Disable Position */
-#define PWM_IDR2_UNRE_Msk                     (_U_(0x1) << PWM_IDR2_UNRE_Pos)                      /**< (PWM_IDR2) Synchronous Channels Up2025-05-20 Underrun Error Interrupt Disable Mask */
+#define PWM_IDR2_UNRE_Pos                     _U_(3)                                               /**< (PWM_IDR2) Synchronous Channels Update Underrun Error Interrupt Disable Position */
+#define PWM_IDR2_UNRE_Msk                     (_U_(0x1) << PWM_IDR2_UNRE_Pos)                      /**< (PWM_IDR2) Synchronous Channels Update Underrun Error Interrupt Disable Mask */
 #define PWM_IDR2_UNRE(value)                  (PWM_IDR2_UNRE_Msk & ((value) << PWM_IDR2_UNRE_Pos))
 #define PWM_IDR2_CMPM0_Pos                    _U_(8)                                               /**< (PWM_IDR2) Comparison 0 Match Interrupt Disable Position */
 #define PWM_IDR2_CMPM0_Msk                    (_U_(0x1) << PWM_IDR2_CMPM0_Pos)                     /**< (PWM_IDR2) Comparison 0 Match Interrupt Disable Mask */
@@ -645,45 +645,45 @@
 #define PWM_IDR2_CMPM7_Pos                    _U_(15)                                              /**< (PWM_IDR2) Comparison 7 Match Interrupt Disable Position */
 #define PWM_IDR2_CMPM7_Msk                    (_U_(0x1) << PWM_IDR2_CMPM7_Pos)                     /**< (PWM_IDR2) Comparison 7 Match Interrupt Disable Mask */
 #define PWM_IDR2_CMPM7(value)                 (PWM_IDR2_CMPM7_Msk & ((value) << PWM_IDR2_CMPM7_Pos))
-#define PWM_IDR2_CMPU0_Pos                    _U_(16)                                              /**< (PWM_IDR2) Comparison 0 Up2025-05-20 Interrupt Disable Position */
-#define PWM_IDR2_CMPU0_Msk                    (_U_(0x1) << PWM_IDR2_CMPU0_Pos)                     /**< (PWM_IDR2) Comparison 0 Up2025-05-20 Interrupt Disable Mask */
+#define PWM_IDR2_CMPU0_Pos                    _U_(16)                                              /**< (PWM_IDR2) Comparison 0 Update Interrupt Disable Position */
+#define PWM_IDR2_CMPU0_Msk                    (_U_(0x1) << PWM_IDR2_CMPU0_Pos)                     /**< (PWM_IDR2) Comparison 0 Update Interrupt Disable Mask */
 #define PWM_IDR2_CMPU0(value)                 (PWM_IDR2_CMPU0_Msk & ((value) << PWM_IDR2_CMPU0_Pos))
-#define PWM_IDR2_CMPU1_Pos                    _U_(17)                                              /**< (PWM_IDR2) Comparison 1 Up2025-05-20 Interrupt Disable Position */
-#define PWM_IDR2_CMPU1_Msk                    (_U_(0x1) << PWM_IDR2_CMPU1_Pos)                     /**< (PWM_IDR2) Comparison 1 Up2025-05-20 Interrupt Disable Mask */
+#define PWM_IDR2_CMPU1_Pos                    _U_(17)                                              /**< (PWM_IDR2) Comparison 1 Update Interrupt Disable Position */
+#define PWM_IDR2_CMPU1_Msk                    (_U_(0x1) << PWM_IDR2_CMPU1_Pos)                     /**< (PWM_IDR2) Comparison 1 Update Interrupt Disable Mask */
 #define PWM_IDR2_CMPU1(value)                 (PWM_IDR2_CMPU1_Msk & ((value) << PWM_IDR2_CMPU1_Pos))
-#define PWM_IDR2_CMPU2_Pos                    _U_(18)                                              /**< (PWM_IDR2) Comparison 2 Up2025-05-20 Interrupt Disable Position */
-#define PWM_IDR2_CMPU2_Msk                    (_U_(0x1) << PWM_IDR2_CMPU2_Pos)                     /**< (PWM_IDR2) Comparison 2 Up2025-05-20 Interrupt Disable Mask */
+#define PWM_IDR2_CMPU2_Pos                    _U_(18)                                              /**< (PWM_IDR2) Comparison 2 Update Interrupt Disable Position */
+#define PWM_IDR2_CMPU2_Msk                    (_U_(0x1) << PWM_IDR2_CMPU2_Pos)                     /**< (PWM_IDR2) Comparison 2 Update Interrupt Disable Mask */
 #define PWM_IDR2_CMPU2(value)                 (PWM_IDR2_CMPU2_Msk & ((value) << PWM_IDR2_CMPU2_Pos))
-#define PWM_IDR2_CMPU3_Pos                    _U_(19)                                              /**< (PWM_IDR2) Comparison 3 Up2025-05-20 Interrupt Disable Position */
-#define PWM_IDR2_CMPU3_Msk                    (_U_(0x1) << PWM_IDR2_CMPU3_Pos)                     /**< (PWM_IDR2) Comparison 3 Up2025-05-20 Interrupt Disable Mask */
+#define PWM_IDR2_CMPU3_Pos                    _U_(19)                                              /**< (PWM_IDR2) Comparison 3 Update Interrupt Disable Position */
+#define PWM_IDR2_CMPU3_Msk                    (_U_(0x1) << PWM_IDR2_CMPU3_Pos)                     /**< (PWM_IDR2) Comparison 3 Update Interrupt Disable Mask */
 #define PWM_IDR2_CMPU3(value)                 (PWM_IDR2_CMPU3_Msk & ((value) << PWM_IDR2_CMPU3_Pos))
-#define PWM_IDR2_CMPU4_Pos                    _U_(20)                                              /**< (PWM_IDR2) Comparison 4 Up2025-05-20 Interrupt Disable Position */
-#define PWM_IDR2_CMPU4_Msk                    (_U_(0x1) << PWM_IDR2_CMPU4_Pos)                     /**< (PWM_IDR2) Comparison 4 Up2025-05-20 Interrupt Disable Mask */
+#define PWM_IDR2_CMPU4_Pos                    _U_(20)                                              /**< (PWM_IDR2) Comparison 4 Update Interrupt Disable Position */
+#define PWM_IDR2_CMPU4_Msk                    (_U_(0x1) << PWM_IDR2_CMPU4_Pos)                     /**< (PWM_IDR2) Comparison 4 Update Interrupt Disable Mask */
 #define PWM_IDR2_CMPU4(value)                 (PWM_IDR2_CMPU4_Msk & ((value) << PWM_IDR2_CMPU4_Pos))
-#define PWM_IDR2_CMPU5_Pos                    _U_(21)                                              /**< (PWM_IDR2) Comparison 5 Up2025-05-20 Interrupt Disable Position */
-#define PWM_IDR2_CMPU5_Msk                    (_U_(0x1) << PWM_IDR2_CMPU5_Pos)                     /**< (PWM_IDR2) Comparison 5 Up2025-05-20 Interrupt Disable Mask */
+#define PWM_IDR2_CMPU5_Pos                    _U_(21)                                              /**< (PWM_IDR2) Comparison 5 Update Interrupt Disable Position */
+#define PWM_IDR2_CMPU5_Msk                    (_U_(0x1) << PWM_IDR2_CMPU5_Pos)                     /**< (PWM_IDR2) Comparison 5 Update Interrupt Disable Mask */
 #define PWM_IDR2_CMPU5(value)                 (PWM_IDR2_CMPU5_Msk & ((value) << PWM_IDR2_CMPU5_Pos))
-#define PWM_IDR2_CMPU6_Pos                    _U_(22)                                              /**< (PWM_IDR2) Comparison 6 Up2025-05-20 Interrupt Disable Position */
-#define PWM_IDR2_CMPU6_Msk                    (_U_(0x1) << PWM_IDR2_CMPU6_Pos)                     /**< (PWM_IDR2) Comparison 6 Up2025-05-20 Interrupt Disable Mask */
+#define PWM_IDR2_CMPU6_Pos                    _U_(22)                                              /**< (PWM_IDR2) Comparison 6 Update Interrupt Disable Position */
+#define PWM_IDR2_CMPU6_Msk                    (_U_(0x1) << PWM_IDR2_CMPU6_Pos)                     /**< (PWM_IDR2) Comparison 6 Update Interrupt Disable Mask */
 #define PWM_IDR2_CMPU6(value)                 (PWM_IDR2_CMPU6_Msk & ((value) << PWM_IDR2_CMPU6_Pos))
-#define PWM_IDR2_CMPU7_Pos                    _U_(23)                                              /**< (PWM_IDR2) Comparison 7 Up2025-05-20 Interrupt Disable Position */
-#define PWM_IDR2_CMPU7_Msk                    (_U_(0x1) << PWM_IDR2_CMPU7_Pos)                     /**< (PWM_IDR2) Comparison 7 Up2025-05-20 Interrupt Disable Mask */
+#define PWM_IDR2_CMPU7_Pos                    _U_(23)                                              /**< (PWM_IDR2) Comparison 7 Update Interrupt Disable Position */
+#define PWM_IDR2_CMPU7_Msk                    (_U_(0x1) << PWM_IDR2_CMPU7_Pos)                     /**< (PWM_IDR2) Comparison 7 Update Interrupt Disable Mask */
 #define PWM_IDR2_CMPU7(value)                 (PWM_IDR2_CMPU7_Msk & ((value) << PWM_IDR2_CMPU7_Pos))
 #define PWM_IDR2_Msk                          _U_(0x00FFFF09)                                      /**< (PWM_IDR2) Register Mask  */
 
 #define PWM_IDR2_CMPM_Pos                     _U_(8)                                               /**< (PWM_IDR2 Position) Comparison x Match Interrupt Disable */
 #define PWM_IDR2_CMPM_Msk                     (_U_(0xFF) << PWM_IDR2_CMPM_Pos)                     /**< (PWM_IDR2 Mask) CMPM */
 #define PWM_IDR2_CMPM(value)                  (PWM_IDR2_CMPM_Msk & ((value) << PWM_IDR2_CMPM_Pos)) 
-#define PWM_IDR2_CMPU_Pos                     _U_(16)                                              /**< (PWM_IDR2 Position) Comparison 7 Up2025-05-20 Interrupt Disable */
+#define PWM_IDR2_CMPU_Pos                     _U_(16)                                              /**< (PWM_IDR2 Position) Comparison 7 Update Interrupt Disable */
 #define PWM_IDR2_CMPU_Msk                     (_U_(0xFF) << PWM_IDR2_CMPU_Pos)                     /**< (PWM_IDR2 Mask) CMPU */
 #define PWM_IDR2_CMPU(value)                  (PWM_IDR2_CMPU_Msk & ((value) << PWM_IDR2_CMPU_Pos)) 
 
 /* -------- PWM_IMR2 : (PWM Offset: 0x3C) ( R/ 32) PWM Interrupt Mask Register 2 -------- */
-#define PWM_IMR2_WRDY_Pos                     _U_(0)                                               /**< (PWM_IMR2) Write Ready for Synchronous Channels Up2025-05-20 Interrupt Mask Position */
-#define PWM_IMR2_WRDY_Msk                     (_U_(0x1) << PWM_IMR2_WRDY_Pos)                      /**< (PWM_IMR2) Write Ready for Synchronous Channels Up2025-05-20 Interrupt Mask Mask */
+#define PWM_IMR2_WRDY_Pos                     _U_(0)                                               /**< (PWM_IMR2) Write Ready for Synchronous Channels Update Interrupt Mask Position */
+#define PWM_IMR2_WRDY_Msk                     (_U_(0x1) << PWM_IMR2_WRDY_Pos)                      /**< (PWM_IMR2) Write Ready for Synchronous Channels Update Interrupt Mask Mask */
 #define PWM_IMR2_WRDY(value)                  (PWM_IMR2_WRDY_Msk & ((value) << PWM_IMR2_WRDY_Pos))
-#define PWM_IMR2_UNRE_Pos                     _U_(3)                                               /**< (PWM_IMR2) Synchronous Channels Up2025-05-20 Underrun Error Interrupt Mask Position */
-#define PWM_IMR2_UNRE_Msk                     (_U_(0x1) << PWM_IMR2_UNRE_Pos)                      /**< (PWM_IMR2) Synchronous Channels Up2025-05-20 Underrun Error Interrupt Mask Mask */
+#define PWM_IMR2_UNRE_Pos                     _U_(3)                                               /**< (PWM_IMR2) Synchronous Channels Update Underrun Error Interrupt Mask Position */
+#define PWM_IMR2_UNRE_Msk                     (_U_(0x1) << PWM_IMR2_UNRE_Pos)                      /**< (PWM_IMR2) Synchronous Channels Update Underrun Error Interrupt Mask Mask */
 #define PWM_IMR2_UNRE(value)                  (PWM_IMR2_UNRE_Msk & ((value) << PWM_IMR2_UNRE_Pos))
 #define PWM_IMR2_CMPM0_Pos                    _U_(8)                                               /**< (PWM_IMR2) Comparison 0 Match Interrupt Mask Position */
 #define PWM_IMR2_CMPM0_Msk                    (_U_(0x1) << PWM_IMR2_CMPM0_Pos)                     /**< (PWM_IMR2) Comparison 0 Match Interrupt Mask Mask */
@@ -709,45 +709,45 @@
 #define PWM_IMR2_CMPM7_Pos                    _U_(15)                                              /**< (PWM_IMR2) Comparison 7 Match Interrupt Mask Position */
 #define PWM_IMR2_CMPM7_Msk                    (_U_(0x1) << PWM_IMR2_CMPM7_Pos)                     /**< (PWM_IMR2) Comparison 7 Match Interrupt Mask Mask */
 #define PWM_IMR2_CMPM7(value)                 (PWM_IMR2_CMPM7_Msk & ((value) << PWM_IMR2_CMPM7_Pos))
-#define PWM_IMR2_CMPU0_Pos                    _U_(16)                                              /**< (PWM_IMR2) Comparison 0 Up2025-05-20 Interrupt Mask Position */
-#define PWM_IMR2_CMPU0_Msk                    (_U_(0x1) << PWM_IMR2_CMPU0_Pos)                     /**< (PWM_IMR2) Comparison 0 Up2025-05-20 Interrupt Mask Mask */
+#define PWM_IMR2_CMPU0_Pos                    _U_(16)                                              /**< (PWM_IMR2) Comparison 0 Update Interrupt Mask Position */
+#define PWM_IMR2_CMPU0_Msk                    (_U_(0x1) << PWM_IMR2_CMPU0_Pos)                     /**< (PWM_IMR2) Comparison 0 Update Interrupt Mask Mask */
 #define PWM_IMR2_CMPU0(value)                 (PWM_IMR2_CMPU0_Msk & ((value) << PWM_IMR2_CMPU0_Pos))
-#define PWM_IMR2_CMPU1_Pos                    _U_(17)                                              /**< (PWM_IMR2) Comparison 1 Up2025-05-20 Interrupt Mask Position */
-#define PWM_IMR2_CMPU1_Msk                    (_U_(0x1) << PWM_IMR2_CMPU1_Pos)                     /**< (PWM_IMR2) Comparison 1 Up2025-05-20 Interrupt Mask Mask */
+#define PWM_IMR2_CMPU1_Pos                    _U_(17)                                              /**< (PWM_IMR2) Comparison 1 Update Interrupt Mask Position */
+#define PWM_IMR2_CMPU1_Msk                    (_U_(0x1) << PWM_IMR2_CMPU1_Pos)                     /**< (PWM_IMR2) Comparison 1 Update Interrupt Mask Mask */
 #define PWM_IMR2_CMPU1(value)                 (PWM_IMR2_CMPU1_Msk & ((value) << PWM_IMR2_CMPU1_Pos))
-#define PWM_IMR2_CMPU2_Pos                    _U_(18)                                              /**< (PWM_IMR2) Comparison 2 Up2025-05-20 Interrupt Mask Position */
-#define PWM_IMR2_CMPU2_Msk                    (_U_(0x1) << PWM_IMR2_CMPU2_Pos)                     /**< (PWM_IMR2) Comparison 2 Up2025-05-20 Interrupt Mask Mask */
+#define PWM_IMR2_CMPU2_Pos                    _U_(18)                                              /**< (PWM_IMR2) Comparison 2 Update Interrupt Mask Position */
+#define PWM_IMR2_CMPU2_Msk                    (_U_(0x1) << PWM_IMR2_CMPU2_Pos)                     /**< (PWM_IMR2) Comparison 2 Update Interrupt Mask Mask */
 #define PWM_IMR2_CMPU2(value)                 (PWM_IMR2_CMPU2_Msk & ((value) << PWM_IMR2_CMPU2_Pos))
-#define PWM_IMR2_CMPU3_Pos                    _U_(19)                                              /**< (PWM_IMR2) Comparison 3 Up2025-05-20 Interrupt Mask Position */
-#define PWM_IMR2_CMPU3_Msk                    (_U_(0x1) << PWM_IMR2_CMPU3_Pos)                     /**< (PWM_IMR2) Comparison 3 Up2025-05-20 Interrupt Mask Mask */
+#define PWM_IMR2_CMPU3_Pos                    _U_(19)                                              /**< (PWM_IMR2) Comparison 3 Update Interrupt Mask Position */
+#define PWM_IMR2_CMPU3_Msk                    (_U_(0x1) << PWM_IMR2_CMPU3_Pos)                     /**< (PWM_IMR2) Comparison 3 Update Interrupt Mask Mask */
 #define PWM_IMR2_CMPU3(value)                 (PWM_IMR2_CMPU3_Msk & ((value) << PWM_IMR2_CMPU3_Pos))
-#define PWM_IMR2_CMPU4_Pos                    _U_(20)                                              /**< (PWM_IMR2) Comparison 4 Up2025-05-20 Interrupt Mask Position */
-#define PWM_IMR2_CMPU4_Msk                    (_U_(0x1) << PWM_IMR2_CMPU4_Pos)                     /**< (PWM_IMR2) Comparison 4 Up2025-05-20 Interrupt Mask Mask */
+#define PWM_IMR2_CMPU4_Pos                    _U_(20)                                              /**< (PWM_IMR2) Comparison 4 Update Interrupt Mask Position */
+#define PWM_IMR2_CMPU4_Msk                    (_U_(0x1) << PWM_IMR2_CMPU4_Pos)                     /**< (PWM_IMR2) Comparison 4 Update Interrupt Mask Mask */
 #define PWM_IMR2_CMPU4(value)                 (PWM_IMR2_CMPU4_Msk & ((value) << PWM_IMR2_CMPU4_Pos))
-#define PWM_IMR2_CMPU5_Pos                    _U_(21)                                              /**< (PWM_IMR2) Comparison 5 Up2025-05-20 Interrupt Mask Position */
-#define PWM_IMR2_CMPU5_Msk                    (_U_(0x1) << PWM_IMR2_CMPU5_Pos)                     /**< (PWM_IMR2) Comparison 5 Up2025-05-20 Interrupt Mask Mask */
+#define PWM_IMR2_CMPU5_Pos                    _U_(21)                                              /**< (PWM_IMR2) Comparison 5 Update Interrupt Mask Position */
+#define PWM_IMR2_CMPU5_Msk                    (_U_(0x1) << PWM_IMR2_CMPU5_Pos)                     /**< (PWM_IMR2) Comparison 5 Update Interrupt Mask Mask */
 #define PWM_IMR2_CMPU5(value)                 (PWM_IMR2_CMPU5_Msk & ((value) << PWM_IMR2_CMPU5_Pos))
-#define PWM_IMR2_CMPU6_Pos                    _U_(22)                                              /**< (PWM_IMR2) Comparison 6 Up2025-05-20 Interrupt Mask Position */
-#define PWM_IMR2_CMPU6_Msk                    (_U_(0x1) << PWM_IMR2_CMPU6_Pos)                     /**< (PWM_IMR2) Comparison 6 Up2025-05-20 Interrupt Mask Mask */
+#define PWM_IMR2_CMPU6_Pos                    _U_(22)                                              /**< (PWM_IMR2) Comparison 6 Update Interrupt Mask Position */
+#define PWM_IMR2_CMPU6_Msk                    (_U_(0x1) << PWM_IMR2_CMPU6_Pos)                     /**< (PWM_IMR2) Comparison 6 Update Interrupt Mask Mask */
 #define PWM_IMR2_CMPU6(value)                 (PWM_IMR2_CMPU6_Msk & ((value) << PWM_IMR2_CMPU6_Pos))
-#define PWM_IMR2_CMPU7_Pos                    _U_(23)                                              /**< (PWM_IMR2) Comparison 7 Up2025-05-20 Interrupt Mask Position */
-#define PWM_IMR2_CMPU7_Msk                    (_U_(0x1) << PWM_IMR2_CMPU7_Pos)                     /**< (PWM_IMR2) Comparison 7 Up2025-05-20 Interrupt Mask Mask */
+#define PWM_IMR2_CMPU7_Pos                    _U_(23)                                              /**< (PWM_IMR2) Comparison 7 Update Interrupt Mask Position */
+#define PWM_IMR2_CMPU7_Msk                    (_U_(0x1) << PWM_IMR2_CMPU7_Pos)                     /**< (PWM_IMR2) Comparison 7 Update Interrupt Mask Mask */
 #define PWM_IMR2_CMPU7(value)                 (PWM_IMR2_CMPU7_Msk & ((value) << PWM_IMR2_CMPU7_Pos))
 #define PWM_IMR2_Msk                          _U_(0x00FFFF09)                                      /**< (PWM_IMR2) Register Mask  */
 
 #define PWM_IMR2_CMPM_Pos                     _U_(8)                                               /**< (PWM_IMR2 Position) Comparison x Match Interrupt Mask */
 #define PWM_IMR2_CMPM_Msk                     (_U_(0xFF) << PWM_IMR2_CMPM_Pos)                     /**< (PWM_IMR2 Mask) CMPM */
 #define PWM_IMR2_CMPM(value)                  (PWM_IMR2_CMPM_Msk & ((value) << PWM_IMR2_CMPM_Pos)) 
-#define PWM_IMR2_CMPU_Pos                     _U_(16)                                              /**< (PWM_IMR2 Position) Comparison 7 Up2025-05-20 Interrupt Mask */
+#define PWM_IMR2_CMPU_Pos                     _U_(16)                                              /**< (PWM_IMR2 Position) Comparison 7 Update Interrupt Mask */
 #define PWM_IMR2_CMPU_Msk                     (_U_(0xFF) << PWM_IMR2_CMPU_Pos)                     /**< (PWM_IMR2 Mask) CMPU */
 #define PWM_IMR2_CMPU(value)                  (PWM_IMR2_CMPU_Msk & ((value) << PWM_IMR2_CMPU_Pos)) 
 
 /* -------- PWM_ISR2 : (PWM Offset: 0x40) ( R/ 32) PWM Interrupt Status Register 2 -------- */
-#define PWM_ISR2_WRDY_Pos                     _U_(0)                                               /**< (PWM_ISR2) Write Ready for Synchronous Channels Up2025-05-20 Position */
-#define PWM_ISR2_WRDY_Msk                     (_U_(0x1) << PWM_ISR2_WRDY_Pos)                      /**< (PWM_ISR2) Write Ready for Synchronous Channels Up2025-05-20 Mask */
+#define PWM_ISR2_WRDY_Pos                     _U_(0)                                               /**< (PWM_ISR2) Write Ready for Synchronous Channels Update Position */
+#define PWM_ISR2_WRDY_Msk                     (_U_(0x1) << PWM_ISR2_WRDY_Pos)                      /**< (PWM_ISR2) Write Ready for Synchronous Channels Update Mask */
 #define PWM_ISR2_WRDY(value)                  (PWM_ISR2_WRDY_Msk & ((value) << PWM_ISR2_WRDY_Pos))
-#define PWM_ISR2_UNRE_Pos                     _U_(3)                                               /**< (PWM_ISR2) Synchronous Channels Up2025-05-20 Underrun Error Position */
-#define PWM_ISR2_UNRE_Msk                     (_U_(0x1) << PWM_ISR2_UNRE_Pos)                      /**< (PWM_ISR2) Synchronous Channels Up2025-05-20 Underrun Error Mask */
+#define PWM_ISR2_UNRE_Pos                     _U_(3)                                               /**< (PWM_ISR2) Synchronous Channels Update Underrun Error Position */
+#define PWM_ISR2_UNRE_Msk                     (_U_(0x1) << PWM_ISR2_UNRE_Pos)                      /**< (PWM_ISR2) Synchronous Channels Update Underrun Error Mask */
 #define PWM_ISR2_UNRE(value)                  (PWM_ISR2_UNRE_Msk & ((value) << PWM_ISR2_UNRE_Pos))
 #define PWM_ISR2_CMPM0_Pos                    _U_(8)                                               /**< (PWM_ISR2) Comparison 0 Match Position */
 #define PWM_ISR2_CMPM0_Msk                    (_U_(0x1) << PWM_ISR2_CMPM0_Pos)                     /**< (PWM_ISR2) Comparison 0 Match Mask */
@@ -773,36 +773,36 @@
 #define PWM_ISR2_CMPM7_Pos                    _U_(15)                                              /**< (PWM_ISR2) Comparison 7 Match Position */
 #define PWM_ISR2_CMPM7_Msk                    (_U_(0x1) << PWM_ISR2_CMPM7_Pos)                     /**< (PWM_ISR2) Comparison 7 Match Mask */
 #define PWM_ISR2_CMPM7(value)                 (PWM_ISR2_CMPM7_Msk & ((value) << PWM_ISR2_CMPM7_Pos))
-#define PWM_ISR2_CMPU0_Pos                    _U_(16)                                              /**< (PWM_ISR2) Comparison 0 Up2025-05-20 Position */
-#define PWM_ISR2_CMPU0_Msk                    (_U_(0x1) << PWM_ISR2_CMPU0_Pos)                     /**< (PWM_ISR2) Comparison 0 Up2025-05-20 Mask */
+#define PWM_ISR2_CMPU0_Pos                    _U_(16)                                              /**< (PWM_ISR2) Comparison 0 Update Position */
+#define PWM_ISR2_CMPU0_Msk                    (_U_(0x1) << PWM_ISR2_CMPU0_Pos)                     /**< (PWM_ISR2) Comparison 0 Update Mask */
 #define PWM_ISR2_CMPU0(value)                 (PWM_ISR2_CMPU0_Msk & ((value) << PWM_ISR2_CMPU0_Pos))
-#define PWM_ISR2_CMPU1_Pos                    _U_(17)                                              /**< (PWM_ISR2) Comparison 1 Up2025-05-20 Position */
-#define PWM_ISR2_CMPU1_Msk                    (_U_(0x1) << PWM_ISR2_CMPU1_Pos)                     /**< (PWM_ISR2) Comparison 1 Up2025-05-20 Mask */
+#define PWM_ISR2_CMPU1_Pos                    _U_(17)                                              /**< (PWM_ISR2) Comparison 1 Update Position */
+#define PWM_ISR2_CMPU1_Msk                    (_U_(0x1) << PWM_ISR2_CMPU1_Pos)                     /**< (PWM_ISR2) Comparison 1 Update Mask */
 #define PWM_ISR2_CMPU1(value)                 (PWM_ISR2_CMPU1_Msk & ((value) << PWM_ISR2_CMPU1_Pos))
-#define PWM_ISR2_CMPU2_Pos                    _U_(18)                                              /**< (PWM_ISR2) Comparison 2 Up2025-05-20 Position */
-#define PWM_ISR2_CMPU2_Msk                    (_U_(0x1) << PWM_ISR2_CMPU2_Pos)                     /**< (PWM_ISR2) Comparison 2 Up2025-05-20 Mask */
+#define PWM_ISR2_CMPU2_Pos                    _U_(18)                                              /**< (PWM_ISR2) Comparison 2 Update Position */
+#define PWM_ISR2_CMPU2_Msk                    (_U_(0x1) << PWM_ISR2_CMPU2_Pos)                     /**< (PWM_ISR2) Comparison 2 Update Mask */
 #define PWM_ISR2_CMPU2(value)                 (PWM_ISR2_CMPU2_Msk & ((value) << PWM_ISR2_CMPU2_Pos))
-#define PWM_ISR2_CMPU3_Pos                    _U_(19)                                              /**< (PWM_ISR2) Comparison 3 Up2025-05-20 Position */
-#define PWM_ISR2_CMPU3_Msk                    (_U_(0x1) << PWM_ISR2_CMPU3_Pos)                     /**< (PWM_ISR2) Comparison 3 Up2025-05-20 Mask */
+#define PWM_ISR2_CMPU3_Pos                    _U_(19)                                              /**< (PWM_ISR2) Comparison 3 Update Position */
+#define PWM_ISR2_CMPU3_Msk                    (_U_(0x1) << PWM_ISR2_CMPU3_Pos)                     /**< (PWM_ISR2) Comparison 3 Update Mask */
 #define PWM_ISR2_CMPU3(value)                 (PWM_ISR2_CMPU3_Msk & ((value) << PWM_ISR2_CMPU3_Pos))
-#define PWM_ISR2_CMPU4_Pos                    _U_(20)                                              /**< (PWM_ISR2) Comparison 4 Up2025-05-20 Position */
-#define PWM_ISR2_CMPU4_Msk                    (_U_(0x1) << PWM_ISR2_CMPU4_Pos)                     /**< (PWM_ISR2) Comparison 4 Up2025-05-20 Mask */
+#define PWM_ISR2_CMPU4_Pos                    _U_(20)                                              /**< (PWM_ISR2) Comparison 4 Update Position */
+#define PWM_ISR2_CMPU4_Msk                    (_U_(0x1) << PWM_ISR2_CMPU4_Pos)                     /**< (PWM_ISR2) Comparison 4 Update Mask */
 #define PWM_ISR2_CMPU4(value)                 (PWM_ISR2_CMPU4_Msk & ((value) << PWM_ISR2_CMPU4_Pos))
-#define PWM_ISR2_CMPU5_Pos                    _U_(21)                                              /**< (PWM_ISR2) Comparison 5 Up2025-05-20 Position */
-#define PWM_ISR2_CMPU5_Msk                    (_U_(0x1) << PWM_ISR2_CMPU5_Pos)                     /**< (PWM_ISR2) Comparison 5 Up2025-05-20 Mask */
+#define PWM_ISR2_CMPU5_Pos                    _U_(21)                                              /**< (PWM_ISR2) Comparison 5 Update Position */
+#define PWM_ISR2_CMPU5_Msk                    (_U_(0x1) << PWM_ISR2_CMPU5_Pos)                     /**< (PWM_ISR2) Comparison 5 Update Mask */
 #define PWM_ISR2_CMPU5(value)                 (PWM_ISR2_CMPU5_Msk & ((value) << PWM_ISR2_CMPU5_Pos))
-#define PWM_ISR2_CMPU6_Pos                    _U_(22)                                              /**< (PWM_ISR2) Comparison 6 Up2025-05-20 Position */
-#define PWM_ISR2_CMPU6_Msk                    (_U_(0x1) << PWM_ISR2_CMPU6_Pos)                     /**< (PWM_ISR2) Comparison 6 Up2025-05-20 Mask */
+#define PWM_ISR2_CMPU6_Pos                    _U_(22)                                              /**< (PWM_ISR2) Comparison 6 Update Position */
+#define PWM_ISR2_CMPU6_Msk                    (_U_(0x1) << PWM_ISR2_CMPU6_Pos)                     /**< (PWM_ISR2) Comparison 6 Update Mask */
 #define PWM_ISR2_CMPU6(value)                 (PWM_ISR2_CMPU6_Msk & ((value) << PWM_ISR2_CMPU6_Pos))
-#define PWM_ISR2_CMPU7_Pos                    _U_(23)                                              /**< (PWM_ISR2) Comparison 7 Up2025-05-20 Position */
-#define PWM_ISR2_CMPU7_Msk                    (_U_(0x1) << PWM_ISR2_CMPU7_Pos)                     /**< (PWM_ISR2) Comparison 7 Up2025-05-20 Mask */
+#define PWM_ISR2_CMPU7_Pos                    _U_(23)                                              /**< (PWM_ISR2) Comparison 7 Update Position */
+#define PWM_ISR2_CMPU7_Msk                    (_U_(0x1) << PWM_ISR2_CMPU7_Pos)                     /**< (PWM_ISR2) Comparison 7 Update Mask */
 #define PWM_ISR2_CMPU7(value)                 (PWM_ISR2_CMPU7_Msk & ((value) << PWM_ISR2_CMPU7_Pos))
 #define PWM_ISR2_Msk                          _U_(0x00FFFF09)                                      /**< (PWM_ISR2) Register Mask  */
 
 #define PWM_ISR2_CMPM_Pos                     _U_(8)                                               /**< (PWM_ISR2 Position) Comparison x Match */
 #define PWM_ISR2_CMPM_Msk                     (_U_(0xFF) << PWM_ISR2_CMPM_Pos)                     /**< (PWM_ISR2 Mask) CMPM */
 #define PWM_ISR2_CMPM(value)                  (PWM_ISR2_CMPM_Msk & ((value) << PWM_ISR2_CMPM_Pos)) 
-#define PWM_ISR2_CMPU_Pos                     _U_(16)                                              /**< (PWM_ISR2 Position) Comparison 7 Up2025-05-20 */
+#define PWM_ISR2_CMPU_Pos                     _U_(16)                                              /**< (PWM_ISR2 Position) Comparison 7 Update */
 #define PWM_ISR2_CMPU_Msk                     (_U_(0xFF) << PWM_ISR2_CMPU_Pos)                     /**< (PWM_ISR2 Mask) CMPU */
 #define PWM_ISR2_CMPU(value)                  (PWM_ISR2_CMPU_Msk & ((value) << PWM_ISR2_CMPU_Pos)) 
 
@@ -942,7 +942,7 @@
 #define PWM_OSC_OSCL_Msk                      (_U_(0xF) << PWM_OSC_OSCL_Pos)                       /**< (PWM_OSC Mask) OSCL */
 #define PWM_OSC_OSCL(value)                   (PWM_OSC_OSCL_Msk & ((value) << PWM_OSC_OSCL_Pos))   
 
-/* -------- PWM_OSSUPD : (PWM Offset: 0x54) ( /W 32) PWM Output Selection Set Up2025-05-20 Register -------- */
+/* -------- PWM_OSSUPD : (PWM Offset: 0x54) ( /W 32) PWM Output Selection Set Update Register -------- */
 #define PWM_OSSUPD_OSSUPH0_Pos                _U_(0)                                               /**< (PWM_OSSUPD) Output Selection Set for PWMH output of the channel 0 Position */
 #define PWM_OSSUPD_OSSUPH0_Msk                (_U_(0x1) << PWM_OSSUPD_OSSUPH0_Pos)                 /**< (PWM_OSSUPD) Output Selection Set for PWMH output of the channel 0 Mask */
 #define PWM_OSSUPD_OSSUPH0(value)             (PWM_OSSUPD_OSSUPH0_Msk & ((value) << PWM_OSSUPD_OSSUPH0_Pos))
@@ -976,7 +976,7 @@
 #define PWM_OSSUPD_OSSUPL_Msk                 (_U_(0xF) << PWM_OSSUPD_OSSUPL_Pos)                  /**< (PWM_OSSUPD Mask) OSSUPL */
 #define PWM_OSSUPD_OSSUPL(value)              (PWM_OSSUPD_OSSUPL_Msk & ((value) << PWM_OSSUPD_OSSUPL_Pos)) 
 
-/* -------- PWM_OSCUPD : (PWM Offset: 0x58) ( /W 32) PWM Output Selection Clear Up2025-05-20 Register -------- */
+/* -------- PWM_OSCUPD : (PWM Offset: 0x58) ( /W 32) PWM Output Selection Clear Update Register -------- */
 #define PWM_OSCUPD_OSCUPH0_Pos                _U_(0)                                               /**< (PWM_OSCUPD) Output Selection Clear for PWMH output of the channel 0 Position */
 #define PWM_OSCUPD_OSCUPH0_Msk                (_U_(0x1) << PWM_OSCUPD_OSCUPH0_Pos)                 /**< (PWM_OSCUPD) Output Selection Clear for PWMH output of the channel 0 Mask */
 #define PWM_OSCUPD_OSCUPH0(value)             (PWM_OSCUPD_OSCUPH0_Msk & ((value) << PWM_OSCUPD_OSCUPH0_Pos))
@@ -1131,9 +1131,9 @@
 #define PWM_SSPR_Msk                          _U_(0x01FFFFFF)                                      /**< (PWM_SSPR) Register Mask  */
 
 
-/* -------- PWM_SSPUP : (PWM Offset: 0xA4) ( /W 32) PWM Spread Spectrum Up2025-05-20 Register -------- */
-#define PWM_SSPUP_SPRDUP_Pos                  _U_(0)                                               /**< (PWM_SSPUP) Spread Spectrum Limit Value Up2025-05-20 Position */
-#define PWM_SSPUP_SPRDUP_Msk                  (_U_(0xFFFFFF) << PWM_SSPUP_SPRDUP_Pos)              /**< (PWM_SSPUP) Spread Spectrum Limit Value Up2025-05-20 Mask */
+/* -------- PWM_SSPUP : (PWM Offset: 0xA4) ( /W 32) PWM Spread Spectrum Update Register -------- */
+#define PWM_SSPUP_SPRDUP_Pos                  _U_(0)                                               /**< (PWM_SSPUP) Spread Spectrum Limit Value Update Position */
+#define PWM_SSPUP_SPRDUP_Msk                  (_U_(0xFFFFFF) << PWM_SSPUP_SPRDUP_Pos)              /**< (PWM_SSPUP) Spread Spectrum Limit Value Update Mask */
 #define PWM_SSPUP_SPRDUP(value)               (PWM_SSPUP_SPRDUP_Msk & ((value) << PWM_SSPUP_SPRDUP_Pos))
 #define PWM_SSPUP_Msk                         _U_(0x00FFFFFF)                                      /**< (PWM_SSPUP) Register Mask  */
 
@@ -1285,22 +1285,22 @@
 #define PWM_WPSR_WPHWS_Msk                    (_U_(0x3F) << PWM_WPSR_WPHWS_Pos)                    /**< (PWM_WPSR Mask) WPHWS */
 #define PWM_WPSR_WPHWS(value)                 (PWM_WPSR_WPHWS_Msk & ((value) << PWM_WPSR_WPHWS_Pos)) 
 
-/* -------- PWM_CMUPD0 : (PWM Offset: 0x400) ( /W 32) PWM Channel Mode Up2025-05-20 Register (ch_num = 0) -------- */
-#define PWM_CMUPD0_CPOLUP_Pos                 _U_(9)                                               /**< (PWM_CMUPD0) Channel Polarity Up2025-05-20 Position */
-#define PWM_CMUPD0_CPOLUP_Msk                 (_U_(0x1) << PWM_CMUPD0_CPOLUP_Pos)                  /**< (PWM_CMUPD0) Channel Polarity Up2025-05-20 Mask */
+/* -------- PWM_CMUPD0 : (PWM Offset: 0x400) ( /W 32) PWM Channel Mode Update Register (ch_num = 0) -------- */
+#define PWM_CMUPD0_CPOLUP_Pos                 _U_(9)                                               /**< (PWM_CMUPD0) Channel Polarity Update Position */
+#define PWM_CMUPD0_CPOLUP_Msk                 (_U_(0x1) << PWM_CMUPD0_CPOLUP_Pos)                  /**< (PWM_CMUPD0) Channel Polarity Update Mask */
 #define PWM_CMUPD0_CPOLUP(value)              (PWM_CMUPD0_CPOLUP_Msk & ((value) << PWM_CMUPD0_CPOLUP_Pos))
-#define PWM_CMUPD0_CPOLINVUP_Pos              _U_(13)                                              /**< (PWM_CMUPD0) Channel Polarity Inversion Up2025-05-20 Position */
-#define PWM_CMUPD0_CPOLINVUP_Msk              (_U_(0x1) << PWM_CMUPD0_CPOLINVUP_Pos)               /**< (PWM_CMUPD0) Channel Polarity Inversion Up2025-05-20 Mask */
+#define PWM_CMUPD0_CPOLINVUP_Pos              _U_(13)                                              /**< (PWM_CMUPD0) Channel Polarity Inversion Update Position */
+#define PWM_CMUPD0_CPOLINVUP_Msk              (_U_(0x1) << PWM_CMUPD0_CPOLINVUP_Pos)               /**< (PWM_CMUPD0) Channel Polarity Inversion Update Mask */
 #define PWM_CMUPD0_CPOLINVUP(value)           (PWM_CMUPD0_CPOLINVUP_Msk & ((value) << PWM_CMUPD0_CPOLINVUP_Pos))
 #define PWM_CMUPD0_Msk                        _U_(0x00002200)                                      /**< (PWM_CMUPD0) Register Mask  */
 
 
-/* -------- PWM_CMUPD1 : (PWM Offset: 0x420) ( /W 32) PWM Channel Mode Up2025-05-20 Register (ch_num = 1) -------- */
-#define PWM_CMUPD1_CPOLUP_Pos                 _U_(9)                                               /**< (PWM_CMUPD1) Channel Polarity Up2025-05-20 Position */
-#define PWM_CMUPD1_CPOLUP_Msk                 (_U_(0x1) << PWM_CMUPD1_CPOLUP_Pos)                  /**< (PWM_CMUPD1) Channel Polarity Up2025-05-20 Mask */
+/* -------- PWM_CMUPD1 : (PWM Offset: 0x420) ( /W 32) PWM Channel Mode Update Register (ch_num = 1) -------- */
+#define PWM_CMUPD1_CPOLUP_Pos                 _U_(9)                                               /**< (PWM_CMUPD1) Channel Polarity Update Position */
+#define PWM_CMUPD1_CPOLUP_Msk                 (_U_(0x1) << PWM_CMUPD1_CPOLUP_Pos)                  /**< (PWM_CMUPD1) Channel Polarity Update Mask */
 #define PWM_CMUPD1_CPOLUP(value)              (PWM_CMUPD1_CPOLUP_Msk & ((value) << PWM_CMUPD1_CPOLUP_Pos))
-#define PWM_CMUPD1_CPOLINVUP_Pos              _U_(13)                                              /**< (PWM_CMUPD1) Channel Polarity Inversion Up2025-05-20 Position */
-#define PWM_CMUPD1_CPOLINVUP_Msk              (_U_(0x1) << PWM_CMUPD1_CPOLINVUP_Pos)               /**< (PWM_CMUPD1) Channel Polarity Inversion Up2025-05-20 Mask */
+#define PWM_CMUPD1_CPOLINVUP_Pos              _U_(13)                                              /**< (PWM_CMUPD1) Channel Polarity Inversion Update Position */
+#define PWM_CMUPD1_CPOLINVUP_Msk              (_U_(0x1) << PWM_CMUPD1_CPOLINVUP_Pos)               /**< (PWM_CMUPD1) Channel Polarity Inversion Update Mask */
 #define PWM_CMUPD1_CPOLINVUP(value)           (PWM_CMUPD1_CPOLINVUP_Msk & ((value) << PWM_CMUPD1_CPOLINVUP_Pos))
 #define PWM_CMUPD1_Msk                        _U_(0x00002200)                                      /**< (PWM_CMUPD1) Register Mask  */
 
@@ -1358,12 +1358,12 @@
 #define PWM_LEBR1_Msk                         _U_(0x000F007F)                                      /**< (PWM_LEBR1) Register Mask  */
 
 
-/* -------- PWM_CMUPD2 : (PWM Offset: 0x440) ( /W 32) PWM Channel Mode Up2025-05-20 Register (ch_num = 2) -------- */
-#define PWM_CMUPD2_CPOLUP_Pos                 _U_(9)                                               /**< (PWM_CMUPD2) Channel Polarity Up2025-05-20 Position */
-#define PWM_CMUPD2_CPOLUP_Msk                 (_U_(0x1) << PWM_CMUPD2_CPOLUP_Pos)                  /**< (PWM_CMUPD2) Channel Polarity Up2025-05-20 Mask */
+/* -------- PWM_CMUPD2 : (PWM Offset: 0x440) ( /W 32) PWM Channel Mode Update Register (ch_num = 2) -------- */
+#define PWM_CMUPD2_CPOLUP_Pos                 _U_(9)                                               /**< (PWM_CMUPD2) Channel Polarity Update Position */
+#define PWM_CMUPD2_CPOLUP_Msk                 (_U_(0x1) << PWM_CMUPD2_CPOLUP_Pos)                  /**< (PWM_CMUPD2) Channel Polarity Update Mask */
 #define PWM_CMUPD2_CPOLUP(value)              (PWM_CMUPD2_CPOLUP_Msk & ((value) << PWM_CMUPD2_CPOLUP_Pos))
-#define PWM_CMUPD2_CPOLINVUP_Pos              _U_(13)                                              /**< (PWM_CMUPD2) Channel Polarity Inversion Up2025-05-20 Position */
-#define PWM_CMUPD2_CPOLINVUP_Msk              (_U_(0x1) << PWM_CMUPD2_CPOLINVUP_Pos)               /**< (PWM_CMUPD2) Channel Polarity Inversion Up2025-05-20 Mask */
+#define PWM_CMUPD2_CPOLINVUP_Pos              _U_(13)                                              /**< (PWM_CMUPD2) Channel Polarity Inversion Update Position */
+#define PWM_CMUPD2_CPOLINVUP_Msk              (_U_(0x1) << PWM_CMUPD2_CPOLINVUP_Pos)               /**< (PWM_CMUPD2) Channel Polarity Inversion Update Mask */
 #define PWM_CMUPD2_CPOLINVUP(value)           (PWM_CMUPD2_CPOLINVUP_Msk & ((value) << PWM_CMUPD2_CPOLINVUP_Pos))
 #define PWM_CMUPD2_Msk                        _U_(0x00002200)                                      /**< (PWM_CMUPD2) Register Mask  */
 
@@ -1421,12 +1421,12 @@
 #define PWM_LEBR2_Msk                         _U_(0x000F007F)                                      /**< (PWM_LEBR2) Register Mask  */
 
 
-/* -------- PWM_CMUPD3 : (PWM Offset: 0x460) ( /W 32) PWM Channel Mode Up2025-05-20 Register (ch_num = 3) -------- */
-#define PWM_CMUPD3_CPOLUP_Pos                 _U_(9)                                               /**< (PWM_CMUPD3) Channel Polarity Up2025-05-20 Position */
-#define PWM_CMUPD3_CPOLUP_Msk                 (_U_(0x1) << PWM_CMUPD3_CPOLUP_Pos)                  /**< (PWM_CMUPD3) Channel Polarity Up2025-05-20 Mask */
+/* -------- PWM_CMUPD3 : (PWM Offset: 0x460) ( /W 32) PWM Channel Mode Update Register (ch_num = 3) -------- */
+#define PWM_CMUPD3_CPOLUP_Pos                 _U_(9)                                               /**< (PWM_CMUPD3) Channel Polarity Update Position */
+#define PWM_CMUPD3_CPOLUP_Msk                 (_U_(0x1) << PWM_CMUPD3_CPOLUP_Pos)                  /**< (PWM_CMUPD3) Channel Polarity Update Mask */
 #define PWM_CMUPD3_CPOLUP(value)              (PWM_CMUPD3_CPOLUP_Msk & ((value) << PWM_CMUPD3_CPOLUP_Pos))
-#define PWM_CMUPD3_CPOLINVUP_Pos              _U_(13)                                              /**< (PWM_CMUPD3) Channel Polarity Inversion Up2025-05-20 Position */
-#define PWM_CMUPD3_CPOLINVUP_Msk              (_U_(0x1) << PWM_CMUPD3_CPOLINVUP_Pos)               /**< (PWM_CMUPD3) Channel Polarity Inversion Up2025-05-20 Mask */
+#define PWM_CMUPD3_CPOLINVUP_Pos              _U_(13)                                              /**< (PWM_CMUPD3) Channel Polarity Inversion Update Position */
+#define PWM_CMUPD3_CPOLINVUP_Msk              (_U_(0x1) << PWM_CMUPD3_CPOLINVUP_Pos)               /**< (PWM_CMUPD3) Channel Polarity Inversion Update Mask */
 #define PWM_CMUPD3_CPOLINVUP(value)           (PWM_CMUPD3_CPOLINVUP_Msk & ((value) << PWM_CMUPD3_CPOLINVUP_Pos))
 #define PWM_CMUPD3_Msk                        _U_(0x00002200)                                      /**< (PWM_CMUPD3) Register Mask  */
 
@@ -1434,16 +1434,16 @@
 /** \brief PWM register offsets definitions */
 #define PWM_CMR_REG_OFST               (0x00)              /**< (PWM_CMR) PWM Channel Mode Register Offset */
 #define PWM_CDTY_REG_OFST              (0x04)              /**< (PWM_CDTY) PWM Channel Duty Cycle Register Offset */
-#define PWM_CDTYUPD_REG_OFST           (0x08)              /**< (PWM_CDTYUPD) PWM Channel Duty Cycle Up2025-05-20 Register Offset */
+#define PWM_CDTYUPD_REG_OFST           (0x08)              /**< (PWM_CDTYUPD) PWM Channel Duty Cycle Update Register Offset */
 #define PWM_CPRD_REG_OFST              (0x0C)              /**< (PWM_CPRD) PWM Channel Period Register Offset */
-#define PWM_CPRDUPD_REG_OFST           (0x10)              /**< (PWM_CPRDUPD) PWM Channel Period Up2025-05-20 Register Offset */
+#define PWM_CPRDUPD_REG_OFST           (0x10)              /**< (PWM_CPRDUPD) PWM Channel Period Update Register Offset */
 #define PWM_CCNT_REG_OFST              (0x14)              /**< (PWM_CCNT) PWM Channel Counter Register Offset */
 #define PWM_DT_REG_OFST                (0x18)              /**< (PWM_DT) PWM Channel Dead Time Register Offset */
-#define PWM_DTUPD_REG_OFST             (0x1C)              /**< (PWM_DTUPD) PWM Channel Dead Time Up2025-05-20 Register Offset */
+#define PWM_DTUPD_REG_OFST             (0x1C)              /**< (PWM_DTUPD) PWM Channel Dead Time Update Register Offset */
 #define PWM_CMPV_REG_OFST              (0x00)              /**< (PWM_CMPV) PWM Comparison 0 Value Register Offset */
-#define PWM_CMPVUPD_REG_OFST           (0x04)              /**< (PWM_CMPVUPD) PWM Comparison 0 Value Up2025-05-20 Register Offset */
+#define PWM_CMPVUPD_REG_OFST           (0x04)              /**< (PWM_CMPVUPD) PWM Comparison 0 Value Update Register Offset */
 #define PWM_CMPM_REG_OFST              (0x08)              /**< (PWM_CMPM) PWM Comparison 0 Mode Register Offset */
-#define PWM_CMPMUPD_REG_OFST           (0x0C)              /**< (PWM_CMPMUPD) PWM Comparison 0 Mode Up2025-05-20 Register Offset */
+#define PWM_CMPMUPD_REG_OFST           (0x0C)              /**< (PWM_CMPMUPD) PWM Comparison 0 Mode Update Register Offset */
 #define PWM_CLK_REG_OFST               (0x00)              /**< (PWM_CLK) PWM Clock Register Offset */
 #define PWM_ENA_REG_OFST               (0x04)              /**< (PWM_ENA) PWM Enable Register Offset */
 #define PWM_DIS_REG_OFST               (0x08)              /**< (PWM_DIS) PWM Disable Register Offset */
@@ -1454,9 +1454,9 @@
 #define PWM_ISR1_REG_OFST              (0x1C)              /**< (PWM_ISR1) PWM Interrupt Status Register 1 Offset */
 #define PWM_SCM_REG_OFST               (0x20)              /**< (PWM_SCM) PWM Sync Channels Mode Register Offset */
 #define PWM_DMAR_REG_OFST              (0x24)              /**< (PWM_DMAR) PWM DMA Register Offset */
-#define PWM_SCUC_REG_OFST              (0x28)              /**< (PWM_SCUC) PWM Sync Channels Up2025-05-20 Control Register Offset */
-#define PWM_SCUP_REG_OFST              (0x2C)              /**< (PWM_SCUP) PWM Sync Channels Up2025-05-20 Period Register Offset */
-#define PWM_SCUPUPD_REG_OFST           (0x30)              /**< (PWM_SCUPUPD) PWM Sync Channels Up2025-05-20 Period Up2025-05-20 Register Offset */
+#define PWM_SCUC_REG_OFST              (0x28)              /**< (PWM_SCUC) PWM Sync Channels Update Control Register Offset */
+#define PWM_SCUP_REG_OFST              (0x2C)              /**< (PWM_SCUP) PWM Sync Channels Update Period Register Offset */
+#define PWM_SCUPUPD_REG_OFST           (0x30)              /**< (PWM_SCUPUPD) PWM Sync Channels Update Period Update Register Offset */
 #define PWM_IER2_REG_OFST              (0x34)              /**< (PWM_IER2) PWM Interrupt Enable Register 2 Offset */
 #define PWM_IDR2_REG_OFST              (0x38)              /**< (PWM_IDR2) PWM Interrupt Disable Register 2 Offset */
 #define PWM_IMR2_REG_OFST              (0x3C)              /**< (PWM_IMR2) PWM Interrupt Mask Register 2 Offset */
@@ -1465,8 +1465,8 @@
 #define PWM_OS_REG_OFST                (0x48)              /**< (PWM_OS) PWM Output Selection Register Offset */
 #define PWM_OSS_REG_OFST               (0x4C)              /**< (PWM_OSS) PWM Output Selection Set Register Offset */
 #define PWM_OSC_REG_OFST               (0x50)              /**< (PWM_OSC) PWM Output Selection Clear Register Offset */
-#define PWM_OSSUPD_REG_OFST            (0x54)              /**< (PWM_OSSUPD) PWM Output Selection Set Up2025-05-20 Register Offset */
-#define PWM_OSCUPD_REG_OFST            (0x58)              /**< (PWM_OSCUPD) PWM Output Selection Clear Up2025-05-20 Register Offset */
+#define PWM_OSSUPD_REG_OFST            (0x54)              /**< (PWM_OSSUPD) PWM Output Selection Set Update Register Offset */
+#define PWM_OSCUPD_REG_OFST            (0x58)              /**< (PWM_OSCUPD) PWM Output Selection Clear Update Register Offset */
 #define PWM_FMR_REG_OFST               (0x5C)              /**< (PWM_FMR) PWM Fault Mode Register Offset */
 #define PWM_FSR_REG_OFST               (0x60)              /**< (PWM_FSR) PWM Fault Status Register Offset */
 #define PWM_FCR_REG_OFST               (0x64)              /**< (PWM_FCR) PWM Fault Clear Register Offset */
@@ -1474,19 +1474,19 @@
 #define PWM_FPE_REG_OFST               (0x6C)              /**< (PWM_FPE) PWM Fault Protection Enable Register Offset */
 #define PWM_ELMR_REG_OFST              (0x7C)              /**< (PWM_ELMR) PWM Event Line 0 Mode Register 0 Offset */
 #define PWM_SSPR_REG_OFST              (0xA0)              /**< (PWM_SSPR) PWM Spread Spectrum Register Offset */
-#define PWM_SSPUP_REG_OFST             (0xA4)              /**< (PWM_SSPUP) PWM Spread Spectrum Up2025-05-20 Register Offset */
+#define PWM_SSPUP_REG_OFST             (0xA4)              /**< (PWM_SSPUP) PWM Spread Spectrum Update Register Offset */
 #define PWM_SMMR_REG_OFST              (0xB0)              /**< (PWM_SMMR) PWM Stepper Motor Mode Register Offset */
 #define PWM_FPV2_REG_OFST              (0xC0)              /**< (PWM_FPV2) PWM Fault Protection Value 2 Register Offset */
 #define PWM_WPCR_REG_OFST              (0xE4)              /**< (PWM_WPCR) PWM Write Protection Control Register Offset */
 #define PWM_WPSR_REG_OFST              (0xE8)              /**< (PWM_WPSR) PWM Write Protection Status Register Offset */
-#define PWM_CMUPD0_REG_OFST            (0x400)             /**< (PWM_CMUPD0) PWM Channel Mode Up2025-05-20 Register (ch_num = 0) Offset */
-#define PWM_CMUPD1_REG_OFST            (0x420)             /**< (PWM_CMUPD1) PWM Channel Mode Up2025-05-20 Register (ch_num = 1) Offset */
+#define PWM_CMUPD0_REG_OFST            (0x400)             /**< (PWM_CMUPD0) PWM Channel Mode Update Register (ch_num = 0) Offset */
+#define PWM_CMUPD1_REG_OFST            (0x420)             /**< (PWM_CMUPD1) PWM Channel Mode Update Register (ch_num = 1) Offset */
 #define PWM_ETRG1_REG_OFST             (0x42C)             /**< (PWM_ETRG1) PWM External Trigger Register (trg_num = 1) Offset */
 #define PWM_LEBR1_REG_OFST             (0x430)             /**< (PWM_LEBR1) PWM Leading-Edge Blanking Register (trg_num = 1) Offset */
-#define PWM_CMUPD2_REG_OFST            (0x440)             /**< (PWM_CMUPD2) PWM Channel Mode Up2025-05-20 Register (ch_num = 2) Offset */
+#define PWM_CMUPD2_REG_OFST            (0x440)             /**< (PWM_CMUPD2) PWM Channel Mode Update Register (ch_num = 2) Offset */
 #define PWM_ETRG2_REG_OFST             (0x44C)             /**< (PWM_ETRG2) PWM External Trigger Register (trg_num = 2) Offset */
 #define PWM_LEBR2_REG_OFST             (0x450)             /**< (PWM_LEBR2) PWM Leading-Edge Blanking Register (trg_num = 2) Offset */
-#define PWM_CMUPD3_REG_OFST            (0x460)             /**< (PWM_CMUPD3) PWM Channel Mode Up2025-05-20 Register (ch_num = 3) Offset */
+#define PWM_CMUPD3_REG_OFST            (0x460)             /**< (PWM_CMUPD3) PWM Channel Mode Update Register (ch_num = 3) Offset */
 
 #if !(defined(__ASSEMBLER__) || defined(__IAR_SYSTEMS_ASM__))
 /** \brief PWM_CH_NUM register API structure */
@@ -1494,21 +1494,21 @@ typedef struct
 {
   __IO  uint32_t                       PWM_CMR;            /**< Offset: 0x00 (R/W  32) PWM Channel Mode Register */
   __IO  uint32_t                       PWM_CDTY;           /**< Offset: 0x04 (R/W  32) PWM Channel Duty Cycle Register */
-  __O   uint32_t                       PWM_CDTYUPD;        /**< Offset: 0x08 ( /W  32) PWM Channel Duty Cycle Up2025-05-20 Register */
+  __O   uint32_t                       PWM_CDTYUPD;        /**< Offset: 0x08 ( /W  32) PWM Channel Duty Cycle Update Register */
   __IO  uint32_t                       PWM_CPRD;           /**< Offset: 0x0C (R/W  32) PWM Channel Period Register */
-  __O   uint32_t                       PWM_CPRDUPD;        /**< Offset: 0x10 ( /W  32) PWM Channel Period Up2025-05-20 Register */
+  __O   uint32_t                       PWM_CPRDUPD;        /**< Offset: 0x10 ( /W  32) PWM Channel Period Update Register */
   __I   uint32_t                       PWM_CCNT;           /**< Offset: 0x14 (R/   32) PWM Channel Counter Register */
   __IO  uint32_t                       PWM_DT;             /**< Offset: 0x18 (R/W  32) PWM Channel Dead Time Register */
-  __O   uint32_t                       PWM_DTUPD;          /**< Offset: 0x1C ( /W  32) PWM Channel Dead Time Up2025-05-20 Register */
+  __O   uint32_t                       PWM_DTUPD;          /**< Offset: 0x1C ( /W  32) PWM Channel Dead Time Update Register */
 } pwm_ch_num_registers_t;
 
 /** \brief PWM_CMP register API structure */
 typedef struct
 {
   __IO  uint32_t                       PWM_CMPV;           /**< Offset: 0x00 (R/W  32) PWM Comparison 0 Value Register */
-  __O   uint32_t                       PWM_CMPVUPD;        /**< Offset: 0x04 ( /W  32) PWM Comparison 0 Value Up2025-05-20 Register */
+  __O   uint32_t                       PWM_CMPVUPD;        /**< Offset: 0x04 ( /W  32) PWM Comparison 0 Value Update Register */
   __IO  uint32_t                       PWM_CMPM;           /**< Offset: 0x08 (R/W  32) PWM Comparison 0 Mode Register */
-  __O   uint32_t                       PWM_CMPMUPD;        /**< Offset: 0x0C ( /W  32) PWM Comparison 0 Mode Up2025-05-20 Register */
+  __O   uint32_t                       PWM_CMPMUPD;        /**< Offset: 0x0C ( /W  32) PWM Comparison 0 Mode Update Register */
 } pwm_cmp_registers_t;
 
 #define PWM_CMP_NUMBER _U_(8)
@@ -1528,9 +1528,9 @@ typedef struct
   __I   uint32_t                       PWM_ISR1;           /**< Offset: 0x1C (R/   32) PWM Interrupt Status Register 1 */
   __IO  uint32_t                       PWM_SCM;            /**< Offset: 0x20 (R/W  32) PWM Sync Channels Mode Register */
   __O   uint32_t                       PWM_DMAR;           /**< Offset: 0x24 ( /W  32) PWM DMA Register */
-  __IO  uint32_t                       PWM_SCUC;           /**< Offset: 0x28 (R/W  32) PWM Sync Channels Up2025-05-20 Control Register */
-  __IO  uint32_t                       PWM_SCUP;           /**< Offset: 0x2C (R/W  32) PWM Sync Channels Up2025-05-20 Period Register */
-  __O   uint32_t                       PWM_SCUPUPD;        /**< Offset: 0x30 ( /W  32) PWM Sync Channels Up2025-05-20 Period Up2025-05-20 Register */
+  __IO  uint32_t                       PWM_SCUC;           /**< Offset: 0x28 (R/W  32) PWM Sync Channels Update Control Register */
+  __IO  uint32_t                       PWM_SCUP;           /**< Offset: 0x2C (R/W  32) PWM Sync Channels Update Period Register */
+  __O   uint32_t                       PWM_SCUPUPD;        /**< Offset: 0x30 ( /W  32) PWM Sync Channels Update Period Update Register */
   __O   uint32_t                       PWM_IER2;           /**< Offset: 0x34 ( /W  32) PWM Interrupt Enable Register 2 */
   __O   uint32_t                       PWM_IDR2;           /**< Offset: 0x38 ( /W  32) PWM Interrupt Disable Register 2 */
   __I   uint32_t                       PWM_IMR2;           /**< Offset: 0x3C (R/   32) PWM Interrupt Mask Register 2 */
@@ -1539,8 +1539,8 @@ typedef struct
   __IO  uint32_t                       PWM_OS;             /**< Offset: 0x48 (R/W  32) PWM Output Selection Register */
   __O   uint32_t                       PWM_OSS;            /**< Offset: 0x4C ( /W  32) PWM Output Selection Set Register */
   __O   uint32_t                       PWM_OSC;            /**< Offset: 0x50 ( /W  32) PWM Output Selection Clear Register */
-  __O   uint32_t                       PWM_OSSUPD;         /**< Offset: 0x54 ( /W  32) PWM Output Selection Set Up2025-05-20 Register */
-  __O   uint32_t                       PWM_OSCUPD;         /**< Offset: 0x58 ( /W  32) PWM Output Selection Clear Up2025-05-20 Register */
+  __O   uint32_t                       PWM_OSSUPD;         /**< Offset: 0x54 ( /W  32) PWM Output Selection Set Update Register */
+  __O   uint32_t                       PWM_OSCUPD;         /**< Offset: 0x58 ( /W  32) PWM Output Selection Clear Update Register */
   __IO  uint32_t                       PWM_FMR;            /**< Offset: 0x5C (R/W  32) PWM Fault Mode Register */
   __I   uint32_t                       PWM_FSR;            /**< Offset: 0x60 (R/   32) PWM Fault Status Register */
   __O   uint32_t                       PWM_FCR;            /**< Offset: 0x64 ( /W  32) PWM Fault Clear Register */
@@ -1550,7 +1550,7 @@ typedef struct
   __IO  uint32_t                       PWM_ELMR[2];        /**< Offset: 0x7C (R/W  32) PWM Event Line 0 Mode Register 0 */
   __I   uint8_t                        Reserved2[0x1C];
   __IO  uint32_t                       PWM_SSPR;           /**< Offset: 0xA0 (R/W  32) PWM Spread Spectrum Register */
-  __O   uint32_t                       PWM_SSPUP;          /**< Offset: 0xA4 ( /W  32) PWM Spread Spectrum Up2025-05-20 Register */
+  __O   uint32_t                       PWM_SSPUP;          /**< Offset: 0xA4 ( /W  32) PWM Spread Spectrum Update Register */
   __I   uint8_t                        Reserved3[0x08];
   __IO  uint32_t                       PWM_SMMR;           /**< Offset: 0xB0 (R/W  32) PWM Stepper Motor Mode Register */
   __I   uint8_t                        Reserved4[0x0C];
@@ -1563,19 +1563,19 @@ typedef struct
   __I   uint8_t                        Reserved7[0x50];
         pwm_ch_num_registers_t         PWM_CH_NUM[PWM_CH_NUM_NUMBER]; /**< Offset: 0x200 PWM Channel Mode Register */
   __I   uint8_t                        Reserved8[0x180];
-  __O   uint32_t                       PWM_CMUPD0;         /**< Offset: 0x400 ( /W  32) PWM Channel Mode Up2025-05-20 Register (ch_num = 0) */
+  __O   uint32_t                       PWM_CMUPD0;         /**< Offset: 0x400 ( /W  32) PWM Channel Mode Update Register (ch_num = 0) */
   __I   uint8_t                        Reserved9[0x1C];
-  __O   uint32_t                       PWM_CMUPD1;         /**< Offset: 0x420 ( /W  32) PWM Channel Mode Up2025-05-20 Register (ch_num = 1) */
+  __O   uint32_t                       PWM_CMUPD1;         /**< Offset: 0x420 ( /W  32) PWM Channel Mode Update Register (ch_num = 1) */
   __I   uint8_t                        Reserved10[0x08];
   __IO  uint32_t                       PWM_ETRG1;          /**< Offset: 0x42C (R/W  32) PWM External Trigger Register (trg_num = 1) */
   __IO  uint32_t                       PWM_LEBR1;          /**< Offset: 0x430 (R/W  32) PWM Leading-Edge Blanking Register (trg_num = 1) */
   __I   uint8_t                        Reserved11[0x0C];
-  __O   uint32_t                       PWM_CMUPD2;         /**< Offset: 0x440 ( /W  32) PWM Channel Mode Up2025-05-20 Register (ch_num = 2) */
+  __O   uint32_t                       PWM_CMUPD2;         /**< Offset: 0x440 ( /W  32) PWM Channel Mode Update Register (ch_num = 2) */
   __I   uint8_t                        Reserved12[0x08];
   __IO  uint32_t                       PWM_ETRG2;          /**< Offset: 0x44C (R/W  32) PWM External Trigger Register (trg_num = 2) */
   __IO  uint32_t                       PWM_LEBR2;          /**< Offset: 0x450 (R/W  32) PWM Leading-Edge Blanking Register (trg_num = 2) */
   __I   uint8_t                        Reserved13[0x0C];
-  __O   uint32_t                       PWM_CMUPD3;         /**< Offset: 0x460 ( /W  32) PWM Channel Mode Up2025-05-20 Register (ch_num = 3) */
+  __O   uint32_t                       PWM_CMUPD3;         /**< Offset: 0x460 ( /W  32) PWM Channel Mode Update Register (ch_num = 3) */
 } pwm_registers_t;
 
 

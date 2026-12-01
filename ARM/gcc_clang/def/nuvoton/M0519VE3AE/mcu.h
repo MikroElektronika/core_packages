@@ -499,7 +499,7 @@ typedef struct
      * |        |          |0 = Capture function on BPWM group channel 0 disabled.
      * |        |          |1 = Capture function on BPWM group channel 0 enabled.
      * |        |          |When enabled, capture latched the PWM-counter value and saved to CRLR (Rising latch) and CFLR (Falling latch).
-     * |        |          |When disabled, capture does not up2025-06-11 CRLR and CFLR, and disable BPWM group channel 0 interrupt.
+     * |        |          |When disabled, capture does not update CRLR and CFLR, and disable BPWM group channel 0 interrupt.
      * |[4]     |CAPIF0    |Channel 0 Capture Interrupt Indication Flag
      * |        |          |If BPWM channel 0 rising latch interrupt is enabled (CRL_IE0 = 1), a rising transition occurs at BPWM channel 0 will result in CAPIF0 to high; Similarly, a falling transition will cause CAPIF0 to be set high if BPWM channel 0 falling latch interrupt is enabled (CFL_IE0 = 1).
      * |        |          |Write 1 to clear this bit to 0.
@@ -524,7 +524,7 @@ typedef struct
      * |        |          |0 = Capture function on BPWM channel 1 disabled.
      * |        |          |1 = Capture function on BPWM channel 1 enabled.
      * |        |          |When enabled, capture latched the BPWM-counter and saved to CRLR (Rising latch) and CFLR (Falling latch).
-     * |        |          |When disabled, capture does not up2025-06-11 CRLR and CFLR, and disable BPWM channel 1 interrupt.
+     * |        |          |When disabled, capture does not update CRLR and CFLR, and disable BPWM channel 1 interrupt.
      * |[20]    |CAPIF1    |Channel 1 Capture Interrupt Indication Flag
      * |        |          |If BPWM channel 1 rising latch interrupt is enabled (CRL_IE1 = 1), a rising transition occurs at BPWM channel 1 will result in CAPIF1 to high; Similarly, a falling transition will cause CAPIF1 to be set high if BPWM channel 1 falling latch interrupt is enabled (CFL_IE1 = 1).
      * |        |          |Write 1 to clear this bit to 0.
@@ -2797,7 +2797,7 @@ typedef struct
      * |[6]      |LOAD      |Reload PWM Period Registers (PWMP) And PWM Duty Registers (PWM0~3) Control Bit
      * |         |          |0 = No action if written with 0. The value of PWM period register (PWMP) and PWM duty
      * |         |          |registers (PWMn0~PWMn3) are not loaded to PWM counter and Comparator registers.
-     * |         |          |1 = Hardware will up2025-06-11 the value of PWM period register (PWMP) and PWM duty
+     * |         |          |1 = Hardware will update the value of PWM period register (PWMP) and PWM duty
      * |         |          |registers (PWMn0~PWMn3) to PWM Counter and Comparator register at the time of PWM
      * |         |          |Counter matches PWMP in Edge- and Center-aligned modes or at the time of PWM
      * |         |          |Counter down counts with underflow in Center-aligned mode.
@@ -3323,18 +3323,18 @@ typedef struct
      * |        |          |on reset; It keeps the same value at other reset.
      * |        |          |0 = boot from APROM
      * |        |          |1 = boot from LDROM
-     * |[3]     |APUEN     |APROM Up2025-06-11 Enable(Write-Protected)
-     * |        |          |0 = APROM cannot be up2025-06-11d when the chip runs in APROM
-     * |        |          |1 = APROM can be up2025-06-11d when the chip runs in APROM
-     * |[4]     |CFGUEN    |Config Up2025-06-11 Enable(Write-Protected)
-     * |        |          |Writing this bit to 1 enables S/W to up2025-06-11 Config value by ISP procedure regardless of program
+     * |[3]     |APUEN     |APROM Update Enable(Write-Protected)
+     * |        |          |0 = APROM cannot be updated when the chip runs in APROM
+     * |        |          |1 = APROM can be updated when the chip runs in APROM
+     * |[4]     |CFGUEN    |Config Update Enable(Write-Protected)
+     * |        |          |Writing this bit to 1 enables S/W to update Config value by ISP procedure regardless of program
      * |        |          |code is running in APROM or LDROM.
-     * |        |          |0 = Config up2025-06-11 disable
-     * |        |          |1 = Config up2025-06-11 enable
-     * |[5]     |LDUEN     |LDROM Up2025-06-11 Enable(Write-Protected)
-     * |        |          |LDROM up2025-06-11 enable bit.
-     * |        |          |0 = LDROM cannot be up2025-06-11d
-     * |        |          |1 = LDROM can be up2025-06-11d when the MCU runs in APROM.
+     * |        |          |0 = Config update disable
+     * |        |          |1 = Config update enable
+     * |[5]     |LDUEN     |LDROM Update Enable(Write-Protected)
+     * |        |          |LDROM update enable bit.
+     * |        |          |0 = LDROM cannot be updated
+     * |        |          |1 = LDROM can be updated when the MCU runs in APROM.
      * |[6]     |ISPFF     |ISP Fail Flag(Write-Protected)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
      * |        |          |(1) APROM writes to itself.
@@ -3568,7 +3568,7 @@ typedef struct
      * | :----: | :----:   | :---- |
      * |[7:0]   |DMASK[n]  |Port 0-A Pin [n] Data Output Write Mask
      * |        |          |These bits are used to protect the corresponding Px_DOUT[n] bit. When the DMASK[n] bit is set to 1, the corresponding Px_DOUT[n] bit is protected. If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding Px_DOUT[n] bit can be up2025-06-11d.
+     * |        |          |0 = Corresponding Px_DOUT[n] bit can be updated.
      * |        |          |1 = Corresponding Px_DOUT[n] bit protected.
      * |        |          |Note1: Max. n = 1 for PA; Max. n = 7 for P0/P1/P2/P3/P4/P5/P6/P7/P8/P9.
      * |        |          |Note2: This function only protects the corresponding Px_DOUT[n] bit, and will not protect the corresponding Px_n bit control register.
@@ -4831,7 +4831,7 @@ typedef struct
      * |        |          |For example, if TX_BIT_LEN is set to 0x08, the bits TX[7:0] will be transmitted in next transfer.
      * |        |          |If TX_BIT_LEN is set to 0x00, the SPI controller will perform a 32-bit transfer.
      * |        |          |Note 1: When the SPI controller is configured as a slave device and FIFO mode is disabled, if the SPI
-     * |        |          |        controller attempts to transmit data to a master, the transmit data register should be up2025-06-11d
+     * |        |          |        controller attempts to transmit data to a master, the transmit data register should be updated
      * |        |          |        by software before setting the GO_BUSY bit to 1.
      * |        |          |Note 2: In Master mode, SPI controller will start to transfer after 5 peripheral clock cycles after user writes to this register.
      * @var SPI_T::CNTRL2
@@ -6214,9 +6214,9 @@ typedef struct
      * |        |          |Timer input clock source is divided by (PRESCALE+1) before it is fed to the timer up counter.
      * |        |          |If this field is 0 (PRESCALE = 0), then there is no scaling.
      * |[16]    |TDR_EN    |Data Load Enable
-     * |        |          |When this bit is set, timer counter value (TDR) will be up2025-06-11d continuously to monitor internal 24-bit up counter value as the counter is counting.
-     * |        |          |0 = Timer Data Register up2025-06-11 Disabled.
-     * |        |          |1 = Timer Data Register up2025-06-11 Enabled while timer counter is active.
+     * |        |          |When this bit is set, timer counter value (TDR) will be updated continuously to monitor internal 24-bit up counter value as the counter is counting.
+     * |        |          |0 = Timer Data Register update Disabled.
+     * |        |          |1 = Timer Data Register update Enabled while timer counter is active.
      * |[24]    |CTB       |Counter Mode Enable Bit
      * |        |          |This bit is for external counting pin function enabled.
      * |        |          |0 = Event counter mode Disabled.
@@ -6860,9 +6860,9 @@ typedef struct
     * |        |          |Note1: This bit only valid when in LIN slave mode (LINS_EN (UA_LIN_CTL[0]) = 1).
     * |        |          |Note2: When operation in Automatic Resynchronization mode, the baud rate setting must be mode2 (DIV_X_EN (UA_BAUD[29]) and DIV_X_ONE (UA_BAUD[28]) must be 1).
     * |        |          |Note3: The control and interactions of this field are explained in Slave mode with automatic resynchronization section.
-    * |[3]     |LINS_DUM_EN|LIN Slave Divider Up2025-06-11 Method Enable Control
-    * |        |          |0 = UA_BAUD up2025-06-11d is written by software (if no automatic resynchronization up2025-06-11 occurs at the same time).
-    * |        |          |1 = UA_BAUD is up2025-06-11d at the next received character. User must set the bit before checksum reception.
+    * |[3]     |LINS_DUM_EN|LIN Slave Divider Update Method Enable Control
+    * |        |          |0 = UA_BAUD updated is written by software (if no automatic resynchronization update occurs at the same time).
+    * |        |          |1 = UA_BAUD is updated at the next received character. User must set the bit before checksum reception.
     * |        |          |Note1: This bit only valid when in LIN slave mode (LINS_EN (UA_LIN_CTL[0]) = 1).
     * |        |          |Note2: This bit is used for LIN Slave Automatic Resynchronization mode. (for Non-Automatic Resynchronization mode, this bit should be kept cleared)
     * |        |          |Note3: The control and interactions of this field are explained in Slave mode with automatic resynchronization section.
@@ -7517,7 +7517,7 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[5:0]   |WWDTCVAL  |WWDT Counter Value
-     * |        |          |WWDTCVAL will be up2025-06-11d continuously to monitor 6-bit down counter value.
+     * |        |          |WWDTCVAL will be updated continuously to monitor 6-bit down counter value.
      */
 
     __IO uint32_t WWDTRLD;       /* Offset: 0x00  Window Watchdog Timer Reload Counter Register                      */

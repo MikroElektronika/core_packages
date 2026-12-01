@@ -3,7 +3,7 @@
 * 
 * \version  1.0
 *
-* \2025-12-09		7/29/2016
+* \date		7/29/2016
 *
 * \brief	CMSIS Core Peripheral Access Layer Header File for s6e1c1xc Device
 *

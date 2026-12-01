@@ -1,11 +1,13 @@
 /* Linker script to configure memory regions. */
+/* Note: Generated for MikroE implementation (scripts/nuvoton_mcus.py). */
 MEMORY
 {
-  FLASH (rx) : ORIGIN = 0x00000000, LENGTH = 0x100000   /* 1M */
-  RAM (rwx)  : ORIGIN = 0x20000000, LENGTH = 0x50000    /* 320k */
+  FLASH (rx) : ORIGIN = 0x00000000, LENGTH = 0x100000    /* 1024K */
+  RAM (rwx)  : ORIGIN = 0x20000000, LENGTH = 0x40000    /* 256K */
 }
 
 /* Library configurations */
+/* Note: Changed for MikroE implementation. */
 /*
 GROUP(libgcc.a libc.a libm.a libnosys.a)
 */
@@ -49,10 +51,9 @@ SECTIONS
 	.text :
 	{
 		KEEP(*(.vectors))
-		__Vectors_End = .;
-		__Vectors_Size = __Vectors_End - __Vectors;
-		__end__ = .;
-
+		KEEP(*(.isr_vector))
+		PROVIDE(__Vectors_End = .);
+		PROVIDE(__Vectors_Size = __Vectors_End - __Vectors);
 		*(.text*)
 
 		KEEP(*(.init))
@@ -66,11 +67,11 @@ SECTIONS
 		*(.ctors)
 
 		/* .dtors */
- 		*crtbegin.o(.dtors)
- 		*crtbegin?.o(.dtors)
- 		*(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors)
- 		*(SORT(.dtors.*))
- 		*(.dtors)
+		*crtbegin.o(.dtors)
+		*crtbegin?.o(.dtors)
+		*(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors)
+		*(SORT(.dtors.*))
+		*(.dtors)
 
 		*(.rodata*)
 
@@ -89,10 +90,7 @@ SECTIONS
 	} > FLASH
 	__exidx_end = .;
 
-	/* To copy multiple ROM to RAM sections,
-	 * uncomment .copy.table section and,
-	 * define __STARTUP_COPY_MULTIPLE in startup_ARMCMx.S */
-	/*
+	/* ROM to RAM copy table (CMSIS 5 startups): address in ROM, address in RAM, size in bytes */
 	.copy.table :
 	{
 		. = ALIGN(4);
@@ -100,55 +98,32 @@ SECTIONS
 		LONG (__etext)
 		LONG (__data_start__)
 		LONG (__data_end__ - __data_start__)
-		LONG (__etext2)
-		LONG (__data2_start__)
-		LONG (__data2_end__ - __data2_start__)
 		__copy_table_end__ = .;
 	} > FLASH
-	*/
 
-	/* To clear multiple BSS sections,
-	 * uncomment .zero.table section and,
-	 * define __STARTUP_CLEAR_BSS_MULTIPLE in startup_ARMCMx.S */
-	/*
+	/* Zero initialised table (CMSIS 5 startups): address, size in bytes */
 	.zero.table :
 	{
 		. = ALIGN(4);
 		__zero_table_start__ = .;
 		LONG (__bss_start__)
 		LONG (__bss_end__ - __bss_start__)
-		LONG (__bss2_start__)
-		LONG (__bss2_end__ - __bss2_start__)
 		__zero_table_end__ = .;
 	} > FLASH
-	*/
 
-	__etext = .;
-
-	/* .stack_dummy section doesn't contains any symbols. It is only
-	 * used for linker to calculate size of stack sections, and assign
-	 * values to stack symbols later */
-
-	.stack_dummy (COPY):
-	{
-		KEEP(*(.stack*))
-	} > RAM
-
-	/* Set stack top to size of stack_dummy section in RAM, and stack limit move down by
-	* size of stack_dummy section */
-	__StackTop = ORIGIN(RAM) + SIZEOF(.stack_dummy);
-	__StackLimit = ORIGIN(RAM);
-	PROVIDE(__stack = __StackTop);
+	/* Location counter can end up 2byte aligned with narrow Thumb code but
+	   __etext is assumed by startup code to be the LMA of a section in RAM
+	   which must be 4byte aligned */
+	__etext = ALIGN (4);
 
 	.data : AT (__etext)
 	{
 		__data_start__ = .;
-		. += SIZEOF(.stack_dummy);
 		*(vtable)
-        *(.data)                 /* .data sections */
-        *(.data*)                /* .data* sections */
-        *(.Ram)                  /* .Ram sections */
-        *(.RamFunc*)             /* .Ram* sections */
+		*(.data)                 /* .data sections */
+		*(.data*)                /* .data* sections */
+		*(.Ram)                  /* .Ram sections */
+		*(.RamFunc*)             /* .Ram* sections */
 
 		. = ALIGN(4);
 		/* preinit data */
@@ -162,7 +137,6 @@ SECTIONS
 		KEEP(*(SORT(.init_array.*)))
 		KEEP(*(.init_array))
 		PROVIDE_HIDDEN (__init_array_end = .);
-
 
 		. = ALIGN(4);
 		/* finit data */
@@ -197,6 +171,20 @@ SECTIONS
 		__HeapLimit = .;
 	} > RAM
 
+	/* .stack_dummy section doesn't contains any symbols. It is only
+	 * used for linker to calculate size of stack sections, and assign
+	 * values to stack symbols later */
+	.stack_dummy (COPY):
+	{
+		KEEP(*(.stack*))
+	} > RAM
+
+	/* Set stack top to end of RAM, and stack limit move down by
+	 * size of stack_dummy section */
+	__StackTop = ORIGIN(RAM) + LENGTH(RAM);
+	__StackLimit = __StackTop - SIZEOF(.stack_dummy);
+	PROVIDE(__stack = __StackTop);
+
 	/* Check if data + heap + stack exceeds RAM limit */
-	/*ASSERT(__StackLimit >= __HeapLimit, "region RAM overflowed with stack")*/
+	ASSERT(__StackLimit >= __HeapLimit, "region RAM overflowed with stack")
 }

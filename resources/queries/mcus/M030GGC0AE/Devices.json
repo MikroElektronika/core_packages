@@ -1,9 +1,9 @@
 {
     "def_file": "M030GGC0AE.json",
     "family_uid": "M030G",
-    "flash": "34816",
+    "flash": "32768",
     "icon": "images/mcu/nuvoton.png",
-    "max_speed": "72.000",
+    "max_speed": "48.000",
     "name": "M030GGC0AE",
     "ram": "2048",
     "sdk_config": "{\"MCU_NAME\":\"M030GGC0AE\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

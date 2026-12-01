@@ -74,8 +74,8 @@ extern "C"
 #define DFMC_ENABLE_ISP()            (DFMC->ISPCTL |=  DFMC_ISPCTL_ISPEN_Msk)               /*!< Enable ISP function            \hideinitializer */
 #define DFMC_GET_FAIL_FLAG()         ((DFMC->ISPCTL & DFMC_ISPCTL_ISPFF_Msk) ? 1UL : 0UL)   /*!< Get ISP fail flag              \hideinitializer */
 #define DFMC_CLR_FAIL_FLAG()         (DFMC->ISPCTL |= DFMC_ISPCTL_ISPFF_Msk)                /*!< Clear ISP fail flag            \hideinitializer */
-#define DFMC_ENABLE_UPDATE()         (DFMC->ISPCTL |=  DFMC_ISPCTL_DATAEN_Msk)             /*!< Enable Up2025-06-05                  \hideinitializer */
-#define DFMC_DISABLE_UPDATE()        (DFMC->ISPCTL &= ~DFMC_ISPCTL_DATAEN_Msk)             /*!< Disable Up2025-06-05                 \hideinitializer */
+#define DFMC_ENABLE_UPDATE()         (DFMC->ISPCTL |=  DFMC_ISPCTL_DATAEN_Msk)             /*!< Enable Update                  \hideinitializer */
+#define DFMC_DISABLE_UPDATE()        (DFMC->ISPCTL &= ~DFMC_ISPCTL_DATAEN_Msk)             /*!< Disable Update                 \hideinitializer */
 #define DFMC_ENABLE_ISP_INT()        (DFMC->ISPCTL |=  DFMC_ISPCTL_ISPIFEN_Msk)             /*!< Enable ISP interrupt           \hideinitializer */
 #define DFMC_DISABLE_ISP_INT()       (DFMC->ISPCTL &= ~DFMC_ISPCTL_ISPIFEN_Msk)             /*!< Disable ISP interrupt          \hideinitializer */
 #define DFMC_GET_ISP_INT_FLAG()      ((DFMC->ISPSTS & DFMC_ISPSTS_ISPIF_Msk) ? 1UL : 0UL)   /*!< Get ISP interrupt flag Status  \hideinitializer */

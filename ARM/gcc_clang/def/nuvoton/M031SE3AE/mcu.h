@@ -154,7 +154,7 @@ typedef enum IRQn
  * @return None
  *
  * @brief  Setup the microcontroller system
- *         Initialize the PLL and up2025-06-19 the SystemFrequency variable
+ *         Initialize the PLL and update the SystemFrequency variable
  */
 extern void SystemInit(void);
 
