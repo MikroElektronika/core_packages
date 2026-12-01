@@ -38,10 +38,10 @@ typedef struct
  * |        |          |Timer input clock source is divided by (PRESCALE+1) before it is fed to the Timer up counter.
  * |        |          |If this field is 0 (PRESCALE = 0), then there is no scaling.
  * |[16]    |TDR_EN    |Data Load Enable Control
- * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be up2025-07-04d continuously with the 24-bit
+ * |        |          |When TDR_EN is set, TDR (Timer Data Register) will be updated continuously with the 24-bit
  * |        |          |up-timer value as the timer is counting.
- * |        |          |0 = Timer Data Register up2025-07-04 Disabled.
- * |        |          |1 = Timer Data Register up2025-07-04 Enabled while Timer counter is active.
+ * |        |          |0 = Timer Data Register update Disabled.
+ * |        |          |1 = Timer Data Register update Enabled while Timer counter is active.
  * |[23]    |WAKE_EN   |Wake Up Function Enable Control
  * |        |          |0 = Wake-up trigger event Disabled.
  * |        |          |1 = Wake-up trigger event Enabled.
@@ -115,7 +115,7 @@ typedef struct
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
  * |[23:0]  |TDR       |Timer Data Register
- * |        |          |If TDR_EN (TCSR[16]) is set to 1, TDR register will be up2025-07-04d continuously to monitor 24-bit up
+ * |        |          |If TDR_EN (TCSR[16]) is set to 1, TDR register will be updated continuously to monitor 24-bit up
  * |        |          |counter value.
  * @var TIMER_T::TCAP
  * Offset: 0x10  Timer Capture Data Register

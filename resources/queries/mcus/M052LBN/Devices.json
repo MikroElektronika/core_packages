@@ -1,7 +1,7 @@
 {
     "def_file": "M052LBN.json",
     "family_uid": "M051",
-    "flash": "12288",
+    "flash": "8192",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "50.000",
     "name": "M052LBN",

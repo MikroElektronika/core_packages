@@ -112,8 +112,8 @@ typedef struct
      * |        |          |1 = Schedule Overrun has occurred.
      * |[1]     |WDH       |Write Back Done Head
      * |        |          |Set after the Host Controller has written HcDoneHead to HccaDoneHead
-     * |        |          |Further up2025-06-06s of the HccaDoneHead will not occur until this bit has been cleared.
-     * |        |          |0 =.Host Controller didn't up2025-06-06 HccaDoneHead.
+     * |        |          |Further updates of the HccaDoneHead will not occur until this bit has been cleared.
+     * |        |          |0 =.Host Controller didn't update HccaDoneHead.
      * |        |          |1 =.Host Controller has written HcDoneHead to HccaDoneHead.
      * |[2]     |SF        |Start of Frame
      * |        |          |Set when the Frame Management functional block signals a 'Start of Frame' event

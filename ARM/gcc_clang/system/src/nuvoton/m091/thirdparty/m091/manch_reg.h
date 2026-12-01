@@ -69,11 +69,11 @@ typedef struct
     * |        |          |0 = The received data is not inverted.
     * |        |          |1 = The received data is inverted.
     * |[10]    |RBNULEN   |Received Bit Clock Number Auto Upload Enable Bit
-    * |        |          |0 = RBITNUM is not up2025-07-04d by CRBITNUM at each data frame beginning.
-    * |        |          |1 = RBITNUM is up2025-07-04d by CRBITNUM at each data frame beginning.
+    * |        |          |0 = RBITNUM is not updated by CRBITNUM at each data frame beginning.
+    * |        |          |1 = RBITNUM is updated by CRBITNUM at each data frame beginning.
     * |[11]    |CRBNULEN  |Current Received Bit Clock Number Auto Upload Enable Bit
-    * |        |          |0 = CRBITNUM is not up2025-07-04d in each received byte during message receiving period.
-    * |        |          |1 = CRBITNUM is up2025-07-04d in each received byte during message receiving period.
+    * |        |          |0 = CRBITNUM is not updated in each received byte during message receiving period.
+    * |        |          |1 = CRBITNUM is updated in each received byte during message receiving period.
     * |[14:12] |DEGDIV    |Manchester Deglitch Clock Divider
     * |        |          |The bits field indicates the deglitched clock frequency. The detail is described in section 6.16.5.3.
     * |[17]    |MTXE2TEN  |Manchester Coded Edge Output Enable Bit
@@ -247,7 +247,7 @@ typedef struct
     * |        |          |If there is not BITERR event, user can refer the CRBITNUM to revise the RBITNUM.
     * |        |          |Note 1: The value of this bits field cannot be 0x00 and the tolerance value must be not 3% than the received input bit rate
     * |        |          |Otherwise, it cannot receive the correct input data on time.
-    * |        |          |Note 2: The bits can be up2025-07-04d at the start of next data frame if the RBNULEN is set to 1.
+    * |        |          |Note 2: The bits can be updated at the start of next data frame if the RBNULEN is set to 1.
     * |        |          |Note 3: It is suggested that the RBITNUM value is not less than 0x64.
     * |[23:16] |CRBITNUM  |Manchester Current Receive Reference Frequency Number per Bit (Read Only)
     * |        |          |The bits field indicates the current number of reference frequency (Bit_Ref_Clock) for each received bit.

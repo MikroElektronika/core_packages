@@ -1,7 +1,7 @@
 {
     "def_file": "M2L31YIDAE.json",
     "family_uid": "M2L31",
-    "flash": "532480",
+    "flash": "524288",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "72.000",
     "name": "M2L31YIDAE",

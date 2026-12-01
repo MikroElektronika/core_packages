@@ -1,10 +1,10 @@
 /*
 *****************************************************************************
 **
-**  File        : AT32F455xC_FLASH.ld
+**  File        : AT32F456xE_FLASH.ld
 **
-**  Abstract    : Linker script for AT32F455xC Device with
-**                256KByte FLASH, 108KByte RAM
+**  Abstract    : Linker script for AT32F456xE Device with
+**                512KByte FLASH, 144KByte RAM
 **
 **                Set heap size, stack size and stack location according
 **                to application requirements.
@@ -22,7 +22,7 @@
 ENTRY(Reset_Handler)
 
 /* Highest address of the user mode stack */
-_estack = 0x2001B000;    /* end of RAM */
+_estack = 0x20024000;    /* end of RAM */
 
 /* Generate a link error if heap and stack don't fit into RAM */
 _Min_Heap_Size = 0x200;      /* required amount of heap  */
@@ -31,8 +31,8 @@ _Min_Stack_Size = 0x400; /* required amount of stack */
 /* Specify the memory areas */
 MEMORY
 {
-FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 256K
-RAM (xrw)       : ORIGIN = 0x20000000, LENGTH = 108K
+FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 512K
+RAM (xrw)       : ORIGIN = 0x20000000, LENGTH = 144K
 }
 
 /* Define output sections */

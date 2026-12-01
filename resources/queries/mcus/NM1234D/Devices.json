@@ -1,9 +1,9 @@
 {
     "def_file": "NM1234D.json",
     "family_uid": "NM1230",
-    "flash": "73216",
+    "flash": "65536",
     "icon": "images/mcu/nuvoton.png",
-    "max_speed": "50.000",
+    "max_speed": "48.000",
     "name": "NM1234D",
     "ram": "16384",
     "sdk_config": "{\"MCU_NAME\":\"NM1234D\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

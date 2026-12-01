@@ -301,7 +301,7 @@ typedef struct
      * |[2:0]   |LEC       |Last Error Code (Type of the Last Error to Occur on the CAN Bus)
      * |        |          |The LEC field holds a code, which indicates the type of the last error to occur on the CAN bus
      * |        |          |This field will be cleared to '0' when a message has been transferred (reception or transmission) without error
-     * |        |          |The unused code '7' may be written by the CPU to check for up2025-06-27s
+     * |        |          |The unused code '7' may be written by the CPU to check for updates
      * |        |          |Table 6.16-5 Last Error Codedescribes the error code.
      * |[3]     |TxOK      |Transmitted a Message Successfully
      * |        |          |0 = Since this bit was reset by the CPU, no message has been successfully transmitted

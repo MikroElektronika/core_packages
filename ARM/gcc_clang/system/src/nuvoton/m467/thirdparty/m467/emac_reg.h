@@ -489,7 +489,7 @@ typedef struct
      * |        |          |The TXDSA keeps the start address of transmit descriptor link-list
      * |        |          |If the software enables the bit TXON (EMAC_CTL[8]), the content of TXDSA will be loaded into the
      * |        |          |current transmit descriptor start address register (EMAC_CTXDSA)
-     * |        |          |The TXDSA does not be up2025-06-13d by EMAC
+     * |        |          |The TXDSA does not be updated by EMAC
      * |        |          |During the operation, EMAC will ignore the bits [1:0] of TXDSA
      * |        |          |This means that TX descriptors must locate at word boundary memory address.
      * @var EMAC_T::RXDSA
@@ -501,7 +501,7 @@ typedef struct
      * |        |          |The RXDSA keeps the start address of receive descriptor link-list
      * |        |          |If the S/W enables the bit RXON (EMAC_CTL[0]), the content of RXDSA will be loaded into the current
      * |        |          |receive descriptor start address register (EMAC_CRXDSA)
-     * |        |          |The RXDSA does not be up2025-06-13d by EMAC
+     * |        |          |The RXDSA does not be updated by EMAC
      * |        |          |During the operation, EMAC will ignore the bits [1:0] of RXDSA
      * |        |          |This means that RX descriptors must locate at word boundary memory address.
      * @var EMAC_T::CTL
@@ -1262,16 +1262,16 @@ typedef struct
      * |        |          |After the load operation finished, Ethernet MAC controller clear this bit to low automatically.
      * |        |          |0 = Time stamp counter initialization done.
      * |        |          |1 = Time stamp counter initialization Enabled.
-     * |[2]     |TSMODE    |Time Stamp Fine Up2025-06-13 Enable Bit
-     * |        |          |This bit chooses the time stamp counter up2025-06-13 mode.
-     * |        |          |0 = Time stamp counter is in coarse up2025-06-13 mode.
-     * |        |          |1 = Time stamp counter is in fine up2025-06-13 mode.
-     * |[3]     |TSUPDATE  |Time Stamp Counter Time Up2025-06-13 Enable Bit
+     * |[2]     |TSMODE    |Time Stamp Fine Update Enable Bit
+     * |        |          |This bit chooses the time stamp counter update mode.
+     * |        |          |0 = Time stamp counter is in coarse update mode.
+     * |        |          |1 = Time stamp counter is in fine update mode.
+     * |[3]     |TSUPDATE  |Time Stamp Counter Time Update Enable Bit
      * |        |          |Set this bit high enables Ethernet MAC controller to add value of register EMAC_UPDSEC and
      * |        |          |EMAC_UPDSUBSEC to PTP time stamp counter.
      * |        |          |After the add operation finished, Ethernet MAC controller clear this bit to low automatically.
      * |        |          |0 = No action.
-     * |        |          |1 = EMAC_UPDSEC up2025-06-13d to EMAC_TSSEC and EMAC_UPDSUBSEC up2025-06-13d to EMAC_TSSUBSEC.
+     * |        |          |1 = EMAC_UPDSEC updated to EMAC_TSSEC and EMAC_UPDSUBSEC updated to EMAC_TSSUBSEC.
      * |[5]     |TSALMEN   |Time Stamp Alarm Enable Bit
      * |        |          |Set this bit high enable Ethernet MAC controller to set TSALMIF (EMAC_INTSTS[28]) high when
      * |        |          |EMAC_TSSEC equals to EMAC_ALMSEC and EMAC_TSSUBSEC equals to EMAC_ALMSUBSEC.
@@ -1314,20 +1314,20 @@ typedef struct
      * |        |          |Once the accumulator is overflow, it generates a enable to increase EMAC_TSSUBSEC with an 8-bit
      * |        |          |value kept in register EMAC_TSINC.
      * @var EMAC_T::UPDSEC
-     * Offset: 0x120  Time Stamp Up2025-06-13 Second Register
+     * Offset: 0x120  Time Stamp Update Second Register
      * ---------------------------------------------------------------------------------------------------
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
-     * |[31:0]  |SEC       |Time Stamp Counter Second Up2025-06-13
+     * |[31:0]  |SEC       |Time Stamp Counter Second Update
      * |        |          |When TSIEN (EMAC_TSCTL[1]) is high
      * |        |          |EMAC loads this 32-bit value to EMAC_TSSEC directly
      * |        |          |When TSUPDATE (EMAC_TSCTL[3]) is high, EMAC increases EMAC_TSSEC with this 32-bit value.
      * @var EMAC_T::UPDSUBSEC
-     * Offset: 0x124  Time Stamp Up2025-06-13 Sub Second Register
+     * Offset: 0x124  Time Stamp Update Sub Second Register
      * ---------------------------------------------------------------------------------------------------
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
-     * |[31:0]  |SUBSEC    |Time Stamp Counter Sub-second Up2025-06-13
+     * |[31:0]  |SUBSEC    |Time Stamp Counter Sub-second Update
      * |        |          |When TSIEN (EMAC_TSCTL[1]) is high
      * |        |          |EMAC loads this 32-bit value to EMAC_TSSUBSEC directly
      * |        |          |When TSUPDATE (EMAC_TSCTL[3]) is high, EMAC increases EMAC_TSSUBSEC with this 32-bit value.
@@ -1419,8 +1419,8 @@ typedef struct
     __I  uint32_t TSSUBSEC;              /*!< [0x0114] Time Stamp Counter Sub Second Register                           */
     __IO uint32_t TSINC;                 /*!< [0x0118] Time Stamp Increment Register                                    */
     __IO uint32_t TSADDEND;              /*!< [0x011c] Time Stamp Addend Register                                       */
-    __IO uint32_t UPDSEC;                /*!< [0x0120] Time Stamp Up2025-06-13 Second Register                                */
-    __IO uint32_t UPDSUBSEC;             /*!< [0x0124] Time Stamp Up2025-06-13 Sub Second Register                            */
+    __IO uint32_t UPDSEC;                /*!< [0x0120] Time Stamp Update Second Register                                */
+    __IO uint32_t UPDSUBSEC;             /*!< [0x0124] Time Stamp Update Sub Second Register                            */
     __IO uint32_t ALMSEC;                /*!< [0x0128] Time Stamp Alarm Second Register                                 */
     __IO uint32_t ALMSUBSEC;             /*!< [0x012c] Time Stamp Alarm Sub Second Register                             */
 

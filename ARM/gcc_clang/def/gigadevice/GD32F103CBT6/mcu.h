@@ -92,7 +92,7 @@
 #define __GD32F10X_STDPERIPH_VERSION_MAIN   (0x02) /*!< [31:24] main version     */
 #define __GD32F10X_STDPERIPH_VERSION_SUB1   (0x06) /*!< [23:16] sub1 version     */
 #define __GD32F10X_STDPERIPH_VERSION_SUB2   (0x00) /*!< [15:8]  sub2 version     */
-#define __GD32F10X_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candi2026-02-03 */ 
+#define __GD32F10X_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candidate */ 
 #define __GD32F10X_STDPERIPH_VERSION        ((__GD32F10X_STDPERIPH_VERSION_MAIN << 24)\
                                             |(__GD32F10X_STDPERIPH_VERSION_SUB1 << 16)\
                                             |(__GD32F10X_STDPERIPH_VERSION_SUB2 << 8)\
@@ -143,7 +143,7 @@ typedef enum IRQn
     CAN0_EWMC_IRQn               = 22,     /*!< CAN0 EWMC interrupts                                     */
     EXTI5_9_IRQn                 = 23,     /*!< EXTI[9:5] interrupts                                     */
     TIMER0_BRK_IRQn              = 24,     /*!< TIMER0 break interrupts                                  */
-    TIMER0_UP_IRQn               = 25,     /*!< TIMER0 up2026-02-03 interrupts                                 */
+    TIMER0_UP_IRQn               = 25,     /*!< TIMER0 update interrupts                                 */
     TIMER0_TRG_CMT_IRQn          = 26,     /*!< TIMER0 trigger and commutation interrupts                */
     TIMER0_Channel_IRQn          = 27,     /*!< TIMER0 channel capture compare interrupts                */
     TIMER1_IRQn                  = 28,     /*!< TIMER1 interrupt                                         */
@@ -171,7 +171,7 @@ typedef enum IRQn
     CAN0_EWMC_IRQn               = 22,     /*!< CAN0 EWMC interrupts                                     */
     EXTI5_9_IRQn                 = 23,     /*!< EXTI[9:5] interrupts                                     */
     TIMER0_BRK_IRQn              = 24,     /*!< TIMER0 break interrupts                                  */
-    TIMER0_UP_IRQn               = 25,     /*!< TIMER0 up2026-02-03 interrupts                                 */
+    TIMER0_UP_IRQn               = 25,     /*!< TIMER0 update interrupts                                 */
     TIMER0_TRG_CMT_IRQn          = 26,     /*!< TIMER0 trigger and commutation interrupts                */
     TIMER0_Channel_IRQn          = 27,     /*!< TIMER0 channel capture compare interrupts                */
     TIMER1_IRQn                  = 28,     /*!< TIMER1 interrupt                                         */
@@ -190,7 +190,7 @@ typedef enum IRQn
     RTC_Alarm_IRQn               = 41,     /*!< RTC alarm interrupt                                      */
     USBD_WKUP_IRQn               = 42,     /*!< USBD Wakeup interrupt                                    */
     TIMER7_BRK_IRQn              = 43,     /*!< TIMER7 break interrupts                                  */
-    TIMER7_UP_IRQn               = 44,     /*!< TIMER7 up2026-02-03 interrupts                                 */
+    TIMER7_UP_IRQn               = 44,     /*!< TIMER7 update interrupts                                 */
     TIMER7_TRG_CMT_IRQn          = 45,     /*!< TIMER7 trigger and commutation interrupts                */
     TIMER7_Channel_IRQn          = 46,     /*!< TIMER7 channel capture compare interrupts                */
     ADC2_IRQn                    = 47,     /*!< ADC2 global interrupt                                    */
@@ -215,7 +215,7 @@ typedef enum IRQn
     CAN0_EWMC_IRQn               = 22,     /*!< CAN0 EWMC interrupts                                     */
     EXTI5_9_IRQn                 = 23,     /*!< EXTI[9:5] interrupts                                     */
     TIMER0_BRK_TIMER8_IRQn       = 24,     /*!< TIMER0 break and TIMER8 interrupts                       */
-    TIMER0_UP_TIMER9_IRQn        = 25,     /*!< TIMER0 up2026-02-03 and TIMER9 interrupts                      */
+    TIMER0_UP_TIMER9_IRQn        = 25,     /*!< TIMER0 update and TIMER9 interrupts                      */
     TIMER0_TRG_CMT_TIMER10_IRQn  = 26,     /*!< TIMER0 trigger and commutation and TIMER10 interrupts    */
     TIMER0_Channel_IRQn          = 27,     /*!< TIMER0 channel capture compare interrupts                */
     TIMER1_IRQn                  = 28,     /*!< TIMER1 interrupt                                         */
@@ -234,7 +234,7 @@ typedef enum IRQn
     RTC_Alarm_IRQn               = 41,     /*!< RTC alarm interrupt                                      */
     USBD_WKUP_IRQn               = 42,     /*!< USBD wakeup interrupt                                    */
     TIMER7_BRK_TIMER11_IRQn      = 43,     /*!< TIMER7 break and TIMER11 interrupts                      */
-    TIMER7_UP_TIMER12_IRQn       = 44,     /*!< TIMER7 up2026-02-03 and TIMER12 interrupts                     */
+    TIMER7_UP_TIMER12_IRQn       = 44,     /*!< TIMER7 update and TIMER12 interrupts                     */
     TIMER7_TRG_CMT_TIMER13_IRQn  = 45,     /*!< TIMER7 trigger and commutation and TIMER13 interrupts    */
     TIMER7_Channel_IRQn          = 46,     /*!< TIMER7 channel capture compare interrupts                */
     ADC2_IRQn                    = 47,     /*!< ADC2 global interrupt                                    */
@@ -259,7 +259,7 @@ typedef enum IRQn
     CAN0_EWMC_IRQn               = 22,     /*!< CAN0 EWMC interrupts                                     */
     EXTI5_9_IRQn                 = 23,     /*!< EXTI[9:5] interrupts                                     */
     TIMER0_BRK_IRQn              = 24,     /*!< TIMER0 break interrupts                                  */
-    TIMER0_UP_IRQn               = 25,     /*!< TIMER0 up2026-02-03 interrupts                                 */
+    TIMER0_UP_IRQn               = 25,     /*!< TIMER0 update interrupts                                 */
     TIMER0_TRG_CMT_IRQn          = 26,     /*!< TIMER0 trigger and commutation interrupts                */
     TIMER0_Channel_IRQn          = 27,     /*!< TIMER0 channel capture compare interrupts                */
     TIMER1_IRQn                  = 28,     /*!< TIMER1 interrupt                                         */
@@ -278,7 +278,7 @@ typedef enum IRQn
     RTC_Alarm_IRQn               = 41,     /*!< RTC alarm interrupt                                      */
     USBFS_WKUP_IRQn              = 42,     /*!< USBFS wakeup interrupt                                   */
     TIMER7_BRK_IRQn              = 43,     /*!< TIMER7 break interrupts                                  */
-    TIMER7_UP_IRQn               = 44,     /*!< TIMER7 up2026-02-03 interrupts                                 */
+    TIMER7_UP_IRQn               = 44,     /*!< TIMER7 update interrupts                                 */
     TIMER7_TRG_CMT_IRQn          = 45,     /*!< TIMER7 trigger and commutation interrupts                */
     TIMER7_Channel_IRQn          = 46,     /*!< TIMER7 channel capture compare interrupts                */
     EXMC_IRQn                    = 48,     /*!< EXMC global interrupt                                    */

@@ -1,5 +1,6 @@
 if(${MCU_NAME} MATCHES "^NUC029LDE$|^NUC029SDE$")
     set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/nuc029_de/init_clock.c)
     set(${thirdpartyInstall} nuc029_de/thirdparty/nuc029_de PARENT_SCOPE)
 endif()

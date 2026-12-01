@@ -1,9 +1,9 @@
 {
     "def_file": "NM1200TBAE.json",
     "family_uid": "NM1200",
-    "flash": "19968",
+    "flash": "17920",
     "icon": "images/mcu/nuvoton.png",
-    "max_speed": "50.000",
+    "max_speed": "48.000",
     "name": "NM1200TBAE",
     "ram": "2048",
     "sdk_config": "{\"MCU_NAME\":\"NM1200TBAE\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

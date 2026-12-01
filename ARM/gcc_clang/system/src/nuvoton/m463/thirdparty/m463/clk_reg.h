@@ -921,7 +921,7 @@ typedef struct
  * |        |          |0 = 48 MHz internal high speed RC oscillator (HIRC48M) clock is not stable or disabled.
  * |        |          |1 = 48 MHz internal high speed RC oscillator (HIRC48M) clock is stable and enabled.
  * |[7]     |CLKSFAIL  |Clock Switching Fail Flag (Read Only)
- * |        |          |This bit is up2025-06-12d when software switches system clock source
+ * |        |          |This bit is updated when software switches system clock source
  * |        |          |If switch target clock is stable, this bit will be set to 0
  * |        |          |If switch target clock is not stable, this bit will be set to 1.
  * |        |          |0 = Clock switching success.

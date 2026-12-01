@@ -83,7 +83,7 @@
 #define __GD32F403_STDPERIPH_VERSION_MAIN   (0x01) /*!< [31:24] main version     */
 #define __GD32F403_STDPERIPH_VERSION_SUB1   (0x00) /*!< [23:16] sub1 version     */
 #define __GD32F403_STDPERIPH_VERSION_SUB2   (0x00) /*!< [15:8]  sub2 version     */
-#define __GD32F403_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candi2026-01-23 */ 
+#define __GD32F403_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candidate */ 
 #define __GD32F403_STDPERIPH_VERSION        ((__GD32F403_STDPERIPH_VERSION_MAIN << 24)\
                                             |(__GD32F403_STDPERIPH_VERSION_SUB1 << 16)\
                                             |(__GD32F403_STDPERIPH_VERSION_SUB2 << 8)\
@@ -133,7 +133,7 @@ typedef enum IRQn
     CAN0_EWMC_IRQn               = 22,     /*!< CAN0 EWMC interrupt                                      */
     EXTI5_9_IRQn                 = 23,     /*!< EXTI[9:5] interrupts                                     */
     TIMER0_BRK_TIMER8_IRQn       = 24,     /*!< TIMER0 break and TIMER8 interrupt                        */
-    TIMER0_UP_TIMER9_IRQn        = 25,     /*!< TIMER0 up2026-01-23 and TIMER9 interrupt                       */
+    TIMER0_UP_TIMER9_IRQn        = 25,     /*!< TIMER0 update and TIMER9 interrupt                       */
     TIMER0_TRG_CMT_TIMER10_IRQn  = 26,     /*!< TIMER0 trigger and commutation  and TIMER10 interrupt    */
     TIMER0_Channel_IRQn          = 27,     /*!< TIMER0 channel capture compare interrupt                 */
     TIMER1_IRQn                  = 28,     /*!< TIMER1 interrupt                                         */	
@@ -152,7 +152,7 @@ typedef enum IRQn
     RTC_ALARM_IRQn               = 41,     /*!< RTC alarm interrupt                                      */
     USBFS_WKUP_IRQn              = 42,     /*!< USBFS wakeup interrupt                                   */
     TIMER7_BRK_TIMER11_IRQn      = 43,     /*!< TIMER7 break and TIMER11 interrupt                       */
-    TIMER7_UP_TIMER12_IRQn       = 44,     /*!< TIMER7 up2026-01-23 and TIMER12 interrupt                      */
+    TIMER7_UP_TIMER12_IRQn       = 44,     /*!< TIMER7 update and TIMER12 interrupt                      */
     TIMER7_TRG_CMT_TIMER13_IRQn  = 45,     /*!< TIMER7 trigger and commutation and TIMER13 interrupt     */
     TIMER7_Channel_IRQn          = 46,     /*!< TIMER7 channel capture compare interrupt                 */
     ADC2_IRQn                    = 47,     /*!< ADC 2 interrupt                                          */

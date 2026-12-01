@@ -5,7 +5,7 @@
     "icon": "images/mcu/arterytek.png",
     "max_speed": "192.000",
     "name": "AT32F456ZET7",
-    "ram": "131072",
+    "ram": "147456",
     "sdk_config": "{\"MCU_NAME\":\"AT32F456ZET7\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "AT32F456ZET7",

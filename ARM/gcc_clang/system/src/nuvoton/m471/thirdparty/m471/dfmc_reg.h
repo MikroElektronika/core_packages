@@ -38,9 +38,9 @@ typedef struct
      * |        |          |0 = ISP function Disabled.
      * |        |          |1 = ISP function Enabled.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
-     * |[3]     |DATAEN    |Data Flash Up2025-06-05 Enable Bit (Write Protect)
-     * |        |          |0 = Data Flash cannot be up2025-06-05d.
-     * |        |          |1 = Data Flash can be up2025-06-05d.
+     * |[3]     |DATAEN    |Data Flash Update Enable Bit (Write Protect)
+     * |        |          |0 = Data Flash cannot be updated.
+     * |        |          |1 = Data Flash can be updated.
      * |        |          |Note: This bit is write protected. Refer to the SYS_REGLCTL register.
      * |[6]     |ISPFF     |ISP Fail Flag (Write Protect)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
@@ -144,7 +144,7 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[3:0]   |CYCLE     |Data Flash Access Cycle Control (Write Protect)
-     * |        |          |This register is up2025-06-05d by software.
+     * |        |          |This register is updated by software.
      * |        |          |0000 = CPU access with zero wait cycle ; Flash access cycle is 1;.
      * |        |          |The HCLK working frequency range is <27 MHz; Cache is disabled by hardware.
      * |        |          |0001 = CPU access with one wait cycle if cache miss; Flash access cycle is 1;.
