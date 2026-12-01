@@ -967,7 +967,7 @@ typedef struct
      * |[7]     |CLKSFAIL  |Clock Switch Fail Flag
      * |        |          |0 = Clock switching success.
      * |        |          |1 = Clock switching failed.
-     * |        |          |Note1: This bit is up2025-07-03d when software switches system clock source.
+     * |        |          |Note1: This bit is updated when software switches system clock source.
      * |        |          |If switch target clock is stable, this bit will be set to 0.
      * |        |          |If switch target clock is not stable, this bit will be set to 1.
      * |        |          |Note2: This bit is read only.
@@ -1299,16 +1299,16 @@ typedef struct
      * |        |          |This bit is initiated with the inversed value of CBS in CONFIG0 after any reset is happened except CPU reset (CPURF is 1) or system reset (SYSRF) is happened.
      * |        |          |0 = Boot from APROM.
      * |        |          |1 = Boot from LDROM.
-     * |[3]     |APUEN     |APROM Up2025-07-03 Enable Control (Write Protect)
-     * |        |          |0 = APROM cannot be up2025-07-03d when chip runs in APROM.
-     * |        |          |1 = APROM can be up2025-07-03d when chip runs in APROM.
-     * |[4]     |CFGUEN    |CONFIG Up2025-07-03 Enable Control (Write Protect)
-     * |        |          |Writing this bit to 1 enables software to up2025-07-03 CONFIG value by ISP register control procedure regardless of program code is running in APROM or LDROM.
-     * |        |          |0 = ISP up2025-07-03 User Configuration Disabled.
-     * |        |          |1 = ISP up2025-07-03 User Configuration Enabled.
-     * |[5]     |LDUEN     |LDROM Up2025-07-03 Enable Control (Write Protect)
-     * |        |          |0 = LDROM cannot be up2025-07-03d.
-     * |        |          |1 = LDROM can be up2025-07-03d when the MCU runs in APROM.
+     * |[3]     |APUEN     |APROM Update Enable Control (Write Protect)
+     * |        |          |0 = APROM cannot be updated when chip runs in APROM.
+     * |        |          |1 = APROM can be updated when chip runs in APROM.
+     * |[4]     |CFGUEN    |CONFIG Update Enable Control (Write Protect)
+     * |        |          |Writing this bit to 1 enables software to update CONFIG value by ISP register control procedure regardless of program code is running in APROM or LDROM.
+     * |        |          |0 = ISP update User Configuration Disabled.
+     * |        |          |1 = ISP update User Configuration Enabled.
+     * |[5]     |LDUEN     |LDROM Update Enable Control (Write Protect)
+     * |        |          |0 = LDROM cannot be updated.
+     * |        |          |1 = LDROM can be updated when the MCU runs in APROM.
      * |[6]     |ISPFF     |ISP Fail Flag (Write Protect)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
      * |        |          |(1) APROM writes to itself if APUEN is set to 0.
@@ -1600,7 +1600,7 @@ typedef struct
      * |        |          |These bits are used to protect the corresponding Px_DOUT[n] bit.
      * |        |          |When the DATMSK[n] bit is set to 1, the corresponding Px_DOUT[n] bit is protected.
      * |        |          |If the write signal is masked, writing data to the protect bit is ignored.
-     * |        |          |0 = Corresponding Px_DOUT[n] bit can be up2025-07-03d.
+     * |        |          |0 = Corresponding Px_DOUT[n] bit can be updated.
      * |        |          |1 = Corresponding Px_DOUT[n] bit is protected.
      * |        |          |Note1: x = 0~5, n = 0~7.
      * |        |          |Note2: This function only protects the corresponding Px_DOUT[n] bit, and will not protect the corresponding Pxn_PDIO bit.
@@ -2074,7 +2074,7 @@ typedef struct
      * |[1]     |DIVBYZERO |Divisor Zero Warning
      * |        |          |0 = The divisor is not 0.
      * |        |          |1 = The divisor is 0.
-     * |        |          |Note: The DIVBYZERO flag is used to indicate divide-by-zero situation and up2025-07-03d whenever HDIV_DIVISOR is written.
+     * |        |          |Note: The DIVBYZERO flag is used to indicate divide-by-zero situation and updated whenever HDIV_DIVISOR is written.
      * |        |          |This register is read only.
     */
     __I  uint32_t STATUS;
@@ -2965,9 +2965,9 @@ typedef struct
      * |[4]     |CNTEN1    |PWM-Timer 1 Enable/Disable Start Run
      * |        |          |0 = Corresponding PWM-timer running Stopped.
      * |        |          |1 = Corresponding PWM-timer start run Enabled.
-     * |[5]     |HCUPDT    |Half Cycle Up2025-07-03 Enable For center-Aligned Type
-     * |        |          |0 = disable half cycle up2025-07-03 PERIOD & CMP.
-     * |        |          |1 = enable half cycle up2025-07-03 PERIOD & CMP.
+     * |[5]     |HCUPDT    |Half Cycle Update Enable For center-Aligned Type
+     * |        |          |0 = disable half cycle update PERIOD & CMP.
+     * |        |          |1 = enable half cycle update PERIOD & CMP.
      * |[6]     |PINV1     |PWM-Timer 1 Output Inverter Enabled/Disabled
      * |        |          |0 = Inverter Disabled.
      * |        |          |1 = Inverter Enabled.
@@ -3671,7 +3671,7 @@ typedef struct
      * |[22]    |TMR1TEN   |Enable Timer1 Trigger PWM Function
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
-     * |        |          |When this bit is set, timer1 time-out event will up2025-07-03 PWM_PHCHG with PWM_PHCHG_NXT register.
+     * |        |          |When this bit is set, timer1 time-out event will update PWM_PHCHG with PWM_PHCHG_NXT register.
      * |[23]    |ACMP1TEN  |Enable ACMP1 Trigger Function
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
@@ -3701,7 +3701,7 @@ typedef struct
      * |[30]    |T0        |Enable Timer0 Trigger PWM Function
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
-     * |        |          |When this bit is set, timer0 time-out event will up2025-07-03 PWM_PHCHG with PWM_PHCHG_NXT register.
+     * |        |          |When this bit is set, timer0 time-out event will update PWM_PHCHG with PWM_PHCHG_NXT register.
      * |[31]    |ACMP0TEN  |Enable ACMP0 Trigger Function
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
@@ -3789,7 +3789,7 @@ typedef struct
      * |[22]    |TMR1TEN   |Enable Timer1 Trigger PWM Function
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
-     * |        |          |When this bit is set, timer1 time-out event will up2025-07-03 PWM_PHCHG with PWM_PHCHG_NXT register.
+     * |        |          |When this bit is set, timer1 time-out event will update PWM_PHCHG with PWM_PHCHG_NXT register.
      * |[23]    |ACMP1TEN  |Enable ACMP1 Trigger Function
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
@@ -3819,7 +3819,7 @@ typedef struct
      * |[30]    |TMR0TEN   |Enable Timer0 Trigger PWM Function
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
-     * |        |          |When this bit is set, timer0 time-out event will up2025-07-03 PWM_PHCHG with PWM_PHCHG_NXT register.
+     * |        |          |When this bit is set, timer0 time-out event will update PWM_PHCHG with PWM_PHCHG_NXT register.
      * |[31]    |ACMP0TEN  |Enable ACMP0 Trigger Function
      * |        |          |0 = Disabled.
      * |        |          |1 = Enabled.
@@ -5410,9 +5410,9 @@ typedef struct
      * |[5:4]   |LOOPSEL   |Trim Calculation Loop
      * |        |          |This field defines trim value calculation based on the number of LXT clock.
      * |        |          |For example, if LOOPSEL is set as "00", auto trim circuit will calculate trim value based on the average frequency difference in 4 LXT clock.
-     * |        |          |This field also defines how many times the auto trim circuit will try to up2025-07-03 the HFIRC trim value before the frequency of HFIRC is locked.
-     * |        |          |Once the HFIRC is locked, the internal trim value up2025-07-03 counter will be reset.
-     * |        |          |If the trim value up2025-07-03 counter reaches this limitation value and frequency of HFIRC is still not locked, the auto trim operation will be disabled and FREQSEL will be cleared to 0.
+     * |        |          |This field also defines how many times the auto trim circuit will try to update the HFIRC trim value before the frequency of HFIRC is locked.
+     * |        |          |Once the HFIRC is locked, the internal trim value update counter will be reset.
+     * |        |          |If the trim value update counter reaches this limitation value and frequency of HFIRC is still not locked, the auto trim operation will be disabled and FREQSEL will be cleared to 0.
      * |        |          |00 = Trim value calculation is based on average difference in 4 LXT clock and trim retry count limitation is 64.
      * |        |          |01 = Trim value calculation is based on average difference in 8 LXT clock and trim retry count limitation is 128.
      * |        |          |10 = Trim value calculation is based on average difference in 16 LXT clock and trim retry count limitation is 256.
@@ -5428,8 +5428,8 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[1]     |TFAILIEN  |Trim Failure Interrupt Enable
-     * |        |          |This bit controls if an interrupt will be triggered while HFIRC trim value up2025-07-03 limitation count is reached and HFIRC frequency is still not locked on target frequency set by FREQSEL.
-     * |        |          |If this bit is high and TFAILIF is set during auto trim operation, an interrupt will be triggered to notify that HFIRC trim value up2025-07-03 limitation count is reached.
+     * |        |          |This bit controls if an interrupt will be triggered while HFIRC trim value update limitation count is reached and HFIRC frequency is still not locked on target frequency set by FREQSEL.
+     * |        |          |If this bit is high and TFAILIF is set during auto trim operation, an interrupt will be triggered to notify that HFIRC trim value update limitation count is reached.
      * |        |          |0 = TFAILIF status Disabled to trigger an interrupt to CPU.
      * |        |          |1 = TFAILIF status Enabled to trigger an interrupt to CPU.
      * |[2]     |CLKEIEN   |LXT Clock Error Interrupt Enable
@@ -5451,12 +5451,12 @@ typedef struct
      * |        |          |This bit indicates the HFIRC frequency locked in 22.1184 MHz.
      * |        |          |This is a read only status bit and doesn't trigger any interrupt.
      * |[1]     |TFAILIF   |Trim Failure Interrupt Status
-     * |        |          |This bit indicates that HFIRC trim value up2025-07-03 limitation count reached and HFIRC clock frequency still doesn't lock.
+     * |        |          |This bit indicates that HFIRC trim value update limitation count reached and HFIRC clock frequency still doesn't lock.
      * |        |          |Once this bit is set, the auto trim operation stopped and FREQSEL will be cleared to 0 by hardware automatically.
-     * |        |          |If this bit is set and TFAILIEN is high, an interrupt will be triggered to notify that HFIRC trim value up2025-07-03 limitation count was reached.
+     * |        |          |If this bit is set and TFAILIEN is high, an interrupt will be triggered to notify that HFIRC trim value update limitation count was reached.
      * |        |          |Software can write 1 to clear this bit to zero.
-     * |        |          |0 = Trim value up2025-07-03 limitation count is not reached.
-     * |        |          |1 = Trim value up2025-07-03 limitation count is reached and HFIRC frequency is still not locked.
+     * |        |          |0 = Trim value update limitation count is not reached.
+     * |        |          |1 = Trim value update limitation count is reached and HFIRC frequency is still not locked.
      * |[2]     |CLKERRIF  |LXT Clock Error Interrupt Status
      * |        |          |This bit indicates that LXT clock frequency is inaccuracy.
      * |        |          |Once this bit is set, the auto trim operation stopped and FREQSEL will be cleared to 0 by hardware automatically.
@@ -5797,9 +5797,9 @@ typedef struct
      * |        |          |Timer input clock source is divided by (PSC+1) before it is fed to the Timer up counter.
      * |        |          |If this field is 0 (PSC = 0), then there is no scaling.
      * |[16]    |CNTDATEN  |Data Load Enable Control
-     * |        |          |When CNTDATEN is set, CNT (TIMERx_CNT[23:0]) (Timer Data Register) will be up2025-07-03d continuously with the 24-bit up-timer value as the timer is counting.
-     * |        |          |0 = Timer Data Register up2025-07-03 Disabled.
-     * |        |          |1 = Timer Data Register up2025-07-03 Enabled while Timer counter is active.
+     * |        |          |When CNTDATEN is set, CNT (TIMERx_CNT[23:0]) (Timer Data Register) will be updated continuously with the 24-bit up-timer value as the timer is counting.
+     * |        |          |0 = Timer Data Register update Disabled.
+     * |        |          |1 = Timer Data Register update Enabled while Timer counter is active.
      * |[17]    |CMPCTL    |TIMERx_CMP Mode Control
      * |        |          |0 = In One-shot or Periodic mode, when write new CMPDAT, timer counter will reset.
      * |        |          |1 = In One-shot or Periodic mode, when write new CMPDAT if new CMPDAT > CNT (TIMERx_CNT[23:0])(current counter) , timer counter keep counting and will not reset.
@@ -5902,7 +5902,7 @@ typedef struct
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[23:0]  |CNT       |Timer Data Register
-     * |        |          |If CNTDATEN is set to 1, CNT register value will be up2025-07-03d continuously to monitor 24-bit up counter value.
+     * |        |          |If CNTDATEN is set to 1, CNT register value will be updated continuously to monitor 24-bit up counter value.
     */
     __I  uint32_t CNT;
 

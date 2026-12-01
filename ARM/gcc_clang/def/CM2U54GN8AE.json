@@ -1,6 +1,246 @@
 {
+    "config_registers": [
+        {
+            "address": "40000200",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LXTEN",
+                    "label": "External low-speed crystal (LXT 32.768 kHz) enable",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000004",
+                    "key": "HIRCEN",
+                    "label": "Internal high-speed RC oscillator (HIRC 16 MHz) enable",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LIRCEN",
+                    "label": "Internal low-speed RC oscillator (LIRC 38.4 kHz) enable",
+                    "mask": "00000008",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000008"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "04000000",
+                    "key": "MIRCEN",
+                    "label": "Internal medium-speed RC oscillator (MIRC, frequency by MIRCFSEL) enable",
+                    "mask": "04000000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "04000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "80000000",
+                    "key": "MIRCFSEL",
+                    "label": "MIRC frequency select",
+                    "mask": "F0000000",
+                    "settings": [
+                        {
+                            "label": "MIRC 1 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "MIRC 2 MHz",
+                            "value": "10000000"
+                        },
+                        {
+                            "label": "MIRC 4 MHz",
+                            "value": "20000000"
+                        },
+                        {
+                            "label": "MIRC 8 MHz",
+                            "value": "30000000"
+                        },
+                        {
+                            "label": "MIRC 12 MHz",
+                            "value": "40000000"
+                        },
+                        {
+                            "label": "MIRC 16 MHz",
+                            "value": "50000000"
+                        },
+                        {
+                            "label": "MIRC 24 MHz",
+                            "value": "60000000"
+                        },
+                        {
+                            "label": "MIRC 32 MHz",
+                            "value": "70000000"
+                        },
+                        {
+                            "label": "MIRC 40 MHz",
+                            "value": "80000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_PWRCTL",
+            "unused": "0BFFFFF1",
+            "label": "Oscillator control register"
+        },
+        {
+            "address": "40000210",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLKSEL",
+                    "label": "HCLK clock source select",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "Clock source from MIRC (MIRCFSEL)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Clock source from HIRC 16 MHz",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "Clock source from LIRC 38.4 kHz",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "Clock source from LXT 32.768 kHz",
+                            "value": "00000003"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_CLKSEL0",
+            "unused": "FFFFFFFC",
+            "label": "HCLK clock source select register"
+        },
+        {
+            "address": "40000220",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLKDIV",
+                    "label": "HCLK clock divide number (HCLK = source / (HCLKDIV + 1))",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "HCLK = source / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK = source / 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HCLK = source / 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HCLK = source / 4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "HCLK = source / 5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "HCLK = source / 6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "HCLK = source / 7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "HCLK = source / 8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "HCLK = source / 9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "HCLK = source / 10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "HCLK = source / 11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "HCLK = source / 12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "HCLK = source / 13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "HCLK = source / 14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "HCLK = source / 15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "HCLK = source / 16",
+                            "value": "0000000F"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_HCLKDIV",
+            "unused": "FFFFFFF0",
+            "label": "HCLK clock divider register"
+        }
+    ],
     "core": "M23",
     "delay_src_path": "delays/M23/__lib_delays.c",
     "mcu": "CM2U54GN8AE",
-    "clock": "1"
+    "clock": 40
 }

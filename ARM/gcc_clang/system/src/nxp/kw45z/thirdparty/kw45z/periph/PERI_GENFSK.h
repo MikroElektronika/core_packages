@@ -42,7 +42,7 @@
 /*!
  * @file GENFSK.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for GENFSK
  *
  * CMSIS Peripheral Access Layer for GENFSK
@@ -1376,7 +1376,7 @@ typedef struct {
 
 #define GENFSK_FILTERFAIL_CODE_FILTERFAIL_FLAG_SEL_MASK (0x80000000U)
 #define GENFSK_FILTERFAIL_CODE_FILTERFAIL_FLAG_SEL_SHIFT (31U)
-/*! FILTERFAIL_FLAG_SEL - Consoli2025-05-16d Filter Fail Flag */
+/*! FILTERFAIL_FLAG_SEL - Consolidated Filter Fail Flag */
 #define GENFSK_FILTERFAIL_CODE_FILTERFAIL_FLAG_SEL(x) (((uint32_t)(((uint32_t)(x)) << GENFSK_FILTERFAIL_CODE_FILTERFAIL_FLAG_SEL_SHIFT)) & GENFSK_FILTERFAIL_CODE_FILTERFAIL_FLAG_SEL_MASK)
 /*! @} */
 
@@ -1880,12 +1880,12 @@ typedef struct {
 
 #define GENFSK_SAM_TABLE_SAM_INDEX_MASK          (0x7FU)
 #define GENFSK_SAM_TABLE_SAM_INDEX_SHIFT         (0U)
-/*! SAM_INDEX - Contains the SAM table index to be enabled or invali2025-05-16d */
+/*! SAM_INDEX - Contains the SAM table index to be enabled or invalidated */
 #define GENFSK_SAM_TABLE_SAM_INDEX(x)            (((uint32_t)(((uint32_t)(x)) << GENFSK_SAM_TABLE_SAM_INDEX_SHIFT)) & GENFSK_SAM_TABLE_SAM_INDEX_MASK)
 
 #define GENFSK_SAM_TABLE_SAM_INDEX_WR_MASK       (0x80U)
 #define GENFSK_SAM_TABLE_SAM_INDEX_WR_SHIFT      (7U)
-/*! SAM_INDEX_WR - Enables SAM Table Contents to be up2025-05-16d */
+/*! SAM_INDEX_WR - Enables SAM Table Contents to be updated */
 #define GENFSK_SAM_TABLE_SAM_INDEX_WR(x)         (((uint32_t)(((uint32_t)(x)) << GENFSK_SAM_TABLE_SAM_INDEX_WR_SHIFT)) & GENFSK_SAM_TABLE_SAM_INDEX_WR_MASK)
 
 #define GENFSK_SAM_TABLE_SAM_CHECKSUM_MASK       (0xFFFF00U)
@@ -1895,7 +1895,7 @@ typedef struct {
 
 #define GENFSK_SAM_TABLE_SAM_INDEX_INV_MASK      (0x1000000U)
 #define GENFSK_SAM_TABLE_SAM_INDEX_INV_SHIFT     (24U)
-/*! SAM_INDEX_INV - Invali2025-05-16 the SAM table index selected by SAM_INDEX */
+/*! SAM_INDEX_INV - Invalidate the SAM table index selected by SAM_INDEX */
 #define GENFSK_SAM_TABLE_SAM_INDEX_INV(x)        (((uint32_t)(((uint32_t)(x)) << GENFSK_SAM_TABLE_SAM_INDEX_INV_SHIFT)) & GENFSK_SAM_TABLE_SAM_INDEX_INV_MASK)
 
 #define GENFSK_SAM_TABLE_SAM_INDEX_EN_MASK       (0x2000000U)
@@ -1923,7 +1923,7 @@ typedef struct {
 
 #define GENFSK_SAM_TABLE_INVALIDATE_ALL_MASK     (0x20000000U)
 #define GENFSK_SAM_TABLE_INVALIDATE_ALL_SHIFT    (29U)
-/*! INVALIDATE_ALL - Invali2025-05-16 Entire SAM Table */
+/*! INVALIDATE_ALL - Invalidate Entire SAM Table */
 #define GENFSK_SAM_TABLE_INVALIDATE_ALL(x)       (((uint32_t)(((uint32_t)(x)) << GENFSK_SAM_TABLE_INVALIDATE_ALL_SHIFT)) & GENFSK_SAM_TABLE_INVALIDATE_ALL_MASK)
 
 #define GENFSK_SAM_TABLE_SRCADDR_MASK            (0x40000000U)
@@ -1933,7 +1933,7 @@ typedef struct {
 
 #define GENFSK_SAM_TABLE_SAM_BUSY_MASK           (0x80000000U)
 #define GENFSK_SAM_TABLE_SAM_BUSY_SHIFT          (31U)
-/*! SAM_BUSY - SAM Table Up2025-05-16 Status Bit */
+/*! SAM_BUSY - SAM Table Update Status Bit */
 #define GENFSK_SAM_TABLE_SAM_BUSY(x)             (((uint32_t)(((uint32_t)(x)) << GENFSK_SAM_TABLE_SAM_BUSY_SHIFT)) & GENFSK_SAM_TABLE_SAM_BUSY_MASK)
 /*! @} */
 

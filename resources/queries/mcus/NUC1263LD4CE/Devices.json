@@ -1,7 +1,7 @@
 {
     "def_file": "NUC1263LD4CE.json",
     "family_uid": "NUC1263",
-    "flash": "71680",
+    "flash": "65536",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "72.000",
     "name": "NUC1263LD4CE",

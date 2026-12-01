@@ -1,46 +1,25 @@
-/* File: startup_ARMCM0.S
- * Purpose: startup file for Cortex-M0 devices. Should use with
- *   GCC for ARM Embedded Processors
- *   Arm Toolchain for Embedded
- * Version: V2.0
- * Date: 16 August 2013
- */
+/* Note: Nuvoton BSP GCC startup (GCC/startup_M030G.S), installed for MikroE by scripts/nuvoton_mcus.py. */
+/**************************************************************************//**
+ * @file     startup_M030G.S
+ * @version  V2.00
+ * $Revision: 1 $
+ * $Date: 20/05/22 5:33p $
+ * @brief    CMSIS Cortex-M0 Core Device Startup File for M030G
+ *
+ * @note
+ * SPDX-License-Identifier: Apache-2.0   
+ * Copyright (C) 2018 Nuvoton Technology Corp. All rights reserved.
+ ******************************************************************************/
 
-/* Copyright (c) 2011 - 2013 ARM LIMITED
-
-   All rights reserved.
-   Redistribution and use in source and binary forms, with or without
-   modification, are permitted provided that the following conditions are met:
-   - Redistributions of source code must retain the above copyright
-     notice, this list of conditions and the following disclaimer.
-   - Redistributions in binary form must reproduce the above copyright
-     notice, this list of conditions and the following disclaimer in the
-     documentation and/or other materials provided with the distribution.
-   - Neither the name of ARM nor the names of its contributors may be used
-     to endorse or promote products derived from this software without
-     specific prior written permission.
-   *
-   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-   AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-   IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-   ARE DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDERS AND CONTRIBUTORS BE
-   LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-   CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-   SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-   INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-   CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-   ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-   POSSIBILITY OF SUCH DAMAGE.
-   ---------------------------------------------------------------------------*/
 	.syntax	unified
 	.arch	armv6-m
 
-	.section .stack, "a", %nobits
+	.section .stack
 	.align	3
 #ifdef __STACK_SIZE
 	.equ	Stack_Size, __STACK_SIZE
 #else
-	.equ	Stack_Size, 0xc00
+	.equ	Stack_Size, 0x00000200
 #endif
 	.globl	__StackTop
 	.globl	__StackLimit
@@ -50,12 +29,12 @@ __StackLimit:
 __StackTop:
 	.size	__StackTop, . - __StackTop
 
-	.section .heap, "a", %nobits
+	.section .heap
 	.align	3
 #ifdef __HEAP_SIZE
 	.equ	Heap_Size, __HEAP_SIZE
 #else
-	.equ	Heap_Size, 0
+	.equ	Heap_Size, 0x00000100
 #endif
 	.globl	__HeapBase
 	.globl	__HeapLimit
@@ -67,10 +46,10 @@ __HeapBase:
 __HeapLimit:
 	.size	__HeapLimit, . - __HeapLimit
 
-	.section .isr_vector
-	.align 2
-	.globl	__isr_vector
-__isr_vector:
+	.section .vectors
+	.align	2
+	.globl	__Vectors
+__Vectors:
 	.long	__StackTop            /* Top of Stack */
 	.long	Reset_Handler         /* Reset Handler */
 	.long	NMI_Handler           /* NMI Handler */
@@ -89,14 +68,45 @@ __isr_vector:
 	.long	SysTick_Handler       /* SysTick Handler */
 
 	/* External interrupts */
-	.long	Default_Handler
+	.long	BOD_IRQHandler        /*  0: BOD                        */
+	.long	WDT_IRQHandler        /*  1: WDT                        */
+	.long	EINT024_IRQHandler    /*  2: EINT0                      */
+	.long	EINT135_IRQHandler    /*  3: EINT1                      */
+	.long	GPAB_IRQHandler       /*  4: GPAB                       */
+	.long	GPCF_IRQHandler       /*  5: GPCDEF                     */
+	.long	TMR4_IRQHandler       /*  6: TIMER4                     */
+	.long	TMR5_IRQHandler       /*  7: TIMER5                     */
+	.long	TMR0_IRQHandler       /*  8: TIMER0                     */
+	.long	TMR1_IRQHandler       /*  9: TIMER1                     */
+	.long	TMR2_IRQHandler       /* 10: TIMER2                     */
+	.long	TMR3_IRQHandler       /* 11: TIMER3                     */
+	.long	UART0_IRQHandler      /* 12: UART0                      */
+	.long	Default_Handler       /* 13: UART1                      */
+	.long	SPI0_IRQHandler       /* 14: Reserved                   */
+	.long	Default_Handler       /* 15: CAN0                       */
+	.long	Default_Handler       /* 16: Reserved                   */
+	.long	MANCH_IRQHandler      /* 17: MANCH                      */
+	.long	I2C0_IRQHandler       /* 18: Reserved                   */
+	.long	I2C1_IRQHandler       /* 19: Reserved                   */
+	.long	Default_Handler       /* 20: Reserved                   */
+	.long	BPWM_IRQHandler       /* 21: Reserved                   */
+	.long	Default_Handler       /* 22: USCI0                      */
+	.long	DAC01_IRQHandler      /* 23: Reserved                   */
+	.long	DAC23_IRQHandler      /* 24: DAC0                       */
+	.long	TEMP_IRQHandler       /* 25: ACMP01                     */
+	.long	PDMA_IRQHandler       /* 26: PDMA                       */
+	.long	Default_Handler       /* 27: USCI1                      */
+	.long	PWRWU_IRQHandler      /* 28: PWRWU                      */
+	.long	ADC_IRQHandler        /* 29: ADC                        */
+	.long	Default_Handler       /* 30: CLK Fail Detect            */
+	.long	Default_Handler       /* 31: RTC                        */
 
-	.size	__isr_vector, . - __isr_vector
+	.size	__Vectors, . - __Vectors
 
 	.text
 	.thumb
 	.thumb_func
-	.align	1
+	.align	2
 	.globl	Reset_Handler
 	.type	Reset_Handler, %function
 Reset_Handler:
@@ -129,12 +139,10 @@ Reset_Handler:
 
 .L_loop0_0:
 	subs	r3, #4
-	blt	.L_loop0_0_done
-	ldr	r0, [r1, r3]
-	str	r0, [r2, r3]
-	b	.L_loop0_0
+	ldr	r0, [r1,r3]
+	str	r0, [r2,r3]
+	bge	.L_loop0_0
 
-.L_loop0_0_done:
 	adds	r4, #12
 	b	.L_loop0
 
@@ -163,6 +171,7 @@ Reset_Handler:
 	bgt	.L_loop1
 
 .L_loop1_done:
+
 #endif /*__STARTUP_COPY_MULTIPLE */
 
 /*  This part of work usually is done in C library startup code. Otherwise,
@@ -195,14 +204,13 @@ Reset_Handler:
 
 .L_loop2_0:
 	subs	r2, #4
-	blt	.L_loop2_0_done
-	str	r0, [r1, r2]
-	b	.L_loop2_0
-.L_loop2_0_done:
+	str 	r0, [r1, r2]
+	bgt	.L_loop2_0
 
 	adds	r3, #8
 	b	.L_loop2
 .L_loop2_done:
+
 #elif defined (__STARTUP_CLEAR_BSS)
 /*  Single BSS section scheme.
  *
@@ -215,26 +223,53 @@ Reset_Handler:
 	ldr	r1, =__bss_start__
 	ldr	r2, =__bss_end__
 
-	movs	r0, 0
+    movs    r0, 0
 
-	subs	r2, r1
-	ble	.L_loop3_done
+    subs    r2, r1
+    ble .L_loop3_done
 
 .L_loop3:
-	subs	r2, #4
-	str	r0, [r1, r2]
-	bgt	.L_loop3
+    subs    r2, #4
+    str r0, [r1, r2]
+    bgt .L_loop3
 .L_loop3_done:
 #endif /* __STARTUP_CLEAR_BSS_MULTIPLE || __STARTUP_CLEAR_BSS */
+
+
+
+#if 0
+/*  Unlock Register */
+	ldr	r0, =0x40000100
+	ldr	r1, =0x59
+	str	r1, [r0]
+	ldr	r1, =0x16
+	str	r1, [r0]
+	ldr	r1, =0x88
+	str	r1, [r0]
+
+
+/* Init POR */
+	ldr	r0, =0x40000024
+	ldr	r1, =0x00005AA5
+	str	r1, [r0]
+	
+/* Lock register */
+	ldr	r0, =0x40000100
+	ldr	r1, =0
+	str	r1, [r0]
+#endif
 
 #ifndef __NO_SYSTEM_INIT
 	bl	SystemInit
 #endif
-
+	
 #ifndef __START
 #define __START _start
 #endif
 	bl	__START
+
+//	 bl  main
+//     bx  lr
 
 	.pool
 	.size	Reset_Handler, . - Reset_Handler
@@ -247,6 +282,34 @@ Default_Handler:
 	b	.
 	.size	Default_Handler, . - Default_Handler
 
+/* HardFault handler: keep toolchain behavior consistent with ARM/IAR startup.
+ * ProcessHardFault() is provided by retarget.c when that file is linked.
+ * Declare it as a weak undefined symbol so projects that do not use retarget.c
+ * can still link; an undefined weak symbol resolves to address 0.
+ */
+	.weak	ProcessHardFault
+
+	.align	1
+	.thumb_func
+	.weak	HardFault_Handler
+	.type	HardFault_Handler, %function
+HardFault_Handler:
+	ldr	r3, =ProcessHardFault
+	cmp	r3, #0
+	bne	.LHardFault_Process
+
+	/* Cortex-M0 conditional branches have a limited range. */
+	ldr	r3, =Default_Handler
+	bx	r3
+
+.LHardFault_Process:
+	mov	r0, lr
+	mrs	r1, msp
+	mrs	r2, psp
+	blx	r3
+	bx	r0
+	.size	HardFault_Handler, . - HardFault_Handler
+
 /*    Macro to define default handlers. Default handler
  *    will be weak symbol and just dead loops. They can be
  *    overwritten by other handlers */
@@ -255,11 +318,45 @@ Default_Handler:
 	.set	\handler_name, Default_Handler
 	.endm
 
-	def_irq_handler	NMI_Handler
-	def_irq_handler	HardFault_Handler
-	def_irq_handler	SVC_Handler
-	def_irq_handler	PendSV_Handler
-	def_irq_handler	SysTick_Handler
-	def_irq_handler	DEF_IRQHandler
+    def_irq_handler	NMI_Handler
+    def_irq_handler	SVC_Handler
+    def_irq_handler	PendSV_Handler
+    def_irq_handler	SysTick_Handler
+    def_irq_handler	BOD_IRQHandler
+    def_irq_handler	WDT_IRQHandler
+    def_irq_handler	EINT024_IRQHandler
+    def_irq_handler	EINT135_IRQHandler
+    def_irq_handler	GPAB_IRQHandler
+    def_irq_handler	GPCF_IRQHandler
+    def_irq_handler	TMR4_IRQHandler
+    def_irq_handler	TMR5_IRQHandler
+    def_irq_handler	TMR0_IRQHandler
+    def_irq_handler	TMR1_IRQHandler
+    def_irq_handler	TMR2_IRQHandler
+    def_irq_handler	TMR3_IRQHandler
+    def_irq_handler	UART0_IRQHandler
+    def_irq_handler	SPI0_IRQHandler
+    def_irq_handler	MANCH_IRQHandler
+    def_irq_handler	I2C0_IRQHandler
+    def_irq_handler	I2C1_IRQHandler
+    def_irq_handler	BPWM_IRQHandler
+    def_irq_handler	DAC01_IRQHandler
+    def_irq_handler	DAC23_IRQHandler
+    def_irq_handler	TEMP_IRQHandler
+    def_irq_handler	PDMA_IRQHandler
+    def_irq_handler	PWRWU_IRQHandler
+    def_irq_handler	ADC_IRQHandler
 
-	.end
+/* Note: Added for MikroE implementation.
+ * Weak defaults for the handlers the Nuvoton BSP implements in retarget.c (not part of NECTO). */
+    .text
+    .align  1
+    .thumb_func
+    .weak   ProcessHardFault
+    .type   ProcessHardFault, %function
+ProcessHardFault:
+    b       .                   /* hard fault: stop here */
+    .size   ProcessHardFault, . - ProcessHardFault
+
+
+    .end

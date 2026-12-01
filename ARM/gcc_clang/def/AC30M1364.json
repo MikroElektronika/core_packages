@@ -1,0 +1,123 @@
+{
+    "config_registers": [
+        {
+            "address": "40000040",
+            "default": "00000020",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEEN",
+                    "label": "HSE (external main crystal, MOSC) enable",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "Stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000008",
+                    "key": "HSIEN",
+                    "label": "HSI (40 MHz internal RC) enable",
+                    "mask": "0000000C",
+                    "settings": [
+                        {
+                            "label": "Stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "Enabled, divided by 2",
+                            "value": "0000000C"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000020",
+                    "key": "LSIEN",
+                    "label": "LSI (40 kHz internal ring oscillator) enable",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "Stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000020"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSEEN",
+                    "label": "LSE (external 32.768 kHz crystal, SOSC) enable",
+                    "mask": "000000C0",
+                    "settings": [
+                        {
+                            "label": "Stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000080"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCU_CSCR",
+            "label": "Clock source control register (oscillator enables)",
+            "unused": "FFFFFF00"
+        },
+        {
+            "address": "40000044",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000004",
+                    "key": "MCLKSEL",
+                    "label": "MCLK (core clock) source select",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "LSI (40 kHz ring oscillator)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSE (external 32.768 kHz crystal)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HSI (40 MHz internal RC)",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "HSE (external main crystal)",
+                            "value": "00000006"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCU_SCCR",
+            "label": "System clock control register (MCLK source)",
+            "unused": "FFFFFFF8"
+        }
+    ],
+    "core": "M0",
+    "delay_src_path": "delays/m0/__lib_delays.c",
+    "mcu": "AC30M1364",
+    "clock": 40
+}

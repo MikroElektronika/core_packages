@@ -108,7 +108,7 @@ __gVectors:
                     .word 0                                       /* Vector Number 38,Reserved */
                     .word EXTI5_9_IRQHandler                      /* Vector Number 39,EXTI5 to EXTI9 */
                     .word TIMER0_BRK_TIMER8_IRQHandler            /* Vector Number 40,TIMER0 Break and TIMER8 */
-                    .word TIMER0_UP_TIMER9_IRQHandler             /* Vector Number 41,TIMER0 Up2026-02-26 and TIMER9 */
+                    .word TIMER0_UP_TIMER9_IRQHandler             /* Vector Number 41,TIMER0 Update and TIMER9 */
                     .word TIMER0_TRG_CMT_TIMER10_IRQHandler       /* Vector Number 42,TIMER0 Trigger and Commutation and TIMER10 */
                     .word TIMER0_Channel_IRQHandler               /* Vector Number 43,TIMER0 Channel Capture Compare */
                     .word TIMER1_IRQHandler                       /* Vector Number 44,TIMER1 */
@@ -127,7 +127,7 @@ __gVectors:
                     .word RTC_Alarm_IRQHandler                    /* Vector Number 57,RTC Alarm */
                     .word USBFS_WKUP_IRQHandler                   /* Vector Number 58,USBFS Wakeup */
                     .word TIMER7_BRK_TIMER11_IRQHandler           /* Vector Number 59,TIMER7 Break and TIMER11 */
-                    .word TIMER7_UP_TIMER12_IRQHandler            /* Vector Number 60,TIMER7 Up2026-02-26 and TIMER12 */
+                    .word TIMER7_UP_TIMER12_IRQHandler            /* Vector Number 60,TIMER7 Update and TIMER12 */
                     .word TIMER7_TRG_CMT_TIMER13_IRQHandler       /* Vector Number 61,TIMER7 Trigger and Commutation and TIMER13 */
                     .word TIMER7_Channel_IRQHandler               /* Vector Number 62,TIMER7 Channel Capture Compare */
                     .word 0                                       /* Vector Number 63,Reserved */

@@ -1,5 +1,6 @@
-if(${MCU_NAME} MATCHES "^M453LC3AE$|^M453LD3AE$|^M453LE6AE$|^M453LG6AE$|^M453RD3AE$|^M453RE6AE$|^M453RG6AE$|^M453VD3AE$|^M453VE6AE$|^M453VG6AE$")
+if(${MCU_NAME} MATCHES "^M453LC3AE$|^M453LD3AE$|^M453LE6AE$|^M453LG6AE$|^M453RC3AE$|^M453RD3AE$|^M453RE6AE$|^M453RG6AE$|^M453SC3AE$|^M453SD3AE$|^M453VC3AE$|^M453VD3AE$|^M453VE6AE$|^M453VG6AE$|^M453YC3AE$|^M453YD3AE$")
     set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/m453/init_clock.c)
     set(${thirdpartyInstall} m453/thirdparty/m453 PARENT_SCOPE)
 endif()

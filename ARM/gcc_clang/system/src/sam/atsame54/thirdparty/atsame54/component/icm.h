@@ -169,7 +169,7 @@ typedef union {
     uint32_t RBE:4;            /*!< bit:  8..11  Region Bus Error Interrupt Enable  */
     uint32_t RWC:4;            /*!< bit: 12..15  Region Wrap Condition detected Interrupt Enable */
     uint32_t REC:4;            /*!< bit: 16..19  Region End bit Condition Detected Interrupt Enable */
-    uint32_t RSU:4;            /*!< bit: 20..23  Region Status Up2025-05-30d Interrupt Disable */
+    uint32_t RSU:4;            /*!< bit: 20..23  Region Status Updated Interrupt Disable */
     uint32_t URAD:1;           /*!< bit:     24  Undefined Register Access Detection Interrupt Enable */
     uint32_t :7;               /*!< bit: 25..31  Reserved                           */
   } bit;                       /*!< Structure used for bit  access                  */
@@ -194,7 +194,7 @@ typedef union {
 #define ICM_IER_REC_Pos             16           /**< \brief (ICM_IER) Region End bit Condition Detected Interrupt Enable */
 #define ICM_IER_REC_Msk             (_U_(0xF) << ICM_IER_REC_Pos)
 #define ICM_IER_REC(value)          (ICM_IER_REC_Msk & ((value) << ICM_IER_REC_Pos))
-#define ICM_IER_RSU_Pos             20           /**< \brief (ICM_IER) Region Status Up2025-05-30d Interrupt Disable */
+#define ICM_IER_RSU_Pos             20           /**< \brief (ICM_IER) Region Status Updated Interrupt Disable */
 #define ICM_IER_RSU_Msk             (_U_(0xF) << ICM_IER_RSU_Pos)
 #define ICM_IER_RSU(value)          (ICM_IER_RSU_Msk & ((value) << ICM_IER_RSU_Pos))
 #define ICM_IER_URAD_Pos            24           /**< \brief (ICM_IER) Undefined Register Access Detection Interrupt Enable */
@@ -210,7 +210,7 @@ typedef union {
     uint32_t RBE:4;            /*!< bit:  8..11  Region Bus Error Interrupt Disable */
     uint32_t RWC:4;            /*!< bit: 12..15  Region Wrap Condition Detected Interrupt Disable */
     uint32_t REC:4;            /*!< bit: 16..19  Region End bit Condition detected Interrupt Disable */
-    uint32_t RSU:4;            /*!< bit: 20..23  Region Status Up2025-05-30d Interrupt Disable */
+    uint32_t RSU:4;            /*!< bit: 20..23  Region Status Updated Interrupt Disable */
     uint32_t URAD:1;           /*!< bit:     24  Undefined Register Access Detection Interrupt Disable */
     uint32_t :7;               /*!< bit: 25..31  Reserved                           */
   } bit;                       /*!< Structure used for bit  access                  */
@@ -236,7 +236,7 @@ typedef union {
 #define ICM_IDR_REC_Pos             16           /**< \brief (ICM_IDR) Region End bit Condition detected Interrupt Disable */
 #define ICM_IDR_REC_Msk             (_U_(0xF) << ICM_IDR_REC_Pos)
 #define ICM_IDR_REC(value)          (ICM_IDR_REC_Msk & ((value) << ICM_IDR_REC_Pos))
-#define ICM_IDR_RSU_Pos             20           /**< \brief (ICM_IDR) Region Status Up2025-05-30d Interrupt Disable */
+#define ICM_IDR_RSU_Pos             20           /**< \brief (ICM_IDR) Region Status Updated Interrupt Disable */
 #define ICM_IDR_RSU_Msk             (_U_(0xF) << ICM_IDR_RSU_Pos)
 #define ICM_IDR_RSU(value)          (ICM_IDR_RSU_Msk & ((value) << ICM_IDR_RSU_Pos))
 #define ICM_IDR_URAD_Pos            24           /**< \brief (ICM_IDR) Undefined Register Access Detection Interrupt Disable */
@@ -252,7 +252,7 @@ typedef union {
     uint32_t RBE:4;            /*!< bit:  8..11  Region Bus Error Interrupt Mask    */
     uint32_t RWC:4;            /*!< bit: 12..15  Region Wrap Condition Detected Interrupt Mask */
     uint32_t REC:4;            /*!< bit: 16..19  Region End bit Condition Detected Interrupt Mask */
-    uint32_t RSU:4;            /*!< bit: 20..23  Region Status Up2025-05-30d Interrupt Mask */
+    uint32_t RSU:4;            /*!< bit: 20..23  Region Status Updated Interrupt Mask */
     uint32_t URAD:1;           /*!< bit:     24  Undefined Register Access Detection Interrupt Mask */
     uint32_t :7;               /*!< bit: 25..31  Reserved                           */
   } bit;                       /*!< Structure used for bit  access                  */
@@ -278,7 +278,7 @@ typedef union {
 #define ICM_IMR_REC_Pos             16           /**< \brief (ICM_IMR) Region End bit Condition Detected Interrupt Mask */
 #define ICM_IMR_REC_Msk             (_U_(0xF) << ICM_IMR_REC_Pos)
 #define ICM_IMR_REC(value)          (ICM_IMR_REC_Msk & ((value) << ICM_IMR_REC_Pos))
-#define ICM_IMR_RSU_Pos             20           /**< \brief (ICM_IMR) Region Status Up2025-05-30d Interrupt Mask */
+#define ICM_IMR_RSU_Pos             20           /**< \brief (ICM_IMR) Region Status Updated Interrupt Mask */
 #define ICM_IMR_RSU_Msk             (_U_(0xF) << ICM_IMR_RSU_Pos)
 #define ICM_IMR_RSU(value)          (ICM_IMR_RSU_Msk & ((value) << ICM_IMR_RSU_Pos))
 #define ICM_IMR_URAD_Pos            24           /**< \brief (ICM_IMR) Undefined Register Access Detection Interrupt Mask */
@@ -294,7 +294,7 @@ typedef union {
     uint32_t RBE:4;            /*!< bit:  8..11  Region Bus Error                   */
     uint32_t RWC:4;            /*!< bit: 12..15  Region Wrap Condition Detected     */
     uint32_t REC:4;            /*!< bit: 16..19  Region End bit Condition Detected  */
-    uint32_t RSU:4;            /*!< bit: 20..23  Region Status Up2025-05-30d Detected     */
+    uint32_t RSU:4;            /*!< bit: 20..23  Region Status Updated Detected     */
     uint32_t URAD:1;           /*!< bit:     24  Undefined Register Access Detection Status */
     uint32_t :7;               /*!< bit: 25..31  Reserved                           */
   } bit;                       /*!< Structure used for bit  access                  */
@@ -320,7 +320,7 @@ typedef union {
 #define ICM_ISR_REC_Pos             16           /**< \brief (ICM_ISR) Region End bit Condition Detected */
 #define ICM_ISR_REC_Msk             (_U_(0xF) << ICM_ISR_REC_Pos)
 #define ICM_ISR_REC(value)          (ICM_ISR_REC_Msk & ((value) << ICM_ISR_REC_Pos))
-#define ICM_ISR_RSU_Pos             20           /**< \brief (ICM_ISR) Region Status Up2025-05-30d Detected */
+#define ICM_ISR_RSU_Pos             20           /**< \brief (ICM_ISR) Region Status Updated Detected */
 #define ICM_ISR_RSU_Msk             (_U_(0xF) << ICM_ISR_RSU_Pos)
 #define ICM_ISR_RSU(value)          (ICM_ISR_RSU_Msk & ((value) << ICM_ISR_RSU_Pos))
 #define ICM_ISR_URAD_Pos            24           /**< \brief (ICM_ISR) Undefined Register Access Detection Status */
@@ -435,7 +435,7 @@ typedef union {
     uint32_t BEIEN:1;          /*!< bit:      6  Region Bus Error Interrupt Enable  */
     uint32_t WCIEN:1;          /*!< bit:      7  Region Wrap Condition Detected Interrupt Enable */
     uint32_t ECIEN:1;          /*!< bit:      8  Region End bit Condition detected Interrupt Enable */
-    uint32_t SUIEN:1;          /*!< bit:      9  Region Status Up2025-05-30d Interrupt Enable */
+    uint32_t SUIEN:1;          /*!< bit:      9  Region Status Updated Interrupt Enable */
     uint32_t PROCDLY:1;        /*!< bit:     10  SHA Processing Delay               */
     uint32_t :1;               /*!< bit:     11  Reserved                           */
     uint32_t ALGO:3;           /*!< bit: 12..14  SHA Algorithm                      */
@@ -498,7 +498,7 @@ typedef union {
 #define   ICM_RCFG_ECIEN_DIS_Val          _U_(0x1)   /**< \brief (ICM_RCFG)  */
 #define ICM_RCFG_ECIEN_EN           (ICM_RCFG_ECIEN_EN_Val         << ICM_RCFG_ECIEN_Pos)
 #define ICM_RCFG_ECIEN_DIS          (ICM_RCFG_ECIEN_DIS_Val        << ICM_RCFG_ECIEN_Pos)
-#define ICM_RCFG_SUIEN_Pos          9            /**< \brief (ICM_RCFG) Region Status Up2025-05-30d Interrupt Enable */
+#define ICM_RCFG_SUIEN_Pos          9            /**< \brief (ICM_RCFG) Region Status Updated Interrupt Enable */
 #define ICM_RCFG_SUIEN              (_U_(0x1) << ICM_RCFG_SUIEN_Pos)
 #define   ICM_RCFG_SUIEN_EN_Val           _U_(0x0)   /**< \brief (ICM_RCFG)  */
 #define   ICM_RCFG_SUIEN_DIS_Val          _U_(0x1)   /**< \brief (ICM_RCFG)  */

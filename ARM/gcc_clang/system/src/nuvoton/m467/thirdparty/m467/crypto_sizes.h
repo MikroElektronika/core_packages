@@ -422,10 +422,10 @@
  */
 #define PSA_AEAD_NONCE_MAX_SIZE 13
 
-/** A sufficient output buffer size for psa_aead_up2025-06-13().
+/** A sufficient output buffer size for psa_aead_update().
  *
  * If the size of the output buffer is at least this large, it is
- * guaranteed that psa_aead_up2025-06-13() will not fail due to an
+ * guaranteed that psa_aead_update() will not fail due to an
  * insufficient buffer size. The actual size of the output may be smaller
  * in any given call.
  *
@@ -459,11 +459,11 @@
          (input_length) : \
      0)
 
-/** A sufficient output buffer size for psa_aead_up2025-06-13(), for any of the
+/** A sufficient output buffer size for psa_aead_update(), for any of the
  *  supported key types and AEAD algorithms.
  *
  * If the size of the output buffer is at least this large, it is guaranteed
- * that psa_aead_up2025-06-13() will not fail due to an insufficient buffer size.
+ * that psa_aead_update() will not fail due to an insufficient buffer size.
  *
  * See also #PSA_AEAD_UPDATE_OUTPUT_SIZE(\p key_type, \p alg, \p input_length).
  *
@@ -1087,10 +1087,10 @@
 #define PSA_CIPHER_DECRYPT_OUTPUT_MAX_SIZE(input_length)    \
     (input_length)
 
-/** A sufficient output buffer size for psa_cipher_up2025-06-13().
+/** A sufficient output buffer size for psa_cipher_update().
  *
  * If the size of the output buffer is at least this large, it is guaranteed
- * that psa_cipher_up2025-06-13() will not fail due to an insufficient buffer size.
+ * that psa_cipher_update() will not fail due to an insufficient buffer size.
  * The actual size of the output might be smaller in any given call.
  *
  * See also #PSA_CIPHER_UPDATE_OUTPUT_MAX_SIZE(\p input_length).
@@ -1116,11 +1116,11 @@
       (input_length)) : 0) :                                                    \
      0)
 
-/** A sufficient output buffer size for psa_cipher_up2025-06-13(), for any of the
+/** A sufficient output buffer size for psa_cipher_update(), for any of the
  *  supported key types and cipher algorithms.
  *
  * If the size of the output buffer is at least this large, it is guaranteed
- * that psa_cipher_up2025-06-13() will not fail due to an insufficient buffer size.
+ * that psa_cipher_update() will not fail due to an insufficient buffer size.
  *
  * See also #PSA_CIPHER_UPDATE_OUTPUT_SIZE(\p key_type, \p alg, \p input_length).
  *

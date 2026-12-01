@@ -44,7 +44,7 @@
 /*!
  * @file SCG.h
  * @version 3.0
- * @2025-05-16 2020-01-22
+ * @date 2020-01-22
  * @brief CMSIS Peripheral Access Layer for SCG
  *
  * CMSIS Peripheral Access Layer for SCG
@@ -634,9 +634,9 @@ typedef struct {
 
 #define SCG_FIRCCSR_FIRCTRUP_MASK                (0x200U)
 #define SCG_FIRCCSR_FIRCTRUP_SHIFT               (9U)
-/*! FIRCTRUP - Fast IRC Trim Up2025-05-16
- *  0b0..Disable Fast IRC trimming up2025-05-16s
- *  0b1..Enable Fast IRC trimming up2025-05-16s
+/*! FIRCTRUP - Fast IRC Trim Update
+ *  0b0..Disable Fast IRC trimming updates
+ *  0b1..Enable Fast IRC trimming updates
  */
 #define SCG_FIRCCSR_FIRCTRUP(x)                  (((uint32_t)(((uint32_t)(x)) << SCG_FIRCCSR_FIRCTRUP_SHIFT)) & SCG_FIRCCSR_FIRCTRUP_MASK)
 
@@ -768,9 +768,9 @@ typedef struct {
 
 #define SCG_LPFLLCSR_LPFLLTRUP_MASK              (0x200U)
 #define SCG_LPFLLCSR_LPFLLTRUP_SHIFT             (9U)
-/*! LPFLLTRUP - LPFLL Trim Up2025-05-16
- *  0b0..Disable LPFLL trimming up2025-05-16s. LPFLL frequency determined by AUTOTRIM written value.
- *  0b1..Enable LPFLL trimming up2025-05-16s. LPFLL frequency determined by reference clock multiplication
+/*! LPFLLTRUP - LPFLL Trim Update
+ *  0b0..Disable LPFLL trimming updates. LPFLL frequency determined by AUTOTRIM written value.
+ *  0b1..Enable LPFLL trimming updates. LPFLL frequency determined by reference clock multiplication
  */
 #define SCG_LPFLLCSR_LPFLLTRUP(x)                (((uint32_t)(((uint32_t)(x)) << SCG_LPFLLCSR_LPFLLTRUP_SHIFT)) & SCG_LPFLLCSR_LPFLLTRUP_MASK)
 

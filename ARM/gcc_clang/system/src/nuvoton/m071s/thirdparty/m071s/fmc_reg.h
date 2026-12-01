@@ -48,15 +48,15 @@ typedef struct
  * |        |          |on reset; It keeps the same value at other reset.
  * |        |          |1 = boot from LDROM
  * |        |          |0 = boot from APROM
- * |[4]     |CFGUEN    |Config Up2025-07-04 Enable
- * |        |          |Writing this bit to 1 enables s/w to up2025-07-04 Config value by ISP procedure regardless of program
+ * |[4]     |CFGUEN    |Config Update Enable
+ * |        |          |Writing this bit to 1 enables s/w to update Config value by ISP procedure regardless of program
  * |        |          |code is running in APROM or LDROM.
- * |        |          |1 = Config up2025-07-04 enable
- * |        |          |0 = Config up2025-07-04 disable
- * |[5]     |LDUEN     |LDROM Up2025-07-04 Enable
- * |        |          |LDROM up2025-07-04 enable bit.
- * |        |          |1 = LDROM can be up2025-07-04d when the MCU runs in APROM.
- * |        |          |0 = LDROM cannot be up2025-07-04d
+ * |        |          |1 = Config update enable
+ * |        |          |0 = Config update disable
+ * |[5]     |LDUEN     |LDROM Update Enable
+ * |        |          |LDROM update enable bit.
+ * |        |          |1 = LDROM can be updated when the MCU runs in APROM.
+ * |        |          |0 = LDROM cannot be updated
  * |[6]     |ISPFF     |ISP Fail Flag
  * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
  * |        |          |(1) APROM writes to itself.

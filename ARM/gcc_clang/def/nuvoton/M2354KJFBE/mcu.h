@@ -272,14 +272,15 @@ typedef enum IRQn
 /**@}*/ /* end of group CMSIS */
 
 #include "core_armv8mbl.h"                  /* Processor and core peripherals */
-// Note: Changed for MikroE implementation.
-//#include "system_M2354.h"                   /* System Header */
+#include "system_M2354.h"                   /* System Header */
+#include <stdint.h>
+#include <stddef.h> // Note: Added for MikroE implementation.
+
 #define __I volatile // Note: Added for MikroE implementation.
 #define __O __I // Note: Added for MikroE implementation.
 #define __IO __I // Note: Added for MikroE implementation.
-#include <stdint.h>
 // Note: Changed for MikroE implementation.
-//#include "partition_M2354.h"
+// #include "partition_M2354.h"
 
 /**
  * Initialize the system clock
@@ -296,85 +297,80 @@ extern void SystemInit(void);
 
 
 // Note: Changed for MikroE implementation.
-//#include "acmp_reg.h"
+// #include "acmp_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "bpwm_reg.h"
+// #include "bpwm_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "can_reg.h"
+// #include "can_reg.h"
+#include "clk_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "clk_reg.h"
+// #include "crc_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "crc_reg.h"
+// #include "dac_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "dac_reg.h"
+// #include "eadc_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "eadc_reg.h"
+// #include "ebi_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "ebi_reg.h"
+// #include "ecap_reg.h"
+#include "fmc_reg.h"
+#include "gpio_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "ecap_reg.h"
+// #include "i2c_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "fmc_reg.h"
+// #include "i2s_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "gpio_reg.h"
+// #include "pdma_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "i2c_reg.h"
+// #include "epwm_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "i2s_reg.h"
+// #include "qei_reg.h"
+#include "rtc_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "pdma_reg.h"
+// #include "sc_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "epwm_reg.h"
+// #include "scu_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "qei_reg.h"
+// #include "sdh_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "rtc_reg.h"
+// #include "qspi_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "sc_reg.h"
+// #include "spi_reg.h"
+#include "sys_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "scu_reg.h"
+// #include "timer_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "sdh_reg.h"
+// #include "trng_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "qspi_reg.h"
+// #include "uart_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "spi_reg.h"
+// #include "ui2c_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "sys_reg.h"
+// #include "usbh_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "timer_reg.h"
+// #include "usbd_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "trng_reg.h"
+// #include "otg_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "uart_reg.h"
+// #include "crpt_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "ui2c_reg.h"
+// #include "uspi_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "usbh_reg.h"
+// #include "uuart_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "usbd_reg.h"
+// #include "wdt_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "otg_reg.h"
+// #include "wwdt_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "crpt_reg.h"
+// #include "keystore_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "uspi_reg.h"
+// #include "tamper_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "uuart_reg.h"
+// #include "lcd_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "wdt_reg.h"
+// #include "ewdt_reg.h"
 // Note: Changed for MikroE implementation.
-//#include "wwdt_reg.h"
-// Note: Changed for MikroE implementation.
-//#include "keystore_reg.h"
-// Note: Changed for MikroE implementation.
-//#include "tamper_reg.h"
-// Note: Changed for MikroE implementation.
-//#include "lcd_reg.h"
-// Note: Changed for MikroE implementation.
-//#include "ewdt_reg.h"
-// Note: Changed for MikroE implementation.
-//#include "ewwdt_reg.h"
+// #include "ewwdt_reg.h"
 
 
 
@@ -1095,96 +1091,91 @@ extern void SystemInit(void);
 /******************************************************************************/
 /*                         Peripheral header files                            */
 /******************************************************************************/
+#include "sys.h"
+#include "clk.h"
 // Note: Changed for MikroE implementation.
-//#include "sys.h"
+// #include "dac.h"
 // Note: Changed for MikroE implementation.
-//#include "clk.h"
+// #include "eadc.h"
 // Note: Changed for MikroE implementation.
-//#include "dac.h"
+// #include "ebi.h"
 // Note: Changed for MikroE implementation.
-//#include "eadc.h"
+// #include "ecap.h"
+#include "fmc.h"
+#include "gpio.h"
 // Note: Changed for MikroE implementation.
-//#include "ebi.h"
+// #include "i2c.h"
 // Note: Changed for MikroE implementation.
-//#include "ecap.h"
+// #include "i2s.h"
 // Note: Changed for MikroE implementation.
-//#include "fmc.h"
+// #include "bpwm.h"
 // Note: Changed for MikroE implementation.
-//#include "gpio.h"
+// #include "epwm.h"
 // Note: Changed for MikroE implementation.
-//#include "i2c.h"
+// #include "qspi.h"
 // Note: Changed for MikroE implementation.
-//#include "i2s.h"
+// #include "spi.h"
 // Note: Changed for MikroE implementation.
-//#include "bpwm.h"
+// #include "timer.h"
 // Note: Changed for MikroE implementation.
-//#include "epwm.h"
+// #include "timer_pwm.h"
 // Note: Changed for MikroE implementation.
-//#include "qspi.h"
+// #include "wdt.h"
 // Note: Changed for MikroE implementation.
-//#include "spi.h"
+// #include "wwdt.h"
+#include "rtc.h"
 // Note: Changed for MikroE implementation.
-//#include "timer.h"
+// #include "uart.h"
 // Note: Changed for MikroE implementation.
-//#include "timer_pwm.h"
+// #include "acmp.h"
 // Note: Changed for MikroE implementation.
-//#include "wdt.h"
+// #include "crc.h"
 // Note: Changed for MikroE implementation.
-//#include "wwdt.h"
+// #include "usbd.h"
 // Note: Changed for MikroE implementation.
-//#include "rtc.h"
+// #include "otg.h"
 // Note: Changed for MikroE implementation.
-//#include "uart.h"
+// #include "pdma.h"
 // Note: Changed for MikroE implementation.
-//#include "acmp.h"
+// #include "ebi.h"
 // Note: Changed for MikroE implementation.
-//#include "crc.h"
+// #include "keystore.h"
 // Note: Changed for MikroE implementation.
-//#include "usbd.h"
+// #include "crypto.h"
 // Note: Changed for MikroE implementation.
-//#include "otg.h"
+// #include "sc.h"
 // Note: Changed for MikroE implementation.
-//#include "pdma.h"
+// #include "scuart.h"
 // Note: Changed for MikroE implementation.
-//#include "ebi.h"
+// #include "usci_spi.h"
 // Note: Changed for MikroE implementation.
-//#include "keystore.h"
+// #include "usci_uart.h"
 // Note: Changed for MikroE implementation.
-//#include "crypto.h"
+// #include "usci_i2c.h"
 // Note: Changed for MikroE implementation.
-//#include "sc.h"
+// #include "sdh.h"
 // Note: Changed for MikroE implementation.
-//#include "scuart.h"
+// #include "qei.h"
 // Note: Changed for MikroE implementation.
-//#include "usci_spi.h"
+// #include "can.h"
 // Note: Changed for MikroE implementation.
-//#include "usci_uart.h"
+// #include "scu.h"
 // Note: Changed for MikroE implementation.
-//#include "usci_i2c.h"
+// #include "tamper.h"
 // Note: Changed for MikroE implementation.
-//#include "sdh.h"
+// #include "rng.h"
 // Note: Changed for MikroE implementation.
-//#include "qei.h"
+// #include "dpm.h"
 // Note: Changed for MikroE implementation.
-//#include "can.h"
+// #include "fvc.h"
 // Note: Changed for MikroE implementation.
-//#include "scu.h"
+// #include "ewwdt.h"
 // Note: Changed for MikroE implementation.
-//#include "tamper.h"
+// #include "ewdt.h"
 // Note: Changed for MikroE implementation.
-//#include "rng.h"
+// #include "plm.h"
 // Note: Changed for MikroE implementation.
-//#include "dpm.h"
-// Note: Changed for MikroE implementation.
-//#include "fvc.h"
-// Note: Changed for MikroE implementation.
-//#include "ewwdt.h"
-// Note: Changed for MikroE implementation.
-//#include "ewdt.h"
-// Note: Changed for MikroE implementation.
-//#include "plm.h"
-// Note: Changed for MikroE implementation.
-//#include "lcd.h"
+// #include "lcd.h"
 
 #endif  /* __M2354_H__ */
 

@@ -2,7 +2,7 @@
     \file    gd32f1x0.h
     \brief   general definitions for gd32f1x0
 
-    \version 2025-01-01, V3.7.0, firmware up2026-02-11 for GD32F1x0(x=3,5)
+    \version 2025-01-01, V3.7.0, firmware update for GD32F1x0(x=3,5)
 */
 
 /*
@@ -86,7 +86,7 @@ OF SUCH DAMAGE.
 #define __GD32F1x0_STDPERIPH_VERSION_MAIN   (0x03) /*!< [31:24] main version     */
 #define __GD32F1x0_STDPERIPH_VERSION_SUB1   (0x00) /*!< [23:16] sub1 version     */
 #define __GD32F1x0_STDPERIPH_VERSION_SUB2   (0x06) /*!< [15:8]  sub2 version     */
-#define __GD32F1x0_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candi2026-02-11 */ 
+#define __GD32F1x0_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]  release candidate */ 
 #define __GD32F1x0_STDPERIPH_VERSION        ((__GD32F1x0_STDPERIPH_VERSION_MAIN << 24)\
                                             |(__GD32F1x0_STDPERIPH_VERSION_SUB1 << 16)\
                                             |(__GD32F1x0_STDPERIPH_VERSION_SUB2 << 8)\
@@ -123,7 +123,7 @@ typedef enum IRQn
     DMA_Channel1_2_IRQn          = 10,     /*!< DMA channel 1 and channel 2 interrupts                   */
     DMA_Channel3_4_IRQn          = 11,     /*!< DMA channel 3 and channel 4 interrupts                   */
     ADC_CMP_IRQn                 = 12,     /*!< ADC, CMP0 and CMP1 interrupts                            */
-    TIMER0_BRK_UP_TRG_COM_IRQn   = 13,     /*!< TIMER0 break, up2026-02-11, trigger and commutation interrupts */
+    TIMER0_BRK_UP_TRG_COM_IRQn   = 13,     /*!< TIMER0 break, update, trigger and commutation interrupts */
     TIMER0_Channel_IRQn          = 14,     /*!< TIMER0 channel interrupt                                 */
     TIMER1_IRQn                  = 15,     /*!< TIMER1 interrupt                                         */
     TIMER2_IRQn                  = 16,     /*!< TIMER2 interrupt                                         */

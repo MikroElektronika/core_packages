@@ -1,0 +1,198 @@
+{
+    "config_registers": [
+        {
+            "address": "40000040",
+            "default": "00000020",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "HSEEN",
+                    "label": "HSE (external main crystal, EOSC) enable",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "Stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000020",
+                    "key": "LSIEN",
+                    "label": "LSI (1 MHz internal ring oscillator) enable",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "Stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000020"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCU_CSCR",
+            "label": "Clock source control register (oscillator enables)",
+            "unused": "FFFFFFCC"
+        },
+        {
+            "address": "40000044",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000003",
+                    "key": "MCLKSEL",
+                    "label": "MCLK (core clock) source select",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "LSI (1 MHz ring oscillator)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "FIN (FINSEL source)",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "PLL output (from FIN)",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000004",
+                    "key": "FINSEL",
+                    "label": "FIN source select",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "HSE (external main crystal)",
+                            "value": "00000004"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCU_SCCR",
+            "label": "System clock control register (MCLK and FIN source)",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "40000060",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000100",
+                    "key": "PREDIV",
+                    "label": "PLL input pre-divider",
+                    "mask": "00000100",
+                    "settings": [
+                        {
+                            "label": "FIN / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "FIN / 2",
+                            "value": "00000100"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000040",
+                    "key": "FBCTRL",
+                    "label": "PLL multiplier M",
+                    "mask": "000000F0",
+                    "settings": [
+                        {
+                            "label": "M = 4",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "M = 6",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "M = 8",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "M = 10",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "M = 12",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "M = 14",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "M = 16",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "M = 18",
+                            "value": "00000070"
+                        },
+                        {
+                            "label": "M = 20",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "M = 24",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "M = 26",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "M = 34",
+                            "value": "000000B0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "POSTDIV",
+                    "label": "PLL divider N",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "N = 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "N = 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "N = 3",
+                            "value": "00000002"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCU_PLLCON",
+            "label": "PLL control register (PLL = FIN / PREDIV x M / N)",
+            "unused": "FFFFFE00"
+        }
+    ],
+    "core": "M3",
+    "delay_src_path": "delays/m3/__lib_delays.c",
+    "mcu": "AC33M4064",
+    "clock": 48
+}

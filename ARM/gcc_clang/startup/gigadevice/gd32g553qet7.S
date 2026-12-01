@@ -118,7 +118,7 @@ __gVectors:
                     .word 0                                       /* Reserved */
                     .word EXTI5_9_IRQHandler                      /* Vector Number 39,EXTI line5-9 interrupt */
                     .word TIMER0_BRK_IRQHandler                   /* Vector Number 40,TIMER0 break interrupt */
-                    .word TIMER0_UP_IRQHandler                    /* Vector Number 41,TIMER0 up2026-02-10 interrupt */
+                    .word TIMER0_UP_IRQHandler                    /* Vector Number 41,TIMER0 update interrupt */
                     .word TIMER0_TRG_CMT_IDX_IRQHandler           /* Vector Number 42,TIMER0 trigger and commutation interrupt/TIMER0 direction change interrupt/TIMER0 index */
                     .word TIMER0_Channel_IRQHandler               /* Vector Number 43,TIMER0 capture compare interrupt */
                     .word TIMER1_IRQHandler                       /* Vector Number 44,TIMER1 global interrupt */
@@ -137,7 +137,7 @@ __gVectors:
                     .word RTC_Alarm_IRQHandler                    /* Vector Number 57,RTC alarm from EXTI line17 interrupt */
                     .word 0                                       /* Reserved */
                     .word TIMER7_BRK_TRS_IDX_IRQHandler           /* Vector Number 59,TIMER7 break interrupt/ transition error/ index error */
-                    .word TIMER7_UP_IRQHandler                    /* Vector Number 60,TIMER7 up2026-02-10 interrupt */
+                    .word TIMER7_UP_IRQHandler                    /* Vector Number 60,TIMER7 update interrupt */
                     .word TIMER7_TRG_CMT_IDX_IRQHandler           /* Vector Number 61,TIMER7 trigger and commutation interrupt/direction change interrupt/index */
                     .word TIMER7_Channel_IRQHandler               /* Vector Number 62,TIMER7 capture compare interrupt */
                     .word ADC2_IRQHandler                         /* Vector Number 63,ADC2 global interrupt */
@@ -171,7 +171,7 @@ __gVectors:
                     .word HRTIMER_IRQ8_IRQHandler                 /* Vector Number 91,HRTIMER interrupt8 */
                     .word HRTIMER_IRQ9_IRQHandler                 /* Vector Number 92,HRTIMER interrupt9 */
                     .word TIMER19_BRK_TRS_IDX_IRQHandler          /* Vector Number 93,TIMER19 break interrupt / TIMER19 transition error / TIMER19 Index error */
-                    .word TIMER19_UP_IRQHandler                   /* Vector Number 94,TIMER19 up2026-02-10 interrupt */
+                    .word TIMER19_UP_IRQHandler                   /* Vector Number 94,TIMER19 update interrupt */
                     .word TIMER19_TRG_CMT_IDX_IRQHandler          /* Vector Number 95,TIMER19 trigger and commutation interrupt / TIMER19 direction change interrupt / TIMER19 index */
                     .word TIMER19_Channel_IRQHandler              /* Vector Number 96,TIMER19 capture compare interrupt */
                     .word FPU_IRQHandler                          /* Vector Number 97,FPU global interrupt */

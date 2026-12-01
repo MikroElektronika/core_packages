@@ -72,7 +72,7 @@
 #define __GD32G5X3_STDPERIPH_VERSION_MAIN   (0x01) /*!< [31:24] main version */
 #define __GD32G5X3_STDPERIPH_VERSION_SUB1   (0x03) /*!< [23:16] sub1 version */
 #define __GD32G5X3_STDPERIPH_VERSION_SUB2   (0x00) /*!< [15:8]  sub2 version */
-#define __GD32G5X3_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]   release candi2026-02-10 */ 
+#define __GD32G5X3_STDPERIPH_VERSION_RC     (0x00) /*!< [7:0]   release candidate */ 
 #define __GD32G5X3_STDPERIPH_VERSION        ((__GD32G5X3_STDPERIPH_VERSION_MAIN << 24)\
                                             |(__GD32G5X3_STDPERIPH_VERSION_SUB1 << 16)\
                                             |(__GD32G5X3_STDPERIPH_VERSION_SUB2 << 8)\
@@ -123,7 +123,7 @@ typedef enum IRQn
     ADC0_1_IRQn                  = 18,     /*!< ADC0 and ADC1 interrupt                                                                 */
     EXTI5_9_IRQn                 = 23,     /*!< EXTI[9:5] interrupts                                                                    */
     TIMER0_BRK_IRQn              = 24,     /*!< TIMER0 break interrupt                                                                  */
-    TIMER0_UP_IRQn               = 25,     /*!< TIMER0 up2026-02-10 interrupt                                                                 */
+    TIMER0_UP_IRQn               = 25,     /*!< TIMER0 update interrupt                                                                 */
     TIMER0_TRG_CMT_IDX_IRQn      = 26,     /*!< TIMER0 trigger and commutation interrupt/TIMER0 direction change interrupt/TIMER0 index */
     TIMER0_Channel_IRQn          = 27,     /*!< TIMER0 channel capture compare interrupt                                                */
     TIMER1_IRQn                  = 28,     /*!< TIMER1 interrupt                                                                        */
@@ -141,7 +141,7 @@ typedef enum IRQn
     EXTI10_15_IRQn               = 40,     /*!< EXTI[15:10] interrupts                                                                  */
     RTC_Alarm_IRQn               = 41,     /*!< RTC alarm interrupt                                                                     */
     TIMER7_BRK_TRS_IDX_IRQn      = 43,     /*!< TIMER7 break interrupt/ transition error/ index error interrupt                         */
-    TIMER7_UP_IRQn               = 44,     /*!< TIMER7 up2026-02-10 interrupt                                                                 */
+    TIMER7_UP_IRQn               = 44,     /*!< TIMER7 update interrupt                                                                 */
     TIMER7_TRG_CMT_IDX_IRQn      = 45,     /*!< TIMER7 trigger and commutation interrupt/direction change interrupt/index               */
     TIMER7_Channel_IRQn          = 46,     /*!< TIMER7 channel capture compare interrupt                                                */
     ADC2_IRQn                    = 47,     /*!< ADC2 global interrupt                                                                   */
@@ -174,7 +174,7 @@ typedef enum IRQn
     HRTIMER_IRQ8_IRQn            = 75,     /*!< HRTIMER_IRQ8 interrupt                                                                  */
     HRTIMER_IRQ9_IRQn            = 76,     /*!< HRTIMER_IRQ9 interrupt                                                                  */
     TIMER19_BRK_TRS_IDX_IRQn     = 77,     /*!< TIMER19 break / transition error / index error interrupt                                */
-    TIMER19_UP_IRQn              = 78,     /*!< TIMER19 up2026-02-10 interrupt                                                                */
+    TIMER19_UP_IRQn              = 78,     /*!< TIMER19 update interrupt                                                                */
     TIMER19_TRG_CMT_IDX_IRQn     = 79,     /*!< TIMER19 trigger and commutation interrupt                                               */
     TIMER19_Channel_IRQn         = 80,     /*!< TIMER19 channel capture compare interrupt                                               */
     FPU_IRQn                     = 81,     /*!< FPU global interrupt                                                                    */
