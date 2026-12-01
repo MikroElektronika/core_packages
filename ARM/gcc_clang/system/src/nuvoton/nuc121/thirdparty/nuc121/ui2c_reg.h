@@ -78,7 +78,7 @@ typedef struct
      * |[25:16] |CLKDIV    |Clock Divider
      * |        |          |This bit field defines the ratio between the protocol clock frequency fPROT_CLK and the clock divider frequency fDIV_CLK (fDIV_CLK = fPROT_CLK / (CLKDIV+1) ).
      * |        |          |Note: I2C function, the minimum value of CLKDIV is 8.
-     * |        |          |Note: In UART function, it can be up2025-06-26d by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(UI2C_PROTCTL[6])) is enabled
+     * |        |          |Note: In UART function, it can be updated by hardware in the 4th falling edge of the input data 0x55 when the auto baud rate function (ABREN(UI2C_PROTCTL[6])) is enabled
      * |        |          |The revised value is the average bit time between bit 5 and bit 6
      * |        |          |The user can use revised CLKDIV and new BRDETITV (UI2C_PROTCTL[24:16]) to calculate the precise baud rate.
      * @var UI2C_T::LINECTL

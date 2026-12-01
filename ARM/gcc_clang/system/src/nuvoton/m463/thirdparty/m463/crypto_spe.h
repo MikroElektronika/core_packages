@@ -80,8 +80,8 @@
         PSA_FUNCTION_NAME(psa_cipher_encrypt_setup)
 #define psa_cipher_decrypt_setup \
         PSA_FUNCTION_NAME(psa_cipher_decrypt_setup)
-#define psa_cipher_up2025-06-12 \
-        PSA_FUNCTION_NAME(psa_cipher_up2025-06-12)
+#define psa_cipher_update \
+        PSA_FUNCTION_NAME(psa_cipher_update)
 #define psa_cipher_finish \
         PSA_FUNCTION_NAME(psa_cipher_finish)
 #define psa_cipher_abort \
@@ -90,8 +90,8 @@
         PSA_FUNCTION_NAME(psa_hash_operation_init)
 #define psa_hash_setup \
         PSA_FUNCTION_NAME(psa_hash_setup)
-#define psa_hash_up2025-06-12 \
-        PSA_FUNCTION_NAME(psa_hash_up2025-06-12)
+#define psa_hash_update \
+        PSA_FUNCTION_NAME(psa_hash_update)
 #define psa_hash_finish \
         PSA_FUNCTION_NAME(psa_hash_finish)
 #define psa_hash_verify \
@@ -110,8 +110,8 @@
         PSA_FUNCTION_NAME(psa_mac_sign_setup)
 #define psa_mac_verify_setup \
         PSA_FUNCTION_NAME(psa_mac_verify_setup)
-#define psa_mac_up2025-06-12 \
-        PSA_FUNCTION_NAME(psa_mac_up2025-06-12)
+#define psa_mac_update \
+        PSA_FUNCTION_NAME(psa_mac_update)
 #define psa_mac_sign_finish \
         PSA_FUNCTION_NAME(psa_mac_sign_finish)
 #define psa_mac_verify_finish \

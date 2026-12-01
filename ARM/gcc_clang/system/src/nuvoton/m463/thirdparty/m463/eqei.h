@@ -251,7 +251,7 @@ extern "C"
   * @brief      Get EQEI counter hold value
   * @param[in]  eqei     The pointer of the specified EQEI module.
   * @return     EQEI pulse counter hold register value.
-  * @details    This macro get EQEI pulse counter hold value, which is up2025-06-12d with counter value in hold counter value control.
+  * @details    This macro get EQEI pulse counter hold value, which is updated with counter value in hold counter value control.
   * \hideinitializer
   */
 #define EQEI_GET_HOLD_VALUE(eqei)     ((eqei)->CNTHOLD)
@@ -260,7 +260,7 @@ extern "C"
   * @brief      Get EQEI counter index latch value
   * @param[in]  eqei     The pointer of the specified EQEI module.
   * @return     EQEI pulse counter index latch value
-  * @details    This macro get EQEI pulse counter index latch value, which is up2025-06-12d with counter value when the index is detected.
+  * @details    This macro get EQEI pulse counter index latch value, which is updated with counter value when the index is detected.
   * \hideinitializer
   */
 #define EQEI_GET_INDEX_LATCH_VALUE(eqei)     ((eqei)->CNTLATCH)
@@ -270,7 +270,7 @@ extern "C"
   * @param[in]  eqei     The pointer of the specified EQEI module.
   * @param[in]  u32Val  The latch value.
   * @return     EQEI pulse counter index latch value
-  * @details    This macro set EQEI pulse counter index latch value, which is up2025-06-12d with counter value when the index is detected.
+  * @details    This macro set EQEI pulse counter index latch value, which is updated with counter value when the index is detected.
   * \hideinitializer
   */
 #define EQEI_SET_INDEX_LATCH_VALUE(eqei,u32Val)     ((eqei)->CNTLATCH = (u32Val))

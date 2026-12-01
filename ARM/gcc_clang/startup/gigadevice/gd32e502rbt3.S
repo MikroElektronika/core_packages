@@ -120,10 +120,10 @@ __gVectors:
                     .word CAN0_TEC_IRQHandler                     /* Vector Number 39,CAN0 Interrupt for transmit warning */
                     .word CAN0_REC_IRQHandler                     /* Vector Number 40,CAN0 Interrupt for receive warning */
                     .word CAN0_WKUP_IRQHandler                    /* Vector Number 41,CAN0 wakeup through EXTI Line detection interrupt */
-                    .word TIMER0_BRK_UP_TRG_CMT_IRQHandler        /* Vector Number 42,TIMER0 Break Up2026-01-22 Trigger and Commutation */
+                    .word TIMER0_BRK_UP_TRG_CMT_IRQHandler        /* Vector Number 42,TIMER0 Break Update Trigger and Commutation */
                     .word TIMER0_Channel_IRQHandler               /* Vector Number 43,TIMER0 Channel Capture Compare */
                     .word TIMER1_IRQHandler                       /* Vector Number 44,TIMER1 */
-                    .word TIMER19_BRK_UP_TRG_CMT_IRQHandler       /* Vector Number 45,TIMER19 Break Up2026-01-22 Trigger and Commutation */
+                    .word TIMER19_BRK_UP_TRG_CMT_IRQHandler       /* Vector Number 45,TIMER19 Break Update Trigger and Commutation */
                     .word TIMER19_Channel_IRQHandler              /* Vector Number 46,TIMER19 Channel Capture Compare */
                     .word I2C0_EV_IRQHandler                      /* Vector Number 47,I2C0 Event */
                     .word I2C0_ER_IRQHandler                      /* Vector Number 48,I2C0 Error */
@@ -137,9 +137,9 @@ __gVectors:
                     .word EXTI10_15_IRQHandler                    /* Vector Number 56,EXTI Line10-15 */
                     .word EXTI5_9_IRQHandler                      /* Vector Number 57,EXTI Line5-9 */
                     .word TAMPER_IRQHandler                       /* Vector Number 58,BKP Tamper */
-                    .word TIMER20_BRK_UP_TRG_CMT_IRQHandler       /* Vector Number 59,TIMER20 Break Up2026-01-22 Trigger and Commutation */
+                    .word TIMER20_BRK_UP_TRG_CMT_IRQHandler       /* Vector Number 59,TIMER20 Break Update Trigger and Commutation */
                     .word TIMER20_Channel_IRQHandler              /* Vector Number 60,TIMER20 Channel Capture Compare */
-                    .word TIMER7_BRK_UP_TRG_CMT_IRQHandler        /* Vector Number 61,TIMER7 Break Up2026-01-22 Trigger and Commutation */
+                    .word TIMER7_BRK_UP_TRG_CMT_IRQHandler        /* Vector Number 61,TIMER7 Break Update Trigger and Commutation */
                     .word TIMER7_Channel_IRQHandler               /* Vector Number 62,TIMER7 Channel Capture Compare */
                     .word DMAMUX_IRQHandler                       /* Vector Number 63,DMANUX */
                     .word SRAMC_ECCSE_IRQHandler                  /* Vector Number 64,Syscfg interrupt(sramc eccse) */

@@ -1172,7 +1172,7 @@ typedef struct {
      * |[0:2]   |LEC       |Last Error Code (Type Of The Last Error To Occur On The CAN Bus)
      * |        |          |The LEC field holds a code, which indicates the type of the last error to occur on the CAN bus.
      * |        |          |This field will be cleared to '0' when a message has been transferred (reception or transmission) without error.
-     * |        |          |The unused code '7' may be written by the CPU to check for up2025-06-10s.
+     * |        |          |The unused code '7' may be written by the CPU to check for updates.
      * |        |          |The following table describes the error code.
      * |[3]     |TxOK      |Transmitted A Message Successfully
      * |        |          |0 = Since this bit was reset by the CPU, no message has been successfully transmitted.
@@ -1711,9 +1711,9 @@ typedef struct {
      * |[16]    |SHUTTER   |Image Capture Interface Automatically Disable The Capture Interface After A Frame Had Been Captured
      * |        |          |0 = Shutter Disabled.
      * |        |          |1 = Shutter Enabled.
-     * |[20]    |UPDATE    |Up2025-06-10 Register At New Frame
-     * |        |          |0 = Up2025-06-10 register at new frame Disabled.
-     * |        |          |1 = Up2025-06-10 register at new frame Enabled (Auto clear to 0 when register up2025-06-10d).
+     * |[20]    |UPDATE    |Update Register At New Frame
+     * |        |          |0 = Update register at new frame Disabled.
+     * |        |          |1 = Update register at new frame Enabled (Auto clear to 0 when register updated).
      * |[24]    |VPRST     |Capture Interface Reset
      * |        |          |0 = Capture interface reset Disabled.
      * |        |          |1 = Capture interface reset Enabled.
@@ -3479,7 +3479,7 @@ typedef struct {
      * |[7]     |CLKSFAIL  |Clock Switching Fail Flag
      * |        |          |0 = Clock switching success.
      * |        |          |1 = Clock switching failure.
-     * |        |          |Note1: This bit is up2025-06-10d when software switches system clock source.
+     * |        |          |Note1: This bit is updated when software switches system clock source.
      * |        |          |If switch target clock is stable, this bit will be set to 0.
      * |        |          |If switch target clock is not stable, this bit will be set to 1.
      * |        |          |Note2: Write 1 to clear the bit to 0.
@@ -4481,7 +4481,7 @@ typedef struct {
      * |        |          |This bit is always 0 when it's read back. Must be written again once START is triggered.
      * |[6]     |DMACSCAD  |AES Engine DMA With Cascade Mode
      * |        |          |0 = DMA cascade function Disabled.
-     * |        |          |1 = In DMA cascade mode, software can up2025-06-10 DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
+     * |        |          |1 = In DMA cascade mode, software can update DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
      * |[7]     |DMAEN     |AES Engine DMA Enable Control
      * |        |          |0 = AES DMA engine Disabled.
      * |        |          |The AES engine operates in Non-DMA mode, and gets data from the port CRPT_AES_DATIN.
@@ -4812,9 +4812,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of AES_SADR are ignored.
      * |        |          |AES_SADR can be read and written.
      * |        |          |Writing to AES_SADR while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_SADR will be up2025-06-10d later on.
+     * |        |          |But the value of AES_SADR will be updated later on.
      * |        |          |Consequently, software can prepare the DMA source address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next AES_SADR before triggering START.
+     * |        |          |In DMA mode, software can update the next AES_SADR before triggering START.
      * |        |          |The value of AES_SADR and AES_DADR can be the same.
     */
     __IO uint32_t AES0_SADDR;
@@ -4834,9 +4834,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of AES_DADR are ignored.
      * |        |          |AES_DADR can be read and written.
      * |        |          |Writing to AES_DADR while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_DADR will be up2025-06-10d later on.
+     * |        |          |But the value of AES_DADR will be updated later on.
      * |        |          |Consequently, software can prepare the destination address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next AES_DADR before triggering START.
+     * |        |          |In DMA mode, software can update the next AES_DADR before triggering START.
      * |        |          |The value of AES_SADR and AES_DADR can be the same.
     */
     __IO uint32_t AES0_DADDR;
@@ -4853,7 +4853,7 @@ typedef struct {
      * |        |          |The AES_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |AES_CNT can be read and written.
      * |        |          |Writing to AES_CNT while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_CNT will be up2025-06-10d later on.
+     * |        |          |But the value of AES_CNT will be updated later on.
      * |        |          |Consequently, software can prepare the byte count of data for the next AES operation.
      * |        |          |According to CBC-CS1, CBC-CS2, and CBC-CS3 standard, the count of operation data must be at least one block.
      * |        |          |Operations that are less than one block will output unexpected result.
@@ -5081,9 +5081,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of AES_SADR are ignored.
      * |        |          |AES_SADR can be read and written.
      * |        |          |Writing to AES_SADR while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_SADR will be up2025-06-10d later on.
+     * |        |          |But the value of AES_SADR will be updated later on.
      * |        |          |Consequently, software can prepare the DMA source address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next AES_SADR before triggering START.
+     * |        |          |In DMA mode, software can update the next AES_SADR before triggering START.
      * |        |          |The value of AES_SADR and AES_DADR can be the same.
     */
     __IO uint32_t AES1_SADDR;
@@ -5103,9 +5103,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of AES_DADR are ignored.
      * |        |          |AES_DADR can be read and written.
      * |        |          |Writing to AES_DADR while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_DADR will be up2025-06-10d later on.
+     * |        |          |But the value of AES_DADR will be updated later on.
      * |        |          |Consequently, software can prepare the destination address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next AES_DADR before triggering START.
+     * |        |          |In DMA mode, software can update the next AES_DADR before triggering START.
      * |        |          |The value of AES_SADR and AES_DADR can be the same.
     */
     __IO uint32_t AES1_DADDR;
@@ -5122,7 +5122,7 @@ typedef struct {
      * |        |          |The AES_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |AES_CNT can be read and written.
      * |        |          |Writing to AES_CNT while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_CNT will be up2025-06-10d later on.
+     * |        |          |But the value of AES_CNT will be updated later on.
      * |        |          |Consequently, software can prepare the byte count of data for the next AES operation.
      * |        |          |According to CBC-CS1, CBC-CS2, and CBC-CS3 standard, the count of operation data must be at least one block.
      * |        |          |Operations that are less than one block will output unexpected result.
@@ -5350,9 +5350,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of AES_SADR are ignored.
      * |        |          |AES_SADR can be read and written.
      * |        |          |Writing to AES_SADR while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_SADR will be up2025-06-10d later on.
+     * |        |          |But the value of AES_SADR will be updated later on.
      * |        |          |Consequently, software can prepare the DMA source address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next AES_SADR before triggering START.
+     * |        |          |In DMA mode, software can update the next AES_SADR before triggering START.
      * |        |          |The value of AES_SADR and AES_DADR can be the same.
     */
     __IO uint32_t AES2_SADDR;
@@ -5372,9 +5372,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of AES_DADR are ignored.
      * |        |          |AES_DADR can be read and written.
      * |        |          |Writing to AES_DADR while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_DADR will be up2025-06-10d later on.
+     * |        |          |But the value of AES_DADR will be updated later on.
      * |        |          |Consequently, software can prepare the destination address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next AES_DADR before triggering START.
+     * |        |          |In DMA mode, software can update the next AES_DADR before triggering START.
      * |        |          |The value of AES_SADR and AES_DADR can be the same.
     */
     __IO uint32_t AES2_DADDR;
@@ -5391,7 +5391,7 @@ typedef struct {
      * |        |          |The AES_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |AES_CNT can be read and written.
      * |        |          |Writing to AES_CNT while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_CNT will be up2025-06-10d later on.
+     * |        |          |But the value of AES_CNT will be updated later on.
      * |        |          |Consequently, software can prepare the byte count of data for the next AES operation.
      * |        |          |According to CBC-CS1, CBC-CS2, and CBC-CS3 standard, the count of operation data must be at least one block.
      * |        |          |Operations that are less than one block will output unexpected result.
@@ -5619,9 +5619,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of AES_SADR are ignored.
      * |        |          |AES_SADR can be read and written.
      * |        |          |Writing to AES_SADR while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_SADR will be up2025-06-10d later on.
+     * |        |          |But the value of AES_SADR will be updated later on.
      * |        |          |Consequently, software can prepare the DMA source address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next AES_SADR before triggering START.
+     * |        |          |In DMA mode, software can update the next AES_SADR before triggering START.
      * |        |          |The value of AES_SADR and AES_DADR can be the same.
     */
     __IO uint32_t AES3_SADDR;
@@ -5641,9 +5641,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of AES_DADR are ignored.
      * |        |          |AES_DADR can be read and written.
      * |        |          |Writing to AES_DADR while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_DADR will be up2025-06-10d later on.
+     * |        |          |But the value of AES_DADR will be updated later on.
      * |        |          |Consequently, software can prepare the destination address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next AES_DADR before triggering START.
+     * |        |          |In DMA mode, software can update the next AES_DADR before triggering START.
      * |        |          |The value of AES_SADR and AES_DADR can be the same.
     */
     __IO uint32_t AES3_DADDR;
@@ -5660,7 +5660,7 @@ typedef struct {
      * |        |          |The AES_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |AES_CNT can be read and written.
      * |        |          |Writing to AES_CNT while the AES accelerator is operating doesn't affect the current AES operation.
-     * |        |          |But the value of AES_CNT will be up2025-06-10d later on.
+     * |        |          |But the value of AES_CNT will be updated later on.
      * |        |          |Consequently, software can prepare the byte count of data for the next AES operation.
      * |        |          |According to CBC-CS1, CBC-CS2, and CBC-CS3 standard, the count of operation data must be at least one block.
      * |        |          |Operations that are less than one block will output unexpected result.
@@ -5695,7 +5695,7 @@ typedef struct {
      * |        |          |In Non-DMA mode, this bit must be set as feeding in last block of data.
      * |[6]     |DMACSCAD  |TDES/DES Engine DMA With Cascade Mode
      * |        |          |0 = DMA cascade function Disabled.
-     * |        |          |1 = In DMA Cascade mode, software can up2025-06-10 DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
+     * |        |          |1 = In DMA Cascade mode, software can update DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
      * |[7]     |DMAEN     |TDES/DES Engine DMA Enable Control
      * |        |          |0 = TDES_DMA engine Disabled.
      * |        |          |TDES engine operates in Non-DMA mode, and get data from the port CRPT_TDES_DATIN.
@@ -5910,9 +5910,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of TDES_SADR are ignored.
      * |        |          |TDES_SADR can be read and written.
      * |        |          |Writing to TDES_SADR while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_SADR will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_SADR will be updated later on.
      * |        |          |Consequently, software can prepare the DMA source address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next TDES_SADR before triggering START.
+     * |        |          |In DMA mode, software can update the next TDES_SADR before triggering START.
      * |        |          |TDES_SADR and TDES_DADR can be the same in the value.
     */
     __IO uint32_t TDES0_SADDR;
@@ -5932,9 +5932,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of TDES_DADR are ignored.
      * |        |          |TDES_DADR can be read and written.
      * |        |          |Writing to TDES_DADR while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_DADR will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_DADR will be updated later on.
      * |        |          |Consequently, software can prepare the destination address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next TDES_DADR before triggering START.
+     * |        |          |In DMA mode, software can update the next TDES_DADR before triggering START.
      * |        |          |TDES_SADR and TDES_DADR can be the same in the value.
     */
     __IO uint32_t TDES0_DADDR;
@@ -5951,7 +5951,7 @@ typedef struct {
      * |        |          |The TDES_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |TDES_CNT can be read and written.
      * |        |          |Writing to TDES_CNT while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_CNT will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_CNT will be updated later on.
      * |        |          |Consequently, software can prepare the byte count of data for the next TDES /DES operation.
      * |        |          |In Non-DMA ECB, CBC, CFB, OFB, and CTR mode, TDES_CNT must be set as byte count for the last block of data before feeding in the last block of data.
     */
@@ -6118,9 +6118,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of TDES_SADR are ignored.
      * |        |          |TDES_SADR can be read and written.
      * |        |          |Writing to TDES_SADR while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_SADR will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_SADR will be updated later on.
      * |        |          |Consequently, software can prepare the DMA source address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next TDES_SADR before triggering START.
+     * |        |          |In DMA mode, software can update the next TDES_SADR before triggering START.
      * |        |          |TDES_SADR and TDES_DADR can be the same in the value.
     */
     __IO uint32_t TDES1_SADDR;
@@ -6140,9 +6140,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of TDES_DADR are ignored.
      * |        |          |TDES_DADR can be read and written.
      * |        |          |Writing to TDES_DADR while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_DADR will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_DADR will be updated later on.
      * |        |          |Consequently, software can prepare the destination address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next TDES_DADR before triggering START.
+     * |        |          |In DMA mode, software can update the next TDES_DADR before triggering START.
      * |        |          |TDES_SADR and TDES_DADR can be the same in the value.
     */
     __IO uint32_t TDES1_DADDR;
@@ -6159,7 +6159,7 @@ typedef struct {
      * |        |          |The TDES_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |TDES_CNT can be read and written.
      * |        |          |Writing to TDES_CNT while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_CNT will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_CNT will be updated later on.
      * |        |          |Consequently, software can prepare the byte count of data for the next TDES /DES operation.
      * |        |          |In Non-DMA ECB, CBC, CFB, OFB, and CTR mode, TDES_CNT must be set as byte count for the last block of data before feeding in the last block of data.
     */
@@ -6300,9 +6300,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of TDES_SADR are ignored.
      * |        |          |TDES_SADR can be read and written.
      * |        |          |Writing to TDES_SADR while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_SADR will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_SADR will be updated later on.
      * |        |          |Consequently, software can prepare the DMA source address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next TDES_SADR before triggering START.
+     * |        |          |In DMA mode, software can update the next TDES_SADR before triggering START.
      * |        |          |TDES_SADR and TDES_DADR can be the same in the value.
     */
     __IO uint32_t TDES2_SADDR;
@@ -6322,9 +6322,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of TDES_DADR are ignored.
      * |        |          |TDES_DADR can be read and written.
      * |        |          |Writing to TDES_DADR while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_DADR will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_DADR will be updated later on.
      * |        |          |Consequently, software can prepare the destination address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next TDES_DADR before triggering START.
+     * |        |          |In DMA mode, software can update the next TDES_DADR before triggering START.
      * |        |          |TDES_SADR and TDES_DADR can be the same in the value.
     */
     __IO uint32_t TDES2_DADDR;
@@ -6341,7 +6341,7 @@ typedef struct {
      * |        |          |The TDES_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |TDES_CNT can be read and written.
      * |        |          |Writing to TDES_CNT while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_CNT will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_CNT will be updated later on.
      * |        |          |Consequently, software can prepare the byte count of data for the next TDES /DES operation.
      * |        |          |In Non-DMA ECB, CBC, CFB, OFB, and CTR mode, TDES_CNT must be set as byte count for the last block of data before feeding in the last block of data.
     */
@@ -6482,9 +6482,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of TDES_SADR are ignored.
      * |        |          |TDES_SADR can be read and written.
      * |        |          |Writing to TDES_SADR while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_SADR will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_SADR will be updated later on.
      * |        |          |Consequently, software can prepare the DMA source address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next TDES_SADR before triggering START.
+     * |        |          |In DMA mode, software can update the next TDES_SADR before triggering START.
      * |        |          |TDES_SADR and TDES_DADR can be the same in the value.
     */
     __IO uint32_t TDES3_SADDR;
@@ -6504,9 +6504,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of TDES_DADR are ignored.
      * |        |          |TDES_DADR can be read and written.
      * |        |          |Writing to TDES_DADR while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_DADR will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_DADR will be updated later on.
      * |        |          |Consequently, software can prepare the destination address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next TDES_DADR before triggering START.
+     * |        |          |In DMA mode, software can update the next TDES_DADR before triggering START.
      * |        |          |TDES_SADR and TDES_DADR can be the same in the value.
     */
     __IO uint32_t TDES3_DADDR;
@@ -6523,7 +6523,7 @@ typedef struct {
      * |        |          |The TDES_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |TDES_CNT can be read and written.
      * |        |          |Writing to TDES_CNT while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation.
-     * |        |          |But the value of TDES_CNT will be up2025-06-10d later on.
+     * |        |          |But the value of TDES_CNT will be updated later on.
      * |        |          |Consequently, software can prepare the byte count of data for the next TDES /DES operation.
      * |        |          |In Non-DMA ECB, CBC, CFB, OFB, and CTR mode, TDES_CNT must be set as byte count for the last block of data before feeding in the last block of data.
     */
@@ -6720,7 +6720,7 @@ typedef struct {
      * |        |          |The register is 32-bit and the maximum byte count is 4G bytes.
      * |        |          |It can be read and written.
      * |        |          |Writing to the register CRPT_SHA_KEYCNT as the SHA accelerator operating doesn't affect the current SHA operation.
-     * |        |          |But the value of SHA _KEY_CNT will be up2025-06-10d later on.
+     * |        |          |But the value of SHA _KEY_CNT will be updated later on.
      * |        |          |Consequently, software can prepare the key count for the next SHA operation.
     */
     __IO uint32_t SHA_KEYCNT;
@@ -6740,9 +6740,9 @@ typedef struct {
      * |        |          |In other words, bit 1 and 0 of CRPT_SHA_SADDR are ignored.
      * |        |          |CRPT_SHA_SADDR can be read and written.
      * |        |          |Writing to CRPT_SHA_SADDR while the SHA accelerator is operating doesn't affect the current SHA operation.
-     * |        |          |But the value of CRPT_SHA_SADDR will be up2025-06-10d later on.
+     * |        |          |But the value of CRPT_SHA_SADDR will be updated later on.
      * |        |          |Consequently, software can prepare the DMA source address for the next SHA operation.
-     * |        |          |In DMA mode, software can up2025-06-10 the next TDES_SADR before triggering START.
+     * |        |          |In DMA mode, software can update the next TDES_SADR before triggering START.
      * |        |          |TDES_SADR and TDES_DADR can be the same in the value.
     */
     __IO uint32_t SHA_SADDR;
@@ -6759,7 +6759,7 @@ typedef struct {
      * |        |          |The CRPT_SHA_DMACNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |CRPT_SHA_DMACNT can be read and written.
      * |        |          |Writing to CRPT_SHA_DMACNT while the SHA accelerator is operating doesn't affect the current SHA operation.
-     * |        |          |But the value of CRPT_SHA_DMACNT will be up2025-06-10d later on.
+     * |        |          |But the value of CRPT_SHA_DMACNT will be updated later on.
      * |        |          |Consequently, software can prepare the byte count of data for the next SHA operation.
      * |        |          |In Non-DMA mode, CRPT_SHA_DMACNT must be set as the byte count of the last block before feeding in the last block of data.
     */
@@ -12357,7 +12357,7 @@ typedef struct {
      * |[0:31]  |TXDSA     |Transmit Descriptor Link-List Start Address
      * |        |          |The TXDSA keeps the start address of transmit descriptor link-list.
      * |        |          |If the software enables the bit TXON (EMAC_CTL[8]), the content of TXDSA will be loaded into the current transmit descriptor start address register (EMAC_CTXDSA).
-     * |        |          |The TXDSA does not be up2025-06-10d by EMAC.
+     * |        |          |The TXDSA does not be updated by EMAC.
      * |        |          |During the operation, EMAC will ignore the bits [1:0] of TXDSA.
      * |        |          |This means that each TX descriptor always must locate at word boundary memory address.
     */
@@ -12373,7 +12373,7 @@ typedef struct {
      * |[0:31]  |RXDSA     |Receive Descriptor Link-List Start Address
      * |        |          |The RXDSA keeps the start address of receive descriptor link-list.
      * |        |          |If the S/W enables the bit RXON (EMAC_CTL[0]), the content of RXDSA will be loaded into the current receive descriptor start address register (EMAC_CRXDSA).
-     * |        |          |The RXDSA does not be up2025-06-10d by EMAC.
+     * |        |          |The RXDSA does not be updated by EMAC.
      * |        |          |During the operation, EMAC will ignore the bits [1:0] of RXDSA.
      * |        |          |This means that each RX descriptor always must locate at word boundary memory address.
     */
@@ -13124,15 +13124,15 @@ typedef struct {
      * |        |          |After the load operation finished, Ethernet MAC controller clear this bit to low automatically.
      * |        |          |0 = Time stamp counter initialization done.
      * |        |          |1 = Time stamp counter initialization Enabled.
-     * |[2]     |TSMODE    |Time Stamp Fine Up2025-06-10 Enable Control
-     * |        |          |This bit chooses the time stamp counter up2025-06-10 mode.
-     * |        |          |0 = Time stamp counter is in coarse up2025-06-10 mode.
-     * |        |          |1 = Time stamp counter is in fine up2025-06-10 mode.
-     * |[3]     |TSUPDATE  |Time Stamp Counter Time Up2025-06-10 Enable Control
+     * |[2]     |TSMODE    |Time Stamp Fine Update Enable Control
+     * |        |          |This bit chooses the time stamp counter update mode.
+     * |        |          |0 = Time stamp counter is in coarse update mode.
+     * |        |          |1 = Time stamp counter is in fine update mode.
+     * |[3]     |TSUPDATE  |Time Stamp Counter Time Update Enable Control
      * |        |          |Set this bit high enables Ethernet MAC controller to add value of register EMAC_UPDSEC and EMAC_UPDSUBSEC to PTP time stamp counter.
      * |        |          |After the add operation finished, Ethernet MAC controller clear this bit to low automatically.
      * |        |          |0 = No action.
-     * |        |          |1 = EMAC_UPDSEC up2025-06-10d to EMAC_TSSEC and EMAC_UPDSUBSEC up2025-06-10d to EMAC_TSSUBSEC.
+     * |        |          |1 = EMAC_UPDSEC updated to EMAC_TSSEC and EMAC_UPDSUBSEC updated to EMAC_TSSUBSEC.
      * |[5]     |TSALMEN   |Time Stamp Alarm Enable Control
      * |        |          |Set this bit high enable Ethernet MAC controller to set TSALMIF (EMAC_INTSTS[28]) high when EMAC_TSSEC equals to EMAC_ALMSEC and EMAC_TSSUBSEC equals to EMAC_ALMSUBSEC.
      * |        |          |0 = Alarm disabled when EMAC_TSSEC equals to EMAC_ALMSEC and EMAC_TSSUBSEC equals to EMAC_ALMSUBSEC.
@@ -13200,11 +13200,11 @@ typedef struct {
     /**
      * UPDSEC
      * ===================================================================================================
-     * Offset: 0x120  Time Stamp Most Significant Up2025-06-10 Register
+     * Offset: 0x120  Time Stamp Most Significant Update Register
      * ---------------------------------------------------------------------------------------------------
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
-     * |[0:31]  |SEC       |Time Stamp Counter Second Up2025-06-10
+     * |[0:31]  |SEC       |Time Stamp Counter Second Update
      * |        |          |When TSIEN (EMAC_TSCTL[1]) is high.
      * |        |          |EMAC loads this 32-bit value to EMAC_TSSEC directly.
      * |        |          |When TSUPDATE (EMAC_TSCTL[3]) is high, EMAC increases EMAC_TSSEC with this 32-bit value.
@@ -13214,11 +13214,11 @@ typedef struct {
     /**
      * UPDSUBSEC
      * ===================================================================================================
-     * Offset: 0x124  Time Stamp Least Significant Up2025-06-10 Register
+     * Offset: 0x124  Time Stamp Least Significant Update Register
      * ---------------------------------------------------------------------------------------------------
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
-     * |[0:31]  |SUBSEC    |Time Stamp Counter Sub-Second Up2025-06-10
+     * |[0:31]  |SUBSEC    |Time Stamp Counter Sub-Second Update
      * |        |          |When TSIEN (EMAC_TSCTL[1]) is high.
      * |        |          |EMAC loads this 32-bit value to EMAC_TSSUBSEC directly.
      * |        |          |When TSUPDATE (EMAC_TSCTL[3]) is high, EMAC increases EMAC_TSSUBSEC with this 32-bit value.
@@ -13965,7 +13965,7 @@ typedef struct {
      * |[6]     |LOAD      |Re-Load PWM Period Registers (EPWM_PERIOD) And PWM Duty Registers (PWM0~3) Control
      * |        |          |0 = No action if written with 0.
      * |        |          |The value of PWM period register (EPWM_PERIOD) and PWM duty registers (PWMn_CH0~PWMn_CH3) are not loaded to PWM counter and Comparator registers.
-     * |        |          |1 = Hardware will up2025-06-10 the value of PWM period register (EPWM_PERIOD) and PWM duty registers (PWMn_CH0~PWMn_CH3) to PWM Counter and Comparator register at the time of PWM Counter matches PERIOD in edge and central aligned modes or at the time of PWM Counter down counts with underflow in central aligned mode.
+     * |        |          |1 = Hardware will update the value of PWM period register (EPWM_PERIOD) and PWM duty registers (PWMn_CH0~PWMn_CH3) to PWM Counter and Comparator register at the time of PWM Counter matches PERIOD in edge and central aligned modes or at the time of PWM Counter down counts with underflow in central aligned mode.
      * |        |          |Note1: n=0-1 for PWM unit0-1.
      * |        |          |Note2: This bit is software write, hardware clear and always read zero.
      * |[7]     |CNTEN     |Start CNTEN Control
@@ -14612,17 +14612,17 @@ typedef struct {
      * |        |          |This bit is initiated with the inversed value of CBS in Config0 after any reset is happened except CPU reset (RSTS_CPU is 1) or system reset (RSTS_SYS) is happened.
      * |        |          |0 = Boot from APROM.
      * |        |          |1 = Boot from LDROM.
-     * |[3]     |APUEN     |APROM Up2025-06-10 Enable Control (Write Protect)
-     * |        |          |0 = APROM cannot be up2025-06-10d when the chip runs in APROM.
-     * |        |          |1 = APROM can be up2025-06-10d when the chip runs in APROM.
-     * |[4]     |CFGUEN    |Config-Bits Up2025-06-10 By ISP (Write Protect) Enable Control
-     * |        |          |0 = ISP Disabled to up2025-06-10 config-bits.
-     * |        |          |1 = ISP Enabled to up2025-06-10 config-bits at KEYMATCH flag active (bit7 of ISPSTS).
+     * |[3]     |APUEN     |APROM Update Enable Control (Write Protect)
+     * |        |          |0 = APROM cannot be updated when the chip runs in APROM.
+     * |        |          |1 = APROM can be updated when the chip runs in APROM.
+     * |[4]     |CFGUEN    |Config-Bits Update By ISP (Write Protect) Enable Control
+     * |        |          |0 = ISP Disabled to update config-bits.
+     * |        |          |1 = ISP Enabled to update config-bits at KEYMATCH flag active (bit7 of ISPSTS).
      * |        |          |Note: This bit is fixed to 0 in Secure mode.
-     * |[5]     |LDUEN     |LDROM Up2025-06-10 Enable Control (Write Protect)
-     * |        |          |LDROM up2025-06-10 enable bit.
-     * |        |          |0 = LDROM cannot be up2025-06-10d.
-     * |        |          |1 = LDROM can be up2025-06-10d at KEYMATCH flag active (bit7 of ISPSTS).
+     * |[5]     |LDUEN     |LDROM Update Enable Control (Write Protect)
+     * |        |          |LDROM update enable bit.
+     * |        |          |0 = LDROM cannot be updated.
+     * |        |          |1 = LDROM can be updated at KEYMATCH flag active (bit7 of ISPSTS).
      * |        |          |Note: This bit is fixed to 0 in Secure mode.
      * |[6]     |ISPFF     |ISP Fail Flag (Write Protect)
      * |        |          |This bit is set by hardware when a triggered ISP meets any of the following conditions:
@@ -19531,7 +19531,7 @@ typedef struct {
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[0:5]   |CAPEN     |Capture Function Enable Control
-     * |        |          |0 = Capture function Disabled. RCAPDAT and FCAPDAT will not be up2025-06-10d.
+     * |        |          |0 = Capture function Disabled. RCAPDAT and FCAPDAT will not be updated.
      * |        |          |1 = Capture function Enabled.
      * |        |          |Capture latched the PWM counter value and saved to RCAPDAT (Rising latch) and FCAPDAT (Falling latch).
      * |        |          |Note: Each bit controls the corresponding PWM channel.
@@ -19741,9 +19741,9 @@ typedef struct {
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[0]     |SYNCBUSY  |PWM Synchronous Busy
-     * |        |          |When software writes PWM_PERIOD0/PWM_CMPDAT0/PWM_CLKPSC or switch PWM0 counter operation mode CNTMOD (CONR[16]), PWM will have a busy time to up2025-06-10 these values completely because PWM clock may be different from system clock domain.
-     * |        |          |Software needs to check this busy status before writes PWM_PERIOD0/PWM_CMPDAT0/ PWM_CLKPSC or switch PWM0 counter operation mode to make sure previous setting has been up2025-06-10 completely.
-     * |        |          |This bit will be set when software writes PWM_PERIOD0/PWM_CMPDAT0/PWM_CLKPSC or switch PWM0 operation mode CNTMOD (CONR[16]) and will be cleared by hardware automatically when PWM up2025-06-10 these value completely.
+     * |        |          |When software writes PWM_PERIOD0/PWM_CMPDAT0/PWM_CLKPSC or switch PWM0 counter operation mode CNTMOD (CONR[16]), PWM will have a busy time to update these values completely because PWM clock may be different from system clock domain.
+     * |        |          |Software needs to check this busy status before writes PWM_PERIOD0/PWM_CMPDAT0/ PWM_CLKPSC or switch PWM0 counter operation mode to make sure previous setting has been update completely.
+     * |        |          |This bit will be set when software writes PWM_PERIOD0/PWM_CMPDAT0/PWM_CLKPSC or switch PWM0 operation mode CNTMOD (CONR[16]) and will be cleared by hardware automatically when PWM update these value completely.
     */
     __I  uint32_t SBS[6];
 
@@ -20638,10 +20638,10 @@ typedef struct {
      * |        |          |1 = Spare register Enabled and RTC_SPR0 ~ RTC_SPR23 can be accessed.
      * |[7]     |SPRRWRDY  |SPR Register Ready
      * |        |          |This bit indicates if the registers RTC_SPRCTL, RTC_SPR0 ~ RTC_SPR23 are ready to be accessed.
-     * |        |          |After CPU writing registers RTC_SPRCTL, RTC_SPR0 ~ RTC_SPR23, polling this bit to check if these registers are up2025-06-10d done is necessary.
+     * |        |          |After CPU writing registers RTC_SPRCTL, RTC_SPR0 ~ RTC_SPR23, polling this bit to check if these registers are updated done is necessary.
      * |        |          |This bit is read only and any write to it won't take any effect.
      * |        |          |0 = RTC_SPRCTL, RTC_SPR0 ~ RTC_SPR23 updating is in progress.
-     * |        |          |1 = RTC_SPRCTL, RTC_SPR0 ~ RTC_SPR23 are up2025-06-10d done and ready to be accessed.
+     * |        |          |1 = RTC_SPRCTL, RTC_SPR0 ~ RTC_SPR23 are updated done and ready to be accessed.
     */
     __IO uint32_t SPRCTL;
 
@@ -24086,10 +24086,10 @@ typedef struct {
      * |        |          |01 = Trim value calculation is based on average difference in 8 32.768 kHz clock.
      * |        |          |10 = Trim value calculation is based on average difference in 16 32.768 kHz clock.
      * |        |          |11 = Trim value calculation is based on average difference in 32 32.768 kHz clock.
-     * |[6:7]   |RETRYCNT  |Trim Value Up2025-06-10 Limitation Count
-     * |        |          |This field defines that how many times the auto trim circuit will try to up2025-06-10 the HIRC trim value before the frequency of HIRC locked.
-     * |        |          |Once the HIRC locked, the internal trim value up2025-06-10 counter will be reset.
-     * |        |          |If the trim value up2025-06-10 counter reached this limitation value and frequency of HIRC still doesn't lock, the auto trim operation will be disabled and FREQSEL will be cleared to 00.
+     * |[6:7]   |RETRYCNT  |Trim Value Update Limitation Count
+     * |        |          |This field defines that how many times the auto trim circuit will try to update the HIRC trim value before the frequency of HIRC locked.
+     * |        |          |Once the HIRC locked, the internal trim value update counter will be reset.
+     * |        |          |If the trim value update counter reached this limitation value and frequency of HIRC still doesn't lock, the auto trim operation will be disabled and FREQSEL will be cleared to 00.
      * |        |          |00 = Trim retry count limitation is 64.
      * |        |          |01 = Trim retry count limitation is 128.
      * |        |          |10 = Trim retry count limitation is 256.
@@ -24108,8 +24108,8 @@ typedef struct {
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
      * |[1]     |TFAILIEN  |Trim Failure Interrupt Enable
-     * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value up2025-06-10 limitation count reached and HIRC frequency still not locked on target frequency set by FREQSEL.
-     * |        |          |If this bit is high and TFAILIF is set during auto trim operation, an interrupt will be triggered to notify that HIRC trim value up2025-06-10 limitation count was reached.
+     * |        |          |This bit controls if an interrupt will be triggered while HIRC trim value update limitation count reached and HIRC frequency still not locked on target frequency set by FREQSEL.
+     * |        |          |If this bit is high and TFAILIF is set during auto trim operation, an interrupt will be triggered to notify that HIRC trim value update limitation count was reached.
      * |        |          |0 = Disable TFAILIF status to trigger an interrupt to CPU.
      * |        |          |1 = Enable TFAILIF status to trigger an interrupt to CPU.
      * |[2]     |CLKEIEN   |Clock Error Interrupt Enable Control
@@ -24131,12 +24131,12 @@ typedef struct {
      * |        |          |This bit indicates the HIRC frequency is locked.
      * |        |          |This is a status bit and doesn't trigger any interrupt.
      * |[1]     |TFAILIF   |Trim Failure Interrupt Status
-     * |        |          |This bit indicates that HIRC trim value up2025-06-10 limitation count reached and the HIRC clock frequency still doesn't be locked.
+     * |        |          |This bit indicates that HIRC trim value update limitation count reached and the HIRC clock frequency still doesn't be locked.
      * |        |          |Once this bit is set, the auto trim operation stopped and FREQSEL will be cleared to 00 by hardware automatically.
-     * |        |          |If this bit is set and TFAILIEN is high, an interrupt will be triggered to notify that HIRC trim value up2025-06-10 limitation count was reached.
+     * |        |          |If this bit is set and TFAILIEN is high, an interrupt will be triggered to notify that HIRC trim value update limitation count was reached.
      * |        |          |Write 1 to clear this to 0.
-     * |        |          |0 = Trim value up2025-06-10 limitation count does not reach.
-     * |        |          |1 = Trim value up2025-06-10 limitation count reached and HIRC frequency still not locked.
+     * |        |          |0 = Trim value update limitation count does not reach.
+     * |        |          |1 = Trim value update limitation count reached and HIRC frequency still not locked.
      * |[2]     |CLKERRIF  |Clock Error Interrupt Status
      * |        |          |When the frequency of external 32.768 kHz low-speed crystal or HIRC is shift larger to unreasonable value, this bit will be set and to be an indicate that clock frequency is inaccuracy
      * |        |          |Once this bit is set to 1, the auto trim operation stopped and FREQSEL will be cleared to 00 by hardware automatically if CESTOPEN is set to 1.
@@ -24907,9 +24907,9 @@ typedef struct {
      * |        |          |Timer input clock source is divided by (PSC+1) before it is fed to the timer up counter.
      * |        |          |If this field is 0 (PSC = 0), then there is no scaling.
      * |[16]    |CNTDATEN  |Data Load Enable
-     * |        |          |When this bit is set, timer counter value (TIMER_CNT) will be up2025-06-10d continuously to monitor internal 24-bit up counter value as the counter is counting.
-     * |        |          |0 = Timer Data Register up2025-06-10 Disabled.
-     * |        |          |1 = Timer Data Register up2025-06-10 Enabled while timer counter is active.
+     * |        |          |When this bit is set, timer counter value (TIMER_CNT) will be updated continuously to monitor internal 24-bit up counter value as the counter is counting.
+     * |        |          |0 = Timer Data Register update Disabled.
+     * |        |          |1 = Timer Data Register update Enabled while timer counter is active.
      * |[21]    |TOGDIS1   |Toggle Output 1 Disable
      * |        |          |Setting this bit will disable the Toggle output pins group 1.
      * |        |          |0 = Toggle output pins group 1 Enabled.
@@ -25678,9 +25678,9 @@ typedef struct {
      * |        |          |Note1: This bit only valid in LIN slave mode (SLVEN = 1).
      * |        |          |Note2: When operating in Automatic Resynchronization mode, the baud rate setting must be mode2 (BAUDM1 (UART_BAUD[29]) and BAUDM0 (UART_BAUD[28]) must be 1).
      * |        |          |Note3: The control and interactions of this field are explained in 6.31.5.3.
-     * |[3]     |SLVDUEN   |LIN Slave Divider Up2025-06-10 Method Enable Control
-     * |        |          |0 = UART_BAUD is up2025-06-10d as soon as UART_BAUD is writing by software (if no automatic resynchronization up2025-06-10 occurs at the same time).
-     * |        |          |1 = UART_BAUD is up2025-06-10d at the next received character.
+     * |[3]     |SLVDUEN   |LIN Slave Divider Update Method Enable Control
+     * |        |          |0 = UART_BAUD is updated as soon as UART_BAUD is writing by software (if no automatic resynchronization update occurs at the same time).
+     * |        |          |1 = UART_BAUD is updated at the next received character.
      * |        |          |User must set the bit before checksum reception.
      * |        |          |Note1: This bit only valid in LIN slave mode (SLVEN = 1).
      * |        |          |Note2: This bit is used for LIN slave automatic resynchronization mode (for non-automatic resynchronization mode, this bit should be kept cleared).
@@ -27042,8 +27042,8 @@ typedef struct {
      * |        |          |1 = The last USB packet could not be accepted or provided because the endpoint was stalled, and was acknowledged with a STALL.
      * |        |          |Note: Write 1 to clear this bit to 0.
      * |[10]    |NYETIF    |NYET Sent
-     * |        |          |0 = The space available in the RAM is sufficient to accommo2025-06-10 the next on coming data packet.
-     * |        |          |1 = The space available in the RAM is not sufficient to accommo2025-06-10 the next on coming data packet.
+     * |        |          |0 = The space available in the RAM is sufficient to accommodate the next on coming data packet.
+     * |        |          |1 = The space available in the RAM is not sufficient to accommodate the next on coming data packet.
      * |        |          |Note: Write 1 to clear this bit to 0.
      * |[11]    |ERRIF     |ERR Sent
      * |        |          |0 = No any error in the transaction.
@@ -27147,12 +27147,12 @@ typedef struct {
      * |        |          |1 = The packet buffer is flushed by user.
      * |[1:2]   |MODE      |Mode Control
      * |        |          |The two bits decide the operation mode of the in-endpoint.
-     * |        |          |00: Auto-Vali2025-06-10 Mode
-     * |        |          |01: Manual-Vali2025-06-10 Mode
+     * |        |          |00: Auto-Validate Mode
+     * |        |          |01: Manual-Validate Mode
      * |        |          |10: Fly Mode
      * |        |          |11: Reserved
      * |        |          |These bits are not valid for an out-endpoint.
-     * |        |          |The auto vali2025-06-10 mode will be activated when the reserved mode is selected.
+     * |        |          |The auto validate mode will be activated when the reserved mode is selected.
      * |[3]     |TOGGLE    |Endpoint Toggle
      * |        |          |This bit is used to clear the endpoint data toggle bit.
      * |        |          |Reading this bit returns the current state of the endpoint data toggle bit.
@@ -27171,10 +27171,10 @@ typedef struct {
      * |        |          |0 = A zero packet is not sent to the host on reception of an IN-token.
      * |        |          |1 = A zero packet is sent to the host on reception of an IN-token.
      * |[6]     |SHORTTXEN |Short Packet Transfer Enable
-     * |        |          |This bit is applicable only in case of Auto-Vali2025-06-10 Method.
-     * |        |          |This bit is set to vali2025-06-10 any remaining data in the buffer which is not equal to the MPS of the endpoint, and happens to be the last transfer.
-     * |        |          |0 = Not vali2025-06-10 any remaining data in the buffer which is not equal to the MPS of the endpoint.
-     * |        |          |1 = Vali2025-06-10 any remaining data in the buffer which is not equal to the MPS of the endpoint.
+     * |        |          |This bit is applicable only in case of Auto-Validate Method.
+     * |        |          |This bit is set to validate any remaining data in the buffer which is not equal to the MPS of the endpoint, and happens to be the last transfer.
+     * |        |          |0 = Not validate any remaining data in the buffer which is not equal to the MPS of the endpoint.
+     * |        |          |1 = Validate any remaining data in the buffer which is not equal to the MPS of the endpoint.
      * |[7]     |DISBUF    |Buffer Disable Control
      * |        |          |This bit is used to disable buffer (set buffer size to 1) when a Bulk-OUT short packet is received.
      * |        |          |0 = Buffer Not Disabled when Bulk-OUT short packet is received.
@@ -27605,7 +27605,7 @@ typedef struct {
      * |        |          |This mechanism holds the host from moving to the next request, until the local CPU is also ready to process the next request.
      * |        |          |1 = This bit is set to one by the USB device controller, whenever a setup token is received.
      * |        |          |The local CPU can take its own time to finish off any house-keeping work based on the request and then clear this bit.
-     * |        |          |Note: Only when CPU writes data[1:0] is 2'b10 or 2'b00, this bit can be up2025-06-10d.
+     * |        |          |Note: Only when CPU writes data[1:0] is 2'b10 or 2'b00, this bit can be updated.
      * |[1]     |STALLEN   |Stall Enable Control
      * |        |          |When this stall bit is set, the control endpoint sends a stall handshake in response to any in or out token thereafter.
      * |        |          |This is typically used for response to invalid/unsupported requests.
@@ -27614,7 +27614,7 @@ typedef struct {
      * |        |          |So, the local CPU need not write again to clear this bit.
      * |        |          |0 = No sends a stall handshake in response to any in or out token thereafter.
      * |        |          |1 = The control endpoint sends a stall handshake in response to any in or out token thereafter.
-     * |        |          |Note: Only when CPU writes data[1:0] is 2'b10 or 2'b00, this bit can be up2025-06-10d.
+     * |        |          |Note: Only when CPU writes data[1:0] is 2'b10 or 2'b00, this bit can be updated.
      * |[2]     |ZEROLEN   |Zero Packet Length
      * |        |          |This bit is valid for Auto Validation mode only.
      * |        |          |0 = No zero length packet to the host during Data stage to an IN token.

@@ -101,7 +101,7 @@ typedef struct
  * |Bits    |Field     |Descriptions
  * | :----: | :----:   | :---- |
  * |[5:0]   |WWDTCVAL  |WWDT Counter Value
- * |        |          |WWDTCVAL will be up2025-06-13d continuously to monitor 6-bit down counter value.
+ * |        |          |WWDTCVAL will be updated continuously to monitor 6-bit down counter value.
  */
 
     __IO uint32_t WWDTRLD;       /* Offset: 0x00  Window Watchdog Timer Reload Counter Register                      */

@@ -80,7 +80,7 @@ typedef struct
      * |[2]     |ASPC      |Asynchronous Schedule Park Capability
      * |        |          |0 = This EHCI host controller doesn't support park feature of high-speed queue heads in the Asynchronous Schedule.
      * |[7:4]   |IST       |Isochronous Scheduling Threshold
-     * |        |          |This field indicates, relative to the current position of the executing host controller, where software can reliably up2025-06-16 the isochronous schedule.
+     * |        |          |This field indicates, relative to the current position of the executing host controller, where software can reliably update the isochronous schedule.
      * |        |          |When bit [7] is zero, the value of the least significant 3 bits indicates the number of micro-frames a host controller can hold a set of isochronous data structures (one or more) before flushing the state.
      * |[15:8]  |EECP      |EHCI Extended Capabilities Pointer (EECP)
      * |        |          |0 = No extended capabilities are implemented.

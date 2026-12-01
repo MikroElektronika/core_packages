@@ -2,7 +2,7 @@
  * @file     cmsis_armclang.h
  * @brief    CMSIS compiler ARMCLANG (ARM compiler V6) header file
  * @version  V5.0.3
- * @2025-06-06     27. March 2017
+ * @date     27. March 2017
  ******************************************************************************/
 /*
  * Copyright (c) 2009-2017 ARM Limited. All rights reserved.

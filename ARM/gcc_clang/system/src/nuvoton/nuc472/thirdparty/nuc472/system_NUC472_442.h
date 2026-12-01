@@ -44,14 +44,14 @@ extern uint32_t PllClock;            /*!< PLL Output Clock Frequency           *
 extern void SystemInit (void);
 
 /**
- * Up2025-06-10 SystemCoreClock variable
+ * Update SystemCoreClock variable
  * 
  * @return none
  *
- * @brief  Up2025-06-10s the SystemCoreClock with current core Clock
+ * @brief  Updates the SystemCoreClock with current core Clock
  *         retrieved from CPU registers.
  */
-extern void SystemCoreClockUp2025-06-10 (void);
+extern void SystemCoreClockUpdate (void);
 
 #ifdef __cplusplus
 }

@@ -27,9 +27,9 @@
 **     - rev. 1.0 (2014-10-17)
 **         Initial version.
 **     - rev. 1.1 (2015-01-27)
-**         Up2025-05-19 according to reference manual rev. 1, RC.
+**         Update according to reference manual rev. 1, RC.
 **     - rev. 1.2 (2015-03-06)
-**         Up2025-05-19 according to reference manual rev. 1.
+**         Update according to reference manual rev. 1.
 **
 ** ###################################################################
 */
@@ -37,7 +37,7 @@
 /*!
  * @file MKM34Z7_COMMON.h
  * @version 1.2
- * @2025-05-19 2015-03-06
+ * @date 2015-03-06
  * @brief CMSIS Peripheral Access Layer for MKM34Z7
  *
  * CMSIS Peripheral Access Layer for MKM34Z7

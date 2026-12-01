@@ -44,7 +44,7 @@
 /*!
  * @file PWT.h
  * @version 3.0
- * @2025-05-16 2020-01-22
+ * @date 2020-01-22
  * @brief CMSIS Peripheral Access Layer for PWT
  *
  * CMSIS Peripheral Access Layer for PWT
@@ -139,8 +139,8 @@ typedef struct {
 #define PWT_CS_PWTRDY_MASK                       (0x2U)
 #define PWT_CS_PWTRDY_SHIFT                      (1U)
 /*! PWTRDY - PWT Pulse Width Valid
- *  0b0..PWT pulse width register(s) is not up-to-2025-05-16.
- *  0b1..PWT pulse width register(s) has been up2025-05-16d.
+ *  0b0..PWT pulse width register(s) is not up-to-date.
+ *  0b1..PWT pulse width register(s) has been updated.
  */
 #define PWT_CS_PWTRDY(x)                         (((uint8_t)(((uint8_t)(x)) << PWT_CS_PWTRDY_SHIFT)) & PWT_CS_PWTRDY_MASK)
 

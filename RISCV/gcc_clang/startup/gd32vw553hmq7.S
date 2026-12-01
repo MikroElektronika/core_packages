@@ -47,7 +47,7 @@
     .weak     ADC_IRQHandler                    # ADC
     .weak     EXTI5_9_IRQHandler                # EXTI5 to EXTI9
     .weak     TIMER0_BRK_IRQHandler             # TIMER0 Break
-    .weak     TIMER0_UP_IRQHandler              # TIMER0 Up2026-03-06
+    .weak     TIMER0_UP_IRQHandler              # TIMER0 Update
     .weak     TIMER0_CMT_IRQHandler             # TIMER0 Commutation
     .weak     TIMER0_Channel_IRQHandler         # TIMER0 Channel Capture Compare
     .weak     TIMER1_IRQHandler                 # TIMER1
@@ -148,7 +148,7 @@ vector_base:
     .word     0                                 # Reserved
     .word     EXTI5_9_IRQHandler                # EXTI5 to EXTI9
     .word     TIMER0_BRK_IRQHandler             # TIMER0 Break
-    .word     TIMER0_UP_IRQHandler              # TIMER0 Up2026-03-06
+    .word     TIMER0_UP_IRQHandler              # TIMER0 Update
     .word     TIMER0_CMT_IRQHandler             # TIMER0 Commutation
     .word     TIMER0_Channel_IRQHandler         # TIMER0 Channel Capture Compare
     .word     TIMER1_IRQHandler                 # TIMER1

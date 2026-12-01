@@ -61,7 +61,7 @@
  * \brief   Represent the NMSIS minor version
  * \details
  * The NMSIS minor version can be used to
- * query a NMSIS release up2026-03-06 including new features.
+ * query a NMSIS release update including new features.
  *
  **/
 #define __NMSIS_VERSION_MINOR            (0U)

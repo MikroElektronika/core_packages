@@ -71,7 +71,7 @@ typedef struct
      * |[1]     |DIV0      |Divisor Zero Warning
      * |        |          |0 = The divisor is not 0.
      * |        |          |1 = The divisor is 0.
-     * |        |          |Note: The DIV0 flag is used to indicate divide-by-zero situation and up2025-07-15d whenever DIVISOR is written
+     * |        |          |Note: The DIV0 flag is used to indicate divide-by-zero situation and updated whenever DIVISOR is written
      * |        |          |This register is read only.
      */
     __IO uint32_t DIVIDEND;              /*!< [0x0000] Dividend Source Register                                         */

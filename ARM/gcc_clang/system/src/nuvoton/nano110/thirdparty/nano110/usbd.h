@@ -2,7 +2,7 @@
  * @file     usbd.h
  * @brief    NANO100 series USB driver header file
  * @version  2.0.0
- * @2025-06-18     20, September, 2014
+ * @date     20, September, 2014
  *
  * @note
  * SPDX-License-Identifier: Apache-2.0
