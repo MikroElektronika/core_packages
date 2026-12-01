@@ -1,7 +1,7 @@
 {
     "def_file": "NANO120LD2AN.json",
     "family_uid": "Nano100AN",
-    "flash": "69632",
+    "flash": "65536",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "32.000",
     "name": "NANO120LD2AN",

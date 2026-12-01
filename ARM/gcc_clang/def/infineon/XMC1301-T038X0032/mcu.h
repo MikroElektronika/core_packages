@@ -543,7 +543,7 @@ typedef struct {                                    /*!< (@ 0x40010000) SCU_GENE
   __I  uint32_t  RESERVED2[2];
   __IO uint32_t  CCUCON;                            /*!< (@ 0x40010030) CCU Control Register                                   */
   __I  uint32_t  RESERVED3[5];
-  __I  uint32_t  MIRRSTS;                           /*!< (@ 0x40010048) Mirror Up2025-08-21 Status Register                          */
+  __I  uint32_t  MIRRSTS;                           /*!< (@ 0x40010048) Mirror Update Status Register                          */
   __I  uint32_t  RESERVED4[2];
   __IO uint32_t  PMTSR;                             /*!< (@ 0x40010054) Parity Memory Test Select Register                     */
 } SCU_GENERAL_Type;

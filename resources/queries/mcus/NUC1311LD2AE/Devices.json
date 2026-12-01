@@ -1,7 +1,7 @@
 {
     "def_file": "NUC1311LD2AE.json",
     "family_uid": "NUC1311",
-    "flash": "73728",
+    "flash": "69632",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "50.000",
     "name": "NUC1311LD2AE",

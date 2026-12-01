@@ -128,68 +128,68 @@ extern int32_t  g_FMC_i32ErrCode; /*!< FMC global error code */
 #define FMC_DISABLE_ISP()         (FMC->ISPCTL &= ~FMC_ISPCTL_ISPEN_Msk)  /*!< Disable ISP Function */
 
 /**
- * @brief      Enable LDROM Up2025-07-15 Function
+ * @brief      Enable LDROM Update Function
  *
  *
  *
- * @details    This function will set LDUEN bit of ISPCTL control register to enable LDROM up2025-07-15 function.
- *             User needs to set LDUEN bit before they can up2025-07-15 LDROM.
+ * @details    This function will set LDUEN bit of ISPCTL control register to enable LDROM update function.
+ *             User needs to set LDUEN bit before they can update LDROM.
  *
  */
-#define FMC_ENABLE_LD_UPDATE()    (FMC->ISPCTL |=  FMC_ISPCTL_LDUEN_Msk)  /*!< Enable LDROM Up2025-07-15 Function   */
+#define FMC_ENABLE_LD_UPDATE()    (FMC->ISPCTL |=  FMC_ISPCTL_LDUEN_Msk)  /*!< Enable LDROM Update Function   */
 
 /**
- * @brief      Disable LDROM Up2025-07-15 Function
+ * @brief      Disable LDROM Update Function
  *
  *
  *
- * @details    This function will set ISPEN bit of ISPCTL control register to disable LDROM up2025-07-15 function.
+ * @details    This function will set ISPEN bit of ISPCTL control register to disable LDROM update function.
  *
  */
-#define FMC_DISABLE_LD_UPDATE()   (FMC->ISPCTL &= ~FMC_ISPCTL_LDUEN_Msk)  /*!< Disable LDROM Up2025-07-15 Function  */
+#define FMC_DISABLE_LD_UPDATE()   (FMC->ISPCTL &= ~FMC_ISPCTL_LDUEN_Msk)  /*!< Disable LDROM Update Function  */
 
 /**
- * @brief      Enable User Configuration Up2025-07-15 Function
+ * @brief      Enable User Configuration Update Function
  *
  *
  *
- * @details    This function will set CFGUEN bit of ISPCTL control register to enable User Configuration up2025-07-15 function.
- *             User needs to set CFGUEN bit before they can up2025-07-15 User Configuration area.
+ * @details    This function will set CFGUEN bit of ISPCTL control register to enable User Configuration update function.
+ *             User needs to set CFGUEN bit before they can update User Configuration area.
  *
  */
-#define FMC_ENABLE_CFG_UPDATE()   (FMC->ISPCTL |=  FMC_ISPCTL_CFGUEN_Msk) /*!< Enable CONFIG Up2025-07-15 Function  */
+#define FMC_ENABLE_CFG_UPDATE()   (FMC->ISPCTL |=  FMC_ISPCTL_CFGUEN_Msk) /*!< Enable CONFIG Update Function  */
 
 /**
- * @brief      Disable User Configuration Up2025-07-15 Function
+ * @brief      Disable User Configuration Update Function
  *
  *
  *
- * @details    This function will clear CFGUEN bit of ISPCTL control register to disable User Configuration up2025-07-15 function.
+ * @details    This function will clear CFGUEN bit of ISPCTL control register to disable User Configuration update function.
  *
  */
-#define FMC_DISABLE_CFG_UPDATE()  (FMC->ISPCTL &= ~FMC_ISPCTL_CFGUEN_Msk) /*!< Disable CONFIG Up2025-07-15 Function */
+#define FMC_DISABLE_CFG_UPDATE()  (FMC->ISPCTL &= ~FMC_ISPCTL_CFGUEN_Msk) /*!< Disable CONFIG Update Function */
 
 
 /**
- * @brief      Enable APROM Up2025-07-15 Function
+ * @brief      Enable APROM Update Function
  *
  *
  *
- * @details    This function will set APUEN bit of ISPCTL control register to enable APROM up2025-07-15 function.
- *             User needs to set APUEN bit before they can up2025-07-15 APROM in APROM boot mode.
+ * @details    This function will set APUEN bit of ISPCTL control register to enable APROM update function.
+ *             User needs to set APUEN bit before they can update APROM in APROM boot mode.
  *
  */
-#define FMC_ENABLE_AP_UPDATE()    (FMC->ISPCTL |=  FMC_ISPCTL_APUEN_Msk)  /*!< Enable APROM Up2025-07-15 Function   */
+#define FMC_ENABLE_AP_UPDATE()    (FMC->ISPCTL |=  FMC_ISPCTL_APUEN_Msk)  /*!< Enable APROM Update Function   */
 
 /**
- * @brief      Disable APROM Up2025-07-15 Function
+ * @brief      Disable APROM Update Function
  *
  *
  *
- * @details    This function will clear APUEN bit of ISPCTL control register to disable APROM up2025-07-15 function.
+ * @details    This function will clear APUEN bit of ISPCTL control register to disable APROM update function.
  *
  */
-#define FMC_DISABLE_AP_UPDATE()   (FMC->ISPCTL &= ~FMC_ISPCTL_APUEN_Msk)  /*!< Disable APROM Up2025-07-15 Function  */
+#define FMC_DISABLE_AP_UPDATE()   (FMC->ISPCTL &= ~FMC_ISPCTL_APUEN_Msk)  /*!< Disable APROM Update Function  */
 
 /**
  * @brief      Next Booting Selection function
@@ -235,65 +235,65 @@ extern int32_t  g_FMC_i32ErrCode; /*!< FMC global error code */
 #define FMC_CLR_FAIL_FLAG()         (FMC->ISPCTL |= FMC_ISPCTL_ISPFF_Msk)       /*!< Clear ISP fail flag */
 
 /**
-  * @brief    Disable APROM up2025-07-15 function
+  * @brief    Disable APROM update function
   *
   *
   *
-  * @details  Disable APROM up2025-07-15 function will forbid APROM programming when boot form APROM.
-  *           APROM up2025-07-15 is default to be disable.
+  * @details  Disable APROM update function will forbid APROM programming when boot form APROM.
+  *           APROM update is default to be disable.
   *
   */
-#define FMC_DisableAPUp2025-07-15()        (FMC->ISPCTL &= ~FMC_ISPCTL_APUEN_Msk)     /*!< Disable AP up2025-07-15 */
+#define FMC_DisableAPUpdate()        (FMC->ISPCTL &= ~FMC_ISPCTL_APUEN_Msk)     /*!< Disable AP update */
 
 /**
-  * @brief    Disable User Configuration up2025-07-15 function
+  * @brief    Disable User Configuration update function
   *
   *
   *
-  * @details  Disable User Configuration up2025-07-15 function will forbid User Configuration programming.
-  *           User Configuration up2025-07-15 is default to be disable.
+  * @details  Disable User Configuration update function will forbid User Configuration programming.
+  *           User Configuration update is default to be disable.
   */
-#define FMC_DisableConfigUp2025-07-15()     (FMC->ISPCTL &= ~FMC_ISPCTL_CFGUEN_Msk)   /*!< Disable config up2025-07-15 */
+#define FMC_DisableConfigUpdate()     (FMC->ISPCTL &= ~FMC_ISPCTL_CFGUEN_Msk)   /*!< Disable config update */
 
 /**
-  * @brief    Disable LDROM up2025-07-15 function
+  * @brief    Disable LDROM update function
   *
   *
 
-  * @details  Disable LDROM up2025-07-15 function will forbid LDROM programming.
-  *           LDROM up2025-07-15 is default to be disable.
+  * @details  Disable LDROM update function will forbid LDROM programming.
+  *           LDROM update is default to be disable.
   */
-#define FMC_DisableLDUp2025-07-15()          (FMC->ISPCTL &= ~FMC_ISPCTL_LDUEN_Msk)   /*!< Disable LD up2025-07-15 */
+#define FMC_DisableLDUpdate()          (FMC->ISPCTL &= ~FMC_ISPCTL_LDUEN_Msk)   /*!< Disable LD update */
 
 /**
-  * @brief    Enable APROM up2025-07-15 function
+  * @brief    Enable APROM update function
   *
   *
   *
   * @details  Enable APROM to be able to program when boot from APROM.
   *
   */
-#define FMC_EnableAPUp2025-07-15()           (FMC->ISPCTL |= FMC_ISPCTL_APUEN_Msk)    /*!< Enable AP up2025-07-15 */
+#define FMC_EnableAPUpdate()           (FMC->ISPCTL |= FMC_ISPCTL_APUEN_Msk)    /*!< Enable AP update */
 
 /**
-  * @brief    Enable User Configuration up2025-07-15 function
+  * @brief    Enable User Configuration update function
   *
   *
   *
   * @details  Enable User Configuration to be able to program.
   *
   */
-#define FMC_EnableConfigUp2025-07-15()        (FMC->ISPCTL |= FMC_ISPCTL_CFGUEN_Msk)   /*!< Enable config up2025-07-15 */
+#define FMC_EnableConfigUpdate()        (FMC->ISPCTL |= FMC_ISPCTL_CFGUEN_Msk)   /*!< Enable config update */
 
 /**
-  * @brief    Enable LDROM up2025-07-15 function
+  * @brief    Enable LDROM update function
   *
   *
   *
   * @details  Enable LDROM to be able to program.
   *
   */
-#define FMC_EnableLDUp2025-07-15()             (FMC->ISPCTL |= FMC_ISPCTL_LDUEN_Msk)   /*!< Enable LD up2025-07-15 */
+#define FMC_EnableLDUpdate()             (FMC->ISPCTL |= FMC_ISPCTL_LDUEN_Msk)   /*!< Enable LD update */
 
 
 

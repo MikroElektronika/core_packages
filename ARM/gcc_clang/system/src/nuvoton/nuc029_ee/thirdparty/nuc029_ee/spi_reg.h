@@ -240,7 +240,7 @@ typedef struct
  * |        |          |If TX_BIT_LEN is set to 0x00, the SPI controller will perform a 32-bit transfer.
  * |        |          |Note 1: When the SPI controller is configured as a slave device and FIFO mode is disabled, if
  * |        |          |the SPI
- * |        |          | controller attempts to transmit data to a master, the transmit data register should be up2025-06-13d
+ * |        |          | controller attempts to transmit data to a master, the transmit data register should be updated
  * |        |          |        by software before setting the GO_BUSY bit to 1.
  * |        |          |Note 2: In Master mode, SPI controller will start to transfer after 5 peripheral clock cycles
  * |        |          |after user writes to this register.

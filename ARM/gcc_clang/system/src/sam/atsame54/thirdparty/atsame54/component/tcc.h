@@ -148,7 +148,7 @@ typedef union {
 typedef union {
   struct {
     uint8_t  DIR:1;            /*!< bit:      0  Counter Direction                  */
-    uint8_t  LUPD:1;           /*!< bit:      1  Lock Up2025-05-30                        */
+    uint8_t  LUPD:1;           /*!< bit:      1  Lock Update                        */
     uint8_t  ONESHOT:1;        /*!< bit:      2  One-Shot                           */
     uint8_t  IDXCMD:2;         /*!< bit:  3.. 4  Ramp Index Command                 */
     uint8_t  CMD:3;            /*!< bit:  5.. 7  TCC Command                        */
@@ -162,7 +162,7 @@ typedef union {
 
 #define TCC_CTRLBCLR_DIR_Pos        0            /**< \brief (TCC_CTRLBCLR) Counter Direction */
 #define TCC_CTRLBCLR_DIR            (_U_(0x1) << TCC_CTRLBCLR_DIR_Pos)
-#define TCC_CTRLBCLR_LUPD_Pos       1            /**< \brief (TCC_CTRLBCLR) Lock Up2025-05-30 */
+#define TCC_CTRLBCLR_LUPD_Pos       1            /**< \brief (TCC_CTRLBCLR) Lock Update */
 #define TCC_CTRLBCLR_LUPD           (_U_(0x1) << TCC_CTRLBCLR_LUPD_Pos)
 #define TCC_CTRLBCLR_ONESHOT_Pos    2            /**< \brief (TCC_CTRLBCLR) One-Shot */
 #define TCC_CTRLBCLR_ONESHOT        (_U_(0x1) << TCC_CTRLBCLR_ONESHOT_Pos)
@@ -183,7 +183,7 @@ typedef union {
 #define   TCC_CTRLBCLR_CMD_NONE_Val       _U_(0x0)   /**< \brief (TCC_CTRLBCLR) No action */
 #define   TCC_CTRLBCLR_CMD_RETRIGGER_Val  _U_(0x1)   /**< \brief (TCC_CTRLBCLR) Clear start, restart or retrigger */
 #define   TCC_CTRLBCLR_CMD_STOP_Val       _U_(0x2)   /**< \brief (TCC_CTRLBCLR) Force stop */
-#define   TCC_CTRLBCLR_CMD_UPDATE_Val     _U_(0x3)   /**< \brief (TCC_CTRLBCLR) Force up2025-05-30 or double buffered registers */
+#define   TCC_CTRLBCLR_CMD_UPDATE_Val     _U_(0x3)   /**< \brief (TCC_CTRLBCLR) Force update or double buffered registers */
 #define   TCC_CTRLBCLR_CMD_READSYNC_Val   _U_(0x4)   /**< \brief (TCC_CTRLBCLR) Force COUNT read synchronization */
 #define   TCC_CTRLBCLR_CMD_DMAOS_Val      _U_(0x5)   /**< \brief (TCC_CTRLBCLR) One-shot DMA trigger */
 #define TCC_CTRLBCLR_CMD_NONE       (TCC_CTRLBCLR_CMD_NONE_Val     << TCC_CTRLBCLR_CMD_Pos)
@@ -199,7 +199,7 @@ typedef union {
 typedef union {
   struct {
     uint8_t  DIR:1;            /*!< bit:      0  Counter Direction                  */
-    uint8_t  LUPD:1;           /*!< bit:      1  Lock Up2025-05-30                        */
+    uint8_t  LUPD:1;           /*!< bit:      1  Lock Update                        */
     uint8_t  ONESHOT:1;        /*!< bit:      2  One-Shot                           */
     uint8_t  IDXCMD:2;         /*!< bit:  3.. 4  Ramp Index Command                 */
     uint8_t  CMD:3;            /*!< bit:  5.. 7  TCC Command                        */
@@ -213,7 +213,7 @@ typedef union {
 
 #define TCC_CTRLBSET_DIR_Pos        0            /**< \brief (TCC_CTRLBSET) Counter Direction */
 #define TCC_CTRLBSET_DIR            (_U_(0x1) << TCC_CTRLBSET_DIR_Pos)
-#define TCC_CTRLBSET_LUPD_Pos       1            /**< \brief (TCC_CTRLBSET) Lock Up2025-05-30 */
+#define TCC_CTRLBSET_LUPD_Pos       1            /**< \brief (TCC_CTRLBSET) Lock Update */
 #define TCC_CTRLBSET_LUPD           (_U_(0x1) << TCC_CTRLBSET_LUPD_Pos)
 #define TCC_CTRLBSET_ONESHOT_Pos    2            /**< \brief (TCC_CTRLBSET) One-Shot */
 #define TCC_CTRLBSET_ONESHOT        (_U_(0x1) << TCC_CTRLBSET_ONESHOT_Pos)
@@ -234,7 +234,7 @@ typedef union {
 #define   TCC_CTRLBSET_CMD_NONE_Val       _U_(0x0)   /**< \brief (TCC_CTRLBSET) No action */
 #define   TCC_CTRLBSET_CMD_RETRIGGER_Val  _U_(0x1)   /**< \brief (TCC_CTRLBSET) Clear start, restart or retrigger */
 #define   TCC_CTRLBSET_CMD_STOP_Val       _U_(0x2)   /**< \brief (TCC_CTRLBSET) Force stop */
-#define   TCC_CTRLBSET_CMD_UPDATE_Val     _U_(0x3)   /**< \brief (TCC_CTRLBSET) Force up2025-05-30 or double buffered registers */
+#define   TCC_CTRLBSET_CMD_UPDATE_Val     _U_(0x3)   /**< \brief (TCC_CTRLBSET) Force update or double buffered registers */
 #define   TCC_CTRLBSET_CMD_READSYNC_Val   _U_(0x4)   /**< \brief (TCC_CTRLBSET) Force COUNT read synchronization */
 #define   TCC_CTRLBSET_CMD_DMAOS_Val      _U_(0x5)   /**< \brief (TCC_CTRLBSET) One-shot DMA trigger */
 #define TCC_CTRLBSET_CMD_NONE       (TCC_CTRLBSET_CMD_NONE_Val     << TCC_CTRLBSET_CMD_Pos)
@@ -853,7 +853,7 @@ typedef union {
     uint32_t CNT:1;            /*!< bit:      2  Counter Interrupt Enable           */
     uint32_t ERR:1;            /*!< bit:      3  Error Interrupt Enable             */
     uint32_t :6;               /*!< bit:  4.. 9  Reserved                           */
-    uint32_t UFS:1;            /*!< bit:     10  Non-Recoverable Up2025-05-30 Fault Interrupt Enable */
+    uint32_t UFS:1;            /*!< bit:     10  Non-Recoverable Update Fault Interrupt Enable */
     uint32_t DFS:1;            /*!< bit:     11  Non-Recoverable Debug Fault Interrupt Enable */
     uint32_t FAULTA:1;         /*!< bit:     12  Recoverable Fault A Interrupt Enable */
     uint32_t FAULTB:1;         /*!< bit:     13  Recoverable Fault B Interrupt Enable */
@@ -887,7 +887,7 @@ typedef union {
 #define TCC_INTENCLR_CNT            (_U_(0x1) << TCC_INTENCLR_CNT_Pos)
 #define TCC_INTENCLR_ERR_Pos        3            /**< \brief (TCC_INTENCLR) Error Interrupt Enable */
 #define TCC_INTENCLR_ERR            (_U_(0x1) << TCC_INTENCLR_ERR_Pos)
-#define TCC_INTENCLR_UFS_Pos        10           /**< \brief (TCC_INTENCLR) Non-Recoverable Up2025-05-30 Fault Interrupt Enable */
+#define TCC_INTENCLR_UFS_Pos        10           /**< \brief (TCC_INTENCLR) Non-Recoverable Update Fault Interrupt Enable */
 #define TCC_INTENCLR_UFS            (_U_(0x1) << TCC_INTENCLR_UFS_Pos)
 #define TCC_INTENCLR_DFS_Pos        11           /**< \brief (TCC_INTENCLR) Non-Recoverable Debug Fault Interrupt Enable */
 #define TCC_INTENCLR_DFS            (_U_(0x1) << TCC_INTENCLR_DFS_Pos)
@@ -925,7 +925,7 @@ typedef union {
     uint32_t CNT:1;            /*!< bit:      2  Counter Interrupt Enable           */
     uint32_t ERR:1;            /*!< bit:      3  Error Interrupt Enable             */
     uint32_t :6;               /*!< bit:  4.. 9  Reserved                           */
-    uint32_t UFS:1;            /*!< bit:     10  Non-Recoverable Up2025-05-30 Fault Interrupt Enable */
+    uint32_t UFS:1;            /*!< bit:     10  Non-Recoverable Update Fault Interrupt Enable */
     uint32_t DFS:1;            /*!< bit:     11  Non-Recoverable Debug Fault Interrupt Enable */
     uint32_t FAULTA:1;         /*!< bit:     12  Recoverable Fault A Interrupt Enable */
     uint32_t FAULTB:1;         /*!< bit:     13  Recoverable Fault B Interrupt Enable */
@@ -959,7 +959,7 @@ typedef union {
 #define TCC_INTENSET_CNT            (_U_(0x1) << TCC_INTENSET_CNT_Pos)
 #define TCC_INTENSET_ERR_Pos        3            /**< \brief (TCC_INTENSET) Error Interrupt Enable */
 #define TCC_INTENSET_ERR            (_U_(0x1) << TCC_INTENSET_ERR_Pos)
-#define TCC_INTENSET_UFS_Pos        10           /**< \brief (TCC_INTENSET) Non-Recoverable Up2025-05-30 Fault Interrupt Enable */
+#define TCC_INTENSET_UFS_Pos        10           /**< \brief (TCC_INTENSET) Non-Recoverable Update Fault Interrupt Enable */
 #define TCC_INTENSET_UFS            (_U_(0x1) << TCC_INTENSET_UFS_Pos)
 #define TCC_INTENSET_DFS_Pos        11           /**< \brief (TCC_INTENSET) Non-Recoverable Debug Fault Interrupt Enable */
 #define TCC_INTENSET_DFS            (_U_(0x1) << TCC_INTENSET_DFS_Pos)
@@ -997,7 +997,7 @@ typedef union { // __I to avoid read-modify-write on write-to-clear register
     __I uint32_t CNT:1;            /*!< bit:      2  Counter                            */
     __I uint32_t ERR:1;            /*!< bit:      3  Error                              */
     __I uint32_t :6;               /*!< bit:  4.. 9  Reserved                           */
-    __I uint32_t UFS:1;            /*!< bit:     10  Non-Recoverable Up2025-05-30 Fault       */
+    __I uint32_t UFS:1;            /*!< bit:     10  Non-Recoverable Update Fault       */
     __I uint32_t DFS:1;            /*!< bit:     11  Non-Recoverable Debug Fault        */
     __I uint32_t FAULTA:1;         /*!< bit:     12  Recoverable Fault A                */
     __I uint32_t FAULTB:1;         /*!< bit:     13  Recoverable Fault B                */
@@ -1031,7 +1031,7 @@ typedef union { // __I to avoid read-modify-write on write-to-clear register
 #define TCC_INTFLAG_CNT             (_U_(0x1) << TCC_INTFLAG_CNT_Pos)
 #define TCC_INTFLAG_ERR_Pos         3            /**< \brief (TCC_INTFLAG) Error */
 #define TCC_INTFLAG_ERR             (_U_(0x1) << TCC_INTFLAG_ERR_Pos)
-#define TCC_INTFLAG_UFS_Pos         10           /**< \brief (TCC_INTFLAG) Non-Recoverable Up2025-05-30 Fault */
+#define TCC_INTFLAG_UFS_Pos         10           /**< \brief (TCC_INTFLAG) Non-Recoverable Update Fault */
 #define TCC_INTFLAG_UFS             (_U_(0x1) << TCC_INTFLAG_UFS_Pos)
 #define TCC_INTFLAG_DFS_Pos         11           /**< \brief (TCC_INTFLAG) Non-Recoverable Debug Fault */
 #define TCC_INTFLAG_DFS             (_U_(0x1) << TCC_INTFLAG_DFS_Pos)
@@ -1066,7 +1066,7 @@ typedef union {
   struct {
     uint32_t STOP:1;           /*!< bit:      0  Stop                               */
     uint32_t IDX:1;            /*!< bit:      1  Ramp                               */
-    uint32_t UFS:1;            /*!< bit:      2  Non-recoverable Up2025-05-30 Fault State */
+    uint32_t UFS:1;            /*!< bit:      2  Non-recoverable Update Fault State */
     uint32_t DFS:1;            /*!< bit:      3  Non-Recoverable Debug Fault State  */
     uint32_t SLAVE:1;          /*!< bit:      4  Slave                              */
     uint32_t PATTBUFV:1;       /*!< bit:      5  Pattern Buffer Valid               */
@@ -1113,7 +1113,7 @@ typedef union {
 #define TCC_STATUS_STOP             (_U_(0x1) << TCC_STATUS_STOP_Pos)
 #define TCC_STATUS_IDX_Pos          1            /**< \brief (TCC_STATUS) Ramp */
 #define TCC_STATUS_IDX              (_U_(0x1) << TCC_STATUS_IDX_Pos)
-#define TCC_STATUS_UFS_Pos          2            /**< \brief (TCC_STATUS) Non-recoverable Up2025-05-30 Fault State */
+#define TCC_STATUS_UFS_Pos          2            /**< \brief (TCC_STATUS) Non-recoverable Update Fault State */
 #define TCC_STATUS_UFS              (_U_(0x1) << TCC_STATUS_UFS_Pos)
 #define TCC_STATUS_DFS_Pos          3            /**< \brief (TCC_STATUS) Non-Recoverable Debug Fault State */
 #define TCC_STATUS_DFS              (_U_(0x1) << TCC_STATUS_DFS_Pos)

@@ -143,8 +143,8 @@ typedef struct
      * |        |          |0= DAC auto data generation mode is disabled.
      * |        |          |1= DAC auto data generation mode is enabled.
      * |[1]     |CPOSEL    |Carrier Polarity Selection
-     * |        |          |0 = auto data up2025-07-04 for DAC when MANCH_TXD data high.
-     * |        |          |1 = auto data up2025-07-04 for DAC when MANCH_TXD data is low.
+     * |        |          |0 = auto data update for DAC when MANCH_TXD data high.
+     * |        |          |1 = auto data update for DAC when MANCH_TXD data is low.
      * |[3:2]   |SAMPSEL   |Sample Points Step Selection
      * |        |          |00 = no samples.
      * |        |          |01= 8 sample points per MANCH_TXD carrier cycle.

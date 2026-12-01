@@ -1,5 +1,6 @@
 if(${MCU_NAME} MATCHES "^M032FC1AE$")
     set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/m032fc1ae/init_clock.c)
     set(${thirdpartyInstall} m032fc1ae/thirdparty/m032fc1ae PARENT_SCOPE)
 endif()

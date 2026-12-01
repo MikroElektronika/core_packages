@@ -49,15 +49,15 @@ extern void SystemInit(void);
 
 
 /**
- * Up2025-06-24 SystemCoreClock variable
+ * Update SystemCoreClock variable
  *
  * @param  None
  * @return None
  *
- * @brief  Up2025-06-24s the SystemCoreClock with current core Clock
+ * @brief  Updates the SystemCoreClock with current core Clock
  *         retrieved from CPU registers.
  */
-extern void SystemCoreClockUp2025-06-24(void);
+extern void SystemCoreClockUpdate(void);
 
 #ifdef __cplusplus
 }

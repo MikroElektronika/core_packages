@@ -38,7 +38,7 @@ typedef struct
      * |[7:0]   |PSC       |Prescale Counter
      * |        |          |Timer input clock or event source is divided by (PSC+1) before it is fed to the timer up counter
      * |        |          |If this field is 0 (PSC = 0), then there is no scaling.
-     * |        |          |Note: Up2025-06-13 prescale counter value will reset internal 8-bit prescale counter and 24-bit up counter value.
+     * |        |          |Note: Update prescale counter value will reset internal 8-bit prescale counter and 24-bit up counter value.
      * |[19]    |INTRGEN   |Inter-timer Trigger Mode Enable Control
      * |        |          |Setting this bit will enable the inter-timer trigger capture function.
      * |        |          |The Timer0/2 will be in event counter mode and counting with external clock source or event
@@ -48,13 +48,13 @@ typedef struct
      * |        |          |Note: For Timer1/3, this bit is ignored and the read back value is always 0.
      * |[20]    |PERIOSEL  |Periodic Mode Behavior Selection Enable Bit
      * |        |          |0 = The behavior selection in periodic mode is Disabled.
-     * |        |          |When user up2025-06-13s CMPDAT while timer is running in periodic mode,
+     * |        |          |When user updates CMPDAT while timer is running in periodic mode,
      * |        |          |CNT will be reset to default value.
      * |        |          |1 = The behavior selection in periodic mode is Enabled.
-     * |        |          |When user up2025-06-13 CMPDAT while timer is running in periodic mode, the limitations as bellows list,
-     * |        |          |If up2025-06-13d CMPDAT value > CNT, CMPDAT will be up2025-06-13d and CNT keep running continually.
-     * |        |          |If up2025-06-13d CMPDAT value = CNT, timer time-out interrupt will be asserted immediately.
-     * |        |          |If up2025-06-13d CMPDAT value < CNT, CNT will be reset to default value.
+     * |        |          |When user update CMPDAT while timer is running in periodic mode, the limitations as bellows list,
+     * |        |          |If updated CMPDAT value > CNT, CMPDAT will be updated and CNT keep running continually.
+     * |        |          |If updated CMPDAT value = CNT, timer time-out interrupt will be asserted immediately.
+     * |        |          |If updated CMPDAT value < CNT, CNT will be reset to default value.
      * |[21]    |TGLPINSEL |Toggle-output Pin Select
      * |        |          |0 = Toggle mode output to TMx (Timer Event Counter Pin).
      * |        |          |1 = Toggle mode output to TMx_EXT (Timer External Capture Pin).
@@ -313,7 +313,7 @@ typedef struct
      * |[9]     |IMMLDEN   |Immediately Load Enable Bit
      * |        |          |0 = PERIOD will load to PBUF when current PWM period is completed no matter CTRLD is enabled/disabled
      * |        |          |If CTRLD is disabled, CMP will load to CMPBUF when current PWM period is completed; if CTRLD is enabled in up-down count type, CMP will load to CMPBUF at the center point of current period.
-     * |        |          |1 = PERIOD/CMP will load to PBUF/CMPBUF immediately when user up2025-06-13 PERIOD/CMP.
+     * |        |          |1 = PERIOD/CMP will load to PBUF/CMPBUF immediately when user update PERIOD/CMP.
      * |        |          |Note: If IMMLDEN is enabled, CTRLD will be invalid.
      * |[16]    |OUTMODE   |PWM Output Mode
      * |        |          |This bit controls the output mode of corresponding PWM channel.

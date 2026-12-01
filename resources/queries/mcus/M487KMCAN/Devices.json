@@ -1,11 +1,11 @@
 {
     "def_file": "M487KMCAN.json",
     "family_uid": "NUVOTON",
-    "flash": "2621440",
+    "flash": "524288",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "192.000",
     "name": "M487KMCAN",
-    "ram": "131072",
+    "ram": "163840",
     "sdk_config": "{\"MCU_NAME\": \"M487KMCAN\", \"CORE_NAME\": \"M4\", \"_MSDK_HAL_LOW_LEVEL_TARGET_\": \"mikroe\", \"_MSDK_ETH_PHY_CHIP_\": \"NULL\"}",
     "necto_config": "",
     "uid": "M487KMCAN",

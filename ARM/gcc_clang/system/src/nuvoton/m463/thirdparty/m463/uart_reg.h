@@ -654,9 +654,9 @@ typedef struct
      * |        |          |1 = LIN automatic resynchronization Enabled.
      * |        |          |Note 1: This bit only valid when in LIN slave mode (SLVEN (UART_LINCTL[0]) = 1).
      * |        |          |Note 2: When operation in Automatic Resynchronization mode, the baud rate setting must be mode2 (BAUDM1 (UART_BAUD [29]) and BAUDM0 (UART_BAUD [28]) must be 1).
-     * |[3]     |SLVDUEN   |LIN Slave Divider Up2025-06-12 Method Enable Bit
-     * |        |          |0 = UART_BAUD up2025-06-12d is written by software (if no automatic resynchronization up2025-06-12 occurs at the same time).
-     * |        |          |1 = UART_BAUD is up2025-06-12d at the next received character. User must set the bit before checksum reception.
+     * |[3]     |SLVDUEN   |LIN Slave Divider Update Method Enable Bit
+     * |        |          |0 = UART_BAUD updated is written by software (if no automatic resynchronization update occurs at the same time).
+     * |        |          |1 = UART_BAUD is updated at the next received character. User must set the bit before checksum reception.
      * |        |          |Note 1: This bit only valid when in LIN slave mode (SLVEN (UART_LINCTL[0]) = 1).
      * |        |          |Note 2: This bit used for LIN Slave Automatic Resynchronization mode. (for Non-Automatic Resynchronization mode, this bit should be kept cleared)
      * |[4]     |MUTE      |LIN Mute Mode Enable Bit

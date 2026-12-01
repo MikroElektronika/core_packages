@@ -1,10 +1,10 @@
 /*
 *****************************************************************************
 **
-**  File        : AT32F435xC_FLASH.ld
+**  File        : AT32F435xG_FLASH.ld
 **
-**  Abstract    : Linker script for AT32F435xC Device with
-**                256KByte FLASH, 384KByte RAM
+**  Abstract    : Linker script for AT32F435xG Device with
+**                1000KByte FLASH, 384KByte RAM
 **
 **                Set heap size, stack size and stack location according
 **                to application requirements.
@@ -31,7 +31,7 @@ _Min_Stack_Size = 0x400; /* required amount of stack */
 /* Specify the memory areas */
 MEMORY
 {
-FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 256K
+FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 1024K
 RAM (xrw)       : ORIGIN = 0x20000000, LENGTH = 384K
 }
 

@@ -42,7 +42,7 @@
 /*!
  * @file SCG.h
  * @version 1.0
- * @2025-05-16 2020-05-12
+ * @date 2020-05-12
  * @brief CMSIS Peripheral Access Layer for SCG
  *
  * CMSIS Peripheral Access Layer for SCG
@@ -498,9 +498,9 @@ typedef struct {
 
 #define SCG_FIRCCSR_FIRCTRUP_MASK                (0x200U)
 #define SCG_FIRCCSR_FIRCTRUP_SHIFT               (9U)
-/*! FIRCTRUP - Fast IRC Trim Up2025-05-16
- *  0b0..Disable Fast IRC trimming up2025-05-16s
- *  0b1..Enable Fast IRC trimming up2025-05-16s
+/*! FIRCTRUP - Fast IRC Trim Update
+ *  0b0..Disable Fast IRC trimming updates
+ *  0b1..Enable Fast IRC trimming updates
  */
 #define SCG_FIRCCSR_FIRCTRUP(x)                  (((uint32_t)(((uint32_t)(x)) << SCG_FIRCCSR_FIRCTRUP_SHIFT)) & SCG_FIRCCSR_FIRCTRUP_MASK)
 

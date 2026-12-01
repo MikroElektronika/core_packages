@@ -141,8 +141,8 @@ typedef struct
  * |        |          |1 = USB wake-up function Enabled.
  * |[15]    |INNAK_EN  |Active NAK Function And Its Status In IN Token
  * |        |          |0 = When device responds NAK after receiving IN token, IN NAK status will not be
- * |        |          |    up2025-07-04d to USBD_EPSTS register, so that the USB interrupt event will not be asserted.
- * |        |          |1 = IN NAK status will be up2025-07-04d to USBD_EPSTS register and the USB interrupt event
+ * |        |          |    updated to USBD_EPSTS register, so that the USB interrupt event will not be asserted.
+ * |        |          |1 = IN NAK status will be updated to USBD_EPSTS register and the USB interrupt event
  * |        |          |    will be asserted, when the device responds NAK after receiving IN token.
  * @var USBD_T::INTSTS
  * Offset: 0x04  USB Interrupt Event Status Register

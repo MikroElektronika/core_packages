@@ -214,7 +214,7 @@ typedef struct
      * |        |          |This bit is always 0 when it's read back. Must be written again once START is triggered.
      * |[6]     |DMACSCAD  |AES Engine DMA with Cascade Mode
      * |        |          |0 = DMA cascade function Disabled.
-     * |        |          |1 = In DMA cascade mode, software can up2025-07-15 DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
+     * |        |          |1 = In DMA cascade mode, software can update DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
      * |[7]     |DMAEN     |AES Engine DMA Enable Control
      * |        |          |0 = AES DMA engine Disabled.
      * |        |          |The AES engine operates in Non-DMA mode, and gets data from the port CRPT_AES_DATIN.
@@ -343,9 +343,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of SADDR are ignored.
      * |        |          |SADDR can be read and written
      * |        |          |Writing to SADDR while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of SADDR will be up2025-07-15d later on
+     * |        |          |But the value of SADDR will be updated later on
      * |        |          |Consequently, software can prepare the DMA source address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_AESn_SADDR before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_AESn_SADDR before triggering START.
      * |        |          |The value of CRPT_AESn_SADDR and CRPT_AESn_DADDR can be the same.
      * @var CRPT_T::AES0_DADDR
      * Offset: 0x144  AES DMA Destination Address Register for Channel 0
@@ -360,9 +360,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of DADDR are ignored.
      * |        |          |DADDR can be read and written
      * |        |          |Writing to DADDR while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of DADDR will be up2025-07-15d later on
+     * |        |          |But the value of DADDR will be updated later on
      * |        |          |Consequently, software can prepare the destination address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_AESn_DADDR before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_AESn_DADDR before triggering START.
      * |        |          |The value of CRPT_AESn_SADDR and CRPT_AESn_DADDR can be the same.
      * @var CRPT_T::AES0_CNT
      * Offset: 0x148  AES Byte Count Register for Channel 0
@@ -374,7 +374,7 @@ typedef struct
      * |        |          |The CRPT_AESn_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |CRPT_AESn_CNT can be read and written
      * |        |          |Writing to CRPT_AESn_CNT while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of CRPT_AESn_CNT will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_AESn_CNT will be updated later on
      * |        |          |Consequently, software can prepare the byte count of data for the next AES operation.
      * |        |          |According to CBC-CS1, CBC-CS2, and CBC-CS3 standard, the count of operation data must be at least one block
      * |        |          |Operations that are less than one block will output unexpected result.
@@ -416,9 +416,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of SADDR are ignored.
      * |        |          |SADDR can be read and written
      * |        |          |Writing to SADDR while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of SADDR will be up2025-07-15d later on
+     * |        |          |But the value of SADDR will be updated later on
      * |        |          |Consequently, software can prepare the DMA source address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_AESn_SADDR before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_AESn_SADDR before triggering START.
      * |        |          |The value of CRPT_AESn_SADDR and CRPT_AESn_DADDR can be the same.
      * @var CRPT_T::AES1_DADDR
      * Offset: 0x180  AES DMA Destination Address Register for Channel 1
@@ -433,9 +433,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of DADDR are ignored.
      * |        |          |DADDR can be read and written
      * |        |          |Writing to DADDR while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of DADDR will be up2025-07-15d later on
+     * |        |          |But the value of DADDR will be updated later on
      * |        |          |Consequently, software can prepare the destination address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_AESn_DADDR before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_AESn_DADDR before triggering START.
      * |        |          |The value of CRPT_AESn_SADDR and CRPT_AESn_DADDR can be the same.
      * @var CRPT_T::AES1_CNT
      * Offset: 0x184  AES Byte Count Register for Channel 1
@@ -447,7 +447,7 @@ typedef struct
      * |        |          |The CRPT_AESn_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |CRPT_AESn_CNT can be read and written
      * |        |          |Writing to CRPT_AESn_CNT while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of CRPT_AESn_CNT will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_AESn_CNT will be updated later on
      * |        |          |Consequently, software can prepare the byte count of data for the next AES operation.
      * |        |          |According to CBC-CS1, CBC-CS2, and CBC-CS3 standard, the count of operation data must be at least one block
      * |        |          |Operations that are less than one block will output unexpected result.
@@ -489,9 +489,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of SADDR are ignored.
      * |        |          |SADDR can be read and written
      * |        |          |Writing to SADDR while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of SADDR will be up2025-07-15d later on
+     * |        |          |But the value of SADDR will be updated later on
      * |        |          |Consequently, software can prepare the DMA source address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_AESn_SADDR before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_AESn_SADDR before triggering START.
      * |        |          |The value of CRPT_AESn_SADDR and CRPT_AESn_DADDR can be the same.
      * @var CRPT_T::AES2_DADDR
      * Offset: 0x1BC  AES DMA Destination Address Register for Channel 2
@@ -506,9 +506,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of DADDR are ignored.
      * |        |          |DADDR can be read and written
      * |        |          |Writing to DADDR while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of DADDR will be up2025-07-15d later on
+     * |        |          |But the value of DADDR will be updated later on
      * |        |          |Consequently, software can prepare the destination address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_AESn_DADDR before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_AESn_DADDR before triggering START.
      * |        |          |The value of CRPT_AESn_SADDR and CRPT_AESn_DADDR can be the same.
      * @var CRPT_T::AES2_CNT
      * Offset: 0x1C0  AES Byte Count Register for Channel 2
@@ -520,7 +520,7 @@ typedef struct
      * |        |          |The CRPT_AESn_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |CRPT_AESn_CNT can be read and written
      * |        |          |Writing to CRPT_AESn_CNT while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of CRPT_AESn_CNT will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_AESn_CNT will be updated later on
      * |        |          |Consequently, software can prepare the byte count of data for the next AES operation.
      * |        |          |According to CBC-CS1, CBC-CS2, and CBC-CS3 standard, the count of operation data must be at least one block
      * |        |          |Operations that are less than one block will output unexpected result.
@@ -562,9 +562,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of SADDR are ignored.
      * |        |          |SADDR can be read and written
      * |        |          |Writing to SADDR while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of SADDR will be up2025-07-15d later on
+     * |        |          |But the value of SADDR will be updated later on
      * |        |          |Consequently, software can prepare the DMA source address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_AESn_SADDR before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_AESn_SADDR before triggering START.
      * |        |          |The value of CRPT_AESn_SADDR and CRPT_AESn_DADDR can be the same.
      * @var CRPT_T::AES3_DADDR
      * Offset: 0x1F8  AES DMA Destination Address Register for Channel 3
@@ -579,9 +579,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of DADDR are ignored.
      * |        |          |DADDR can be read and written
      * |        |          |Writing to DADDR while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of DADDR will be up2025-07-15d later on
+     * |        |          |But the value of DADDR will be updated later on
      * |        |          |Consequently, software can prepare the destination address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_AESn_DADDR before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_AESn_DADDR before triggering START.
      * |        |          |The value of CRPT_AESn_SADDR and CRPT_AESn_DADDR can be the same.
      * @var CRPT_T::AES3_CNT
      * Offset: 0x1FC  AES Byte Count Register for Channel 3
@@ -593,7 +593,7 @@ typedef struct
      * |        |          |The CRPT_AESn_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |CRPT_AESn_CNT can be read and written
      * |        |          |Writing to CRPT_AESn_CNT while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of CRPT_AESn_CNT will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_AESn_CNT will be updated later on
      * |        |          |Consequently, software can prepare the byte count of data for the next AES operation.
      * |        |          |According to CBC-CS1, CBC-CS2, and CBC-CS3 standard, the count of operation data must be at least one block
      * |        |          |Operations that are less than one block will output unexpected result.
@@ -623,7 +623,7 @@ typedef struct
      * |        |          |In Non-DMA mode, this bit must be set as feeding in last block of data.
      * |[6]     |DMACSCAD  |TDES/DES Engine DMA with Cascade Mode
      * |        |          |0 = DMA cascade function Disabled.
-     * |        |          |1 = In DMA Cascade mode, software can up2025-07-15 DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
+     * |        |          |1 = In DMA Cascade mode, software can update DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
      * |[7]     |DMAEN     |TDES/DES Engine DMA Enable Control
      * |        |          |0 = TDES_DMA engine Disabled.
      * |        |          |TDES engine operates in Non-DMA mode, and get data from the port CRPT_TDES_DATIN.
@@ -788,9 +788,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of CRPT_TDESn_SA are ignored.
      * |        |          |CRPT_TDESn_SA can be read and written
      * |        |          |Writing to CRPT_TDESn_SA while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_SA will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_SA will be updated later on
      * |        |          |Consequently, software can prepare the DMA source address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_TDESn_SA before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_TDESn_SA before triggering START.
      * |        |          |CRPT_TDESn_SA and CRPT_TDESn_DA can be the same in the value.
      * @var CRPT_T::TDES0_DADDR
      * Offset: 0x22C  TDES/DES DMA Destination Address Register for Channel 0
@@ -805,9 +805,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of CRPT_TDESn_DA are ignored.
      * |        |          |CRPT_TDESn_DA can be read and written
      * |        |          |Writing to CRPT_TDESn_DA while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_DA will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_DA will be updated later on
      * |        |          |Consequently, software can prepare the destination address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_TDESn_DA before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_TDESn_DA before triggering START.
      * |        |          |CRPT_TDESn_SAD and CRPT_TDESn_DA can be the same in the value.
      * @var CRPT_T::TDES0_CNT
      * Offset: 0x230  TDES/DES Byte Count Register for Channel 0
@@ -819,7 +819,7 @@ typedef struct
      * |        |          |The CRPT_TDESn_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |CRPT_TDESn_CNT can be read and written
      * |        |          |Writing to CRPT_TDESn_CNT while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_CNT will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_CNT will be updated later on
      * |        |          |Consequently, software can prepare the byte count of data for the next TDES /DES operation.
      * |        |          |In Non-DMA ECB, CBC, CFB, OFB, and CTR mode, CRPT_TDESn_CNT must be set as byte count for the last block of data before feeding in the last block of data.
      * @var CRPT_T::TDES_DATIN
@@ -927,9 +927,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of CRPT_TDESn_SA are ignored.
      * |        |          |CRPT_TDESn_SA can be read and written
      * |        |          |Writing to CRPT_TDESn_SA while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_SA will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_SA will be updated later on
      * |        |          |Consequently, software can prepare the DMA source address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_TDESn_SA before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_TDESn_SA before triggering START.
      * |        |          |CRPT_TDESn_SA and CRPT_TDESn_DA can be the same in the value.
      * @var CRPT_T::TDES1_DADDR
      * Offset: 0x26C  TDES/DES DMA Destination Address Register for Channel 1
@@ -944,9 +944,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of CRPT_TDESn_DA are ignored.
      * |        |          |CRPT_TDESn_DA can be read and written
      * |        |          |Writing to CRPT_TDESn_DA while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_DA will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_DA will be updated later on
      * |        |          |Consequently, software can prepare the destination address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_TDESn_DA before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_TDESn_DA before triggering START.
      * |        |          |CRPT_TDESn_SAD and CRPT_TDESn_DA can be the same in the value.
      * @var CRPT_T::TDES1_CNT
      * Offset: 0x270  TDES/DES Byte Count Register for Channel 1
@@ -958,7 +958,7 @@ typedef struct
      * |        |          |The CRPT_TDESn_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |CRPT_TDESn_CNT can be read and written
      * |        |          |Writing to CRPT_TDESn_CNT while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_CNT will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_CNT will be updated later on
      * |        |          |Consequently, software can prepare the byte count of data for the next TDES /DES operation.
      * |        |          |In Non-DMA ECB, CBC, CFB, OFB, and CTR mode, CRPT_TDESn_CNT must be set as byte count for the last block of data before feeding in the last block of data.
      * @var CRPT_T::TDES2_KEY1H
@@ -1050,9 +1050,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of CRPT_TDESn_SA are ignored.
      * |        |          |CRPT_TDESn_SA can be read and written
      * |        |          |Writing to CRPT_TDESn_SA while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_SA will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_SA will be updated later on
      * |        |          |Consequently, software can prepare the DMA source address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_TDESn_SA before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_TDESn_SA before triggering START.
      * |        |          |CRPT_TDESn_SA and CRPT_TDESn_DA can be the same in the value.
      * @var CRPT_T::TDES2_DADDR
      * Offset: 0x2AC  TDES/DES DMA Destination Address Register for Channel 2
@@ -1067,9 +1067,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of CRPT_TDESn_DA are ignored.
      * |        |          |CRPT_TDESn_DA can be read and written
      * |        |          |Writing to CRPT_TDESn_DA while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_DA will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_DA will be updated later on
      * |        |          |Consequently, software can prepare the destination address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_TDESn_DA before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_TDESn_DA before triggering START.
      * |        |          |CRPT_TDESn_SAD and CRPT_TDESn_DA can be the same in the value.
      * @var CRPT_T::TDES2_CNT
      * Offset: 0x2B0  TDES/DES Byte Count Register for Channel 2
@@ -1081,7 +1081,7 @@ typedef struct
      * |        |          |The CRPT_TDESn_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |CRPT_TDESn_CNT can be read and written
      * |        |          |Writing to CRPT_TDESn_CNT while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_CNT will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_CNT will be updated later on
      * |        |          |Consequently, software can prepare the byte count of data for the next TDES /DES operation.
      * |        |          |In Non-DMA ECB, CBC, CFB, OFB, and CTR mode, CRPT_TDESn_CNT must be set as byte count for the last block of data before feeding in the last block of data.
      * @var CRPT_T::TDES3_KEY1H
@@ -1173,9 +1173,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of CRPT_TDESn_SA are ignored.
      * |        |          |CRPT_TDESn_SA can be read and written
      * |        |          |Writing to CRPT_TDESn_SA while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_SA will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_SA will be updated later on
      * |        |          |Consequently, software can prepare the DMA source address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_TDESn_SA before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_TDESn_SA before triggering START.
      * |        |          |CRPT_TDESn_SA and CRPT_TDESn_DA can be the same in the value.
      * @var CRPT_T::TDES3_DADDR
      * Offset: 0x2EC  TDES/DES DMA Destination Address Register for Channel 3
@@ -1190,9 +1190,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of CRPT_TDESn_DA are ignored.
      * |        |          |CRPT_TDESn_DA can be read and written
      * |        |          |Writing to CRPT_TDESn_DA while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_DA will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_DA will be updated later on
      * |        |          |Consequently, software can prepare the destination address for the next TDES/DES operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_TDESn_DA before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_TDESn_DA before triggering START.
      * |        |          |CRPT_TDESn_SAD and CRPT_TDESn_DA can be the same in the value.
      * @var CRPT_T::TDES3_CNT
      * Offset: 0x2F0  TDES/DES Byte Count Register for Channel 3
@@ -1204,7 +1204,7 @@ typedef struct
      * |        |          |The CRPT_TDESn_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |CRPT_TDESn_CNT can be read and written
      * |        |          |Writing to CRPT_TDESn_CNT while the TDES/DES accelerator is operating doesn't affect the current TDES/DES operation
-     * |        |          |But the value of CRPT_TDESn_CNT will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_TDESn_CNT will be updated later on
      * |        |          |Consequently, software can prepare the byte count of data for the next TDES /DES operation.
      * |        |          |In Non-DMA ECB, CBC, CFB, OFB, and CTR mode, CRPT_TDESn_CNT must be set as byte count for the last block of data before feeding in the last block of data.
      * @var CRPT_T::HMAC_CTL
@@ -1278,7 +1278,7 @@ typedef struct
      * |        |          |The register is 32-bit and the maximum byte count is 4G bytes
      * |        |          |It can be read and written.
      * |        |          |Writing to the register CRPT_HMAC_KEYCNT as the SHA/HMAC accelerator operating doesn't affect the current SHA/HMAC operation
-     * |        |          |But the value of CRPT_SHA _KEYCNT will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_SHA _KEYCNT will be updated later on
      * |        |          |Consequently, software can prepare the key count for the next SHA/HMAC operation.
      * @var CRPT_T::HMAC_SADDR
      * Offset: 0x34C  SHA/HMAC DMA Source Address Register
@@ -1293,9 +1293,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of CRPT_HMAC_SADDR are ignored.
      * |        |          |CRPT_HMAC_SADDR can be read and written
      * |        |          |Writing to CRPT_HMAC_SADDR while the SHA/HMAC accelerator is operating doesn't affect the current SHA/HMAC operation
-     * |        |          |But the value of CRPT_HMAC_SADDR will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_HMAC_SADDR will be updated later on
      * |        |          |Consequently, software can prepare the DMA source address for the next SHA/HMAC operation.
-     * |        |          |In DMA mode, software can up2025-07-15 the next CRPT_HMAC_SADDR before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_HMAC_SADDR before triggering START.
      * |        |          |CRPT_HMAC_SADDR and CRPT_HMAC_DADDR can be the same in the value.
      * @var CRPT_T::HMAC_DMACNT
      * Offset: 0x350  SHA/HMAC Byte Count Register
@@ -1307,7 +1307,7 @@ typedef struct
      * |        |          |The CRPT_HMAC_DMACNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |CRPT_HMAC_DMACNT can be read and written
      * |        |          |Writing to CRPT_HMAC_DMACNT while the SHA/HMAC accelerator is operating doesn't affect the current SHA/HMAC operation
-     * |        |          |But the value of CRPT_HMAC_DMACNT will be up2025-07-15d later on
+     * |        |          |But the value of CRPT_HMAC_DMACNT will be updated later on
      * |        |          |Consequently, software can prepare the byte count of data for the next SHA/HMAC operation.
      * |        |          |In Non-DMA mode, CRPT_HMAC_DMACNT must be set as the byte count of the last block before feeding in the last block of data.
      * @var CRPT_T::HMAC_DATIN
@@ -1544,16 +1544,16 @@ typedef struct
      * |        |          |The start of destination address should be located at word boundary
      * |        |          |That is, bit 1 and 0 of DADDR are ignored
      * |        |          |DADDR can be read and written
-     * |        |          |In DMA mode, software must up2025-07-15 the CRPT_ECC_DADDR before triggering START
+     * |        |          |In DMA mode, software must update the CRPT_ECC_DADDR before triggering START
      * @var CRPT_T::ECC_STARTREG
-     * Offset: 0xA50  ECC Starting Address of Up2025-07-15d Registers
+     * Offset: 0xA50  ECC Starting Address of Updated Registers
      * ---------------------------------------------------------------------------------------------------
      * |Bits    |Field     |Descriptions
      * | :----: | :----:   | :---- |
-     * |[31:0]  |STARTREG  |ECC Starting Address of Up2025-07-15d Registers
-     * |        |          |The address of the up2025-07-15d registers that DMA feeds the first data or parameter to ECC engine
+     * |[31:0]  |STARTREG  |ECC Starting Address of Updated Registers
+     * |        |          |The address of the updated registers that DMA feeds the first data or parameter to ECC engine
      * |        |          |When ECC engine is active, ECC accelerator does not allow users to modify STARTREG
-     * |        |          |For example, we want to up2025-07-15d input data from register CRPT_ECC POINTX1
+     * |        |          |For example, we want to updated input data from register CRPT_ECC POINTX1
      * |        |          |Thus, the value of STARTREG is 0x808.
      * @var CRPT_T::ECC_WORDCNT
      * Offset: 0xA54  ECC DMA Word Count
@@ -1671,7 +1671,7 @@ typedef struct
     __O  uint32_t ECC_K[18];             /*!< [0x0a00] ~ [0x0a44] ECC The scalar SCALARK word 0~17 of point multiplication */
     __IO uint32_t ECC_SADDR;             /*!< [0x0a48] ECC DMA Source Address Register                                  */
     __IO uint32_t ECC_DADDR;             /*!< [0x0a4c] ECC DMA Destination Address Register                             */
-    __IO uint32_t ECC_STARTREG;          /*!< [0x0a50] ECC Starting Address of Up2025-07-15d Registers                        */
+    __IO uint32_t ECC_STARTREG;          /*!< [0x0a50] ECC Starting Address of Updated Registers                        */
     __IO uint32_t ECC_WORDCNT;           /*!< [0x0a54] ECC DMA Word Count                                               */
 
 } CRPT_T;

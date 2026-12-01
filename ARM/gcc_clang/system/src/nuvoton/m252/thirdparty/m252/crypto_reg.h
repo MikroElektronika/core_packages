@@ -93,7 +93,7 @@ typedef struct
      * |        |          |This bit is always 0 when it's read back. Must be written again once START is triggered.
      * |[6]     |DMACSCAD  |AES Engine DMA with Cascade Mode
      * |        |          |0 = DMA cascade function Disabled.
-     * |        |          |1 = In DMA cascade mode, software can up2025-08-12 DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
+     * |        |          |1 = In DMA cascade mode, software can update DMA source address register, destination address register, and byte count register during a cascade operation, without finishing the accelerator operation.
      * |[7]     |DMAEN     |AES Engine DMA Enable Bit
      * |        |          |0 = AES DMA engine Disabled.
      * |        |          |The AES engine operates in Non-DMA mode. The data need to be written in CRPT_AES_DATIN.
@@ -215,9 +215,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of SADDR are ignored.
      * |        |          |SADDR can be read and written
      * |        |          |Writing to SADDR while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of SADDR will be up2025-08-12d later on
+     * |        |          |But the value of SADDR will be updated later on
      * |        |          |Consequently, software can prepare the DMA source address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-08-12 the next CRPT_AES_SADDR before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_AES_SADDR before triggering START.
      * |        |          |The value of CRPT_AES_SADDR and CRPT_AES_DADDR can be the same.
      * @var CRPT_T::AES_DADDR
      * Offset: 0x144  AES DMA Destination Address Register
@@ -232,9 +232,9 @@ typedef struct
      * |        |          |In other words, bit 1 and 0 of DADDR are ignored.
      * |        |          |DADDR can be read and written
      * |        |          |Writing to DADDR while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of DADDR will be up2025-08-12d later on
+     * |        |          |But the value of DADDR will be updated later on
      * |        |          |Consequently, software can prepare the destination address for the next AES operation.
-     * |        |          |In DMA mode, software can up2025-08-12 the next CRPT_AES_DADDR before triggering START.
+     * |        |          |In DMA mode, software can update the next CRPT_AES_DADDR before triggering START.
      * |        |          |The value of CRPT_AES_SADDR and CRPT_AES_DADDR can be the same.
      * @var CRPT_T::AES_CNT
      * Offset: 0x148  AES Byte Count Register
@@ -246,7 +246,7 @@ typedef struct
      * |        |          |The CRPT_AES_CNT is 32-bit and the maximum of byte count is 4G bytes.
      * |        |          |CRPT_AESn_CNT can be read and written
      * |        |          |Writing to CRPT_AES_CNT while the AES accelerator is operating doesn't affect the current AES operation
-     * |        |          |But the value of CRPT_AESn_CNT will be up2025-08-12d later on
+     * |        |          |But the value of CRPT_AESn_CNT will be updated later on
      * |        |          |Consequently, software can prepare the byte count of data for the next AES operation.
      * |        |          |According to CBC-CS1, CBC-CS2, and CBC-CS3 standard, the count of operation data must be more than 16 bytes
      * |        |          |Operations that are qual or less than one block will output unexpected result.

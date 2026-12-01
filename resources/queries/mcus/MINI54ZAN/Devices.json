@@ -1,7 +1,7 @@
 {
     "def_file": "MINI54ZAN.json",
     "family_uid": "Mini51",
-    "flash": "18432",
+    "flash": "16384",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "24.000",
     "name": "MINI54ZAN",

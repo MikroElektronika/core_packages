@@ -1,7 +1,7 @@
 {
     "def_file": "M071MC2AE.json",
     "family_uid": "M071M",
-    "flash": "36864",
+    "flash": "32768",
     "icon": "images/mcu/nuvoton.png",
     "max_speed": "50.000",
     "name": "M071MC2AE",
