@@ -29,7 +29,8 @@ while a checklist is open, wait for the new check before ticking again. `/apply-
 | `suppressions.txt` | approved deviations only (`deviations.md`) |
 | `enforced_rules.txt` | rules that are cleared and must stay clean |
 
-The CI analysis script is downloaded from our server (secret `MISRA_CHECK_SCRIPT_URL`, optionally pinned
-with `MISRA_CHECK_SCRIPT_SHA256`); its source and the PC side live in the automations repository
-(`projects/misra-fix`). It reads these files and writes the same report as `scripts/misra/misra_check.py`,
+The CI analysis script is downloaded from the private automations repository (`projects/misra-fix`, where the
+PC side lives too): secret `MISRA_CHECK_SCRIPT_URL` holds its raw.githubusercontent.com link, optionally pinned
+with `MISRA_CHECK_SCRIPT_SHA256`, and the Mikroe Actions App token (contents: read on automations only) is sent
+with the download. It reads these files and writes the same report as `scripts/misra/misra_check.py`,
 which stays for local runs and the rule scripts (`scripts/misra/misra_rule.py`).
