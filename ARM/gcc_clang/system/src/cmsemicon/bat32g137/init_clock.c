@@ -38,11 +38,59 @@
  * @file  init_clock.c
  * @brief Mikroe clock initialization API.
  */
-
+#include <stdint.h>
 #include "core_header.h"
-#include "mcu.h"
+
+/*
+ * BAT32G137 clock initialization (generated for MikroE implementation, gen_cms).
+ *
+ * fCLK = fIH, the high-speed on-chip oscillator (HOCO) output selected by the user option byte at flash
+ * + 0xC2 (FRQSEL). The option bytes are read by the MCU at reset, so they are generated here (section
+ * .option_bytes, placed at flash + 0xC0 by the linker script):
+ *   0xC0 = 0xEF watchdog off, 0xC1 = 0xFF LVD off, 0xC2 = FRQSEL (VALUE_OPT_HOCO), 0xC3 = 0xFF debugger
+ *   enabled.
+ * FRQSEL encoding (vendor system_BAT32G137.c): 0xF8 = 64 MHz, 0xF0 = 48 MHz, 0xE8 = 32 MHz, 0xE0 = 24 MHz.
+ * SystemInit as the vendor system_*.c: RAM parity error reset off (SAF.RPECTL), watchdog configuration
+ * registers unlocked (CGC.WDTCFG0-3, where present), watchdog restarted (WDT.WDTE, where present).
+ * The values come from the MCU settings (VALUE_ macros, core_header.h); fCLK is the "clock" value.
+ */
+
+#define SAF_RPECTL             (*(volatile uint8_t *)0x40020425UL)
+#define CGC_WDTCFG0            (*(volatile uint8_t *)0x40020408UL)
+#define CGC_WDTCFG1            (*(volatile uint8_t *)0x40020409UL)
+#define CGC_WDTCFG2            (*(volatile uint8_t *)0x4002040AUL)
+#define CGC_WDTCFG3            (*(volatile uint8_t *)0x4002040BUL)
+#define WDT_WDTE               (*(volatile uint8_t *)0x40021001UL)
+
+/* User option bytes (flash + 0xC0) */
+const uint8_t mikroe_option_bytes[4] __attribute__((section(".option_bytes"), used)) = {
+    0xEFU,                         /* C0H: watchdog off */
+    0xFFU,                         /* C1H: LVD off */
+    (uint8_t)(VALUE_OPT_HOCO & 0xFFUL), /* C2H: HOCO frequency (FRQSEL) */
+    0xFFU                         /* C3H: on-chip debugging enabled */
+};
+
+/** System clock frequency, generated from the top-level "clock" value (MHz). */
+#define __SYSTEM_CLOCK         ((uint32_t)(FOSC_KHZ_VALUE * 1000UL))
+
+uint32_t SystemCoreClock = __SYSTEM_CLOCK;  /*!< System Clock Frequency (Core Clock) */
 
 void SystemInit(void)
 {
+    /* RAM parity error reset disable */
+    SAF_RPECTL = 0x80U;
+    /* Watchdog configuration registers unlock (vendor SystemInit) */
+    CGC_WDTCFG0 = 0x1AU;
+    CGC_WDTCFG1 = 0x2BU;
+    CGC_WDTCFG2 = 0x3CU;
+    CGC_WDTCFG3 = 0x4DU;
+    /* Restart the watchdog (no effect while it is off) */
+    WDT_WDTE = 0xACU;
 
+    SystemCoreClock = __SYSTEM_CLOCK;
+}
+
+void SystemCoreClockUpdate(void)
+{
+    SystemCoreClock = __SYSTEM_CLOCK;
 }
