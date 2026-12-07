@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^BAT32G439GK100FA$|^BAT32G439GK64FB$|^BAT32G439GK80FA$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/bat32g4/init_clock.c)
+endif()

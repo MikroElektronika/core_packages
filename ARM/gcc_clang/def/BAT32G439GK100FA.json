@@ -1,0 +1,185 @@
+{
+    "core": "M33EF",
+    "delay_src_path": "delays/m33ef/__lib_delays.c",
+    "mcu": "BAT32G439GK100FA",
+    "clock": 128,
+    "config_registers": [
+        {
+            "address": "00000402",
+            "default": "000000FF",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "000000EB",
+                    "key": "FRQSEL",
+                    "label": "High-speed on-chip oscillator (fHOCO / fIH)",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 64 MHz",
+                            "value": "000000E8"
+                        },
+                        {
+                            "label": "fHOCO = 48 MHz, fIH = 48 MHz",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 32 MHz",
+                            "value": "000000E9"
+                        },
+                        {
+                            "label": "fHOCO = 48 MHz, fIH = 24 MHz",
+                            "value": "000000E1"
+                        },
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 16 MHz",
+                            "value": "000000EA"
+                        },
+                        {
+                            "label": "fHOCO = 48 MHz, fIH = 12 MHz",
+                            "value": "000000E2"
+                        },
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 8 MHz",
+                            "value": "000000EB"
+                        },
+                        {
+                            "label": "fHOCO = 48 MHz, fIH = 6 MHz",
+                            "value": "000000E3"
+                        },
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 4 MHz",
+                            "value": "000000EC"
+                        },
+                        {
+                            "label": "fHOCO = 48 MHz, fIH = 3 MHz",
+                            "value": "000000E4"
+                        },
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 2 MHz",
+                            "value": "000000ED"
+                        }
+                    ]
+                }
+            ],
+            "key": "OPT_HOCO",
+            "label": "HOCO option byte (402H, programmed with the image)",
+            "unused": "FFFFFF00"
+        },
+        {
+            "address": "40020C04",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "PLLON",
+                    "label": "PLL",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "On",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "PLLM",
+                    "label": "PLL multiplier",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "x12",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "x16",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLD",
+                    "label": "PLL input divider",
+                    "mask": "0000000C",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000008"
+                        }
+                    ]
+                }
+            ],
+            "key": "CGC_PLLCR",
+            "label": "System PLL control (source fIH)",
+            "unused": "FFFFFFF0"
+        },
+        {
+            "address": "40020C00",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "CKSELR",
+                    "label": "System clock (fCLK)",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "fIH",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLL",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PDIV",
+                    "label": "PLL output divider",
+                    "mask": "00000006",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000006"
+                        }
+                    ]
+                }
+            ],
+            "key": "CGC_MCKC",
+            "label": "Main system clock control",
+            "unused": "FFFFFFF8"
+        }
+    ]
+}
