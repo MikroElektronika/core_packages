@@ -2,5 +2,125 @@
     "core": "M0+",
     "delay_src_path": "delays/m0+/__lib_delays.c",
     "mcu": "APM32F003F4",
-    "clock": "1"
+    "clock": 48,
+    "config_registers": [
+        {
+            "address": "40010010",
+            "default": "000000E1",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "000000E1",
+                    "key": "MCC",
+                    "label": "Master clock source",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "HIRC (48 MHz internal RC) / HIRCDIV",
+                            "value": "000000E1"
+                        },
+                        {
+                            "label": "HXT (external crystal 1-24 MHz)",
+                            "value": "000000B4"
+                        },
+                        {
+                            "label": "LIRC (128 kHz internal RC)",
+                            "value": "000000D2"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCM_MCC",
+            "label": "Master clock switch (master clock source)",
+            "unused": "FFFFFF00"
+        },
+        {
+            "address": "40010018",
+            "default": "00000018",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HIRCDIV",
+                    "label": "HIRC divider",
+                    "mask": "00000018",
+                    "settings": [
+                        {
+                            "label": "HIRC / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HIRC / 2",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "HIRC / 4",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "HIRC / 8",
+                            "value": "00000018"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CPUDIV",
+                    "label": "CPU clock divider (HCLK = master clock / CPUDIV)",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 64",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 128",
+                            "value": "00000007"
+                        }
+                    ]
+                },
+                {
+                    "hidden": true,
+                    "init": "00000020",
+                    "key": "HDS",
+                    "label": "HIRC divider select (HIRCDIV in use)",
+                    "mask": "00000020",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000020"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCM_CLKDIV",
+            "label": "Clock divider register",
+            "unused": "FFFFFFC0"
+        }
+    ]
 }
