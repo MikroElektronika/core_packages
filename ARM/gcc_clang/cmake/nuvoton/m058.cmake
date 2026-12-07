@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^M058LDE$|^M058LDN$|^M058SFAN$|^M058SLAN$|^M058SSAN$|^M058SZAN$|^M058ZDE$|^M058ZDN$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/m058/init_clock.c)
     set(${thirdpartyInstall} m058/thirdparty/m058 PARENT_SCOPE)
 endif()

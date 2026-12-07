@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^M482KGAAE$|^M482KGCAE$|^M482KIDAE$|^M482LE8AE$|^M482LG8AE$|^M482LGAAE$|^M482LGCAE$|^M482LIDAE$|^M482SE8AE$|^M482SG8AE$|^M482SGAAE$|^M482SGCAE$|^M482SIDAE$|^M482ZE8AE$|^M482ZG8AE$|^M482ZGCAE$|^M482ZIDAE$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/m482/init_clock.c)
     set(${thirdpartyInstall} m482/thirdparty/m482 PARENT_SCOPE)
 endif()

@@ -227,6 +227,60 @@ SECTIONS
         __ram_zero$$Limit = . ;
     }  > RAM
 
+    /* Note: Moved for clang-llvm. ld.lld requires the RELRO sections (preinit/init/fini
+     * arrays, .got, .tdata, .tbss) to be adjacent; these stay in FLASH. The arrays are
+     * named .preinit_array/.init_array/.fini_array so ld.lld treats them as RELRO even
+     * when empty (an empty array would otherwise split the RELRO group). */
+    .preinit_array   :
+    {
+        __preinit_array_start = . ;
+        KEEP(*(.preinit_array))
+        __preinit_array_end = . ;
+    }  > FLASH
+
+    __flash_.got$$   :
+    {
+        *(.got.plt)
+        *(.got)
+    }  > FLASH
+
+    .init_array   :
+    {
+        __init_array_start = . ;
+        KEEP(*(SORT(.init_array.*)))
+        KEEP(*(.init_array))
+        __init_array_end = . ;
+    }  > FLASH
+
+    .fini_array   :
+    {
+        __fini_array_start = . ;
+        KEEP(*(SORT(.fini_array.*)))
+        KEEP(*(.fini_array))
+        __fini_array_end = . ;
+    }  > FLASH
+
+    /* Note: Added for clang-llvm. Initialized thread local storage (picolibc). */
+    __ram_tdata$$  :
+    {
+        __ram_tdata$$Base = . ;__ram_tdata$$Load = LOADADDR(__ram_tdata$$) ;
+        *(.tdata)
+        *(.tdata.*)
+        *(.gnu.linkonce.td.*)
+        __ram_tdata$$Limit = . ;
+    }  > RAM AT > FLASH
+
+    /* Note: Added for clang-llvm. Zeroed thread local storage (picolibc). */
+    __ram_tbss$$  (NOLOAD) :
+    {
+        __ram_tbss$$Base = . ;
+        *(.tbss)
+        *(.tbss.*)
+        *(.gnu.linkonce.tb.*)
+        *(.tcommon)
+        __ram_tbss$$Limit = . ;
+    }  > RAM
+
     /* Thread Stacks */
     __ram_thread_stack$$  (NOLOAD) : ALIGN(8)
     {
@@ -271,35 +325,6 @@ SECTIONS
         EXCLUDE_FILE (*crtend?.o *crtend.o) *(.dtors)
         *(SORT(.dtors.*))
         *(.dtors)
-    }  > FLASH
-
-    __flash_preinit_array$$   :
-    {
-        __preinit_array_start = . ;
-        KEEP(*(.preinit_array))
-        __preinit_array_end = . ;
-    }  > FLASH
-
-    __flash_.got$$   :
-    {
-        *(.got.plt)
-        *(.got)
-    }  > FLASH
-
-    __flash_init_array$$   :
-    {
-        __init_array_start = . ;
-        KEEP(*(SORT(.init_array.*)))
-        KEEP(*(.init_array))
-        __init_array_end = . ;
-    }  > FLASH
-
-    __flash_fini_array$$   :
-    {
-        __fini_array_start = . ;
-        KEEP(*(SORT(.fini_array.*)))
-        KEEP(*(.fini_array))
-        __fini_array_end = . ;
     }  > FLASH
 
     /* .ARM.extab sections contain exception unwinding information. */
@@ -556,3 +581,11 @@ SECTIONS
         __ddsc_OPTION_SETTING_BPS_SEL_END = . ;
     }  > OPTION_SETTING_BPS_SEL
 }
+
+/* Note: Added for clang-llvm. picolibc thread local storage symbols. */
+PROVIDE( __tls_base = ADDR(__ram_tdata$$) );
+PROVIDE( __tdata_source = LOADADDR(__ram_tdata$$) );
+PROVIDE( __tdata_size = SIZEOF(__ram_tdata$$) );
+PROVIDE( __tbss_offset = ADDR(__ram_tbss$$) - ADDR(__ram_tdata$$) );
+PROVIDE( __tbss_size = SIZEOF(__ram_tbss$$) );
+PROVIDE( __arm32_tls_tcb_offset = 8 );

@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^NUC1262LE4AE$|^NUC1262NE4AE$|^NUC1262SE4AE$|^NUC1262YE4AE$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/nuc1262/init_clock.c)
     list(APPEND local_dir_install system/src/${vendor}/nuc1262/thirdparty/nuc1262)
     set(${thirdpartyInstall} nuc1262/thirdparty/nuc1262 PARENT_SCOPE)

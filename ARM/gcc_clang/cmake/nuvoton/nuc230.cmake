@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^NUC230LC2AE$|^NUC230LD2AE$|^NUC230LE3AE$|^NUC230RC1AE$|^NUC230SC2AE$|^NUC230SD2AE$|^NUC230SE3AE$|^NUC230VE3AE$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/nuc230/init_clock.c)
     set(${thirdpartyInstall} nuc230/thirdparty/nuc230 PARENT_SCOPE)
 endif()

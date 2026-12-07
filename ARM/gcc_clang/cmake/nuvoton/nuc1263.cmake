@@ -1,5 +1,5 @@
 if(${MCU_NAME} MATCHES "^NSPD5ZD4AE$|^NUC1263LD4AE$|^NUC1263LD4CE$|^NUC1263ND4AE$|^NUC1263ND4CE$|^NUC1263SD4AE$|^NUC1263SD4CE$|^NUC1263ZD4AE$|^NUC1263ZD4CE$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/nuc1263/init_clock.c)
 endif()

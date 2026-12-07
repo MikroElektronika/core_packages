@@ -128,6 +128,14 @@ extern uint32_t __ram_zero$$Limit;
 extern void (* __init_array_start[])(void);
 extern void (* __init_array_end[])(void);
 
+#if defined(__clang__)
+/* Note: Added for clang-llvm. picolibc keeps errno (and other libc state) in
+ * thread-local storage; the TLS block is described by the linker script. */
+extern char __tls_base[];
+void _set_tls(void * tls);
+void _init_tls(void * tls);
+#endif
+
 #define BSP_CORTEX_VECTOR_TABLE_ENTRIES    (16U)
 #define BSP_VECTOR_TABLE_MAX_ENTRIES       (48U)
 #define BSP_ICU_VECTOR_MAX_ENTRIES    (BSP_VECTOR_TABLE_MAX_ENTRIES - BSP_CORTEX_VECTOR_TABLE_ENTRIES)
@@ -761,6 +769,13 @@ void SystemInit(void)
         &__ram_from_flash$$Load,
         (uint32_t)&__ram_from_flash$$Limit - (uint32_t)&__ram_from_flash$$Base
     );
+
+#if defined(__clang__)
+    /* Note: Added for clang-llvm. RAM is initialized, so copy .tdata, zero .tbss and
+     * point the thread pointer at the TLS block before any constructor or libc call. */
+    _init_tls(__tls_base);
+    _set_tls(__tls_base);
+#endif
 
     int32_t count = __init_array_end - __init_array_start;
     for (int32_t i = 0; i < count; i++)
