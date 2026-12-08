@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^MM32F5277E7PV$|^MM32F5277E8PV$|^MM32F5277E9PV$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/mm32f527/init_clock.c)
+endif()
