@@ -2,5 +2,204 @@
     "core": "M0",
     "delay_src_path": "delays/M0/__lib_delays.c",
     "mcu": "MM32F031C6T",
-    "clock": "1"
+    "clock": 72,
+    "config_registers": [
+        {
+            "address": "40021000",
+            "default": "00000003",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00100000",
+                    "key": "HSI_72M",
+                    "label": "HSI frequency",
+                    "mask": "00100000",
+                    "settings": [
+                        {
+                            "label": "48 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "72 MHz",
+                            "value": "00100000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEON",
+                    "label": "HSE (external crystal) enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEBYP",
+                    "label": "HSE bypass (external clock on OSC_IN)",
+                    "mask": "00040000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00040000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CR",
+            "label": "Clock control register (HSI frequency, HSE)",
+            "unused": "FFEAFFFF"
+        },
+        {
+            "address": "40021004",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "SW",
+                    "label": "System clock source (SYSCLK)",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "HSI / 6",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HSI (48 / 72 MHz)",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "LSI (40 kHz)",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HPRE",
+                    "label": "AHB prescaler (HCLK = core clock)",
+                    "mask": "000000F0",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "SYSCLK / 128",
+                            "value": "000000D0"
+                        },
+                        {
+                            "label": "SYSCLK / 256",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "SYSCLK / 512",
+                            "value": "000000F0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000400",
+                    "key": "PPRE1",
+                    "label": "APB1 prescaler (PCLK1)",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK / 2",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "HCLK / 4",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "HCLK / 8",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "HCLK / 16",
+                            "value": "00000700"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PPRE2",
+                    "label": "APB2 prescaler (PCLK2)",
+                    "mask": "00003800",
+                    "settings": [
+                        {
+                            "label": "HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK / 2",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "HCLK / 4",
+                            "value": "00002800"
+                        },
+                        {
+                            "label": "HCLK / 8",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "HCLK / 16",
+                            "value": "00003800"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CFGR",
+            "label": "Clock configuration register (system clock, prescalers)",
+            "unused": "FFFFC00C"
+        }
+    ]
 }

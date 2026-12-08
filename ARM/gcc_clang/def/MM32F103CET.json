@@ -2,5 +2,511 @@
     "core": "M3",
     "delay_src_path": "delays/M3/__lib_delays.c",
     "mcu": "MM32F103CET",
-    "clock": "1"
+    "clock": 96,
+    "config_registers": [
+        {
+            "address": "40021000",
+            "default": "00000003",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEON",
+                    "label": "HSE (external crystal) enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEBYP",
+                    "label": "HSE bypass (external clock on OSC_IN)",
+                    "mask": "00040000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00040000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "1C000000",
+                    "key": "PLLMUL",
+                    "label": "PLL multiplier (PLLMUL + 1)",
+                    "mask": "FC000000",
+                    "settings": [
+                        {
+                            "label": "x 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "x 2",
+                            "value": "04000000"
+                        },
+                        {
+                            "label": "x 3",
+                            "value": "08000000"
+                        },
+                        {
+                            "label": "x 4",
+                            "value": "0C000000"
+                        },
+                        {
+                            "label": "x 5",
+                            "value": "10000000"
+                        },
+                        {
+                            "label": "x 6",
+                            "value": "14000000"
+                        },
+                        {
+                            "label": "x 7",
+                            "value": "18000000"
+                        },
+                        {
+                            "label": "x 8",
+                            "value": "1C000000"
+                        },
+                        {
+                            "label": "x 9",
+                            "value": "20000000"
+                        },
+                        {
+                            "label": "x 10",
+                            "value": "24000000"
+                        },
+                        {
+                            "label": "x 11",
+                            "value": "28000000"
+                        },
+                        {
+                            "label": "x 12",
+                            "value": "2C000000"
+                        },
+                        {
+                            "label": "x 13",
+                            "value": "30000000"
+                        },
+                        {
+                            "label": "x 14",
+                            "value": "34000000"
+                        },
+                        {
+                            "label": "x 15",
+                            "value": "38000000"
+                        },
+                        {
+                            "label": "x 16",
+                            "value": "3C000000"
+                        },
+                        {
+                            "label": "x 17",
+                            "value": "40000000"
+                        },
+                        {
+                            "label": "x 18",
+                            "value": "44000000"
+                        },
+                        {
+                            "label": "x 19",
+                            "value": "48000000"
+                        },
+                        {
+                            "label": "x 20",
+                            "value": "4C000000"
+                        },
+                        {
+                            "label": "x 21",
+                            "value": "50000000"
+                        },
+                        {
+                            "label": "x 22",
+                            "value": "54000000"
+                        },
+                        {
+                            "label": "x 23",
+                            "value": "58000000"
+                        },
+                        {
+                            "label": "x 24",
+                            "value": "5C000000"
+                        },
+                        {
+                            "label": "x 25",
+                            "value": "60000000"
+                        },
+                        {
+                            "label": "x 26",
+                            "value": "64000000"
+                        },
+                        {
+                            "label": "x 27",
+                            "value": "68000000"
+                        },
+                        {
+                            "label": "x 28",
+                            "value": "6C000000"
+                        },
+                        {
+                            "label": "x 29",
+                            "value": "70000000"
+                        },
+                        {
+                            "label": "x 30",
+                            "value": "74000000"
+                        },
+                        {
+                            "label": "x 31",
+                            "value": "78000000"
+                        },
+                        {
+                            "label": "x 32",
+                            "value": "7C000000"
+                        },
+                        {
+                            "label": "x 33",
+                            "value": "80000000"
+                        },
+                        {
+                            "label": "x 34",
+                            "value": "84000000"
+                        },
+                        {
+                            "label": "x 35",
+                            "value": "88000000"
+                        },
+                        {
+                            "label": "x 36",
+                            "value": "8C000000"
+                        },
+                        {
+                            "label": "x 37",
+                            "value": "90000000"
+                        },
+                        {
+                            "label": "x 38",
+                            "value": "94000000"
+                        },
+                        {
+                            "label": "x 39",
+                            "value": "98000000"
+                        },
+                        {
+                            "label": "x 40",
+                            "value": "9C000000"
+                        },
+                        {
+                            "label": "x 41",
+                            "value": "A0000000"
+                        },
+                        {
+                            "label": "x 42",
+                            "value": "A4000000"
+                        },
+                        {
+                            "label": "x 43",
+                            "value": "A8000000"
+                        },
+                        {
+                            "label": "x 44",
+                            "value": "AC000000"
+                        },
+                        {
+                            "label": "x 45",
+                            "value": "B0000000"
+                        },
+                        {
+                            "label": "x 46",
+                            "value": "B4000000"
+                        },
+                        {
+                            "label": "x 47",
+                            "value": "B8000000"
+                        },
+                        {
+                            "label": "x 48",
+                            "value": "BC000000"
+                        },
+                        {
+                            "label": "x 49",
+                            "value": "C0000000"
+                        },
+                        {
+                            "label": "x 50",
+                            "value": "C4000000"
+                        },
+                        {
+                            "label": "x 51",
+                            "value": "C8000000"
+                        },
+                        {
+                            "label": "x 52",
+                            "value": "CC000000"
+                        },
+                        {
+                            "label": "x 53",
+                            "value": "D0000000"
+                        },
+                        {
+                            "label": "x 54",
+                            "value": "D4000000"
+                        },
+                        {
+                            "label": "x 55",
+                            "value": "D8000000"
+                        },
+                        {
+                            "label": "x 56",
+                            "value": "DC000000"
+                        },
+                        {
+                            "label": "x 57",
+                            "value": "E0000000"
+                        },
+                        {
+                            "label": "x 58",
+                            "value": "E4000000"
+                        },
+                        {
+                            "label": "x 59",
+                            "value": "E8000000"
+                        },
+                        {
+                            "label": "x 60",
+                            "value": "EC000000"
+                        },
+                        {
+                            "label": "x 61",
+                            "value": "F0000000"
+                        },
+                        {
+                            "label": "x 62",
+                            "value": "F4000000"
+                        },
+                        {
+                            "label": "x 63",
+                            "value": "F8000000"
+                        },
+                        {
+                            "label": "x 64",
+                            "value": "FC000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLDIV",
+                    "label": "PLL divider (PLLDIV + 1)",
+                    "mask": "00700000",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00100000"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00200000"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00300000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CR",
+            "label": "Clock control register (HSE, PLL factors)",
+            "unused": "038AFFFF"
+        },
+        {
+            "address": "40021004",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "SW",
+                    "label": "System clock source (SYSCLK)",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "HSI / 6 (8 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "PLL",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "LSI (40 kHz)",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HPRE",
+                    "label": "AHB prescaler (HCLK = core clock)",
+                    "mask": "000000F0",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "SYSCLK / 128",
+                            "value": "000000D0"
+                        },
+                        {
+                            "label": "SYSCLK / 256",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "SYSCLK / 512",
+                            "value": "000000F0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000400",
+                    "key": "PPRE1",
+                    "label": "APB1 prescaler (PCLK1)",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK / 2",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "HCLK / 4",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "HCLK / 8",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "HCLK / 16",
+                            "value": "00000700"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PPRE2",
+                    "label": "APB2 prescaler (PCLK2)",
+                    "mask": "00003800",
+                    "settings": [
+                        {
+                            "label": "HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK / 2",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "HCLK / 4",
+                            "value": "00002800"
+                        },
+                        {
+                            "label": "HCLK / 8",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "HCLK / 16",
+                            "value": "00003800"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLSRC",
+                    "label": "PLL input clock",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "HSI / 4 (12 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE (/ PLLXTPRE)",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLXTPRE",
+                    "label": "HSE divider for the PLL",
+                    "mask": "00020000",
+                    "settings": [
+                        {
+                            "label": "HSE / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE / 2",
+                            "value": "00020000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CFGR",
+            "label": "Clock configuration register (system clock, prescalers, PLL input)",
+            "unused": "FFFCC00C"
+        }
+    ]
 }
