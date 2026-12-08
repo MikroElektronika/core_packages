@@ -4,6 +4,8 @@ Report MISRA C:2012 violations for a source tree (mikroSDK, core_packages, ...).
 
 Uses the open source cppcheck MISRA addon. If cppcheck is not installed,
 it is downloaded and built once into ~/.cache/misra_check/.
+The cppcheck release: --cppcheck-version X.Y.Z, else $MISRA_CPPCHECK_VERSION (set by the workflow from the
+repository secret of the same name), else 2.16.0.
 
 Note: the free addon covers most, but not all, MISRA C:2012 rules.
 Results are a strong indication, not a formal compliance proof.
@@ -33,8 +35,10 @@ import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-CPPCHECK_VERSION = '2.16.0'
+DEFAULT_CPPCHECK_VERSION = '2.16.0'   # the tested release; --cppcheck-version or $MISRA_CPPCHECK_VERSION for another
+CPPCHECK_VERSION_RE = re.compile(r'^\d+\.\d+(\.\d+)?$')
 CACHE_DIR = os.path.join(os.path.expanduser('~'), '.cache', 'misra_check')
+CPPCHECK_VERSION = DEFAULT_CPPCHECK_VERSION
 CPPCHECK_PREFIX = os.path.join(CACHE_DIR, f'cppcheck-{CPPCHECK_VERSION}')
 
 SOURCE_EXTENSIONS = ('.c',)
@@ -74,6 +78,17 @@ def write_rule_id_texts(path):
     with open(path, 'w') as f:
         f.write('\n'.join(lines) + '\n')
     return path
+
+def set_cppcheck_version(version=None):
+    """ The cppcheck release to use: the given one, else $MISRA_CPPCHECK_VERSION, else the default. It becomes part
+    of a download URL and of paths, so only X.Y or X.Y.Z is accepted. """
+    global CPPCHECK_VERSION, CPPCHECK_PREFIX
+    version = (version or os.environ.get('MISRA_CPPCHECK_VERSION') or DEFAULT_CPPCHECK_VERSION).strip()
+    if not CPPCHECK_VERSION_RE.match(version):
+        sys.exit(f'bad cppcheck version {version!r} (expected X.Y or X.Y.Z, e.g. {DEFAULT_CPPCHECK_VERSION})')
+    CPPCHECK_VERSION = version
+    CPPCHECK_PREFIX = os.path.join(CACHE_DIR, f'cppcheck-{version}')
+    return version
 
 def find_cppcheck():
     """ Return path to a cppcheck binary that has the MISRA addon, building one if needed. """
@@ -501,7 +516,10 @@ def main():
                         help='When a header exists for several MCU families, prefer paths containing these (default: stm32 arm)')
     parser.add_argument('--rule-texts', help='Rule texts file extracted from the purchased MISRA C:2012 PDF')
     parser.add_argument('--report-only', action='store_true', help='Re-create reports from an existing cppcheck.xml')
+    parser.add_argument('--cppcheck-version', metavar='X.Y.Z',
+                        help=f'cppcheck release to use (default: $MISRA_CPPCHECK_VERSION, else {DEFAULT_CPPCHECK_VERSION})')
     args = parser.parse_args()
+    set_cppcheck_version(args.cppcheck_version)
 
     root = os.path.abspath(args.root)
     out_dir = os.path.abspath(args.output)
