@@ -39,10 +39,30 @@
  * @brief Mikroe clock initialization API.
  */
 
+#include <stdint.h>
 #include "core_header.h"
 #include "mcu.h"
 
+/*
+ * Holtek HT32F67575, HT32F67595 (Cortex-M33 application core) and HT32F67593 (Cortex-M0+) system initialization
+ * (written for MikroE implementation, gen_holtek).
+ *
+ * Reference: Holtek HT32F675x5_DFP 1.0.7 system_ARMCM33.c, HT32_DFP 1.0.81 system_ARMCM0plus.c (HT32F67593).
+ * The boot ROM configures the clock system (CPU clock 64 MHz, pdsc Dclock); the Holtek packs document no clock
+ * registers, so SystemInit leaves the clock as the ROM set it and the "clock" value is fixed at 64 MHz.
+ * As the Holtek system files: point VTOR at the vector table of this image (the Holtek files copy the table to RAM
+ * first, MikroE uses it in place) and, on the Cortex-M33, give CP10 / CP11 full access for the FPU.
+ */
+
+extern uint32_t __Vectors[];
+
 void SystemInit(void)
 {
+    SCB->VTOR = (uint32_t)__Vectors;
 
+#if defined(__FPU_PRESENT) && (__FPU_PRESENT == 1U)
+    SCB->CPACR |= ((3UL << (10U * 2U)) | (3UL << (11U * 2U)));
+    __DSB();
+    __ISB();
+#endif
 }

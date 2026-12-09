@@ -45,38 +45,40 @@ typedef enum IRQn
     SysTick_IRQn                  =  -1,     /* 15 System Tick Interrupt */
 
 /* -------------------  Processor Interrupt Numbers  ------------------------------ */
-    RTC_CH3_IRQ      = 0,  /* RTC interrupt*/
-    GPADC1_IRQ       = 1,  /* GPADC1 interrupt */
-    LLC_IRQ          = 2,  /* LLC interrupt    */
-    I2S_IRQ          = 3,  /* I2S interrupt    */
-    I2C2_IRQ         = 4,  /* I2C2 interrupt   */
-    AUDIO1_IRQ       = 5,  /* AUDIO1 interrupt   */
-    CRYPT_IRQ        = 6,  /* CRYPT interrupt  */
-    TRNG_IRQ         = 7,  /* TRNG interrupt   */
-    RF_CAL_IRQ       = 8,  /* RF interrupt */
-    UART0_IRQ        = 9,  /* UART0 interrupt  */
-    UART1_IRQ        = 10,  /* UART1 interrupt  */
-    UART2_IRQ        = 11,  /* UART2 interrupt  */
-    SPI0_IRQ         = 12,  /* SPI0 interrupt   */
-    SPI1_IRQ         = 13,  /* SPI1 interrupt   */
-    DMA_IRQ4         = 14,  /* DMA interrupt   */
-    DMA_IRQ5         = 15,  /* DMA interrupt   */
-    I2C3_IRQ         = 16,  /* I2C3 interrupt   */
-    DMA_IRQ6         = 17,  /* DMA interrupt   */
-    DMA_IRQ7         = 18,  /* DMA interrupt   */
-    SW_IRQ1          = 19,  /* SW interrupt    */
-    TIMER2_IRQ       = 20,  /* TIMER2 interrupt */
-    STIM1_IRQ0       = 21,  /* STIM1 interrupt */
-    GPIO_IRQ2        = 22,  /* GPIO interrupt  */
-    PMU_IRQ          = 23,  /* PMU interrupt    */
-    STIM1_IRQ1       = 24,  /* STIM1 interrupt */
-    STIM1_IRQ2       = 25,  /* STIM1 interrupt */
-    USB_IRQ          = 26,  /* USB interrupt    */
-    TIMER3_IRQ       = 27,  /* TIMER3 interrupt */
-    SW_IRQ0          = 28,  /* SW interrupt    */
-    SW_IRQ2          = 29,  /* SW interrupt    */
-    USB_PHY_IRQ      = 30,  /* USB interrupt    */
-    STIM1_IRQ3       = 31,  /* STIM1 interrupt */
+    /* Note: Changed for MikroE implementation. The Holtek HT32F67593 header (HT32_DFP 1.0.81) lists the
+     * HT32F675x5 co-processor interrupts; numbers follow the HT32F67593 Keil and GCC startups instead. */
+    LLC_IRQ          = 0,
+    BEFORE_LLC_WAKEUP_IRQ = 1,
+    CPTO_IRQ         = 2,
+    PMU_IRQ          = 3,
+    DMA_IRQ0         = 4,
+    DMA_IRQ1         = 5,
+    DMA_IRQ2         = 6,
+    DMA_IRQ3         = 7,
+    DMA_IRQ4         = 8,
+    DMA_IRQ5         = 9,
+    DMA_IRQ6         = 10,
+    DMA_IRQ7         = 11,
+    GPIO_IRQ0        = 12,
+    GPIO_IRQ1        = 13,
+    GPIO_IRQ2        = 14,
+    GPADC_IRQ        = 15,
+    CIC_IRQ          = 16,
+    TRNG_RF_CAL_IRQ  = 17,
+    QSPI_IRQ         = 18,
+    SPI_IRQ          = 19,
+    UART0_IRQ        = 20,
+    UART1_IRQ        = 21,
+    I2C0_IRQ         = 22,
+    I2C1_IRQ         = 23,
+    I2S_IRQ          = 24,
+    QDEC_IRQ         = 25,
+    TIMER0_IRQ       = 26,
+    TIMER1_IRQ       = 27,
+    TIMER2_IRQ       = 28,
+    STIM_IRQ0        = 29,
+    STIM_IRQ1        = 30,
+    RTC_IRQ          = 31,
 
 } IRQn_Type;
 

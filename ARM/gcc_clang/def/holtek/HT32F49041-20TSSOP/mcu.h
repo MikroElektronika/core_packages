@@ -26,6 +26,8 @@
   ************************************************************************************************************
   */
 
+// Note: Added for MikroE implementation. Device selection (USE_HT32F49041_20TSSOP, Holtek pdsc / ht32_config.h)
+#define USE_HT32F49041_20TSSOP
 #ifndef __HT32F490x1_H
 #define __HT32F490x1_H
 

@@ -36,6 +36,8 @@
   */
 
 
+// Note: Added for MikroE implementation. Device selection (USE_HT50L3200X, Holtek pdsc / ht32_config.h)
+#define USE_HT50L3200X
 #ifndef __HT32L5XXXX_01_H__
 #define __HT32L5XXXX_01_H__
 
