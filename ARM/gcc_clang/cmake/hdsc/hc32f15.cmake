@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^HC32F150F8$|^HC32F150J8$|^HC32F150KA$|^HC32F156F8$|^HC32F156J8$|^HC32F156KA$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/hc32l15/init_clock.c)
+endif()
