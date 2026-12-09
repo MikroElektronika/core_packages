@@ -2,5 +2,360 @@
     "core": "M0+",
     "delay_src_path": "delays/m0+/__lib_delays.c",
     "mcu": "APM32F072R8",
-    "clock": "1"
+    "clock": 48,
+    "config_registers": [
+        {
+            "address": "40021000",
+            "default": "00000083",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEEN",
+                    "label": "HSE (external crystal 4-32 MHz) enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEBCFG",
+                    "label": "HSE bypass (external clock on OSC_IN)",
+                    "mask": "00040000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00040000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCM_CTRL1",
+            "label": "Clock control register 1 (HSE enable / bypass)",
+            "unused": "FFFAFFFF"
+        },
+        {
+            "address": "40021004",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "SCLKSEL",
+                    "label": "System clock source",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "HSI (8 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "PLL",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HSI48 (48 MHz)",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "AHBPSC",
+                    "label": "AHB prescaler (HCLK)",
+                    "mask": "000000F0",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "SYSCLK / 128",
+                            "value": "000000D0"
+                        },
+                        {
+                            "label": "SYSCLK / 256",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "SYSCLK / 512",
+                            "value": "000000F0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "APB1PSC",
+                    "label": "APB prescaler (PCLK)",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK / 2",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "HCLK / 4",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "HCLK / 8",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "HCLK / 16",
+                            "value": "00000700"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLSRCSEL",
+                    "label": "PLL input clock",
+                    "mask": "00018000",
+                    "settings": [
+                        {
+                            "label": "HSI / 2",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSI / PLLDIV",
+                            "value": "00008000"
+                        },
+                        {
+                            "label": "HSE / PLLDIV",
+                            "value": "00010000"
+                        },
+                        {
+                            "label": "HSI48 / PLLDIV",
+                            "value": "00018000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00280000",
+                    "key": "PLLMULCFG",
+                    "label": "PLL multiplier",
+                    "mask": "003C0000",
+                    "settings": [
+                        {
+                            "label": "x 2",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "x 3",
+                            "value": "00040000"
+                        },
+                        {
+                            "label": "x 4",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "x 5",
+                            "value": "000C0000"
+                        },
+                        {
+                            "label": "x 6",
+                            "value": "00100000"
+                        },
+                        {
+                            "label": "x 7",
+                            "value": "00140000"
+                        },
+                        {
+                            "label": "x 8",
+                            "value": "00180000"
+                        },
+                        {
+                            "label": "x 9",
+                            "value": "001C0000"
+                        },
+                        {
+                            "label": "x 10",
+                            "value": "00200000"
+                        },
+                        {
+                            "label": "x 11",
+                            "value": "00240000"
+                        },
+                        {
+                            "label": "x 12",
+                            "value": "00280000"
+                        },
+                        {
+                            "label": "x 13",
+                            "value": "002C0000"
+                        },
+                        {
+                            "label": "x 14",
+                            "value": "00300000"
+                        },
+                        {
+                            "label": "x 15",
+                            "value": "00340000"
+                        },
+                        {
+                            "label": "x 16",
+                            "value": "00380000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCM_CFG1",
+            "label": "Clock configuration register 1 (system clock, prescalers, PLL)",
+            "unused": "FFC2780C"
+        },
+        {
+            "address": "4002102C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLDIVCFG",
+                    "label": "PLL input divider (PLLDIV, HSE / HSI / HSI48)",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "0000000F"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCM_CFG2",
+            "label": "Clock configuration register 2 (PLL input divider)",
+            "unused": "FFFFFFF0"
+        },
+        {
+            "address": "40021034",
+            "default": "00000080",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSI48EN",
+                    "label": "HSI48 (internal 48 MHz RC) enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCM_CTRL2",
+            "label": "Clock control register 2 (HSI48)",
+            "unused": "FFFEFFFF"
+        }
+    ]
 }

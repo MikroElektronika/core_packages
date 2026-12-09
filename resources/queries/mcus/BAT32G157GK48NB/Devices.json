@@ -1,11 +1,11 @@
 {
     "def_file": "BAT32G157GK48NB.json",
     "family_uid": "BAT32G157",
-    "flash": "0",
+    "flash": "262144",
     "icon": "images/mcu/cmsemicon.png",
     "max_speed": "64.000",
     "name": "BAT32G157GK48NB",
-    "ram": "0",
+    "ram": "32768",
     "sdk_config": "{\"MCU_NAME\":\"BAT32G157GK48NB\",\"CORE_NAME\":\"M0+\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "BAT32G157GK48NB",
