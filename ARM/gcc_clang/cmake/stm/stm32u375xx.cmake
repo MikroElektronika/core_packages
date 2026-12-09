@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^STM32U375CE$|^STM32U375CG$|^STM32U375KE$|^STM32U375KG$|^STM32U375RE$|^STM32U375RG$|^STM32U375VE$|^STM32U375VG$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/doc_ds_202/init_clock.c)
+endif()

@@ -1,0 +1,481 @@
+{
+    "config_registers": [
+        {
+            "address": "40030C00",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "MSISON",
+                    "label": "MSIS clock enable (12 MHz after reset)",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "MSIS off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "MSIS on",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSION",
+                    "label": "HSI16 clock enable",
+                    "mask": "00000800",
+                    "settings": [
+                        {
+                            "label": "HSI16 off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSI16 on",
+                            "value": "00000800"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSI48ON",
+                    "label": "HSI48 clock enable",
+                    "mask": "00004000",
+                    "settings": [
+                        {
+                            "label": "HSI48 off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSI48 on",
+                            "value": "00004000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEON",
+                    "label": "HSE clock enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "HSE off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE on",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEBYP",
+                    "label": "HSE crystal oscillator bypass",
+                    "mask": "00040000",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External clock (bypass)",
+                            "value": "00040000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CR",
+            "unused": "FFFAB7FE",
+            "label": "Clock control register"
+        },
+        {
+            "address": "40030C08",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MSISSEL",
+                    "label": "MSIS oscillator",
+                    "mask": "80000000",
+                    "settings": [
+                        {
+                            "label": "MSIRC0 (96 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "MSIRC1 (24 MHz)",
+                            "value": "80000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MSISDIV",
+                    "label": "MSIS divider",
+                    "mask": "60000000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "20000000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "40000000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "60000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_ICSCR1",
+            "unused": "1FFFFFFF",
+            "label": "Internal clock sources calibration register 1"
+        },
+        {
+            "address": "40030C1C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SW",
+                    "label": "System clock switch",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "MSIS",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSI16",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HSE",
+                            "value": "00000002"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CFGR1",
+            "unused": "FFFFFFFC",
+            "label": "Clock configuration register 1"
+        },
+        {
+            "address": "40030C20",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HPRE",
+                    "label": "AHB prescaler",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/256",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/512",
+                            "value": "0000000F"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PPRE1",
+                    "label": "APB1 prescaler",
+                    "mask": "00000070",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000070"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PPRE2",
+                    "label": "APB2 prescaler",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000700"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CFGR2",
+            "unused": "FFFFF880",
+            "label": "Clock configuration register 2"
+        },
+        {
+            "address": "40030C24",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PPRE3",
+                    "label": "APB3 prescaler",
+                    "mask": "00000070",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000070"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CFGR3",
+            "unused": "FFFFFF8F",
+            "label": "Clock configuration register 3"
+        },
+        {
+            "address": "40030C28",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "BOOSTSEL",
+                    "label": "EPOD booster clock source (used above 24 MHz)",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "None",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "MSIS",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HSI16",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HSE",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "BOOSTDIV",
+                    "label": "EPOD booster clock prescaler (HSI16/HSE: 3 to 16 MHz after it)",
+                    "mask": "0000F000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00004000"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "00005000"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "00006000"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "00007000"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00008000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CFGR4",
+            "unused": "FFFF0FFC",
+            "label": "Clock configuration register 4"
+        },
+        {
+            "address": "40030D10",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSEON",
+                    "label": "LSE oscillator enable",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "LSE off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSE on",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSEBYP",
+                    "label": "LSE oscillator bypass",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External clock (bypass)",
+                            "value": "00000004"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_BDCR",
+            "unused": "FFFFFFFA",
+            "label": "Backup domain control register"
+        },
+        {
+            "address": "4003080C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "R1EN",
+                    "label": "Voltage scaling range",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Range 1 (up to 96 MHz)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "Range 2 (up to 48 MHz)",
+                            "value": "00000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "PWR_VOSR",
+            "unused": "FFFFFFFE",
+            "label": "Voltage scaling register"
+        }
+    ],
+    "core": "M33EF",
+    "delay_src_path": "delays/m33ef/__lib_delays.c",
+    "mcu": "STM32U3B5JI",
+    "clock": "96"
+}

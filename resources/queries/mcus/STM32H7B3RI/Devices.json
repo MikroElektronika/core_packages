@@ -1,7 +1,7 @@
 {
     "def_file":"STM32H7B3RI.json",
     "family_uid":"STM32",
-    "flash":"2048",
+    "flash":"2097152",
     "icon":"images/mcu/stm32.png",
     "max_speed":"280.000",
     "name":"STM32H7B3RI",

@@ -1,7 +1,7 @@
 {
     "def_file":"STM32F730V8.json",
     "family_uid":"STM32",
-    "flash":"64",
+    "flash":"65536",
     "icon":"images/mcu/stm32.png",
     "max_speed":"216.000",
     "name":"STM32F730V8",

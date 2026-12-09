@@ -41,7 +41,10 @@
 
 #include "core_header.h"
 
+/* Register-level clock setup shared with the rest of the family (system_stm32h_7xx.c). */
+extern void systemInit( void );
+
 void clockConfig( void )
 {
-    // TODO
+    systemInit();
 }

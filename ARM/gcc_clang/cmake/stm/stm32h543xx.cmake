@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^STM32H543CE$|^STM32H543CG$|^STM32H543RE$|^STM32H543RG$|^STM32H543UG$|^STM32H543VE$|^STM32H543VG$|^STM32H543ZE$|^STM32H543ZG$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/doc_ds_92/init_clock.c)
+endif()
