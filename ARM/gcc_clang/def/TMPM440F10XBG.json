@@ -1,0 +1,128 @@
+{
+    "core": "M4EF",
+    "delay_src_path": "delays/m4ef/__lib_delays.c",
+    "mcu": "TMPM440F10XBG",
+    "clock": 100,
+    "config_registers": [
+        {
+            "address": "400F3000",
+            "default": "00010000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "GEAR",
+                    "label": "High-speed clock gear (fsys)",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "fsys = fc",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "fsys = fc / 2",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "fsys = fc / 4",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "fsys = fc / 8",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "fsys = fc / 16",
+                            "value": "00000007"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_CGSYSCR",
+            "label": "System control register",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "400F3004",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000004",
+                    "key": "PLLON",
+                    "label": "PLL operation",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "PLL stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLL oscillation enabled",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00020000",
+                    "key": "OSCSEL",
+                    "label": "High-speed oscillation (fosc) source",
+                    "mask": "00020000",
+                    "settings": [
+                        {
+                            "label": "Internal high-speed oscillator (10 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External high-speed oscillator (crystal on X1/X2)",
+                            "value": "00020000"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_CGOSCCR",
+            "label": "Oscillation control register",
+            "unused": "FFFDFFFB"
+        },
+        {
+            "address": "400F300C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "PLLSEL",
+                    "label": "fc source (PLLSEL)",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "fc = fosc (PLL not used)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "fc = fPLL",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "0000E89A",
+                    "key": "PLLSET",
+                    "label": "PLL multiplication setting (PLLSET, Toshiba system_TMPM440.c constant)",
+                    "mask": "0000FFFE",
+                    "settings": [
+                        {
+                            "label": "fosc 10 MHz: fc = fosc x 10",
+                            "value": "0000E89A"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_CGPLLSEL",
+            "label": "PLL selection register",
+            "unused": "FFFF0000"
+        }
+    ]
+}

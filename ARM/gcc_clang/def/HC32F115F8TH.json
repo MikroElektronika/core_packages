@@ -2,5 +2,215 @@
     "core": "M0+",
     "delay_src_path": "delays/M0+/__lib_delays.c",
     "mcu": "HC32F115F8TH",
-    "clock": "1"
+    "clock": 48,
+    "config_registers": [
+        {
+            "address": "40000A82",
+            "default": "0000000F",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HRCFREQS",
+                    "label": "HRC frequency",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "48 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "24 MHz",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "12 MHz",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "6 MHz",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "3 MHz",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "1.5 MHz",
+                            "value": "00000005"
+                        }
+                    ]
+                }
+            ],
+            "key": "EFM_HRCCFGR",
+            "label": "HRC frequency (ICG0.HRCFREQS[3] = 1: 48 MHz group)",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "40014410",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "XTALSTP",
+                    "label": "XTAL",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Running",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Stopped",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_XTALCR",
+            "label": "XTAL (external high-speed crystal) control",
+            "unused": "FFFFFFFE"
+        },
+        {
+            "address": "40014414",
+            "default": "00000080",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000020",
+                    "key": "XTALDRV",
+                    "label": "XTAL drive",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "High (20 MHz crystal)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Middle (10-20 MHz crystal)",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "Low (4-10 MHz crystal)",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "Ultra low (4 MHz crystal)",
+                            "value": "00000030"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "XTALMS",
+                    "label": "XTAL mode",
+                    "mask": "00000040",
+                    "settings": [
+                        {
+                            "label": "Oscillator",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External clock input",
+                            "value": "00000040"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000080",
+                    "key": "SUPDRV",
+                    "label": "XTAL super drive at start-up",
+                    "mask": "00000080",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000080"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_XTALCFGR",
+            "label": "XTAL configuration",
+            "unused": "FFFFFF0F"
+        },
+        {
+            "address": "4001440C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CKSW",
+                    "label": "System clock source",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "HRC",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "XTAL",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_CKSWR",
+            "label": "System clock source switch",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "40014408",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SCKDIV",
+                    "label": "HCLK prescaler",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "00000006"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_SCKDIVR",
+            "label": "System clock divider",
+            "unused": "FFFFFFF8"
+        }
+    ]
 }

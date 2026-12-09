@@ -1269,7 +1269,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "3C000000",
+                    "init": "2E000000",
                     "key": "PLL0SELCORR",
                     "label": "PLL correction value (Fosc / 450000)",
                     "mask": "FE000000",
@@ -1284,11 +1284,11 @@
                         },
                         {
                             "label": "Fosc = 10 MHz",
-                            "value": "3C000000"
+                            "value": "2E000000"
                         },
                         {
                             "label": "Fosc = 12 MHz",
-                            "value": "4C000000"
+                            "value": "36000000"
                         }
                     ]
                 }
