@@ -1,0 +1,116 @@
+{
+    "core": "M0+",
+    "delay_src_path": "delays/m0+/__lib_delays.c",
+    "mcu": "G32M3101G8",
+    "clock": 64,
+    "config_registers": [
+        {
+            "address": "40020408",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SW",
+                    "label": "System clock source",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "HSI (64 MHz internal RC)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSI (32.768 kHz internal RC)",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HDIV",
+                    "label": "AHB divider (HCLK)",
+                    "mask": "00000070",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "SYSCLK / 128",
+                            "value": "00000070"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PDIV",
+                    "label": "APB divider (PCLK)",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK / 2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "HCLK / 4",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "HCLK / 8",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "HCLK / 16",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "HCLK / 32",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "HCLK / 64",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "HCLK / 128",
+                            "value": "00000700"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCU_SCCR",
+            "label": "System clock control register (system clock, dividers)",
+            "unused": "FFFFF88E"
+        }
+    ]
+}

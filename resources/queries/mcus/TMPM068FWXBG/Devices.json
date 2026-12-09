@@ -1,0 +1,18 @@
+{
+    "def_file": "TMPM068FWXBG.json",
+    "family_uid": "TX00",
+    "flash": "131072",
+    "icon": "images/mcu/toshiba.png",
+    "max_speed": "24.000",
+    "name": "TMPM068FWXBG",
+    "ram": "16384",
+    "sdk_config": "{\"MCU_NAME\":\"TMPM068FWXBG\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "TMPM068FWXBG",
+    "vendor": "Toshiba",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_tmpm06x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_tmpm06x\"}"
+}
