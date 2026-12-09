@@ -1,605 +1,277 @@
-/**
-  ******************************************************************************
-  * @file      tmpm4l1fwug.s
-  * @author    Ivan Ruzavin (MikroE)
-  * @brief     tmpm4l1fwug device vector table for GCC/CLANG based toolchains.
-  *            This module performs:
-  *                - Set the initial SP
-  *                - Set the initial PC == Reset_Handler,
-  *                - Set the vector table entries with the exceptions ISR address
-  *                - Branches to main in the C library (which eventually
-  *                  calls main()).
-  *            After Reset the Cortex-M4 processor is in Thread mode,
-  *            priority is Privileged, and the Stack is set to Main.
-  ******************************************************************************
-  * @attention
-  *
-  * Copyright (c) ${COPYRIGHT_YEAR_MIKROE} MikroElektronika.
-  * All rights reserved.
-  *
-  * This software is licensed under terms that can be found in the LICENSE file
-  * in the root directory of this software component.
-  * If no LICENSE file comes with this software, it is provided AS-IS.
-  *
-  ******************************************************************************
-  */
+/*
+******************************************************************************
+**
+** @file        : tmpm4l1fwug.s
+** @author      : Ivan Ruzavin (MikroE)
+** @brief       : Startup file for TMPM4L1FWUG Device
+**                Core: ARM Cortex-M4
+**
+**  Target      : TOSHIBA TMPM4L1FWUG
+**
+**  Distribution: The file is distributed as is, without any warranty
+**                of any kind.
+**
+******************************************************************************
+** @attention
+**
+** Copyright (c) ${COPYRIGHT_YEAR_MIKROE} MikroElektronika.
+** All rights reserved.
+**
+** This software is licensed under terms that can be found in the LICENSE file
+** in the root directory of this software component.
+** If no LICENSE file comes with this software, it is provided AS-IS.
+**
+******************************************************************************
+*/
+                .syntax  unified
+                .arch    armv7e-m
 
-.syntax unified
-.cpu cortex-m4
-.fpu softvfp
-.thumb
+                .section .vectors, "a", %progbits
+                .align   2
+                .globl   __Vectors
+                .globl   __Vectors_End
+                .globl   __Vectors_Size
+__Vectors:
+                .long    __StackTop                         /*     Top of Stack */
+                .long    Reset_Handler                      /*     Reset Handler */
+                .long    NMI_Handler                        /* -14 NMI Handler */
+                .long    HardFault_Handler                  /* -13 Hard Fault Handler */
+                .long    MemManage_Handler                  /* -12 MPU Fault Handler */
+                .long    BusFault_Handler                   /* -11 Bus Fault Handler */
+                .long    UsageFault_Handler                 /* -10 Usage Fault Handler */
+                .long    0                                  /*     Reserved */
+                .long    0                                  /*     Reserved */
+                .long    0                                  /*     Reserved */
+                .long    0                                  /*     Reserved */
+                .long    SVC_Handler                        /*  -5 SVCall Handler */
+                .long    DebugMon_Handler                   /*  -4 Debug Monitor Handler */
+                .long    0                                  /*     Reserved */
+                .long    PendSV_Handler                     /*  -2 PendSV Handler */
+                .long    SysTick_Handler                    /*  -1 SysTick Handler */
 
-.global  g_pfnVectors
-.global  Default_Handler
+                /* Interrupts */
+                .long    INT00_Handler                        /*   0 INT00 */
+                .long    INT01_Handler                        /*   1 INT01 */
+                .long    INT02_Handler                        /*   2 INT02 */
+                .long    INT03_Handler                        /*   3 INT03 */
+                .long    INT04_Handler                        /*   4 INT04 */
+                .long    INT05_Handler                        /*   5 INT05 */
+                .long    INT06_Handler                        /*   6 INT06 */
+                .long    Interrupt7_Handler                   /*   7 Reserved */
+                .long    INTT32A00_AT_CT_Handler              /*   8 INTT32A00_AT_CT */
+                .long    INTT32A00_A01_C0_Handler             /*   9 INTT32A00_A01_C0 */
+                .long    INTT32A00_BT_C1_Handler              /*  10 INTT32A00_BT_C1 */
+                .long    INTT32A00_B01_Handler                /*  11 INTT32A00_B01 */
+                .long    INTT32A01_AT_CT_Handler              /*  12 INTT32A01_AT_CT */
+                .long    INTT32A01_A01_C0_Handler             /*  13 INTT32A01_A01_C0 */
+                .long    INTT32A01_BT_C1_Handler              /*  14 INTT32A01_BT_C1 */
+                .long    INTT32A01_B01_Handler                /*  15 INTT32A01_B01 */
+                .long    INTT32A02_AT_CT_Handler              /*  16 INTT32A02_AT_CT */
+                .long    INTT32A02_A01_C0_Handler             /*  17 INTT32A02_A01_C0 */
+                .long    INTT32A02_BT_C1_Handler              /*  18 INTT32A02_BT_C1 */
+                .long    INTT32A02_B01_Handler                /*  19 INTT32A02_B01 */
+                .long    INTT32A03_AT_CT_Handler              /*  20 INTT32A03_AT_CT */
+                .long    INTT32A03_A01_C0_Handler             /*  21 INTT32A03_A01_C0 */
+                .long    INTT32A03_BT_C1_Handler              /*  22 INTT32A03_BT_C1 */
+                .long    INTT32A03_B01_Handler                /*  23 INTT32A03_B01 */
+                .long    INTVCN0_Handler                      /*  24 INTVCN0 */
+                .long    INTVCT0_Handler                      /*  25 INTVCT0 */
+                .long    INTEMG0_Handler                      /*  26 INTEMG0 */
+                .long    INTOVV0_Handler                      /*  27 INTOVV0 */
+                .long    INTPWM0_Handler                      /*  28 INTPWM0 */
+                .long    INTENC00_Handler                     /*  29 INTENC00 */
+                .long    INTENC01_Handler                     /*  30 INTENC01 */
+                .long    Interrupt31_Handler                  /*  31 Reserved */
+                .long    INTADAPDA_Handler                    /*  32 INTADAPDA */
+                .long    INTADAPDB_Handler                    /*  33 INTADAPDB */
+                .long    INTADACP0_Handler                    /*  34 INTADACP0 */
+                .long    INTADACP1_Handler                    /*  35 INTADACP1 */
+                .long    INTADATRG_Handler                    /*  36 INTADATRG */
+                .long    INTADASGL_Handler                    /*  37 INTADASGL */
+                .long    INTADACNT_Handler                    /*  38 INTADACNT */
+                .long    INTT0RX_Handler                      /*  39 INTT0RX */
+                .long    INTT0TX_Handler                      /*  40 INTT0TX */
+                .long    INTT0ERR_Handler                     /*  41 INTT0ERR */
+                .long    INTT1RX_Handler                      /*  42 INTT1RX */
+                .long    INTT1TX_Handler                      /*  43 INTT1TX */
+                .long    INTT1ERR_Handler                     /*  44 INTT1ERR */
+                .long    INTT2RX_Handler                      /*  45 INTT2RX */
+                .long    INTT2TX_Handler                      /*  46 INTT2TX */
+                .long    INTT2ERR_Handler                     /*  47 INTT2ERR */
+                .long    INTUART0RX_Handler                   /*  48 INTUART0RX */
+                .long    INTUART0TX_Handler                   /*  49 INTUART0TX */
+                .long    INTUART0ERR_Handler                  /*  50 INTUART0ERR */
+                .long    INTUART1RX_Handler                   /*  51 INTUART1RX */
+                .long    INTUART1TX_Handler                   /*  52 INTUART1TX */
+                .long    INTUART1ERR_Handler                  /*  53 INTUART1ERR */
+                .long    INTUART2RX_Handler                   /*  54 INTUART2RX */
+                .long    INTUART2TX_Handler                   /*  55 INTUART2TX */
+                .long    INTUART2ERR_Handler                  /*  56 INTUART2ERR */
+                .long    INTPARI0_Handler                     /*  57 INTPARI0 */
+                .long    INTFLCRDY_Handler                    /*  58 INTFLCRDY */
+__Vectors_End:
+                .equ     __Vectors_Size, __Vectors_End - __Vectors
+                .size    __Vectors, . - __Vectors
 
-.section  .text.Reset_Handler
-    .weak  Reset_Handler
-    .type  Reset_Handler, %function
 
+                .thumb
+                .section .text
+                .align   2
+
+                .thumb_func
+                .type    Reset_Handler, %function
+                .globl   Reset_Handler
+                .fnstart
 Reset_Handler:
-    /* set stack pointer */
-    ldr sp, =_estack
-    /* Call the clock system intitialization function.*/
-    bl clockConfig
-    /* Call static constructors */
-    bl __libc_init_array
-    /* Call the application's entry point.*/
-    bl main
-    bx lr
+                bl       SystemInit
 
-.size  Reset_Handler, .-Reset_Handler
+                ldr      r4, =__copy_table_start__
+                ldr      r5, =__copy_table_end__
 
-/**
- * @brief  This is the code that gets called when the processor receives an
- *         unexpected interrupt.  This simply enters an infinite loop, preserving
- *         the system state for examination by a debugger.
- * @param  None
- * @retval None
+.L_loop0:
+                cmp      r4, r5
+                bge      .L_loop0_done
+                ldr      r1, [r4]
+                ldr      r2, [r4, #4]
+                ldr      r3, [r4, #8]
+
+.L_loop0_0:
+                subs     r3, #4
+                ittt     ge
+                ldrge    r0, [r1, r3]
+                strge    r0, [r2, r3]
+                bge      .L_loop0_0
+
+                adds     r4, #12
+                b        .L_loop0
+.L_loop0_done:
+
+                ldr      r3, =__zero_table_start__
+                ldr      r4, =__zero_table_end__
+
+.L_loop2:
+                cmp      r3, r4
+                bge      .L_loop2_done
+                ldr      r1, [r3]
+                ldr      r2, [r3, #4]
+                movs     r0, 0
+
+.L_loop2_0:
+                subs     r2, #4
+                itt      ge
+                strge    r0, [r1, r2]
+                bge      .L_loop2_0
+
+                adds     r3, #8
+                b        .L_loop2
+.L_loop2_done:
+
+                bl       main
+
+                .fnend
+                .size    Reset_Handler, . - Reset_Handler
+
+/* The default macro is not used for HardFault_Handler
+ * because this results in a poor debug illusion.
  */
-.section  .text.Default_Handler,"ax",%progbits
+                .thumb_func
+                .type    HardFault_Handler, %function
+                .weak    HardFault_Handler
+                .fnstart
+HardFault_Handler:
+                b        .
+                .fnend
+                .size    HardFault_Handler, . - HardFault_Handler
+
+                .thumb_func
+                .type    Default_Handler, %function
+                .weak    Default_Handler
+                .fnstart
 Default_Handler:
-    Infinite_Loop:
-        b  Infinite_Loop
-        .size  Default_Handler, .-Default_Handler
-        .section  .isr_vector,"a",%progbits
-        .type  g_pfnVectors, %object
-        .size  g_pfnVectors, .-g_pfnVectors
-
-g_pfnVectors:
-    .word  _estack
-    .word  Reset_Handler
-    .word  NMI_Handler
-    .word  HardFault_Handler
-    .word  MemManage_Handler
-    .word  BusFault_Handler
-    .word  UsageFault_Handler
-    .word  0
-    .word  0
-    .word  0
-    .word  0
-    .word  SVC_Handler
-    .word  DebugMon_Handler
-    .word  0
-    .word  PendSV_Handler
-    .word  SysTick_Handler
-
-    /* External Interrupts */
-    .word  INT00_Handler
-    .word  INT01_Handler
-    .word  INT02_Handler
-    .word  INT03_Handler
-    .word  INT04_Handler
-    .word  INT05_Handler
-    .word  INT06_Handler
-    .word  INT07_Handler
-    .word  INT08_Handler
-    .word  INT09_Handler
-    .word  INT10_Handler
-    .word  INT11_Handler
-    .word  INT12_Handler
-    .word  INT13_Handler
-    .word  INT14_Handler
-    .word  INT15_Handler
-    .word  INT16_Handler
-    .word  INT17_Handler
-    .word  INT18_Handler
-    .word  0
-    .word  0
-    .word  INT21_Handler
-    .word  INTVCN0_Handler
-    .word  INTVCT0_Handler
-    .word  INTEMG0_Handler
-    .word  INTEMG1_Handler
-    .word  INTEMG2_Handler
-    .word  INTOVV0_Handler
-    .word  INTOVV1_Handler
-    .word  INTOVV2_Handler
-    .word  INTPWM0_Handler
-    .word  INTPWM1_Handler
-    .word  INTPWM2_Handler
-    .word  INTENC00_Handler
-    .word  INTENC01_Handler
-    .word  INTENC10_Handler
-    .word  INTENC11_Handler
-    .word  INTENC20_Handler
-    .word  INTENC21_Handler
-    .word  INTADAPDA_Handler
-    .word  INTADAPDB_Handler
-    .word  INTADACP0_Handler
-    .word  INTADACP1_Handler
-    .word  INTADATRG_Handler
-    .word  INTADASGL_Handler
-    .word  INTADACNT_Handler
-    .word  INTADBPDA_Handler
-    .word  INTADBPDB_Handler
-    .word  INTADBCP0_Handler
-    .word  INTADBCP1_Handler
-    .word  INTADBTRG_Handler
-    .word  INTADBSGL_Handler
-    .word  INTADBCNT_Handler
-    .word  INTADCPDA_Handler
-    .word  INTADCPDB_Handler
-    .word  INTADCCP0_Handler
-    .word  INTADCCP1_Handler
-    .word  INTADCTRG_Handler
-    .word  INTADCSGL_Handler
-    .word  INTADCCNT_Handler
-    .word  INTSC0RX_Handler
-    .word  INTSC0TX_Handler
-    .word  INTSC0ERR_Handler
-    .word  INTSC1RX_Handler
-    .word  INTSC1TX_Handler
-    .word  INTSC1ERR_Handler
-    .word  INTSC2RX_Handler
-    .word  INTSC2TX_Handler
-    .word  INTSC2ERR_Handler
-    .word  INTSC3RX_Handler
-    .word  INTSC3TX_Handler
-    .word  INTSC3ERR_Handler
-    .word  INTI2C0NST_Handler
-    .word  INTI2C0ATX_Handler
-    .word  INTI2C0BRX_Handler
-    .word  INTI2C0NA_Handler
-    .word  INTI2C1NST_Handler
-    .word  INTI2C1ATX_Handler
-    .word  INTI2C1BRX_Handler
-    .word  INTI2C1NA_Handler
-    .word  0
-    .word  0
-    .word  0
-    .word  INTT32A00AC_Handler
-    .word  INTT32A00ACCAP0_Handler
-    .word  INTT32A00ACCAP1_Handler
-    .word  INTT32A00B_Handler
-    .word  INTT32A00BCAP0_Handler
-    .word  INTT32A00BCAP1_Handler
-    .word  INTT32A01AC_Handler
-    .word  INTT32A01ACCAP0_Handler
-    .word  INTT32A01ACCAP1_Handler
-    .word  INTT32A01B_Handler
-    .word  INTT32A01BCAP0_Handler
-    .word  INTT32A01BCAP1_Handler
-    .word  INTT32A02AC_Handler
-    .word  INTT32A02ACCAP0_Handler
-    .word  INTT32A02ACCAP1_Handler
-    .word  INTT32A02B_Handler
-    .word  INTT32A02BCAP0_Handler
-    .word  INTT32A02BCAP1_Handler
-    .word  INTT32A03AC_Handler
-    .word  INTT32A03ACCAP0_Handler
-    .word  INTT32A03ACCAP1_Handler
-    .word  INTT32A03B_Handler
-    .word  INTT32A03BCAP0_Handler
-    .word  INTT32A03BCAP1_Handler
-    .word  INTT32A04AC_Handler
-    .word  INTT32A04ACCAP0_Handler
-    .word  INTT32A04ACCAP1_Handler
-    .word  INTT32A04B_Handler
-    .word  INTT32A04BCAP0_Handler
-    .word  INTT32A04BCAP1_Handler
-    .word  INTT32A05AC_Handler
-    .word  INTT32A05ACCAP0_Handler
-    .word  INTT32A05ACCAP1_Handler
-    .word  INTT32A05B_Handler
-    .word  INTT32A05BCAP0_Handler
-    .word  INTT32A05BCAP1_Handler
-    .word  INTPARI0_Handler
-    .word  INTPARI1_Handler
-    .word  INTDMAATC_Handler
-    .word  INTDMAAERR_Handler
-    .word  INTFLCRDY_Handler
-    .word  INTFLDRDY_Handler
-
-/*******************************************************************************
-*
-* Provide weak aliases for each Exception handler to the Default_Handler.
-* As they are weak aliases, any function with the same name will override
-* this definition.
-*
-*******************************************************************************/
-    .weak      NMI_Handler
-    .thumb_set NMI_Handler,Default_Handler
-
-    .weak      HardFault_Handler
-    .thumb_set HardFault_Handler,Default_Handler
-
-    .weak      MemManage_Handler
-    .thumb_set MemManage_Handler,Default_Handler
-
-    .weak      BusFault_Handler
-    .thumb_set BusFault_Handler,Default_Handler
-
-    .weak      UsageFault_Handler
-    .thumb_set UsageFault_Handler,Default_Handler
-
-    .weak      SVC_Handler
-    .thumb_set SVC_Handler,Default_Handler
-
-    .weak      DebugMon_Handler
-    .thumb_set DebugMon_Handler,Default_Handler
-
-    .weak      PendSV_Handler
-    .thumb_set PendSV_Handler,Default_Handler
-
-    .weak      SysTick_Handler
-    .thumb_set SysTick_Handler,Default_Handler
-
-    .weak      INT00_Handler
-    .thumb_set INT00_Handler,Default_Handler
-
-    .weak      INT01_Handler
-    .thumb_set INT01_Handler,Default_Handler
-
-    .weak      INT02_Handler
-    .thumb_set INT02_Handler,Default_Handler
-
-    .weak      INT03_Handler
-    .thumb_set INT03_Handler,Default_Handler
-
-    .weak      INT04_Handler
-    .thumb_set INT04_Handler,Default_Handler
-
-    .weak      INT05_Handler
-    .thumb_set INT05_Handler,Default_Handler
-
-    .weak      INT06_Handler
-    .thumb_set INT06_Handler,Default_Handler
-
-    .weak      INT07_Handler
-    .thumb_set INT07_Handler,Default_Handler
-
-    .weak      INT08_Handler
-    .thumb_set INT08_Handler,Default_Handler
-
-    .weak      INT09_Handler
-    .thumb_set INT09_Handler,Default_Handler
-
-    .weak      INT10_Handler
-    .thumb_set INT10_Handler,Default_Handler
-
-    .weak      INT11_Handler
-    .thumb_set INT11_Handler,Default_Handler
-
-    .weak      INT12_Handler
-    .thumb_set INT12_Handler,Default_Handler
-
-    .weak      INT13_Handler
-    .thumb_set INT13_Handler,Default_Handler
-
-    .weak      INT14_Handler
-    .thumb_set INT14_Handler,Default_Handler
-
-    .weak      INT15_Handler
-    .thumb_set INT15_Handler,Default_Handler
-
-    .weak      INT16_Handler
-    .thumb_set INT16_Handler,Default_Handler
-
-    .weak      INT17_Handler
-    .thumb_set INT17_Handler,Default_Handler
-
-    .weak      INT18_Handler
-    .thumb_set INT18_Handler,Default_Handler
-
-    .weak      INT21_Handler
-    .thumb_set INT21_Handler,Default_Handler
-
-    .weak      INTVCN0_Handler
-    .thumb_set INTVCN0_Handler,Default_Handler
-
-    .weak      INTVCT0_Handler
-    .thumb_set INTVCT0_Handler,Default_Handler
-
-    .weak      INTEMG0_Handler
-    .thumb_set INTEMG0_Handler,Default_Handler
-
-    .weak      INTEMG1_Handler
-    .thumb_set INTEMG1_Handler,Default_Handler
-
-    .weak      INTEMG2_Handler
-    .thumb_set INTEMG2_Handler,Default_Handler
-
-    .weak      INTOVV0_Handler
-    .thumb_set INTOVV0_Handler,Default_Handler
-
-    .weak      INTOVV1_Handler
-    .thumb_set INTOVV1_Handler,Default_Handler
-
-    .weak      INTOVV2_Handler
-    .thumb_set INTOVV2_Handler,Default_Handler
-
-    .weak      INTPWM0_Handler
-    .thumb_set INTPWM0_Handler,Default_Handler
-
-    .weak      INTPWM1_Handler
-    .thumb_set INTPWM1_Handler,Default_Handler
-
-    .weak      INTPWM2_Handler
-    .thumb_set INTPWM2_Handler,Default_Handler
-
-    .weak      INTENC00_Handler
-    .thumb_set INTENC00_Handler,Default_Handler
-
-    .weak      INTENC01_Handler
-    .thumb_set INTENC01_Handler,Default_Handler
-
-    .weak      INTENC10_Handler
-    .thumb_set INTENC10_Handler,Default_Handler
-
-    .weak      INTENC11_Handler
-    .thumb_set INTENC11_Handler,Default_Handler
-
-    .weak      INTENC20_Handler
-    .thumb_set INTENC20_Handler,Default_Handler
-
-    .weak      INTENC21_Handler
-    .thumb_set INTENC21_Handler,Default_Handler
-
-    .weak      INTADAPDA_Handler
-    .thumb_set INTADAPDA_Handler,Default_Handler
-
-    .weak      INTADAPDB_Handler
-    .thumb_set INTADAPDB_Handler,Default_Handler
-
-    .weak      INTADACP0_Handler
-    .thumb_set INTADACP0_Handler,Default_Handler
-
-    .weak      INTADACP1_Handler
-    .thumb_set INTADACP1_Handler,Default_Handler
-
-    .weak      INTADATRG_Handler
-    .thumb_set INTADATRG_Handler,Default_Handler
-
-    .weak      INTADASGL_Handler
-    .thumb_set INTADASGL_Handler,Default_Handler
-
-    .weak      INTADACNT_Handler
-    .thumb_set INTADACNT_Handler,Default_Handler
-
-    .weak      INTADBPDA_Handler
-    .thumb_set INTADBPDA_Handler,Default_Handler
-
-    .weak      INTADBPDB_Handler
-    .thumb_set INTADBPDB_Handler,Default_Handler
-
-    .weak      INTADBCP0_Handler
-    .thumb_set INTADBCP0_Handler,Default_Handler
-
-    .weak      INTADBCP1_Handler
-    .thumb_set INTADBCP1_Handler,Default_Handler
-
-    .weak      INTADBTRG_Handler
-    .thumb_set INTADBTRG_Handler,Default_Handler
-
-    .weak      INTADBSGL_Handler
-    .thumb_set INTADBSGL_Handler,Default_Handler
-
-    .weak      INTADBCNT_Handler
-    .thumb_set INTADBCNT_Handler,Default_Handler
-
-    .weak      INTADCPDA_Handler
-    .thumb_set INTADCPDA_Handler,Default_Handler
-
-    .weak      INTADCPDB_Handler
-    .thumb_set INTADCPDB_Handler,Default_Handler
-
-    .weak      INTADCCP0_Handler
-    .thumb_set INTADCCP0_Handler,Default_Handler
-
-    .weak      INTADCCP1_Handler
-    .thumb_set INTADCCP1_Handler,Default_Handler
-
-    .weak      INTADCTRG_Handler
-    .thumb_set INTADCTRG_Handler,Default_Handler
-
-    .weak      INTADCSGL_Handler
-    .thumb_set INTADCSGL_Handler,Default_Handler
-
-    .weak      INTADCCNT_Handler
-    .thumb_set INTADCCNT_Handler,Default_Handler
-
-    .weak      INTSC0RX_Handler
-    .thumb_set INTSC0RX_Handler,Default_Handler
-
-    .weak      INTSC0TX_Handler
-    .thumb_set INTSC0TX_Handler,Default_Handler
-
-    .weak      INTSC0ERR_Handler
-    .thumb_set INTSC0ERR_Handler,Default_Handler
-
-    .weak      INTSC1RX_Handler
-    .thumb_set INTSC1RX_Handler,Default_Handler
-
-    .weak      INTSC1TX_Handler
-    .thumb_set INTSC1TX_Handler,Default_Handler
-
-    .weak      INTSC1ERR_Handler
-    .thumb_set INTSC1ERR_Handler,Default_Handler
-
-    .weak      INTSC2RX_Handler
-    .thumb_set INTSC2RX_Handler,Default_Handler
-
-    .weak      INTSC2TX_Handler
-    .thumb_set INTSC2TX_Handler,Default_Handler
-
-    .weak      INTSC2ERR_Handler
-    .thumb_set INTSC2ERR_Handler,Default_Handler
-
-    .weak      INTSC3RX_Handler
-    .thumb_set INTSC3RX_Handler,Default_Handler
-
-    .weak      INTSC3TX_Handler
-    .thumb_set INTSC3TX_Handler,Default_Handler
-
-    .weak      INTSC3ERR_Handler
-    .thumb_set INTSC3ERR_Handler,Default_Handler
-
-    .weak      INTI2C0NST_Handler
-    .thumb_set INTI2C0NST_Handler,Default_Handler
-
-    .weak      INTI2C0ATX_Handler
-    .thumb_set INTI2C0ATX_Handler,Default_Handler
-
-    .weak      INTI2C0BRX_Handler
-    .thumb_set INTI2C0BRX_Handler,Default_Handler
-
-    .weak      INTI2C0NA_Handler
-    .thumb_set INTI2C0NA_Handler,Default_Handler
-
-    .weak      INTI2C1NST_Handler
-    .thumb_set INTI2C1NST_Handler,Default_Handler
-
-    .weak      INTI2C1ATX_Handler
-    .thumb_set INTI2C1ATX_Handler,Default_Handler
-
-    .weak      INTI2C1BRX_Handler
-    .thumb_set INTI2C1BRX_Handler,Default_Handler
-
-    .weak      INTI2C1NA_Handler
-    .thumb_set INTI2C1NA_Handler,Default_Handler
-
-    .weak      INTT32A00AC_Handler
-    .thumb_set INTT32A00AC_Handler,Default_Handler
-
-    .weak      INTT32A00ACCAP0_Handler
-    .thumb_set INTT32A00ACCAP0_Handler,Default_Handler
-
-    .weak      INTT32A00ACCAP1_Handler
-    .thumb_set INTT32A00ACCAP1_Handler,Default_Handler
-
-    .weak      INTT32A00B_Handler
-    .thumb_set INTT32A00B_Handler,Default_Handler
-
-    .weak      INTT32A00BCAP0_Handler
-    .thumb_set INTT32A00BCAP0_Handler,Default_Handler
-
-    .weak      INTT32A00BCAP1_Handler
-    .thumb_set INTT32A00BCAP1_Handler,Default_Handler
-
-    .weak      INTT32A01AC_Handler
-    .thumb_set INTT32A01AC_Handler,Default_Handler
-
-    .weak      INTT32A01ACCAP0_Handler
-    .thumb_set INTT32A01ACCAP0_Handler,Default_Handler
-
-    .weak      INTT32A01ACCAP1_Handler
-    .thumb_set INTT32A01ACCAP1_Handler,Default_Handler
-
-    .weak      INTT32A01B_Handler
-    .thumb_set INTT32A01B_Handler,Default_Handler
-
-    .weak      INTT32A01BCAP0_Handler
-    .thumb_set INTT32A01BCAP0_Handler,Default_Handler
-
-    .weak      INTT32A01BCAP1_Handler
-    .thumb_set INTT32A01BCAP1_Handler,Default_Handler
-
-    .weak      INTT32A02AC_Handler
-    .thumb_set INTT32A02AC_Handler,Default_Handler
-
-    .weak      INTT32A02ACCAP0_Handler
-    .thumb_set INTT32A02ACCAP0_Handler,Default_Handler
-
-    .weak      INTT32A02ACCAP1_Handler
-    .thumb_set INTT32A02ACCAP1_Handler,Default_Handler
-
-    .weak      INTT32A02B_Handler
-    .thumb_set INTT32A02B_Handler,Default_Handler
-
-    .weak      INTT32A02BCAP0_Handler
-    .thumb_set INTT32A02BCAP0_Handler,Default_Handler
-
-    .weak      INTT32A02BCAP1_Handler
-    .thumb_set INTT32A02BCAP1_Handler,Default_Handler
-
-    .weak      INTT32A03AC_Handler
-    .thumb_set INTT32A03AC_Handler,Default_Handler
-
-    .weak      INTT32A03ACCAP0_Handler
-    .thumb_set INTT32A03ACCAP0_Handler,Default_Handler
-
-    .weak      INTT32A03ACCAP1_Handler
-    .thumb_set INTT32A03ACCAP1_Handler,Default_Handler
-
-    .weak      INTT32A03B_Handler
-    .thumb_set INTT32A03B_Handler,Default_Handler
-
-    .weak      INTT32A03BCAP0_Handler
-    .thumb_set INTT32A03BCAP0_Handler,Default_Handler
-
-    .weak      INTT32A03BCAP1_Handler
-    .thumb_set INTT32A03BCAP1_Handler,Default_Handler
-
-    .weak      INTT32A04AC_Handler
-    .thumb_set INTT32A04AC_Handler,Default_Handler
-
-    .weak      INTT32A04ACCAP0_Handler
-    .thumb_set INTT32A04ACCAP0_Handler,Default_Handler
-
-    .weak      INTT32A04ACCAP1_Handler
-    .thumb_set INTT32A04ACCAP1_Handler,Default_Handler
-
-    .weak      INTT32A04B_Handler
-    .thumb_set INTT32A04B_Handler,Default_Handler
-
-    .weak      INTT32A04BCAP0_Handler
-    .thumb_set INTT32A04BCAP0_Handler,Default_Handler
-
-    .weak      INTT32A04BCAP1_Handler
-    .thumb_set INTT32A04BCAP1_Handler,Default_Handler
-
-    .weak      INTT32A05AC_Handler
-    .thumb_set INTT32A05AC_Handler,Default_Handler
-
-    .weak      INTT32A05ACCAP0_Handler
-    .thumb_set INTT32A05ACCAP0_Handler,Default_Handler
-
-    .weak      INTT32A05ACCAP1_Handler
-    .thumb_set INTT32A05ACCAP1_Handler,Default_Handler
-
-    .weak      INTT32A05B_Handler
-    .thumb_set INTT32A05B_Handler,Default_Handler
-
-    .weak      INTT32A05BCAP0_Handler
-    .thumb_set INTT32A05BCAP0_Handler,Default_Handler
-
-    .weak      INTT32A05BCAP1_Handler
-    .thumb_set INTT32A05BCAP1_Handler,Default_Handler
-
-    .weak      INTPARI0_Handler
-    .thumb_set INTPARI0_Handler,Default_Handler
-
-    .weak      INTPARI1_Handler
-    .thumb_set INTPARI1_Handler,Default_Handler
-
-    .weak      INTDMAATC_Handler
-    .thumb_set INTDMAATC_Handler,Default_Handler
-
-    .weak      INTDMAAERR_Handler
-    .thumb_set INTDMAAERR_Handler,Default_Handler
-
-    .weak      INTFLCRDY_Handler
-    .thumb_set INTFLCRDY_Handler,Default_Handler
-
-    .weak      INTFLDRDY_Handler
-    .thumb_set INTFLDRDY_Handler,Default_Handler
+                b        .
+                .fnend
+                .size    Default_Handler, . - Default_Handler
+
+/* Macro to define default exception/interrupt handlers.
+ * Default handler are weak symbols with an endless loop.
+ * They can be overwritten by real handlers.
+ */
+                .macro   Set_Default_Handler  Handler_Name
+                .weak    \Handler_Name
+                .set     \Handler_Name, Default_Handler
+                .endm
+
+
+/* Default exception/interrupt handler */
+
+                Set_Default_Handler  NMI_Handler
+                Set_Default_Handler  MemManage_Handler
+                Set_Default_Handler  BusFault_Handler
+                Set_Default_Handler  UsageFault_Handler
+                Set_Default_Handler  SVC_Handler
+                Set_Default_Handler  DebugMon_Handler
+                Set_Default_Handler  PendSV_Handler
+                Set_Default_Handler  SysTick_Handler
+
+                Set_Default_Handler  INT00_Handler
+                Set_Default_Handler  INT01_Handler
+                Set_Default_Handler  INT02_Handler
+                Set_Default_Handler  INT03_Handler
+                Set_Default_Handler  INT04_Handler
+                Set_Default_Handler  INT05_Handler
+                Set_Default_Handler  INT06_Handler
+                Set_Default_Handler  Interrupt7_Handler
+                Set_Default_Handler  INTT32A00_AT_CT_Handler
+                Set_Default_Handler  INTT32A00_A01_C0_Handler
+                Set_Default_Handler  INTT32A00_BT_C1_Handler
+                Set_Default_Handler  INTT32A00_B01_Handler
+                Set_Default_Handler  INTT32A01_AT_CT_Handler
+                Set_Default_Handler  INTT32A01_A01_C0_Handler
+                Set_Default_Handler  INTT32A01_BT_C1_Handler
+                Set_Default_Handler  INTT32A01_B01_Handler
+                Set_Default_Handler  INTT32A02_AT_CT_Handler
+                Set_Default_Handler  INTT32A02_A01_C0_Handler
+                Set_Default_Handler  INTT32A02_BT_C1_Handler
+                Set_Default_Handler  INTT32A02_B01_Handler
+                Set_Default_Handler  INTT32A03_AT_CT_Handler
+                Set_Default_Handler  INTT32A03_A01_C0_Handler
+                Set_Default_Handler  INTT32A03_BT_C1_Handler
+                Set_Default_Handler  INTT32A03_B01_Handler
+                Set_Default_Handler  INTVCN0_Handler
+                Set_Default_Handler  INTVCT0_Handler
+                Set_Default_Handler  INTEMG0_Handler
+                Set_Default_Handler  INTOVV0_Handler
+                Set_Default_Handler  INTPWM0_Handler
+                Set_Default_Handler  INTENC00_Handler
+                Set_Default_Handler  INTENC01_Handler
+                Set_Default_Handler  Interrupt31_Handler
+                Set_Default_Handler  INTADAPDA_Handler
+                Set_Default_Handler  INTADAPDB_Handler
+                Set_Default_Handler  INTADACP0_Handler
+                Set_Default_Handler  INTADACP1_Handler
+                Set_Default_Handler  INTADATRG_Handler
+                Set_Default_Handler  INTADASGL_Handler
+                Set_Default_Handler  INTADACNT_Handler
+                Set_Default_Handler  INTT0RX_Handler
+                Set_Default_Handler  INTT0TX_Handler
+                Set_Default_Handler  INTT0ERR_Handler
+                Set_Default_Handler  INTT1RX_Handler
+                Set_Default_Handler  INTT1TX_Handler
+                Set_Default_Handler  INTT1ERR_Handler
+                Set_Default_Handler  INTT2RX_Handler
+                Set_Default_Handler  INTT2TX_Handler
+                Set_Default_Handler  INTT2ERR_Handler
+                Set_Default_Handler  INTUART0RX_Handler
+                Set_Default_Handler  INTUART0TX_Handler
+                Set_Default_Handler  INTUART0ERR_Handler
+                Set_Default_Handler  INTUART1RX_Handler
+                Set_Default_Handler  INTUART1TX_Handler
+                Set_Default_Handler  INTUART1ERR_Handler
+                Set_Default_Handler  INTUART2RX_Handler
+                Set_Default_Handler  INTUART2TX_Handler
+                Set_Default_Handler  INTUART2ERR_Handler
+                Set_Default_Handler  INTPARI0_Handler
+                Set_Default_Handler  INTFLCRDY_Handler
+
+
+                .end

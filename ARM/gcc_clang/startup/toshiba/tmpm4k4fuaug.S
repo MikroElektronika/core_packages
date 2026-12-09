@@ -60,7 +60,7 @@ __Vectors:
                 .long    INT07_Handler                        /*   7 INT07 */
                 .long    INT08_Handler                        /*   8 INT08 */
                 .long    INT09_Handler                        /*   9 INT09 */
-                .long    Interrupt10_Handler                  /*  10 Reserved */
+                .long    INT10_Handler                        /*  10 INT10 */
                 .long    INTVCN0_Handler                      /*  11 INTVCN0 */
                 .long    INTVCT0_Handler                      /*  12 INTVCT0 */
                 .long    INTEMG0_Handler                      /*  13 INTEMG0 */
@@ -90,9 +90,9 @@ __Vectors:
                 .long    INTSC2RX_Handler                     /*  37 INTSC2RX */
                 .long    INTSC2TX_Handler                     /*  38 INTSC2TX */
                 .long    INTSC2ERR_Handler                    /*  39 INTSC2ERR */
-                .long    Interrupt40_Handler                  /*  40 Reserved */
-                .long    Interrupt41_Handler                  /*  41 Reserved */
-                .long    Interrupt42_Handler                  /*  42 Reserved */
+                .long    INTSC3RX_Handler                     /*  40 INTSC3RX */
+                .long    INTSC3TX_Handler                     /*  41 INTSC3TX */
+                .long    INTSC3ERR_Handler                    /*  42 INTSC3ERR */
                 .long    INTI2C0_Handler                      /*  43 INTI2C0 */
                 .long    INTI2C0AL_Handler                    /*  44 INTI2C0AL */
                 .long    INTI2C0BF_Handler                    /*  45 INTI2C0BF */
@@ -253,7 +253,7 @@ Default_Handler:
                 Set_Default_Handler  INT07_Handler
                 Set_Default_Handler  INT08_Handler
                 Set_Default_Handler  INT09_Handler
-                Set_Default_Handler  Interrupt10_Handler
+                Set_Default_Handler  INT10_Handler
                 Set_Default_Handler  INTVCN0_Handler
                 Set_Default_Handler  INTVCT0_Handler
                 Set_Default_Handler  INTEMG0_Handler
@@ -283,9 +283,9 @@ Default_Handler:
                 Set_Default_Handler  INTSC2RX_Handler
                 Set_Default_Handler  INTSC2TX_Handler
                 Set_Default_Handler  INTSC2ERR_Handler
-                Set_Default_Handler  Interrupt40_Handler
-                Set_Default_Handler  Interrupt41_Handler
-                Set_Default_Handler  Interrupt42_Handler
+                Set_Default_Handler  INTSC3RX_Handler
+                Set_Default_Handler  INTSC3TX_Handler
+                Set_Default_Handler  INTSC3ERR_Handler
                 Set_Default_Handler  INTI2C0_Handler
                 Set_Default_Handler  INTI2C0AL_Handler
                 Set_Default_Handler  INTI2C0BF_Handler
