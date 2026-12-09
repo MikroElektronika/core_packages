@@ -1,0 +1,116 @@
+/****************************************************************************
+**
+** Copyright (C) ${COPYRIGHT_YEAR_MIKROE} MikroElektronika d.o.o.
+** Contact: https://www.mikroe.com/contact
+**
+** Commercial License Usage
+**
+** Licensees holding valid commercial NECTO compilers AI licenses may use this
+** file in accordance with the commercial license agreement provided with the
+** Software or, alternatively, in accordance with the terms contained in
+** a written agreement between you and The MikroElektronika Company.
+** For licensing terms and conditions see
+** https://www.mikroe.com/legal/software-license-agreement.
+** For further information use the contact form at
+** https://www.mikroe.com/contact.
+**
+**
+** GNU Lesser General Public License Usage
+**
+** Alternatively, this file may be used for
+** non-commercial projects under the terms of the GNU Lesser
+** General Public License version 3 as published by the Free Software
+** Foundation: https://www.gnu.org/licenses/lgpl-3.0.html.
+**
+** The above copyright notice and this permission notice shall be
+** included in all copies or substantial portions of the Software.
+**
+** THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+** EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+** OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+** IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+** DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+** OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+** OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+**
+****************************************************************************/
+/*!
+ * @file  init_clock.c
+ * @brief Mikroe clock initialization API.
+ */
+#include <stdint.h>
+#include "core_header.h"
+
+/*
+ * SN32F770 clock initialization (generated for MikroE implementation, gen_sonix).
+ *
+ * SYSCLK = IHRC (12, 24 or 48 MHz, ANBCTRL.IHRCEN = 1/2/4) or ILRC (16 kHz)  (CLKCFG.SYSCLKSEL),
+ * HCLK = SYSCLK / 2^AHBPRE. Default: IHRC 48 MHz, AHBPRE = /1: HCLK = 48 MHz.
+ *
+ * Flash LPCTRL (key 0x5AFA in bits 31:16): HCLK <= 12 MHz: 0x1, 12-24 MHz: 0x3, > 24 MHz: 0x5 (written 0x4 then 0x5).
+ * The slowest setting is written before the clock switch, the one for the HCLK after it.
+ *
+ * Sequence (as the Sonix system_SN32F770.c SystemInit): run from IHRC, start the oscillators and the PLL the
+ * settings use and wait for them, set the AHB prescaler, switch SYSCLK and wait for CLKCFG.SYSCLKST.
+ * The values come from the MCU settings (VALUE_ macros, core_header.h); HCLK is the "clock" value.
+ */
+
+#define SYS0_ANBCTRL           (*(volatile uint32_t *)0x40060000UL)
+#define SYS0_CSST              (*(volatile uint32_t *)0x40060008UL)
+#define SYS0_CLKCFG            (*(volatile uint32_t *)0x4006000CUL)
+#define SYS0_AHBCP             (*(volatile uint32_t *)0x40060010UL)
+#define FLASH_LPCTRL           (*(volatile uint32_t *)0x40062000UL)
+#define LPCTRL_KEY             (0x5AFAUL << 16)
+
+#define IHRCRDY                (1UL << 0)
+#define IHRC_SEL_Msk           (0x7UL)                      /* ANBCTRL.IHRCEN: 1 = 12, 2 = 24, 4 = 48 MHz */
+#define SYSCLKSEL_Msk          (0x1UL)
+#define SYSCLKST_Pos           (4U)
+#define SYSCLKST_Msk           (0x1UL << 4)
+#define AHBCP_Msk              (0x7UL)
+
+#define SRC_IHRC               (0UL)
+#define SRC_ILRC               (1UL)
+
+/* Settings */
+#define CFG_SYSCLKSEL          (VALUE_SYS0_CLKCFG & SYSCLKSEL_Msk)
+/* Flash wait setting for the HCLK (HCLK <= 12 MHz: 0x1, 12-24 MHz: 0x3, > 24 MHz: 0x5 (written 0x4 then 0x5)) */
+#define CFG_LPCTRL             ((FOSC_KHZ_VALUE <= 12000UL) ? 0x1UL : (FOSC_KHZ_VALUE <= 24000UL) ? 0x3UL : 0x5UL)
+
+/** System clock frequency, generated from the top-level "clock" value (MHz). */
+#define __SYSTEM_CLOCK         ((uint32_t)(FOSC_KHZ_VALUE * 1000UL))
+
+uint32_t SystemCoreClock = __SYSTEM_CLOCK;  /*!< System Clock Frequency (Core Clock) */
+
+void SystemInit(void)
+{
+    /* Slowest flash setting while the clock changes. */
+    FLASH_LPCTRL = LPCTRL_KEY | 0x4UL;
+    FLASH_LPCTRL = LPCTRL_KEY | 0x5UL;
+
+    /* Run from IHRC (the reset clock). */
+    while ((SYS0_CSST & IHRCRDY) == 0UL) {
+    }
+    SYS0_CLKCFG = SRC_IHRC;
+    while ((SYS0_CLKCFG & SYSCLKST_Msk) != 0UL) {
+    }
+
+    /* IHRC frequency */
+    SYS0_ANBCTRL = (SYS0_ANBCTRL & ~IHRC_SEL_Msk) | (VALUE_SYS0_ANBCTRL & IHRC_SEL_Msk);
+    while ((SYS0_CSST & IHRCRDY) == 0UL) {
+    }
+
+    SYS0_AHBCP = VALUE_SYS0_AHBCP & AHBCP_Msk;
+    SYS0_CLKCFG = CFG_SYSCLKSEL;
+    while (((SYS0_CLKCFG & SYSCLKST_Msk) >> SYSCLKST_Pos) != CFG_SYSCLKSEL) {
+    }
+
+    FLASH_LPCTRL = LPCTRL_KEY | CFG_LPCTRL;
+
+    SystemCoreClock = __SYSTEM_CLOCK;
+}
+
+void SystemCoreClockUpdate(void)
+{
+    SystemCoreClock = __SYSTEM_CLOCK;
+}

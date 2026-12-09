@@ -38,11 +38,37 @@
  * @file  init_clock.c
  * @brief Mikroe clock initialization API.
  */
-
+#include <stdint.h>
 #include "core_header.h"
-#include "mcu.h"
+
+/*
+ * HC32F14/HC32F15/HC32L15/HC32M14 clock initialization (generated for MikroE implementation, gen_hdsc).
+ *
+ * The MCU runs from the reset clock: high-speed CR, 4 MHz (HCLK = 4 MHz, as the HDSC system_*.c).
+ * The CRG (clock source, PLL) field encodings are not published by HDSC for these parts, so the clock is
+ * not changed here. SystemInit stops the hardware watchdog, which runs from reset (as HWWD_DISABLE in the
+ * HDSC system_*.c).
+ */
+
+#define HWWDT_WDT_CTL          (*(volatile uint32_t *)0x40011008UL)
+#define HWWDT_WDT_LCK          (*(volatile uint32_t *)0x40011014UL)
+
+/** System clock frequency, generated from the top-level "clock" value (MHz). */
+#define __SYSTEM_CLOCK         ((uint32_t)(FOSC_KHZ_VALUE * 1000UL))
+
+uint32_t SystemCoreClock = __SYSTEM_CLOCK;  /*!< System Clock Frequency (Core Clock) */
 
 void SystemInit(void)
 {
+    /* Hardware watchdog: unlock, stop */
+    HWWDT_WDT_LCK = 0x1ACCE551UL;
+    HWWDT_WDT_LCK = 0xE5331AAEUL;
+    HWWDT_WDT_CTL = 0UL;
 
+    SystemCoreClock = __SYSTEM_CLOCK;
+}
+
+void SystemCoreClockUpdate(void)
+{
+    SystemCoreClock = __SYSTEM_CLOCK;
 }
