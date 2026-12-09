@@ -2,5 +2,5 @@
     "core": "M0+",
     "delay_src_path": "delays/M0+/__lib_delays.c",
     "mcu": "HC32L156K8",
-    "clock": "1"
+    "clock": 4
 }

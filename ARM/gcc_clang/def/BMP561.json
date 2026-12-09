@@ -2,5 +2,116 @@
     "core": "M0+",
     "delay_src_path": "delays/m0+/__lib_delays.c",
     "mcu": "BMP561",
-    "clock": "1"
+    "clock": 4,
+    "config_registers": [
+        {
+            "address": "40010004",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SYSCLKDIV",
+                    "label": "System clock divider",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 64",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 128",
+                            "value": "00000007"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "APBCLKDIV",
+                    "label": "APB clock divider",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK / 2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "HCLK / 4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "HCLK / 8",
+                            "value": "00000030"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCTRL_SCCR",
+            "label": "Source clock register (system / APB dividers)",
+            "unused": "FFFFFFC8"
+        },
+        {
+            "address": "4001003C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSICLKDIV",
+                    "label": "HSICLK divider (HSI 4 MHz)",
+                    "mask": "00000018",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000018"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCTRL_HSICLKCR",
+            "label": "HSICLK control register (HSI divider)",
+            "unused": "FFFFFFE7"
+        }
+    ]
 }

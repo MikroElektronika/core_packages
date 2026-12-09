@@ -1,11 +1,11 @@
 {
     "def_file": "CMS32M6526GE24SS.json",
     "family_uid": "CMS32M65xx",
-    "flash": "0",
+    "flash": "65536",
     "icon": "images/mcu/cmsemicon.png",
     "max_speed": "64.000",
     "name": "CMS32M6526GE24SS",
-    "ram": "0",
+    "ram": "8192",
     "sdk_config": "{\"MCU_NAME\":\"CMS32M6526GE24SS\",\"CORE_NAME\":\"M0+\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "CMS32M6526GE24SS",

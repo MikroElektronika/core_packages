@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^TMPM470FDFG$|^TMPM470FYFG$|^TMPM470FZFG$|^TMPM475FDFG$|^TMPM475FYFG$|^TMPM475FZFG$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/tmpm47x/init_clock.c)
+endif()

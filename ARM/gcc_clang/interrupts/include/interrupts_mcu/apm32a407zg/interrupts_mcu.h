@@ -38,7 +38,7 @@
 ****************************************************************************/
 /*!
 * @file  interrupts_mcu.h
-* @brief APM32A407ZG MCU specific interrupt per module definitions.
+* @brief APM32F030C8 MCU specific interrupt per module definitions.
 */
 
 #ifndef _INTERRUPTS_MCU_H_
@@ -128,8 +128,6 @@ static const int INTERRUPTS_FPU = 97;
 static const int INTERRUPTS_SM3 = 98;
 static const int INTERRUPTS_SM4 = 99;
 static const int INTERRUPTS_BN = 100;
-static const int INTERRUPTS_CRYP = 95;
-static const int INTERRUPTS_HASH_RNG = 96;
 // EOF Interrupt table
 
 // Interrupt addresses

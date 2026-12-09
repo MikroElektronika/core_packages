@@ -1,0 +1,18 @@
+{
+    "def_file": "TMPM475FZFG.json",
+    "family_uid": "TX04",
+    "flash": "393216",
+    "icon": "images/mcu/toshiba.png",
+    "max_speed": "120.000",
+    "name": "TMPM475FZFG",
+    "ram": "34816",
+    "sdk_config": "{\"MCU_NAME\":\"TMPM475FZFG\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "TMPM475FZFG",
+    "vendor": "Toshiba",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_tmpm47x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_tmpm47x\"}"
+}
