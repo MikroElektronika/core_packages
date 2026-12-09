@@ -1,0 +1,270 @@
+{
+    "core": "M0",
+    "delay_src_path": "delays/M0/__lib_delays.c",
+    "mcu": "SN32F257F",
+    "clock": 192,
+    "config_registers": [
+        {
+            "address": "40060000",
+            "default": "00000021",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "EHSEN",
+                    "label": "EHS (external high-speed crystal) enable",
+                    "mask": "00000010",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000010"
+                        }
+                    ]
+                },
+                {
+                    "hidden": true,
+                    "init": "00000020",
+                    "key": "EHSFREQ",
+                    "label": "EHS crystal drive (must be Low)",
+                    "mask": "00000060",
+                    "settings": [
+                        {
+                            "label": "Low",
+                            "value": "00000020"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "EHSINROFF",
+                    "label": "EHS crystal internal resistor",
+                    "mask": "00000080",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled",
+                            "value": "00000080"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00008000",
+                    "key": "PLLEN",
+                    "label": "PLL enable",
+                    "mask": "00008000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00008000"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYS0_ANBCTRL",
+            "label": "Analog block control register (oscillators)",
+            "unused": "FFFF7F0F"
+        },
+        {
+            "address": "40060004",
+            "default": "00000010",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000010",
+                    "key": "NSEL",
+                    "label": "PLL multiplier N",
+                    "mask": "0000003F",
+                    "settings": [
+                        {
+                            "label": "N = 8",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "N = 9",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "N = 10",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "N = 11",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "N = 12",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "N = 13",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "N = 14",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "N = 15",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "N = 16",
+                            "value": "00000010"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PSEL",
+                    "label": "PLL output divider P",
+                    "mask": "00000100",
+                    "settings": [
+                        {
+                            "label": "P = 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "P = 2",
+                            "value": "00000100"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLCLKSEL",
+                    "label": "PLL clock source (12 MHz)",
+                    "mask": "00001000",
+                    "settings": [
+                        {
+                            "label": "IHRC (12 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "EHS crystal",
+                            "value": "00001000"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYS0_PLLCTRL",
+            "label": "PLL control register",
+            "unused": "FFFFEEC0"
+        },
+        {
+            "address": "4006000C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000004",
+                    "key": "SYSCLKSEL",
+                    "label": "System clock (SYSCLK) source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "IHRC (12 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "ILRC (32 kHz)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "EHS crystal",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "PLL",
+                            "value": "00000004"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYS0_CLKCFG",
+            "label": "System clock configuration register",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "40060010",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "AHBPRE",
+                    "label": "AHB (HCLK) prescaler",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "SYSCLK / 128",
+                            "value": "00000007"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DIV1P5",
+                    "label": "SYSCLK / 1.5 prescaler",
+                    "mask": "00000008",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 1.5",
+                            "value": "00000008"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYS0_AHBCP",
+            "label": "AHB clock prescale register",
+            "unused": "FFFFFFF0"
+        }
+    ]
+}

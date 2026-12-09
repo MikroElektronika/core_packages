@@ -5,7 +5,7 @@
 ** @author      : Ivan Ruzavin (MikroE)
 ** @brief       : Linker script for tmpm4l4fyaug Device
 **                256Kbytes FLASH
-**                24Kbytes RAM
+**                32Kbytes RAM
 *
 **                Set heap size, stack size and stack location according
 **                to application requirements.
@@ -39,7 +39,7 @@ _Min_Stack_Size = 0x400; /* required amount of stack */
 /* Memories definition */
 MEMORY
 {
-  SRAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 24K
+  SRAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 32K
   FLASH    (rx)    : ORIGIN = 0x0000000,   LENGTH = 256K
 }
 
