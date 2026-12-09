@@ -2,5 +2,83 @@
     "core": "M0",
     "delay_src_path": "delays/M0/__lib_delays.c",
     "mcu": "SN32F268F",
-    "clock": "1"
+    "clock": 48,
+    "config_registers": [
+        {
+            "address": "4006000C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SYSCLKSEL",
+                    "label": "System clock (SYSCLK) source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "IHRC (48 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "ILRC (32 kHz)",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYS0_CLKCFG",
+            "label": "System clock configuration register",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "40060010",
+            "default": "00000002",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "AHBPRE",
+                    "label": "AHB (HCLK) prescaler",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "SYSCLK / 128",
+                            "value": "00000007"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYS0_AHBCP",
+            "label": "AHB clock prescale register",
+            "unused": "FFFFFFF8"
+        }
+    ]
 }

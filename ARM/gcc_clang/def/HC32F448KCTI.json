@@ -2,5 +2,1161 @@
     "core": "M4",
     "delay_src_path": "delays/M4/__lib_delays.c",
     "mcu": "HC32F448KCTI",
-    "clock": "1"
+    "clock": 200,
+    "config_registers": [
+        {
+            "address": "40054026",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000005",
+                    "key": "CKSW",
+                    "label": "System clock source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "HRC (16 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "MRC (8 MHz)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "LRC (32.768 kHz)",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "XTAL",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "PLL",
+                            "value": "00000005"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_CKSWR",
+            "label": "System clock source switch",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "40054020",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLKS",
+                    "label": "HCLK (core) prescaler (max 200 MHz)",
+                    "mask": "07000000",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "01000000"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "03000000"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "04000000"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "05000000"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "06000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00200000",
+                    "key": "EXCKS",
+                    "label": "EXCLK (external bus) prescaler (max 60 MHz)",
+                    "mask": "00700000",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00100000"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00200000"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00300000"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "00400000"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "00500000"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "00600000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PCLK0S",
+                    "label": "PCLK0 prescaler (max 200 MHz)",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "00000006"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000010",
+                    "key": "PCLK1S",
+                    "label": "PCLK1 prescaler (max 100 MHz)",
+                    "mask": "00000070",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "00000060"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000200",
+                    "key": "PCLK2S",
+                    "label": "PCLK2 prescaler (max 60 MHz)",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "00000600"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00002000",
+                    "key": "PCLK3S",
+                    "label": "PCLK3 prescaler (max 50 MHz)",
+                    "mask": "00007000",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "00004000"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "00005000"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "00006000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00010000",
+                    "key": "PCLK4S",
+                    "label": "PCLK4 prescaler (max 100 MHz)",
+                    "mask": "00070000",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00010000"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00020000"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00030000"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "00040000"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "00050000"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "00060000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_SCFGR",
+            "label": "System clock dividers",
+            "unused": "F8888888"
+        },
+        {
+            "address": "40054100",
+            "default": "11101300",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "PLLM",
+                    "label": "PLL input divider M",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "M = 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "M = 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "M = 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "M = 4",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000080",
+                    "key": "PLLSRC",
+                    "label": "PLL clock source",
+                    "mask": "00000080",
+                    "settings": [
+                        {
+                            "label": "XTAL",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HRC (16 MHz)",
+                            "value": "00000080"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00006300",
+                    "key": "PLLN",
+                    "label": "PLL multiplier N",
+                    "mask": "0000FF00",
+                    "settings": [
+                        {
+                            "label": "N = 25",
+                            "value": "00001800"
+                        },
+                        {
+                            "label": "N = 26",
+                            "value": "00001900"
+                        },
+                        {
+                            "label": "N = 27",
+                            "value": "00001A00"
+                        },
+                        {
+                            "label": "N = 28",
+                            "value": "00001B00"
+                        },
+                        {
+                            "label": "N = 29",
+                            "value": "00001C00"
+                        },
+                        {
+                            "label": "N = 30",
+                            "value": "00001D00"
+                        },
+                        {
+                            "label": "N = 31",
+                            "value": "00001E00"
+                        },
+                        {
+                            "label": "N = 32",
+                            "value": "00001F00"
+                        },
+                        {
+                            "label": "N = 33",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "N = 34",
+                            "value": "00002100"
+                        },
+                        {
+                            "label": "N = 35",
+                            "value": "00002200"
+                        },
+                        {
+                            "label": "N = 36",
+                            "value": "00002300"
+                        },
+                        {
+                            "label": "N = 37",
+                            "value": "00002400"
+                        },
+                        {
+                            "label": "N = 38",
+                            "value": "00002500"
+                        },
+                        {
+                            "label": "N = 39",
+                            "value": "00002600"
+                        },
+                        {
+                            "label": "N = 40",
+                            "value": "00002700"
+                        },
+                        {
+                            "label": "N = 41",
+                            "value": "00002800"
+                        },
+                        {
+                            "label": "N = 42",
+                            "value": "00002900"
+                        },
+                        {
+                            "label": "N = 43",
+                            "value": "00002A00"
+                        },
+                        {
+                            "label": "N = 44",
+                            "value": "00002B00"
+                        },
+                        {
+                            "label": "N = 45",
+                            "value": "00002C00"
+                        },
+                        {
+                            "label": "N = 46",
+                            "value": "00002D00"
+                        },
+                        {
+                            "label": "N = 47",
+                            "value": "00002E00"
+                        },
+                        {
+                            "label": "N = 48",
+                            "value": "00002F00"
+                        },
+                        {
+                            "label": "N = 49",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "N = 50",
+                            "value": "00003100"
+                        },
+                        {
+                            "label": "N = 51",
+                            "value": "00003200"
+                        },
+                        {
+                            "label": "N = 52",
+                            "value": "00003300"
+                        },
+                        {
+                            "label": "N = 53",
+                            "value": "00003400"
+                        },
+                        {
+                            "label": "N = 54",
+                            "value": "00003500"
+                        },
+                        {
+                            "label": "N = 55",
+                            "value": "00003600"
+                        },
+                        {
+                            "label": "N = 56",
+                            "value": "00003700"
+                        },
+                        {
+                            "label": "N = 57",
+                            "value": "00003800"
+                        },
+                        {
+                            "label": "N = 58",
+                            "value": "00003900"
+                        },
+                        {
+                            "label": "N = 59",
+                            "value": "00003A00"
+                        },
+                        {
+                            "label": "N = 60",
+                            "value": "00003B00"
+                        },
+                        {
+                            "label": "N = 61",
+                            "value": "00003C00"
+                        },
+                        {
+                            "label": "N = 62",
+                            "value": "00003D00"
+                        },
+                        {
+                            "label": "N = 63",
+                            "value": "00003E00"
+                        },
+                        {
+                            "label": "N = 64",
+                            "value": "00003F00"
+                        },
+                        {
+                            "label": "N = 65",
+                            "value": "00004000"
+                        },
+                        {
+                            "label": "N = 66",
+                            "value": "00004100"
+                        },
+                        {
+                            "label": "N = 67",
+                            "value": "00004200"
+                        },
+                        {
+                            "label": "N = 68",
+                            "value": "00004300"
+                        },
+                        {
+                            "label": "N = 69",
+                            "value": "00004400"
+                        },
+                        {
+                            "label": "N = 70",
+                            "value": "00004500"
+                        },
+                        {
+                            "label": "N = 71",
+                            "value": "00004600"
+                        },
+                        {
+                            "label": "N = 72",
+                            "value": "00004700"
+                        },
+                        {
+                            "label": "N = 73",
+                            "value": "00004800"
+                        },
+                        {
+                            "label": "N = 74",
+                            "value": "00004900"
+                        },
+                        {
+                            "label": "N = 75",
+                            "value": "00004A00"
+                        },
+                        {
+                            "label": "N = 76",
+                            "value": "00004B00"
+                        },
+                        {
+                            "label": "N = 77",
+                            "value": "00004C00"
+                        },
+                        {
+                            "label": "N = 78",
+                            "value": "00004D00"
+                        },
+                        {
+                            "label": "N = 79",
+                            "value": "00004E00"
+                        },
+                        {
+                            "label": "N = 80",
+                            "value": "00004F00"
+                        },
+                        {
+                            "label": "N = 81",
+                            "value": "00005000"
+                        },
+                        {
+                            "label": "N = 82",
+                            "value": "00005100"
+                        },
+                        {
+                            "label": "N = 83",
+                            "value": "00005200"
+                        },
+                        {
+                            "label": "N = 84",
+                            "value": "00005300"
+                        },
+                        {
+                            "label": "N = 85",
+                            "value": "00005400"
+                        },
+                        {
+                            "label": "N = 86",
+                            "value": "00005500"
+                        },
+                        {
+                            "label": "N = 87",
+                            "value": "00005600"
+                        },
+                        {
+                            "label": "N = 88",
+                            "value": "00005700"
+                        },
+                        {
+                            "label": "N = 89",
+                            "value": "00005800"
+                        },
+                        {
+                            "label": "N = 90",
+                            "value": "00005900"
+                        },
+                        {
+                            "label": "N = 91",
+                            "value": "00005A00"
+                        },
+                        {
+                            "label": "N = 92",
+                            "value": "00005B00"
+                        },
+                        {
+                            "label": "N = 93",
+                            "value": "00005C00"
+                        },
+                        {
+                            "label": "N = 94",
+                            "value": "00005D00"
+                        },
+                        {
+                            "label": "N = 95",
+                            "value": "00005E00"
+                        },
+                        {
+                            "label": "N = 96",
+                            "value": "00005F00"
+                        },
+                        {
+                            "label": "N = 97",
+                            "value": "00006000"
+                        },
+                        {
+                            "label": "N = 98",
+                            "value": "00006100"
+                        },
+                        {
+                            "label": "N = 99",
+                            "value": "00006200"
+                        },
+                        {
+                            "label": "N = 100",
+                            "value": "00006300"
+                        },
+                        {
+                            "label": "N = 101",
+                            "value": "00006400"
+                        },
+                        {
+                            "label": "N = 102",
+                            "value": "00006500"
+                        },
+                        {
+                            "label": "N = 103",
+                            "value": "00006600"
+                        },
+                        {
+                            "label": "N = 104",
+                            "value": "00006700"
+                        },
+                        {
+                            "label": "N = 105",
+                            "value": "00006800"
+                        },
+                        {
+                            "label": "N = 106",
+                            "value": "00006900"
+                        },
+                        {
+                            "label": "N = 107",
+                            "value": "00006A00"
+                        },
+                        {
+                            "label": "N = 108",
+                            "value": "00006B00"
+                        },
+                        {
+                            "label": "N = 109",
+                            "value": "00006C00"
+                        },
+                        {
+                            "label": "N = 110",
+                            "value": "00006D00"
+                        },
+                        {
+                            "label": "N = 111",
+                            "value": "00006E00"
+                        },
+                        {
+                            "label": "N = 112",
+                            "value": "00006F00"
+                        },
+                        {
+                            "label": "N = 113",
+                            "value": "00007000"
+                        },
+                        {
+                            "label": "N = 114",
+                            "value": "00007100"
+                        },
+                        {
+                            "label": "N = 115",
+                            "value": "00007200"
+                        },
+                        {
+                            "label": "N = 116",
+                            "value": "00007300"
+                        },
+                        {
+                            "label": "N = 117",
+                            "value": "00007400"
+                        },
+                        {
+                            "label": "N = 118",
+                            "value": "00007500"
+                        },
+                        {
+                            "label": "N = 119",
+                            "value": "00007600"
+                        },
+                        {
+                            "label": "N = 120",
+                            "value": "00007700"
+                        },
+                        {
+                            "label": "N = 121",
+                            "value": "00007800"
+                        },
+                        {
+                            "label": "N = 122",
+                            "value": "00007900"
+                        },
+                        {
+                            "label": "N = 123",
+                            "value": "00007A00"
+                        },
+                        {
+                            "label": "N = 124",
+                            "value": "00007B00"
+                        },
+                        {
+                            "label": "N = 125",
+                            "value": "00007C00"
+                        },
+                        {
+                            "label": "N = 126",
+                            "value": "00007D00"
+                        },
+                        {
+                            "label": "N = 127",
+                            "value": "00007E00"
+                        },
+                        {
+                            "label": "N = 128",
+                            "value": "00007F00"
+                        },
+                        {
+                            "label": "N = 129",
+                            "value": "00008000"
+                        },
+                        {
+                            "label": "N = 130",
+                            "value": "00008100"
+                        },
+                        {
+                            "label": "N = 131",
+                            "value": "00008200"
+                        },
+                        {
+                            "label": "N = 132",
+                            "value": "00008300"
+                        },
+                        {
+                            "label": "N = 133",
+                            "value": "00008400"
+                        },
+                        {
+                            "label": "N = 134",
+                            "value": "00008500"
+                        },
+                        {
+                            "label": "N = 135",
+                            "value": "00008600"
+                        },
+                        {
+                            "label": "N = 136",
+                            "value": "00008700"
+                        },
+                        {
+                            "label": "N = 137",
+                            "value": "00008800"
+                        },
+                        {
+                            "label": "N = 138",
+                            "value": "00008900"
+                        },
+                        {
+                            "label": "N = 139",
+                            "value": "00008A00"
+                        },
+                        {
+                            "label": "N = 140",
+                            "value": "00008B00"
+                        },
+                        {
+                            "label": "N = 141",
+                            "value": "00008C00"
+                        },
+                        {
+                            "label": "N = 142",
+                            "value": "00008D00"
+                        },
+                        {
+                            "label": "N = 143",
+                            "value": "00008E00"
+                        },
+                        {
+                            "label": "N = 144",
+                            "value": "00008F00"
+                        },
+                        {
+                            "label": "N = 145",
+                            "value": "00009000"
+                        },
+                        {
+                            "label": "N = 146",
+                            "value": "00009100"
+                        },
+                        {
+                            "label": "N = 147",
+                            "value": "00009200"
+                        },
+                        {
+                            "label": "N = 148",
+                            "value": "00009300"
+                        },
+                        {
+                            "label": "N = 149",
+                            "value": "00009400"
+                        },
+                        {
+                            "label": "N = 150",
+                            "value": "00009500"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00300000",
+                    "key": "PLLR",
+                    "label": "PLL R output divider",
+                    "mask": "00F00000",
+                    "settings": [
+                        {
+                            "label": "R = 2",
+                            "value": "00100000"
+                        },
+                        {
+                            "label": "R = 3",
+                            "value": "00200000"
+                        },
+                        {
+                            "label": "R = 4",
+                            "value": "00300000"
+                        },
+                        {
+                            "label": "R = 5",
+                            "value": "00400000"
+                        },
+                        {
+                            "label": "R = 6",
+                            "value": "00500000"
+                        },
+                        {
+                            "label": "R = 7",
+                            "value": "00600000"
+                        },
+                        {
+                            "label": "R = 8",
+                            "value": "00700000"
+                        },
+                        {
+                            "label": "R = 9",
+                            "value": "00800000"
+                        },
+                        {
+                            "label": "R = 10",
+                            "value": "00900000"
+                        },
+                        {
+                            "label": "R = 11",
+                            "value": "00A00000"
+                        },
+                        {
+                            "label": "R = 12",
+                            "value": "00B00000"
+                        },
+                        {
+                            "label": "R = 13",
+                            "value": "00C00000"
+                        },
+                        {
+                            "label": "R = 14",
+                            "value": "00D00000"
+                        },
+                        {
+                            "label": "R = 15",
+                            "value": "00E00000"
+                        },
+                        {
+                            "label": "R = 16",
+                            "value": "00F00000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "03000000",
+                    "key": "PLLQ",
+                    "label": "PLL Q output divider",
+                    "mask": "0F000000",
+                    "settings": [
+                        {
+                            "label": "Q = 2",
+                            "value": "01000000"
+                        },
+                        {
+                            "label": "Q = 3",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "Q = 4",
+                            "value": "03000000"
+                        },
+                        {
+                            "label": "Q = 5",
+                            "value": "04000000"
+                        },
+                        {
+                            "label": "Q = 6",
+                            "value": "05000000"
+                        },
+                        {
+                            "label": "Q = 7",
+                            "value": "06000000"
+                        },
+                        {
+                            "label": "Q = 8",
+                            "value": "07000000"
+                        },
+                        {
+                            "label": "Q = 9",
+                            "value": "08000000"
+                        },
+                        {
+                            "label": "Q = 10",
+                            "value": "09000000"
+                        },
+                        {
+                            "label": "Q = 11",
+                            "value": "0A000000"
+                        },
+                        {
+                            "label": "Q = 12",
+                            "value": "0B000000"
+                        },
+                        {
+                            "label": "Q = 13",
+                            "value": "0C000000"
+                        },
+                        {
+                            "label": "Q = 14",
+                            "value": "0D000000"
+                        },
+                        {
+                            "label": "Q = 15",
+                            "value": "0E000000"
+                        },
+                        {
+                            "label": "Q = 16",
+                            "value": "0F000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "30000000",
+                    "key": "PLLP",
+                    "label": "PLL P output divider (system clock)",
+                    "mask": "F0000000",
+                    "settings": [
+                        {
+                            "label": "P = 2",
+                            "value": "10000000"
+                        },
+                        {
+                            "label": "P = 3",
+                            "value": "20000000"
+                        },
+                        {
+                            "label": "P = 4",
+                            "value": "30000000"
+                        },
+                        {
+                            "label": "P = 5",
+                            "value": "40000000"
+                        },
+                        {
+                            "label": "P = 6",
+                            "value": "50000000"
+                        },
+                        {
+                            "label": "P = 7",
+                            "value": "60000000"
+                        },
+                        {
+                            "label": "P = 8",
+                            "value": "70000000"
+                        },
+                        {
+                            "label": "P = 9",
+                            "value": "80000000"
+                        },
+                        {
+                            "label": "P = 10",
+                            "value": "90000000"
+                        },
+                        {
+                            "label": "P = 11",
+                            "value": "A0000000"
+                        },
+                        {
+                            "label": "P = 12",
+                            "value": "B0000000"
+                        },
+                        {
+                            "label": "P = 13",
+                            "value": "C0000000"
+                        },
+                        {
+                            "label": "P = 14",
+                            "value": "D0000000"
+                        },
+                        {
+                            "label": "P = 15",
+                            "value": "E0000000"
+                        },
+                        {
+                            "label": "P = 16",
+                            "value": "F0000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_PLLHCFGR",
+            "label": "PLL configuration",
+            "unused": "000F007C"
+        },
+        {
+            "address": "40054032",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "XTALSTP",
+                    "label": "XTAL",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Running",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Stopped",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_XTALCR",
+            "label": "XTAL (external high-speed crystal) control",
+            "unused": "FFFFFFFE"
+        },
+        {
+            "address": "4004CC50",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000030",
+                    "key": "XTALDRV",
+                    "label": "XTAL drive",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "High",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Middle",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "Low",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "Ultra low",
+                            "value": "00000030"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "XTALMS",
+                    "label": "XTAL mode",
+                    "mask": "00000040",
+                    "settings": [
+                        {
+                            "label": "Oscillator",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External clock input",
+                            "value": "00000040"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_XTALCFGR",
+            "label": "XTAL configuration",
+            "unused": "FFFFFF8F"
+        }
+    ]
 }

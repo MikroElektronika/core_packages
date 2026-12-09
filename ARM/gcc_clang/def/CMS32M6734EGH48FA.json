@@ -2,5 +2,65 @@
     "core": "M0+",
     "delay_src_path": "delays/M0+/__lib_delays.c",
     "mcu": "CMS32M6734EGH48FA",
-    "clock": "1"
+    "clock": 72,
+    "config_registers": [
+        {
+            "address": "000000C2",
+            "default": "000000FF",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "000000F0",
+                    "key": "FRQSEL",
+                    "label": "High-speed on-chip oscillator (fHOCO / fIH = fCLK)",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "fHOCO = 72 MHz, fIH = 72 MHz",
+                            "value": "000000F0"
+                        },
+                        {
+                            "label": "fHOCO = 72 MHz, fIH = 36 MHz",
+                            "value": "000000F1"
+                        },
+                        {
+                            "label": "fHOCO = 72 MHz, fIH = 18 MHz",
+                            "value": "000000F2"
+                        },
+                        {
+                            "label": "fHOCO = 72 MHz, fIH = 9 MHz",
+                            "value": "000000F3"
+                        },
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 64 MHz",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 32 MHz",
+                            "value": "000000E1"
+                        },
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 16 MHz",
+                            "value": "000000E2"
+                        },
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 8 MHz",
+                            "value": "000000E3"
+                        },
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 4 MHz",
+                            "value": "000000E4"
+                        },
+                        {
+                            "label": "fHOCO = 64 MHz, fIH = 2 MHz",
+                            "value": "000000E5"
+                        }
+                    ]
+                }
+            ],
+            "key": "OPT_HOCO",
+            "label": "HOCO option byte (C2H, programmed with the image)",
+            "unused": "FFFFFF00"
+        }
+    ]
 }
