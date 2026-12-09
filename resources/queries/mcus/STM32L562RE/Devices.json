@@ -1,7 +1,7 @@
 {
     "def_file":"STM32L562RE.json",
     "family_uid":"STM32",
-    "flash":"512",
+    "flash":"524288",
     "icon":"images/mcu/stm32.png",
     "max_speed":"110.000",
     "name":"STM32L562RE",

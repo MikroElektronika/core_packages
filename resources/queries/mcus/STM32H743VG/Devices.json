@@ -1,0 +1,18 @@
+{
+    "def_file": "STM32H743VG.json",
+    "family_uid": "STM32",
+    "flash": "1048576",
+    "icon": "images/mcu/stm32.png",
+    "max_speed": "480.000",
+    "name": "STM32H743VG",
+    "ram": "1048576",
+    "sdk_config": "{\"CORE_NAME\":\"M7\",\"MCU_NAME\":\"STM32H743VG\",\"MSDK_HAL_LOW_LEVEL_TARGET\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "STM32H743VG",
+    "vendor": "STMicroelectronics",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_stm32h742x_h743xg\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_stm32h742x_h743xg\"}"
+}

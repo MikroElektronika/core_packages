@@ -51,6 +51,8 @@ extern "C" {
   *      devices, you can define the device in your toolchain compiler preprocessor.
   */
 
+#define AT32F457ZET7 // Note: Added for MikroE implementation.
+
 #if !defined (AT32F455CCT7) && !defined (AT32F455CET7) && !defined (AT32F455CCU7) && \
     !defined (AT32F455CEU7) && !defined (AT32F455RCT7) && !defined (AT32F455RET7) && \
     !defined (AT32F455VCT7) && !defined (AT32F455VET7) && !defined (AT32F455ZCT7) && \

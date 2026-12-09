@@ -51,6 +51,8 @@ extern "C" {
   *      devices, you can define the device in your toolchain compiler preprocessor.
   */
 
+#define AT32F490RCT7 // Note: Added for MikroE implementation.
+
 #if !defined (AT32F490RCT7)
 
     #error "Please select first the target device used in your application (in at32f490.h file)"

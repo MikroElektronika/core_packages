@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^STM32U3B5CG$|^STM32U3B5CI$|^STM32U3B5JG$|^STM32U3B5JI$|^STM32U3B5QG$|^STM32U3B5QI$|^STM32U3B5RG$|^STM32U3B5RI$|^STM32U3B5VG$|^STM32U3B5VI$|^STM32U3B5WG$|^STM32U3B5WI$|^STM32U3B5ZG$|^STM32U3B5ZI$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/doc_ds_202/init_clock.c)
+endif()

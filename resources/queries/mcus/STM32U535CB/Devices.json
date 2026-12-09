@@ -1,7 +1,7 @@
 {
     "def_file":"STM32U535CB.json",
     "family_uid":"STM32",
-    "flash":"128",
+    "flash":"131072",
     "icon":"images/mcu/stm32.png",
     "max_speed":"160.000",
     "name":"STM32U535CB",

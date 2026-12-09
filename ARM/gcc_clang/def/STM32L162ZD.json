@@ -91,7 +91,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000000",
+                    "init": "01000000",
                     "key": "PLLON",
                     "label": "PLL Power Down",
                     "mask": "01000000",
@@ -142,7 +142,7 @@
             "fields": [
                 {
                     "hidden": false,
-                    "init": "00000000",
+                    "init": "00000003",
                     "key": "SW",
                     "label": "System clock switch",
                     "mask": "00000003",
@@ -287,7 +287,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000000",
+                    "init": "00040000",
                     "key": "PLLMUL",
                     "label": "PLL multiplication factor",
                     "mask": "003C0000",
@@ -332,7 +332,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000000",
+                    "init": "00400000",
                     "key": "PLLDIV",
                     "label": "PLL output division",
                     "mask": "00C00000",
@@ -1219,5 +1219,5 @@
             "min_address": "0xE0042000"
         }
     ],
-    "clock": "1"
+    "clock": "32"
 }
