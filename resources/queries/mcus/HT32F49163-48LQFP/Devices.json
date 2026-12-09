@@ -1,7 +1,7 @@
 {
     "def_file": "HT32F49163-48LQFP.json",
     "family_uid": "HT32F49153/49163",
-    "flash": "131072",
+    "flash": "262144",
     "icon": "images/mcu/holtek.png",
     "max_speed": "150.000",
     "name": "HT32F49163-48LQFP",

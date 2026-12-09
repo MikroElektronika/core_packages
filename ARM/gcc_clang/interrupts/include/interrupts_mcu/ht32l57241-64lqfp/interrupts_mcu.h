@@ -47,21 +47,15 @@
 // Interrupt table
 static const int INTERRUPTS_LVD_BOD = 16;
 static const int INTERRUPTS_ERTC = 17;
-static const int INTERRUPTS_RTC = 17;
 static const int INTERRUPTS_FLASH = 18;
 static const int INTERRUPTS_EVWUP = 19;
 static const int INTERRUPTS_EXTI0_1 = 20;
 static const int INTERRUPTS_EXTI2_3 = 21;
 static const int INTERRUPTS_EXTI4_15 = 22;
-static const int INTERRUPTS_COMP = 23;
-static const int INTERRUPTS_ADC0 = 24;
-static const int INTERRUPTS_AES_RNG = 25;
+static const int INTERRUPTS_ADC = 24;
 static const int INTERRUPTS_MCTM0 = 26;
-static const int INTERRUPTS_GPTM1 = 27;
 static const int INTERRUPTS_LCD = 27;
 static const int INTERRUPTS_GPTM0 = 28;
-static const int INTERRUPTS_SCTM0 = 29;
-static const int INTERRUPTS_SCTM1 = 30;
 static const int INTERRUPTS_PWM0 = 31;
 static const int INTERRUPTS_BFTM0 = 33;
 static const int INTERRUPTS_BFTM1 = 34;
@@ -70,13 +64,10 @@ static const int INTERRUPTS_I2C1 = 36;
 static const int INTERRUPTS_SPI0 = 37;
 static const int INTERRUPTS_SPI1 = 38;
 static const int INTERRUPTS_USART0 = 39;
-static const int INTERRUPTS_USART1 = 40;
 static const int INTERRUPTS_UART0 = 41;
 static const int INTERRUPTS_UART1 = 42;
-static const int INTERRUPTS_SCI = 43;
-static const int INTERRUPTS_USB = 45;
-static const int INTERRUPTS_PDMACH0_1 = 46;
-static const int INTERRUPTS_PDMACH2_5 = 47;
+static const int INTERRUPTS_PDMA_CH0_1 = 46;
+static const int INTERRUPTS_PDMA_CH2_5 = 47;
 // EOF Interrupt table
 
 // Interrupt addresses

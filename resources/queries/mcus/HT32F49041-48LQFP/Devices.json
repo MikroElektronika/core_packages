@@ -3,7 +3,7 @@
     "family_uid": "HT32F49031/49041",
     "flash": "65536",
     "icon": "images/mcu/holtek.png",
-    "max_speed": "",
+    "max_speed": "96.000",
     "name": "HT32F49041-48LQFP",
     "ram": "20480",
     "sdk_config": "{\"MCU_NAME\":\"HT32F49041_48LQFP\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
