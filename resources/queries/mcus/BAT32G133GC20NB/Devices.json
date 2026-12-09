@@ -1,11 +1,11 @@
 {
     "def_file": "BAT32G133GC20NB.json",
     "family_uid": "BAT32G133",
-    "flash": "0",
+    "flash": "32768",
     "icon": "images/mcu/cmsemicon.png",
     "max_speed": "48.000",
     "name": "BAT32G133GC20NB",
-    "ram": "0",
+    "ram": "4096",
     "sdk_config": "{\"MCU_NAME\":\"BAT32G133GC20NB\",\"CORE_NAME\":\"M0+\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "BAT32G133GC20NB",

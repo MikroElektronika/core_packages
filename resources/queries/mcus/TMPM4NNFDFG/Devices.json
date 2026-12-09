@@ -6,7 +6,7 @@
     "max_speed": "200.000",
     "name": "TMPM4NNFDFG",
     "ram": "196608",
-    "sdk_config": "{\"MCU_NAME\":\"TMPM4NNFDFG\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "sdk_config": "{\"MCU_NAME\":\"TMPM4NNFDFG\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "TMPM4NNFDFG",
     "vendor": "Toshiba",
