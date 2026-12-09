@@ -38,11 +38,74 @@
  * @file  init_clock.c
  * @brief Mikroe clock initialization API.
  */
-
+#include <stdint.h>
 #include "core_header.h"
-#include "mcu.h"
+
+/*
+ * APM32F445/APM32F446 clock initialization (generated for MikroE implementation, gen_geehy).
+ *
+ * Core clock = HSI (48 MHz internal RC) or LSI (8 MHz internal RC, high range) / CCLKDIVRCFG
+ *              (SCG_RUNCLKCTRL, RUN mode); bus clock = core clock / BCLKDIVRCFG (48 MHz at most),
+ *              slow (flash) clock = core clock / SCLKDIVRCFG (26.67 MHz at most).
+ * The system PLL (up to 112 MHz, HSRUN mode) runs from SYSOSC (external crystal) only.
+ * Default: HSI 48 MHz: core = bus = 48 MHz, slow clock = 24 MHz (the reset configuration).
+ *
+ * The watchdog (on out of reset) is disabled and the ECC SRAM initialized by the startup (Reset_Handler).
+ * Sequence: enable the FPU; make sure the selected internal oscillator is valid; write the RUN clock
+ * control register and wait for the system clock status (SCG_CLKCFG) to follow.
+ * The values come from the MCU settings (VALUE_ macros, core_header.h); the core clock is the "clock" value.
+ */
+
+#define SCG_CLKCFG             (*(volatile uint32_t *)0x40064010UL)
+#define SCG_RUNCLKCTRL         (*(volatile uint32_t *)0x40064014UL)
+#define SCG_LSICSTS            (*(volatile uint32_t *)0x40064200UL)
+#define SCG_LSIFSEL            (*(volatile uint32_t *)0x40064208UL)
+#define SCG_HSICSTS            (*(volatile uint32_t *)0x40064300UL)
+#define SCB_CPACR              (*(volatile uint32_t *)0xE000ED88UL)
+
+#define CSTS_EN                (1UL << 0)
+#define CSTS_VLD               (1UL << 24)
+#define RUNCLKCTRL_Msk         ((0xFUL << 24) | (0xFUL << 16) | (0xFUL << 4) | 0xFUL)
+#define SYSCLKSSEL_Msk         (0xFUL << 24)
+#define SYSCLKSSEL_LSI         (2UL << 24)
+
+/* Settings */
+#define CFG_RUNCLKCTRL         (VALUE_SCG_RUNCLKCTRL & RUNCLKCTRL_Msk)
+
+/** System clock frequency, generated from the top-level "clock" value (MHz). */
+#define __SYSTEM_CLOCK         ((uint32_t)(FOSC_KHZ_VALUE * 1000UL))
+
+uint32_t SystemCoreClock = __SYSTEM_CLOCK;  /*!< System Clock Frequency (Core Clock) */
 
 void SystemInit(void)
 {
+    /* Enable the FPU (CP10, CP11 full access): the code is built for the hard-float ABI. */
+    SCB_CPACR |= (0xFUL << 20);
+    __asm volatile ("dsb\n\tisb" ::: "memory");
 
+    /* Selected internal oscillator on and valid (both run out of reset). */
+    if ((CFG_RUNCLKCTRL & SYSCLKSSEL_Msk) == SYSCLKSSEL_LSI) {
+        if ((SCG_LSICSTS & CSTS_EN) == 0UL) {
+            SCG_LSIFSEL = 1UL;   /* 8 MHz range */
+            SCG_LSICSTS |= CSTS_EN;
+        }
+        while ((SCG_LSICSTS & CSTS_VLD) == 0UL) {
+        }
+    } else {
+        SCG_HSICSTS |= CSTS_EN;
+        while ((SCG_HSICSTS & CSTS_VLD) == 0UL) {
+        }
+    }
+
+    /* RUN mode clock source and dividers (one 32-bit write) */
+    SCG_RUNCLKCTRL = CFG_RUNCLKCTRL;
+    while ((SCG_CLKCFG & SYSCLKSSEL_Msk) != (CFG_RUNCLKCTRL & SYSCLKSSEL_Msk)) {
+    }
+
+    SystemCoreClock = __SYSTEM_CLOCK;
+}
+
+void SystemCoreClockUpdate(void)
+{
+    SystemCoreClock = __SYSTEM_CLOCK;
 }

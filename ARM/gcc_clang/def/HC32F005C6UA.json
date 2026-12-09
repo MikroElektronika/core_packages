@@ -2,5 +2,235 @@
     "core": "M0+",
     "delay_src_path": "delays/M0+/__lib_delays.c",
     "mcu": "HC32F005C6UA",
-    "clock": "1"
+    "clock": 24,
+    "config_registers": [
+        {
+            "address": "40002000",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "XTH_EN",
+                    "label": "XTH (external high-speed crystal) enable",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "RCL_EN",
+                    "label": "RCL (internal low-speed RC) enable",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CLKSW",
+                    "label": "System clock source",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "RCH",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "XTH",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "RCL",
+                            "value": "00000020"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLK_PRS",
+                    "label": "HCLK prescaler",
+                    "mask": "000001C0",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "SYSCLK / 32",
+                            "value": "00000140"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "00000180"
+                        },
+                        {
+                            "label": "SYSCLK / 128",
+                            "value": "000001C0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PCLK_PRS",
+                    "label": "PCLK prescaler",
+                    "mask": "00000600",
+                    "settings": [
+                        {
+                            "label": "HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK / 2",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "HCLK / 4",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "HCLK / 8",
+                            "value": "00000600"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCTRL0",
+            "label": "System control register 0 (clock sources, switch, prescalers)",
+            "unused": "FFFFF809"
+        },
+        {
+            "address": "4000200C",
+            "default": "00000004",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "RCH_FREQ",
+                    "label": "RCH frequency (factory trim loaded from 0x00100C00 + 2 x value)",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "24 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "22.12 MHz",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "16 MHz",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "8 MHz",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "4 MHz",
+                            "value": "00000004"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCH_CR",
+            "label": "RCH (internal high-speed RC) frequency",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "40002010",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000004",
+                    "key": "XTH_FSEL",
+                    "label": "XTH crystal frequency range",
+                    "mask": "0000000C",
+                    "settings": [
+                        {
+                            "label": "4-6 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "6-12 MHz",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "12-20 MHz",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "20-32 MHz",
+                            "value": "0000000C"
+                        }
+                    ]
+                }
+            ],
+            "key": "XTH_CR",
+            "label": "XTH (external high-speed crystal) control",
+            "unused": "FFFFFFF3"
+        },
+        {
+            "address": "40002014",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "RCL_FREQ",
+                    "label": "RCL frequency (factory trim loaded from 0x00100C20 + 2 x value)",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "38.4 kHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "32.768 kHz",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCL_CR",
+            "label": "RCL (internal low-speed RC) frequency",
+            "unused": "FFFFFFFE"
+        }
+    ]
 }

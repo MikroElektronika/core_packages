@@ -1,11 +1,11 @@
 {
     "def_file": "BAT32A237KH64FB.json",
     "family_uid": "BAT32A237",
-    "flash": "0",
+    "flash": "131072",
     "icon": "images/mcu/cmsemicon.png",
     "max_speed": "48.000",
     "name": "BAT32A237KH64FB",
-    "ram": "0",
+    "ram": "12288",
     "sdk_config": "{\"MCU_NAME\":\"BAT32A237KH64FB\",\"CORE_NAME\":\"M0+\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "BAT32A237KH64FB",
