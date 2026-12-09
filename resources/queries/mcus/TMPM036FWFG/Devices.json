@@ -1,0 +1,18 @@
+{
+    "def_file": "TMPM036FWFG.json",
+    "family_uid": "TX00",
+    "flash": "131072",
+    "icon": "images/mcu/toshiba.png",
+    "max_speed": "20.000",
+    "name": "TMPM036FWFG",
+    "ram": "16384",
+    "sdk_config": "{\"MCU_NAME\":\"TMPM036FWFG\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "TMPM036FWFG",
+    "vendor": "Toshiba",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_tmpm03\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_tmpm03\"}"
+}

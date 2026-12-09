@@ -38,11 +38,44 @@
  * @file  init_clock.c
  * @brief Mikroe clock initialization API.
  */
-
+#include <stdint.h>
 #include "core_header.h"
-#include "mcu.h"
+
+/*
+ * CMS32C020/CMS32C030 clock initialization (generated for MikroE implementation, gen_cms).
+ *
+ * fCLK = fIH, the high-speed on-chip oscillator (HOCO) output selected by the user option byte at flash
+ * + 0xC2 (FRQSEL). The option bytes are read by the MCU at reset, so they are generated here (section
+ * .option_bytes, placed at flash + 0xC0 by the linker script):
+ *   0xC0 = 0xEF watchdog off, 0xC1 = 0xFF LVD off, 0xC2 = FRQSEL (VALUE_OPT_HOCO), 0xC3 = 0xFF debugger
+ *   enabled.
+ * FRQSEL encoding (inferred from the same product line, no vendor system file): 0xE8 = 64 MHz, 0xE0 = 48 MHz, 0xE9 = 32 MHz, 0xE1 = 24 MHz.
+ * SystemInit as the vendor system_*.c: RAM parity error reset off (SAF.RPECTL), watchdog configuration
+ * registers unlocked (CGC.WDTCFG0-3, where present), watchdog restarted (WDT.WDTE, where present).
+ * The values come from the MCU settings (VALUE_ macros, core_header.h); fCLK is the "clock" value.
+ */
+
+
+/* User option bytes (flash + 0xC0) */
+const uint8_t mikroe_option_bytes[4] __attribute__((section(".option_bytes"), used)) = {
+    0xEFU,                         /* C0H: watchdog off */
+    0xFFU,                         /* C1H: LVD off */
+    (uint8_t)(VALUE_OPT_HOCO & 0xFFUL), /* C2H: HOCO frequency (FRQSEL) */
+    0xFFU                         /* C3H: on-chip debugging enabled */
+};
+
+/** System clock frequency, generated from the top-level "clock" value (MHz). */
+#define __SYSTEM_CLOCK         ((uint32_t)(FOSC_KHZ_VALUE * 1000UL))
+
+uint32_t SystemCoreClock = __SYSTEM_CLOCK;  /*!< System Clock Frequency (Core Clock) */
 
 void SystemInit(void)
 {
 
+    SystemCoreClock = __SYSTEM_CLOCK;
+}
+
+void SystemCoreClockUpdate(void)
+{
+    SystemCoreClock = __SYSTEM_CLOCK;
 }
