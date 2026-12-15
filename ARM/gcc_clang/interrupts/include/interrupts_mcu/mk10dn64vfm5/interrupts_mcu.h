@@ -45,38 +45,30 @@
 #define _INTERRUPTS_MCU_H_
 
 // Interrupt table
-static const int INTERRUPTS_INITIAL_STACK_POINTER = 0;
-static const int INTERRUPTS_INITIAL_PROGRAM_COUNTER = 1;
 static const int INTERRUPTS_NMI = 2;
-static const int INTERRUPTS_HARD_FAULT = 3;
-static const int INTERRUPTS_MEMMANAGE_FAULT = 4;
-static const int INTERRUPTS_BUS_FAULT = 5;
-static const int INTERRUPTS_USAGE_FAULT = 6;
-static const int INTERRUPTS_RESERVED = 7;
-static const int INTERRUPTS_RESERVED_1 = 8;
-static const int INTERRUPTS_RESERVED_2 = 9;
-static const int INTERRUPTS_RESERVED_3 = 10;
+static const int INTERRUPTS_HARDFAULT = 3;
+static const int INTERRUPTS_MEMMANAGE = 4;
+static const int INTERRUPTS_BUSFAULT = 5;
+static const int INTERRUPTS_USAGEFAULT = 6;
 static const int INTERRUPTS_SVCALL = 11;
-static const int INTERRUPTS_DEBUG_MONITOR = 12;
-static const int INTERRUPTS_RESERVED_4 = 13;
-static const int INTERRUPTS_PENDABLESRVREQ = 14;
+static const int INTERRUPTS_DEBUGMON = 12;
+static const int INTERRUPTS_PENDSV = 14;
 static const int INTERRUPTS_SYSTICK = 15;
 static const int INTERRUPTS_DMA0 = 16;
 static const int INTERRUPTS_DMA1 = 17;
 static const int INTERRUPTS_DMA2 = 18;
 static const int INTERRUPTS_DMA3 = 19;
-static const int INTERRUPTS_DMA_ERROR = 20;
-static const int INTERRUPTS_DMA = 21;
-static const int INTERRUPTS_COMMAND_COMPLETE = 22;
-static const int INTERRUPTS_READ_COLLISION = 23;
-static const int INTERRUPTS_PMC = 24;
-static const int INTERRUPTS_LLWU = 25;
-static const int INTERRUPTS_WDOG_EWM = 26;
+static const int INTERRUPTS_DMA_Error = 20;
+static const int INTERRUPTS_FTFL = 22;
+static const int INTERRUPTS_Read_Collision = 23;
+static const int INTERRUPTS_LVD_LVW = 24;
+static const int INTERRUPTS_LLW = 25;
+static const int INTERRUPTS_Watchdog = 26;
 static const int INTERRUPTS_I2C0 = 27;
 static const int INTERRUPTS_SPI0 = 28;
-static const int INTERRUPTS_TRANSMIT = 29;
-static const int INTERRUPTS_RECEIVE = 30;
-static const int INTERRUPTS_UART0_RX_TX_LON = 31;
+static const int INTERRUPTS_I2S0_Tx = 29;
+static const int INTERRUPTS_I2S0_Rx = 30;
+static const int INTERRUPTS_UART0_LON = 31;
 static const int INTERRUPTS_UART0_RX_TX = 32;
 static const int INTERRUPTS_UART0_ERR = 33;
 static const int INTERRUPTS_UART1_RX_TX = 34;
@@ -89,28 +81,23 @@ static const int INTERRUPTS_CMP1 = 40;
 static const int INTERRUPTS_FTM0 = 41;
 static const int INTERRUPTS_FTM1 = 42;
 static const int INTERRUPTS_CMT = 43;
-static const int INTERRUPTS_ALARM_INTERRUPT = 44;
-static const int INTERRUPTS_SECONDS_INTERRUPT = 45;
+static const int INTERRUPTS_RTC = 44;
+static const int INTERRUPTS_RTC_Seconds = 45;
 static const int INTERRUPTS_PIT0 = 46;
 static const int INTERRUPTS_PIT1 = 47;
 static const int INTERRUPTS_PIT2 = 48;
 static const int INTERRUPTS_PIT3 = 49;
-static const int INTERRUPTS_PDB = 50;
-static const int INTERRUPTS_RESERVED_5 = 51;
-static const int INTERRUPTS_RESERVED_6 = 52;
-static const int INTERRUPTS_RESERVED_7 = 53;
-static const int INTERRUPTS_TSI = 54;
-static const int INTERRUPTS_MCG = 55;
-static const int INTERRUPTS_LPTMR0 = 56;
-static const int INTERRUPTS_PORTA = 57;
-static const int INTERRUPTS_PORTB = 58;
-static const int INTERRUPTS_PORTC = 59;
-static const int INTERRUPTS_PORTD = 60;
-static const int INTERRUPTS_PORTE = 61;
-static const int INTERRUPTS_SOFTWARE_INITIATED = 62;
-static const int INTERRUPTS_RESERVED_8 = 63;
-
-
+static const int INTERRUPTS_PDB0 = 50;
+static const int INTERRUPTS_TSI0 = 53;
+static const int INTERRUPTS_MCG = 54;
+static const int INTERRUPTS_LPTimer = 55;
+static const int INTERRUPTS_PORTA = 56;
+static const int INTERRUPTS_PORTB = 57;
+static const int INTERRUPTS_PORTC = 58;
+static const int INTERRUPTS_PORTD = 59;
+static const int INTERRUPTS_PORTE = 60;
+static const int INTERRUPTS_SWI = 61;
+static const int INTERRUPTS_DefaultISR = 62;
 // EOF Interrupt table
 
 // Interrupt addresses

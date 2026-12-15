@@ -1,5 +1,5 @@
 if(${MCU_NAME} MATCHES "^MK20DN32VFT5$|^MK20DN64VFT5$|^MK20DN32VLF5$|^MK20DN64VLF5$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
-    list(APPEND local_list_include system/src/nxp/mk20dn_vft_vlf_5/init_clock.c)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/kinetis_k_fei/init_clock.c)
 endif()

@@ -1,5 +1,5 @@
 if(${MCU_NAME} MATCHES "^MKL82Z128VLH7$|^MKL82Z128VLK7$|^MKL82Z128VLL7$|^MKL82Z128VMC7$|^MKL82Z128VMP7$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
-    list(APPEND local_list_include system/src/nxp/mkl82z/init_clock.c)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/kinetis_kl82/init_clock.c)
 endif()

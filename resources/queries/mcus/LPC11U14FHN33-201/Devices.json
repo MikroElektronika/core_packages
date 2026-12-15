@@ -6,7 +6,7 @@
     "max_speed": "50.000",
     "name": "LPC11U14FHN33-201",
     "ram": "6144",
-    "sdk_config": "{\"MCU_NAME\":\"LPC11U14FHN33_201\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "sdk_config": "{\"MCU_NAME\":\"LPC11U14FHN33-201\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "LPC11U14FHN33-201",
     "vendor": "NXP",

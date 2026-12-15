@@ -6,7 +6,7 @@
     "max_speed": "72.000",
     "name": "LPC1311FHN33-01",
     "ram": "4096",
-    "sdk_config": "{\"MCU_NAME\":\"LPC1311FHN33_01\",\"CORE_NAME\":\"M3\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "sdk_config": "{\"MCU_NAME\":\"LPC1311FHN33-01\",\"CORE_NAME\":\"M3\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "LPC1311FHN33-01",
     "vendor": "NXP",

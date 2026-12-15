@@ -1,11 +1,11 @@
 {
     "def_file": "MK40DX256ZVMD10.json",
     "family_uid": "KINETIS_K_SERIES",
-    "flash": "524288",
+    "flash": "262144",
     "icon": "images/mcu/nxp.png",
     "max_speed": "100.000",
     "name": "MK40DX256ZVMD10",
-    "ram": "64",
+    "ram": "65536",
     "sdk_config": "{\"MCU_NAME\":\"MK40DX256ZVMD10\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "MK40DX256ZVMD10",

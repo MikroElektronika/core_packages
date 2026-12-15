@@ -1,6 +1,360 @@
 {
     "core": "M0",
-    "delay_src_path": "delays/M0/__lib_delays.c",
+    "delay_src_path": "delays/m0/__lib_delays.c",
     "mcu": "LPC1113FHN33-201",
-    "clock": "1"
+    "clock": 48,
+    "config_registers": [
+        {
+            "address": "40048020",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "BYPASS",
+                    "label": "Oscillator mode",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Crystal oscillator",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Bypass (external clock on XTALIN)",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "FREQRANGE",
+                    "label": "Crystal frequency range",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "1 - 20 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "15 - 25 MHz",
+                            "value": "00000002"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_SYSOSCCTRL",
+            "label": "System oscillator control (crystal on XTALIN / XTALOUT)",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "40048040",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SEL",
+                    "label": "System PLL input (10-25 MHz)",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "IRC oscillator (12 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "System oscillator (crystal)",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_SYSPLLCLKSEL",
+            "label": "System PLL clock source select",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "40048008",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000003",
+                    "key": "MSEL",
+                    "label": "Feedback divider M",
+                    "mask": "0000001F",
+                    "settings": [
+                        {
+                            "label": "x 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "x 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "x 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "x 4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "x 5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "x 6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "x 7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "x 8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "x 9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "x 10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "x 11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "x 12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "x 13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "x 14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "x 15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "x 16",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "x 17",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "x 18",
+                            "value": "00000011"
+                        },
+                        {
+                            "label": "x 19",
+                            "value": "00000012"
+                        },
+                        {
+                            "label": "x 20",
+                            "value": "00000013"
+                        },
+                        {
+                            "label": "x 21",
+                            "value": "00000014"
+                        },
+                        {
+                            "label": "x 22",
+                            "value": "00000015"
+                        },
+                        {
+                            "label": "x 23",
+                            "value": "00000016"
+                        },
+                        {
+                            "label": "x 24",
+                            "value": "00000017"
+                        },
+                        {
+                            "label": "x 25",
+                            "value": "00000018"
+                        },
+                        {
+                            "label": "x 26",
+                            "value": "00000019"
+                        },
+                        {
+                            "label": "x 27",
+                            "value": "0000001A"
+                        },
+                        {
+                            "label": "x 28",
+                            "value": "0000001B"
+                        },
+                        {
+                            "label": "x 29",
+                            "value": "0000001C"
+                        },
+                        {
+                            "label": "x 30",
+                            "value": "0000001D"
+                        },
+                        {
+                            "label": "x 31",
+                            "value": "0000001E"
+                        },
+                        {
+                            "label": "x 32",
+                            "value": "0000001F"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000020",
+                    "key": "PSEL",
+                    "label": "Post divider P (FCCO = 2 x P x PLL output)",
+                    "mask": "00000060",
+                    "settings": [
+                        {
+                            "label": "P = 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "P = 2",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "P = 4",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "P = 8",
+                            "value": "00000060"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_SYSPLLCTRL",
+            "label": "System PLL control (PLL output = input x M, FCCO = 2 x P x output, 156-320 MHz, output at most 100 MHz)",
+            "unused": "FFFFFF80"
+        },
+        {
+            "address": "40048070",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000003",
+                    "key": "SEL",
+                    "label": "Main clock source",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "IRC oscillator (12 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "System PLL input",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "System PLL output",
+                            "value": "00000003"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_MAINCLKSEL",
+            "label": "Main clock source select",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "40048078",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "DIV",
+                    "label": "System (core) clock divider",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "00000010"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_SYSAHBCLKDIV",
+            "label": "System clock divider (system clock = main clock / DIV, maximum 50 MHz)",
+            "unused": "FFFFFF00"
+        }
+    ]
 }

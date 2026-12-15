@@ -6,7 +6,7 @@
     "max_speed": "180.000",
     "name": "LPC54616J512ET100",
     "ram": "204800",
-    "sdk_config": "{\"MCU_NAME\":\"LPC54616J512ET100\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "sdk_config": "{\"MCU_NAME\":\"LPC54616J512ET100\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "LPC54616J512ET100",
     "vendor": "NXP",

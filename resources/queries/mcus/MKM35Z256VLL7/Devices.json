@@ -6,7 +6,7 @@
     "max_speed": "75.000",
     "name": "MKM35Z256VLL7",
     "ram": "65536",
-    "sdk_config": "{\"MCU_NAME\":\"MKM35Z256VLL7\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "sdk_config": "{\"MCU_NAME\":\"MKM35Z256VLL7\",\"CORE_NAME\":\"M0+\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "MKM35Z256VLL7",
     "vendor": "NXP",

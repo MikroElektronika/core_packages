@@ -1,9 +1,9 @@
 /*
 ** ###################################################################
-**     Processors:          LPC54102J256BD64_cm0plus
-**                          LPC54102J256UK49_cm0plus
-**                          LPC54102J512BD64_cm0plus
-**                          LPC54102J512UK49_cm0plus
+**     Processors:          LPC54102J256BD64_cm4
+**                          LPC54102J256UK49_cm4
+**                          LPC54102J512BD64_cm4
+**                          LPC54102J512UK49_cm4
 **
 **     Compilers:           IAR ANSI C/C++ Compiler for ARM
 **                          Keil ARM C/C++ Compiler
@@ -14,7 +14,7 @@
 **     Build:               b190723
 **
 **     Abstract:
-**         CMSIS Peripheral Access Layer for LPC54102_cm0plus
+**         CMSIS Peripheral Access Layer for LPC54102_cm4
 **
 **     Copyright 1997-2016 Freescale Semiconductor, Inc.
 **     Copyright 2016-2019 NXP
@@ -33,16 +33,16 @@
 */
 
 /*!
- * @file LPC54102_cm0plus.h
+ * @file LPC54102_cm4.h
  * @version 1.0
  * @date 2016-04-29
- * @brief CMSIS Peripheral Access Layer for LPC54102_cm0plus
+ * @brief CMSIS Peripheral Access Layer for LPC54102_cm4
  *
- * CMSIS Peripheral Access Layer for LPC54102_cm0plus
+ * CMSIS Peripheral Access Layer for LPC54102_cm4
  */
 
-#ifndef _LPC54102_CM0PLUS_H_
-#define _LPC54102_CM0PLUS_H_                     /**< Symbol preventing repeated inclusion */
+#ifndef _LPC54102_CM4_H_
+#define _LPC54102_CM4_H_                         /**< Symbol preventing repeated inclusion */
 
 /** Memory map major version (memory maps with equal major version number are
  * compatible) */
@@ -61,7 +61,7 @@
  */
 
 /** Interrupt Number Definitions */
-#define NUMBER_OF_INT_VECTORS 48                 /**< Number of interrupts in the Vector table */
+#define NUMBER_OF_INT_VECTORS 57                 /**< Number of interrupts in the Vector table */
 
 typedef enum IRQn {
   /* Auxiliary constants */
@@ -69,10 +69,14 @@ typedef enum IRQn {
 
   /* Core interrupts */
   NonMaskableInt_IRQn          = -14,              /**< Non Maskable Interrupt */
-  HardFault_IRQn               = -13,              /**< Cortex-M0 SV Hard Fault Interrupt */
-  SVCall_IRQn                  = -5,               /**< Cortex-M0 SV Call Interrupt */
-  PendSV_IRQn                  = -2,               /**< Cortex-M0 Pend SV Interrupt */
-  SysTick_IRQn                 = -1,               /**< Cortex-M0 System Tick Interrupt */
+  HardFault_IRQn               = -13,              /**< Cortex-M4 SV Hard Fault Interrupt */
+  MemoryManagement_IRQn        = -12,              /**< Cortex-M4 Memory Management Interrupt */
+  BusFault_IRQn                = -11,              /**< Cortex-M4 Bus Fault Interrupt */
+  UsageFault_IRQn              = -10,              /**< Cortex-M4 Usage Fault Interrupt */
+  SVCall_IRQn                  = -5,               /**< Cortex-M4 SV Call Interrupt */
+  DebugMonitor_IRQn            = -4,               /**< Cortex-M4 Debug Monitor Interrupt */
+  PendSV_IRQn                  = -2,               /**< Cortex-M4 Pend SV Interrupt */
+  SysTick_IRQn                 = -1,               /**< Cortex-M4 System Tick Interrupt */
 
   /* Device specific interrupts */
   WDT_IRQn                     = 0,                /**< Windowed watchdog timer, Brownout detect */
@@ -106,7 +110,16 @@ typedef enum IRQn {
   ADC0_THCMP_IRQn              = 28,               /**< ADC0 threshold compare and error. */
   RTC_IRQn                     = 29,               /**< RTC alarm and wake-up interrupts */
   Reserved46_IRQn              = 30,               /**< Reserved interrupt */
-  MAILBOX_IRQn                 = 31                /**< Mailbox interrupt (present on selected devices) */
+  MAILBOX_IRQn                 = 31,               /**< Mailbox interrupt (present on selected devices) */
+  GINT1_IRQn                   = 32,               /**< GPIO group 1 */
+  PIN_INT4_IRQn                = 33,               /**< Pin interrupt 4 or pattern match engine slice 4 int */
+  PIN_INT5_IRQn                = 34,               /**< Pin interrupt 5 or pattern match engine slice 5 int */
+  PIN_INT6_IRQn                = 35,               /**< Pin interrupt 6 or pattern match engine slice 6 int */
+  PIN_INT7_IRQn                = 36,               /**< Pin interrupt 7 or pattern match engine slice 7 int */
+  Reserved53_IRQn              = 37,               /**< Reserved interrupt */
+  Reserved54_IRQn              = 38,               /**< Reserved interrupt */
+  Reserved55_IRQn              = 39,               /**< Reserved interrupt */
+  RIT_IRQn                     = 40                /**< Repetitive Interrupt Timer */
 } IRQn_Type;
 
 /*!
@@ -115,24 +128,22 @@ typedef enum IRQn {
 
 
 /* ----------------------------------------------------------------------------
-   -- Cortex M0 Core Configuration
+   -- Cortex M4 Core Configuration
    ---------------------------------------------------------------------------- */
 
 /*!
- * @addtogroup Cortex_Core_Configuration Cortex M0 Core Configuration
+ * @addtogroup Cortex_Core_Configuration Cortex M4 Core Configuration
  * @{
  */
 
-#define __CM0PLUS_REV                  0x0000    /**< Core revision r0p0 */
-#define __MPU_PRESENT                  0         /**< Defines if an MPU is present or not */
-#define __VTOR_PRESENT                 1         /**< Defines if VTOR is present or not */
-#define __NVIC_PRIO_BITS               2         /**< Number of priority bits implemented in the NVIC */
+#define __MPU_PRESENT                  1         /**< Defines if an MPU is present or not */
+#define __NVIC_PRIO_BITS               3         /**< Number of priority bits implemented in the NVIC */
 #define __Vendor_SysTickConfig         0         /**< Vendor specific implementation of SysTickConfig is defined */
+#define __FPU_PRESENT                  1         /**< Defines if an FPU is present or not */
 
-#define __SOFTFP__ // Note: Added for MikroE implementation.
-#include "core_cm0plus.h"              /* Core Peripheral Access Layer */
+#include "core_cm4.h"                  /* Core Peripheral Access Layer */
 // Note: Changed for MikroE implementation.
-//#include "system_LPC54102_cm0plus.h"   /* Device specific configuration file */
+//#include "system_LPC54102_cm4.h"       /* Device specific configuration file */
 #define __I volatile // Note: Added for MikroE implementation.
 #define __O __I // Note: Added for MikroE implementation.
 #define __IO __I // Note: Added for MikroE implementation.
@@ -1929,7 +1940,7 @@ typedef struct {
 /** Array initializer of GINT peripheral base pointers */
 #define GINT_BASE_PTRS                           { GINT0, GINT1 }
 /** Interrupt vectors for the GINT peripheral type */
-#define GINT_IRQS                                { GINT0_IRQn, NotAvail_IRQn }
+#define GINT_IRQS                                { GINT0_IRQn, GINT1_IRQn }
 
 /*!
  * @}
@@ -3748,7 +3759,7 @@ typedef struct {
 /** Array initializer of PINT peripheral base pointers */
 #define PINT_BASE_PTRS                           { PINT }
 /** Interrupt vectors for the PINT peripheral type */
-#define PINT_IRQS                                { PIN_INT0_IRQn, PIN_INT1_IRQn, PIN_INT2_IRQn, PIN_INT3_IRQn }
+#define PINT_IRQS                                { PIN_INT0_IRQn, PIN_INT1_IRQn, PIN_INT2_IRQn, PIN_INT3_IRQn, PIN_INT4_IRQn, PIN_INT5_IRQn, PIN_INT6_IRQn, PIN_INT7_IRQn }
 
 /*!
  * @}
@@ -3878,6 +3889,8 @@ typedef struct {
 #define RIT_BASE_ADDRS                           { RIT_BASE }
 /** Array initializer of RIT peripheral base pointers */
 #define RIT_BASE_PTRS                            { RIT }
+/** Interrupt vectors for the RIT peripheral type */
+#define RIT_IRQS                                 { RIT_IRQn }
 
 /*!
  * @}
@@ -7849,20 +7862,10 @@ typedef struct {
 
 #if defined(__ARMCC_VERSION)
   #if (__ARMCC_VERSION >= 6010050)
-// Note: Changed for MikroE implementation.
-//    #pragma clang system_header
-#define __I volatile // Note: Added for MikroE implementation.
-#define __O __I // Note: Added for MikroE implementation.
-#define __IO __I // Note: Added for MikroE implementation.
-#include <stdint.h>
+    #pragma clang system_header
   #endif
 #elif defined(__IAR_SYSTEMS_ICC__)
-// Note: Changed for MikroE implementation.
-//  #pragma system_include
-#define __I volatile // Note: Added for MikroE implementation.
-#define __O __I // Note: Added for MikroE implementation.
-#define __IO __I // Note: Added for MikroE implementation.
-#include <stdint.h>
+  #pragma system_include
 #endif
 
 /**
@@ -7901,5 +7904,5 @@ typedef struct {
  */ /* end of group SDK_Compatibility_Symbols */
 
 
-#endif  /* _LPC54102_CM0PLUS_H_ */
+#endif  /* _LPC54102_CM4_H_ */
 

@@ -1,5 +1,5 @@
 if(${MCU_NAME} MATCHES "^LPC11E11FHN33-101$|^LPC11E12FBD48-201$|^LPC11E13FBD48-301$|^LPC11E14FBD48-401$|^LPC11E14FBD64-401$|^LPC11E14FHN33-401$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
-    list(APPEND local_list_include system/src/${vendor}/lpc11e1/init_clock.c)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/lpc11xx/init_clock.c)
 endif()
