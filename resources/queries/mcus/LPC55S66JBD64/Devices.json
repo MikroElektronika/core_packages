@@ -1,11 +1,11 @@
 {
     "def_file": "LPC55S66JBD64.json",
     "family_uid": "LPC55S66",
-    "flash": "256000",
+    "flash": "262144",
     "icon": "images/mcu/nxp.png",
     "max_speed": "150.000",
     "name": "LPC55S66JBD64",
-    "ram": "262144",
+    "ram": "147456",
     "sdk_config": "{\"MCU_NAME\":\"LPC55S66JBD64\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "LPC55S66JBD64",

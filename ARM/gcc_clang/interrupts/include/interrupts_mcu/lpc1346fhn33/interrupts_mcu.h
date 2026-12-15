@@ -45,6 +45,15 @@
 #define _INTERRUPTS_MCU_H_
 
 // Interrupt table
+static const int INTERRUPTS_NMI = 2;
+static const int INTERRUPTS_HARDFAULT = 3;
+static const int INTERRUPTS_MEMMANAGE = 4;
+static const int INTERRUPTS_BUSFAULT = 5;
+static const int INTERRUPTS_USAGEFAULT = 6;
+static const int INTERRUPTS_SVCALL = 11;
+static const int INTERRUPTS_DEBUGMON = 12;
+static const int INTERRUPTS_PENDSV = 14;
+static const int INTERRUPTS_SYSTICK = 15;
 static const int INTERRUPTS_PIN_INT0 = 16;
 static const int INTERRUPTS_PIN_INT1 = 17;
 static const int INTERRUPTS_PIN_INT2 = 18;
@@ -55,10 +64,8 @@ static const int INTERRUPTS_PIN_INT6 = 22;
 static const int INTERRUPTS_PIN_INT7 = 23;
 static const int INTERRUPTS_GINT0 = 24;
 static const int INTERRUPTS_GINT1 = 25;
-static const int INTERRUPTS_Reserved0 = 26;
-static const int INTERRUPTS_Reserved1 = 27;
-static const int INTERRUPTS_RIT = 28;
-static const int INTERRUPTS_Reserved2 = 29;
+static const int INTERRUPTS_Reserved = 26;
+static const int INTERRUPTS_OSTIMER = 28;
 static const int INTERRUPTS_SSP1 = 30;
 static const int INTERRUPTS_I2C = 31;
 static const int INTERRUPTS_CT16B0 = 32;
@@ -67,16 +74,15 @@ static const int INTERRUPTS_CT32B0 = 34;
 static const int INTERRUPTS_CT32B1 = 35;
 static const int INTERRUPTS_SSP0 = 36;
 static const int INTERRUPTS_USART = 37;
-static const int INTERRUPTS_USB_IRQ = 38;
-static const int INTERRUPTS_USB_FIQ = 39;
+static const int INTERRUPTS_USB = 38;
+static const int INTERRUPTS_USB_FIQHandler = 39;
 static const int INTERRUPTS_ADC = 40;
 static const int INTERRUPTS_WDT = 41;
 static const int INTERRUPTS_BOD = 42;
 static const int INTERRUPTS_FMC = 43;
-static const int INTERRUPTS_Reserved3 = 44;
-static const int INTERRUPTS_Reserved4 = 45;
-static const int INTERRUPTS_USBWAKEUP = 46;
-static const int INTERRUPTS_Reserved5 = 47;
+static const int INTERRUPTS_OSCFAIL = 44;
+static const int INTERRUPTS_PVTCIRCUIT = 45;
+static const int INTERRUPTS_USBWakeup = 46;
 // EOF Interrupt table
 
 // Interrupt addresses

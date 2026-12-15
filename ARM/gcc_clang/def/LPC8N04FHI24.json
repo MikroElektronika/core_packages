@@ -1,6 +1,58 @@
 {
     "core": "M0+",
-    "delay_src_path": "delays/M0+/__lib_delays.c",
+    "delay_src_path": "delays/m0+/__lib_delays.c",
     "mcu": "LPC8N04FHI24",
-    "clock": "1"
+    "clock": 8,
+    "config_registers": [
+        {
+            "address": "40048020",
+            "default": "00020008",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SYSCLKDIV",
+                    "label": "System clock = SFRO / SYSCLKDIV",
+                    "mask": "0000000E",
+                    "settings": [
+                        {
+                            "label": "/ 1 (8 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2 (4 MHz)",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 4 (2 MHz)",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 8 (1 MHz)",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 16 (500 kHz)",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 32 (250 kHz)",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/ 64 (125 kHz)",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/ 128 (62.5 kHz)",
+                            "value": "0000000E"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_SYSCLKCTRL",
+            "label": "System clock control (SFRO 8 MHz divider)",
+            "unused": "FFFFFFF1"
+        }
+    ]
 }

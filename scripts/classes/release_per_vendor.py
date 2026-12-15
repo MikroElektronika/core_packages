@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-import os, re, time, json, requests
+import calendar, os, re, time, json, requests
+from collections import deque
 from dataclasses import dataclass
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Deque, Dict, Optional, Tuple
 
 from pathlib import PurePath
 
@@ -13,6 +14,78 @@ SPECIAL_RELEASE_FILENAMES = {
     "metadata.json",
     "schemas.json",
 }
+
+class GitHubAppTokenProvider:
+    """
+    Mints GitHub App installation tokens and renews them before they expire.
+
+    An installation token lives one hour, so a token made by
+    actions/create-github-app-token at the start of a job stops working
+    in the middle of an upload that runs longer than that. Given the app's
+    id and private key, this class makes a new token whenever the current
+    one has less than refresh_margin_s left.
+    """
+
+    def __init__(self, app_id: str, private_key: str, repo: str, *, api_base: str = "https://api.github.com",
+                 refresh_margin_s: float = 600.0) -> None:
+        self.app_id = str(app_id).strip()
+        self.private_key = private_key
+        self.repo = repo
+        self.api_base = api_base.rstrip("/")
+        self.refresh_margin_s = refresh_margin_s
+        self._token: Optional[str] = None
+        self._expires_at = 0.0  # time.time() at which the current token expires
+        self._installation_id: Optional[int] = None
+
+    @classmethod
+    def from_env(cls, repo: str, **kwargs) -> Optional["GitHubAppTokenProvider"]:
+        """Returns a provider if GH_APP_ID and GH_APP_PRIVATE_KEY are set, else None."""
+        app_id = os.environ.get("GH_APP_ID")
+        private_key = os.environ.get("GH_APP_PRIVATE_KEY")
+        if not app_id or not private_key:
+            return None
+        return cls(app_id, private_key, repo, **kwargs)
+
+    def _jwt(self) -> str:
+        import jwt  # PyJWT[crypto]
+        now = int(time.time())
+        # iat 60 s in the past allows for clock drift; GitHub accepts at most 10 minutes of lifetime
+        payload = {"iat": now - 60, "exp": now + 540, "iss": self.app_id}
+        return jwt.encode(payload, self.private_key, algorithm="RS256")
+
+    def _app_headers(self) -> Dict[str, str]:
+        return {
+            "Authorization": f"Bearer {self._jwt()}",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "release-uploader/1.1",
+        }
+
+    def _mint(self) -> None:
+        if self._installation_id is None:
+            resp = requests.get(f"{self.api_base}/repos/{self.repo}/installation", headers=self._app_headers(), timeout=30)
+            resp.raise_for_status()
+            self._installation_id = int(resp.json()["id"])
+
+        resp = requests.post(
+            f"{self.api_base}/app/installations/{self._installation_id}/access_tokens",
+            headers=self._app_headers(),
+            json={"repositories": [self.repo.split("/")[-1]]},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        self._token = data["token"]
+        # expires_at looks like 2026-12-15T13:39:00Z
+        expires = time.strptime(data["expires_at"], "%Y-%m-%dT%H:%M:%SZ")
+        self._expires_at = float(calendar.timegm(expires))
+        print(f"\033[36mGitHub App token renewed, valid until {data['expires_at']}\033[0m")
+
+    def token(self, force: bool = False) -> str:
+        if force or self._token is None or time.time() >= self._expires_at - self.refresh_margin_s:
+            self._mint()
+        assert self._token is not None
+        return self._token
+
 
 def increase_version(version, part="patch"):
     # Split the version string into major, minor, and patch
@@ -93,6 +166,9 @@ class GitHubReleaseUploader:
         timeout_s: int = 120,
         max_retries: int = 5,
         retry_backoff_s: float = 1.5,
+        max_rate_limit_waits: int = 10,
+        max_writes_per_minute: int = 60,
+        max_writes_per_hour: Optional[int] = None,
         dry_run: bool = False,
         tag_name: str
     ) -> None:
@@ -101,8 +177,18 @@ class GitHubReleaseUploader:
         self.timeout_s = timeout_s
         self.max_retries = max_retries
         self.retry_backoff_s = retry_backoff_s
+        self.max_rate_limit_waits = max_rate_limit_waits
+        # GitHub's secondary limit allows about 80 content-creating requests a minute
+        self.max_writes_per_minute = max_writes_per_minute
+        self.max_writes_per_hour = max_writes_per_hour
+        self._write_times: Deque[float] = deque()
         self.dry_run = dry_run
         self.tag_name = tag_name
+
+        # With GH_APP_ID / GH_APP_PRIVATE_KEY set, tokens are renewed before their one-hour expiry
+        self._token_provider = GitHubAppTokenProvider.from_env(repo, api_base=self.api_base)
+        if self._token_provider is not None:
+            token = self._token_provider.token()
 
         self.session = requests.Session()
         self.session.headers.update(
@@ -467,18 +553,12 @@ class GitHubReleaseUploader:
 
     def _get_all_release_assets(self, release_id: int):
         all_assets = []
-        url = f"https://api.github.com/repos/{self.repo}/releases/{release_id}/assets"
+        url = f"{self.api_base}/repos/{self.repo}/releases/{release_id}/assets"
         page = 1
         per_page = 100
 
         while True:
-            resp = requests.get(
-                url,
-                headers=self.session.headers,          # or just self.headers
-                params={"per_page": per_page, "page": page},
-                timeout=30,
-            )
-            resp.raise_for_status()
+            resp = self._request("GET", url, params={"per_page": per_page, "page": page})
             assets = resp.json()
 
             if not assets:
@@ -499,19 +579,45 @@ class GitHubReleaseUploader:
     def _upload_asset(self, *, upload_url: str, asset_name: str, file_path: str) -> None:
         size = os.path.getsize(file_path)
 
-        with open(file_path, "rb") as f:
-            params = {"name": asset_name}
-            headers = {"Content-Type": "application/octet-stream"}
+        params = {"name": asset_name}
+        headers = {"Content-Type": "application/octet-stream"}
 
-            self._request(
-                "POST",
-                upload_url,
-                params=params,
-                headers=headers,
-                data=f,
-            )
+        for replace_attempt in (1, 2):
+            try:
+                with open(file_path, "rb") as f:
+                    self._request(
+                        "POST",
+                        upload_url,
+                        params=params,
+                        headers=headers,
+                        data=f,
+                    )
+                break
+            except requests.HTTPError as e:
+                # 422 already_exists: an earlier attempt reached GitHub but its
+                # response was lost. Keep that copy if it is complete, else replace it.
+                resp = e.response
+                if resp is None or resp.status_code != 422 or "already_exists" not in resp.text or replace_attempt == 2:
+                    raise
+                existing = self._find_asset_for_upload_url(upload_url, asset_name)
+                if existing is None:
+                    raise
+                if int(existing.get("size") or -1) == size and existing.get("state") == "uploaded":
+                    print(f"\033[33mAsset {asset_name} was already uploaded by an earlier attempt\033[0m")
+                    break
+                self._delete_asset(existing)
 
         print(f"\033[32mUploaded: {asset_name} ({size} bytes)\033[0m")
+
+    def _find_asset_for_upload_url(self, upload_url: str, asset_name: str) -> Optional[Dict[str, Any]]:
+        """Finds asset_name in the release that upload_url (.../releases/<id>/assets) belongs to."""
+        m = re.search(r"/releases/(\d+)/assets", upload_url)
+        if not m:
+            return None
+        for asset in self._get_all_release_assets(int(m.group(1))):
+            if str(asset.get("name") or "") == asset_name:
+                return asset
+        return None
 
     def _delete_asset(self, asset: Dict[str, Any]) -> None:
         self._request("DELETE", f"{self.api_base}/repos/{self.repo}/releases/assets/{int(asset['id'])}")
@@ -555,38 +661,153 @@ class GitHubReleaseUploader:
     # Request wrapper with retries
     # ---------------------------
 
-    def _request(self, method: str, url: str, **kwargs) -> requests.Response:
-        last_exc: Optional[Exception] = None
+    # GitHub statuses worth retrying with the normal backoff
+    _TRANSIENT_STATUSES = (500, 502, 503, 504)
+    # Methods that count against GitHub's secondary limit on content-creating requests
+    _WRITE_METHODS = ("POST", "PATCH", "PUT", "DELETE")
 
-        for attempt in range(1, self.max_retries + 1):
+    def _throttle_write(self) -> None:
+        """
+        Keeps write requests (uploads, deletes, release creation) under
+        max_writes_per_minute and, if set, max_writes_per_hour, by sleeping
+        until the oldest write in the window has aged out.
+        """
+        limits = [(60.0, self.max_writes_per_minute)]
+        if self.max_writes_per_hour:
+            limits.append((3600.0, self.max_writes_per_hour))
+
+        while True:
+            now = time.monotonic()
+            while self._write_times and now - self._write_times[0] >= 3600.0:
+                self._write_times.popleft()
+
+            wait = 0.0
+            for window, limit in limits:
+                in_window = [t for t in self._write_times if now - t < window]
+                if limit and len(in_window) >= limit:
+                    wait = max(wait, window - (now - in_window[0]))
+            if wait <= 0:
+                break
+            if wait >= 5:
+                print(f"\033[33mThrottling write requests: waiting {wait:.0f}s\033[0m")
+            time.sleep(wait)
+
+        self._write_times.append(time.monotonic())
+
+    @staticmethod
+    def _rate_limit_wait(resp: requests.Response) -> Optional[float]:
+        """
+        Returns how long to wait if resp is a GitHub rate-limit response
+        (primary or secondary), or None if it is not one.
+        """
+        if resp.status_code not in (403, 429):
+            return None
+
+        retry_after = resp.headers.get("Retry-After")
+        if retry_after:
+            try:
+                return max(float(retry_after), 1.0)
+            except ValueError:
+                pass
+
+        if resp.headers.get("X-RateLimit-Remaining") == "0":
+            reset = resp.headers.get("X-RateLimit-Reset")
+            if reset:
+                try:
+                    return max(float(reset) - time.time(), 0.0) + 5.0
+                except ValueError:
+                    pass
+            return 60.0
+
+        if resp.status_code == 429 or "rate limit" in resp.text.lower():
+            # Secondary rate limit without a hint: GitHub asks for at least a minute
+            return 60.0
+
+        # Plain 403: permissions problem, not a rate limit
+        return None
+
+    def _refresh_token(self, force: bool = False) -> None:
+        """Puts a valid GitHub App token in the session headers, renewing it when due."""
+        if self._token_provider is None:
+            return
+        self.session.headers["Authorization"] = f"token {self._token_provider.token(force=force)}"
+
+    def _request(self, method: str, url: str, **kwargs) -> requests.Response:
+        """
+        Sends a request with retries. Transient errors (5xx, timeouts, dropped
+        connections) are retried with backoff, up to max_retries attempts.
+        Rate-limit responses wait for the time GitHub asks for, up to
+        max_rate_limit_waits times, without using up the attempts.
+        Any other 4xx is raised at once: retrying it cannot succeed.
+
+        A file object passed as data is rewound before every attempt, so a
+        retried upload sends the whole file again.
+        """
+        method = method.upper()
+        body = kwargs.get("data")
+        body_start = body.tell() if hasattr(body, "seek") and hasattr(body, "tell") else None
+
+        last_exc: Optional[Exception] = None
+        attempt = 0
+        rate_limit_waits = 0
+        token_renewed = False
+
+        while attempt < self.max_retries:
+            attempt += 1
+            if body_start is not None:
+                body.seek(body_start)
+            if method in self._WRITE_METHODS:
+                self._throttle_write()
+            self._refresh_token()
+
             try:
                 resp = self.session.request(method, url, timeout=self.timeout_s, **kwargs)
-
-                if resp.status_code in (500, 502, 503, 504, 429):
-                    raise requests.HTTPError(f"Transient error {resp.status_code}", response=resp)
-
-                if resp.status_code == 403:
-                    ra = resp.headers.get("Retry-After")
-                    if ra:
-                        time.sleep(float(ra))
-                        continue
-
-                resp.raise_for_status()
-                return resp
-
             except (
                 requests.Timeout,
                 requests.ConnectionError,
-                requests.HTTPError,
                 # Connection dropped while the response body was streamed (e.g. InvalidChunkLength)
                 requests.exceptions.ChunkedEncodingError,
                 requests.exceptions.ContentDecodingError,
             ) as e:
                 last_exc = e
+                print(f"\033[33m{method} {url}: attempt {attempt}/{self.max_retries} failed: {e!r}\033[0m")
                 if attempt < self.max_retries:
                     time.sleep(self.retry_backoff_s * (attempt ** 1.2))
-                    continue
+                continue
+
+            if resp.ok:
+                return resp
+
+            detail = resp.text[:300].replace("\n", " ")
+            if resp.status_code == 401 and self._token_provider is not None and not token_renewed:
+                # Token expired or was revoked: make a new one and try again once
+                token_renewed = True
+                attempt -= 1
+                print(f"\033[33m{method} {url}: got 401, renewing the GitHub App token: {detail}\033[0m")
+                self._refresh_token(force=True)
+                continue
+
+            wait = self._rate_limit_wait(resp)
+            if wait is not None and rate_limit_waits < self.max_rate_limit_waits:
+                rate_limit_waits += 1
+                attempt -= 1  # a rate-limit wait does not use up an attempt
+                print(
+                    f"\033[33m{method} {url}: rate limited ({resp.status_code}), "
+                    f"waiting {wait:.0f}s ({rate_limit_waits}/{self.max_rate_limit_waits}): {detail}\033[0m"
+                )
+                time.sleep(wait)
+                continue
+
+            print(f"\033[31m{method} {url}: attempt {attempt}/{self.max_retries} got {resp.status_code}: {detail}\033[0m")
+            try:
+                resp.raise_for_status()
+            except requests.HTTPError as e:
+                last_exc = e
+
+            if resp.status_code not in self._TRANSIENT_STATUSES:
                 break
+            if attempt < self.max_retries:
+                time.sleep(self.retry_backoff_s * (attempt ** 1.2))
 
         assert last_exc is not None
         raise last_exc

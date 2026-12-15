@@ -1,5 +1,5 @@
 if(${MCU_NAME} MATCHES "^MKV30F128VFM10$|^MKV30F128VLF10$|^MKV30F128VLH10$|^MKV30F64VLF10$|^MKV30F64VFM10$|^MKV30F64VLH10$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
-    list(APPEND local_list_include system/src/nxp/mkv30f/init_clock.c)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/kinetis_k02f_kv3x/init_clock.c)
 endif()

@@ -1,0 +1,18 @@
+{
+    "def_file": "MCXA344VFM.json",
+    "family_uid": "MCX_A_SERIES",
+    "flash": "253952",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "180.000",
+    "name": "MCXA344VFM",
+    "ram": "49152",
+    "sdk_config": "{\"MCU_NAME\":\"MCXA344VFM\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "MCXA344VFM",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_mcxa344\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_mcxa344\"}"
+}

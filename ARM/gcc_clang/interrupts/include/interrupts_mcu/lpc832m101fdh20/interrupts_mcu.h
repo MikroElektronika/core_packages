@@ -45,18 +45,17 @@
 #define _INTERRUPTS_MCU_H_
 
 // Interrupt table
+static const int INTERRUPTS_NMI = 2;
+static const int INTERRUPTS_HARDFAULT = 3;
+static const int INTERRUPTS_SVCALL = 11;
+static const int INTERRUPTS_PENDSV = 14;
+static const int INTERRUPTS_SYSTICK = 15;
 static const int INTERRUPTS_SPI0 = 16;
 static const int INTERRUPTS_SPI1 = 17;
-static const int INTERRUPTS_Reserved18 = 18;
 static const int INTERRUPTS_USART0 = 19;
-static const int INTERRUPTS_Reserved20 = 20;
-static const int INTERRUPTS_Reserved21 = 21;
-static const int INTERRUPTS_Reserved22 = 22;
-static const int INTERRUPTS_Reserved23 = 23;
 static const int INTERRUPTS_I2C0 = 24;
 static const int INTERRUPTS_SCT0 = 25;
 static const int INTERRUPTS_MRT0 = 26;
-static const int INTERRUPTS_Reserved27 = 27;
 static const int INTERRUPTS_WDT = 28;
 static const int INTERRUPTS_BOD = 29;
 static const int INTERRUPTS_FLASH = 30;
@@ -66,9 +65,6 @@ static const int INTERRUPTS_ADC0_SEQB = 33;
 static const int INTERRUPTS_ADC0_THCMP = 34;
 static const int INTERRUPTS_ADC0_OVR = 35;
 static const int INTERRUPTS_DMA0 = 36;
-static const int INTERRUPTS_Reserved37 = 37;
-static const int INTERRUPTS_Reserved38 = 38;
-static const int INTERRUPTS_Reserved39 = 39;
 static const int INTERRUPTS_PIN_INT0 = 40;
 static const int INTERRUPTS_PIN_INT1 = 41;
 static const int INTERRUPTS_PIN_INT2 = 42;

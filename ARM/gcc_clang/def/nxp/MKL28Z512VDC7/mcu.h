@@ -195,6 +195,9 @@ typedef enum IRQn {
 #define __NVIC_PRIO_BITS               2         /**< Number of priority bits implemented in the NVIC */
 #define __Vendor_SysTickConfig         0         /**< Vendor specific implementation of SysTickConfig is defined */
 
+#include "core_cm0plus.h"              /* Core Peripheral Access Layer */
+// Note: Changed for MikroE implementation.
+//#include "system_MKL28Z7.h"            /* Device specific configuration file */
 
 /*!
  * @}

@@ -1,13 +1,35 @@
+/* Note: MikroE mcu.h for MKV10Z16VLC7: NXP device header from NXP.MKV10Z7_DFP.16.0.0 (BSD-3-Clause) with its
+ * local includes inlined, so that it needs no include path besides CMSIS (generated for MikroE
+ * implementation, gen_nxp). */
+/*
+ * Copyright 2014-2016 Freescale Semiconductor, Inc.
+ * Copyright 2016-2018 NXP
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+#ifndef __FSL_DEVICE_REGISTERS_H__
+#define __FSL_DEVICE_REGISTERS_H__
+
+/*
+ * Include the cpu specific register header files.
+ *
+ * The CPU macro should be declared in the project or makefile.
+ */
+
+#define KV10Z7_SERIES
+
+/* CMSIS-style register definitions */
+/* ---- MKV10Z7.h (inlined for MikroE implementation) ---- */
 /*
 ** ###################################################################
-**     Processors:          MKV10Z128VFM7
-**                          MKV10Z128VLC7
-**                          MKV10Z128VLF7
-**                          MKV10Z128VLH7
-**                          MKV10Z64VFM7
-**                          MKV10Z64VLC7
-**                          MKV10Z64VLF7
-**                          MKV10Z64VLH7
+**     Processors:          MKV10Z16VFM7
+**                          MKV10Z16VLC7
+**                          MKV10Z16VLF7
+**                          MKV10Z32VFM7
+**                          MKV10Z32VLC7
+**                          MKV10Z32VLF7
 **
 **     Compilers:           Keil ARM C/C++ Compiler
 **                          Freescale C/C++ for Embedded ARM
@@ -15,12 +37,12 @@
 **                          IAR ANSI C/C++ Compiler for ARM
 **                          MCUXpresso Compiler
 **
-**     Reference manual:    KV11P64M75RM Rev.2, April 2015
-**     Version:             rev. 1.1, 2017-03-22
+**     Reference manual:    KV10P48M75RM Rev.6, June 2014
+**     Version:             rev. 1.2, 2014-08-28
 **     Build:               b180801
 **
 **     Abstract:
-**         CMSIS Peripheral Access Layer for MKV10Z1287
+**         CMSIS Peripheral Access Layer for MKV10Z7
 **
 **     Copyright 1997-2016 Freescale Semiconductor, Inc.
 **     Copyright 2016-2018 NXP
@@ -31,31 +53,35 @@
 **     mail:                 support@nxp.com
 **
 **     Revisions:
-**     - rev. 1.0 (2014-12-14)
+**     - rev. 1.0 (2013-05-09)
 **         Initial version.
-**     - rev. 1.1 (2017-03-22)
-**         Removed superfluous CAN macros.
+**     - rev. 1.1 (2014-02-20)
+**         ADC module - removed PGA registers
+**         UART0 module - removed CEA709.1 registers
+**     - rev. 1.2 (2014-08-28)
+**         Update of system files - default clock configuration changed.
+**         Update of startup files - possibility to override DefaultISR added.
 **
 ** ###################################################################
 */
 
 /*!
- * @file MKV10Z1287.h
- * @version 1.1
- * @date 2017-03-22
- * @brief CMSIS Peripheral Access Layer for MKV10Z1287
+ * @file MKV10Z7.h
+ * @version 1.2
+ * @date 2014-08-28
+ * @brief CMSIS Peripheral Access Layer for MKV10Z7
  *
- * CMSIS Peripheral Access Layer for MKV10Z1287
+ * CMSIS Peripheral Access Layer for MKV10Z7
  */
 
-#ifndef _MKV10Z1287_H_
-#define _MKV10Z1287_H_                           /**< Symbol preventing repeated inclusion */
+#ifndef _MKV10Z7_H_
+#define _MKV10Z7_H_                              /**< Symbol preventing repeated inclusion */
 
 /** Memory map major version (memory maps with equal major version number are
  * compatible) */
 #define MCU_MEM_MAP_VERSION 0x0100U
 /** Memory map minor version */
-#define MCU_MEM_MAP_VERSION_MINOR 0x0001U
+#define MCU_MEM_MAP_VERSION_MINOR 0x0002U
 
 
 /* ----------------------------------------------------------------------------
@@ -82,13 +108,13 @@ typedef enum IRQn {
   SysTick_IRQn                 = -1,               /**< Cortex-M0 System Tick Interrupt */
 
   /* Device specific interrupts */
-  DMA0_DMA4_IRQn               = 0,                /**< DMA channel 0 and 4 transfer complete */
-  DMA1_DMA5_IRQn               = 1,                /**< DMA channel 1 and 5 transfer complete */
-  DMA2_DMA6_IRQn               = 2,                /**< DMA channel 2 and 6 transfer complete */
-  DMA3_DMA7_IRQn               = 3,                /**< DMA channel 2 and 7 transfer complete */
-  DMA_Error_IRQn               = 4,                /**< DMA error interrupt channels 0-7 */
-  FTFA_IRQn                    = 5,                /**< FTFA command complete and read collision */
-  LVD_LVW_IRQn                 = 6,                /**< Low-voltage detect, low-voltage warning */
+  DMA0_IRQn                    = 0,                /**< DMA channel 0 transfer complete */
+  DMA1_IRQn                    = 1,                /**< DMA channel 1 transfer complete */
+  DMA2_IRQn                    = 2,                /**< DMA channel 2 transfer complete */
+  DMA3_IRQn                    = 3,                /**< DMA channel 3 transfer complete */
+  DMA_Error_IRQn               = 4,                /**< DMA channel 0 1 2 3 error */
+  FTFA_IRQn                    = 5,                /**< Command complete and read collision */
+  PMC_IRQn                     = 6,                /**< Low-voltage detect, low-voltage warning */
   LLWU_IRQn                    = 7,                /**< Low Leakage Wakeup */
   I2C0_IRQn                    = 8,                /**< I2C0 interrupt */
   Reserved25_IRQn              = 9,                /**< Reserved interrupt */
@@ -104,16 +130,16 @@ typedef enum IRQn {
   FTM2_IRQn                    = 19,               /**< FTM2 single interrupt vector for all sources */
   CMP0_IRQn                    = 20,               /**< CMP0 interrupt */
   CMP1_IRQn                    = 21,               /**< CMP1 interrupt */
-  FTM3_IRQn                    = 22,               /**< FTM3 single interrupt vector for all sources */
+  Reserved38_IRQn              = 22,               /**< Reserved interrupt */
   WDOG_EWM_IRQn                = 23,               /**< Single interrupt vector for  WDOG and EWM */
-  FTM4_IRQn                    = 24,               /**< FTM4 single interrupt vector for all sources */
+  Reserved40_IRQn              = 24,               /**< Reserved interrupt */
   DAC0_IRQn                    = 25,               /**< DAC0 interrupt */
-  FTM5_IRQn                    = 26,               /**< FTM5 single interrupt vector for all sources */
+  Reserved42_IRQn              = 26,               /**< Reserved interrupt */
   MCG_IRQn                     = 27,               /**< MCG interrupt */
   LPTMR0_IRQn                  = 28,               /**< LPTMR0 interrupt */
-  PDB0_PDB1_IRQn               = 29,               /**< Single interrupt vector for  PDB0 and PDB1 */
-  PORTA_IRQn                   = 30,               /**< PORTA pin detect */
-  PORTB_PORTC_PORTD_PORTE_IRQn = 31                /**< Single interrupt vector for PORTB, PORTC, PORTD and PORTE pin detect */
+  PDB0_IRQn                    = 29,               /**< PDB0 interrupt */
+  PORTA_IRQn                   = 30,               /**< GPIOA Pin detect */
+  PORTB_PORTC_PORTD_PORTE_IRQn = 31                /**< Single interrupt vector for GPIOB; GPIOC; GPIOD; GPIOE Pin detect */
 } IRQn_Type;
 
 /*!
@@ -136,6 +162,9 @@ typedef enum IRQn {
 #define __NVIC_PRIO_BITS               2         /**< Number of priority bits implemented in the NVIC */
 #define __Vendor_SysTickConfig         0         /**< Vendor specific implementation of SysTickConfig is defined */
 
+#include "core_cm0plus.h"              /* Core Peripheral Access Layer */
+// Note: Changed for MikroE implementation.
+//#include "system_MKV10Z7.h"            /* Device specific configuration file */
 
 /*!
  * @}
@@ -200,16 +229,16 @@ typedef enum _dma_request_source
     kDmaRequestMux0FTM0Channel3     = 27|0x100U,   /**< FTM0 channel 3 event (CMP or CAP) */
     kDmaRequestMux0FTM0Channel4     = 28|0x100U,   /**< FTM0 channel 4 event (CMP or CAP) */
     kDmaRequestMux0FTM0Channel5     = 29|0x100U,   /**< FTM0 channel 5 event (CMP or CAP) */
-    kDmaRequestMux0FTM4Channel0     = 30|0x100U,   /**< FTM4 channel 0 event (CMP or CAP) */
-    kDmaRequestMux0FTM4Channel1     = 31|0x100U,   /**< FTM4 channel 1 event (CMP or CAP) */
+    kDmaRequestMux0Reserved30       = 30|0x100U,   /**< Reserved30 */
+    kDmaRequestMux0Reserved31       = 31|0x100U,   /**< Reserved31 */
     kDmaRequestMux0FTM1Channel0     = 32|0x100U,   /**< FTM1 channel 0 event (CMP or CAP) */
     kDmaRequestMux0FTM1Channel1     = 33|0x100U,   /**< FTM1 channel 1 event (CMP or CAP) */
     kDmaRequestMux0FTM2Channel0     = 34|0x100U,   /**< FTM2 channel 0 event (CMP or CAP) */
     kDmaRequestMux0FTM2Channel1     = 35|0x100U,   /**< FTM2 channel 1 event (CMP or CAP) */
-    kDmaRequestMux0FTM3Channel0     = 36|0x100U,   /**< FTM3 channel 0 event (CMP or CAP) */
-    kDmaRequestMux0FTM3Channel1     = 37|0x100U,   /**< FTM3 channel 1 event (CMP or CAP) */
-    kDmaRequestMux0FTM3Channel2     = 38|0x100U,   /**< FTM3 channel 2 event (CMP or CAP) */
-    kDmaRequestMux0FTM3Channel3     = 39|0x100U,   /**< FTM3 channel 3 event (CMP or CAP) */
+    kDmaRequestMux0Reserved36       = 36|0x100U,   /**< Reserved36 */
+    kDmaRequestMux0Reserved37       = 37|0x100U,   /**< Reserved37 */
+    kDmaRequestMux0Reserved38       = 38|0x100U,   /**< Reserved38 */
+    kDmaRequestMux0Reserved39       = 39|0x100U,   /**< Reserved39 */
     kDmaRequestMux0ADC0             = 40|0x100U,   /**< ADC 0 conversion complete */
     kDmaRequestMux0ADC1             = 41|0x100U,   /**< ADC 1 conversion complete */
     kDmaRequestMux0CMP0             = 42|0x100U,   /**< CMP0 Output */
@@ -217,17 +246,17 @@ typedef enum _dma_request_source
     kDmaRequestMux0Reserved44       = 44|0x100U,   /**< Reserved44 */
     kDmaRequestMux0DAC0             = 45|0x100U,   /**< DAC0 buffer pointer reaches upper or lower limit */
     kDmaRequestMux0Reserved46       = 46|0x100U,   /**< Reserved46 */
-    kDmaRequestMux0PDB1             = 47|0x100U,   /**< PDB1 programmable interrupt delay event */
+    kDmaRequestMux0Reserved47       = 47|0x100U,   /**< Reserved47 */
     kDmaRequestMux0PDB0             = 48|0x100U,   /**< PDB0 programmable interrupt delay event */
     kDmaRequestMux0PortA            = 49|0x100U,   /**< PORTA rising, falling or both edges */
     kDmaRequestMux0PortB            = 50|0x100U,   /**< PORTB rising, falling or both edges */
     kDmaRequestMux0PortC            = 51|0x100U,   /**< PORTC rising, falling or both edges */
     kDmaRequestMux0PortD            = 52|0x100U,   /**< PORTD rising, falling or both edges */
     kDmaRequestMux0PortE            = 53|0x100U,   /**< PORTE rising, falling or both edges */
-    kDmaRequestMux0FTM3Channel4     = 54|0x100U,   /**< FTM3 channel 4 event (CMP or CAP) */
-    kDmaRequestMux0FTM3Channel5     = 55|0x100U,   /**< FTM3 channel 5 event (CMP or CAP) */
-    kDmaRequestMux0FTM5Channel0     = 56|0x100U,   /**< FTM5 channel 0 event (CMP or CAP) */
-    kDmaRequestMux0FTM5Channel1     = 57|0x100U,   /**< FTM5 channel 1 event (CMP or CAP) */
+    kDmaRequestMux0AlwaysOn54       = 54|0x100U,   /**< DMAMUX Always Enabled slot. */
+    kDmaRequestMux0AlwaysOn55       = 55|0x100U,   /**< DMAMUX Always Enabled slot. */
+    kDmaRequestMux0AlwaysOn56       = 56|0x100U,   /**< DMAMUX Always Enabled slot. */
+    kDmaRequestMux0AlwaysOn57       = 57|0x100U,   /**< DMAMUX Always Enabled slot. */
     kDmaRequestMux0AlwaysOn58       = 58|0x100U,   /**< DMAMUX Always Enabled slot. */
     kDmaRequestMux0AlwaysOn59       = 59|0x100U,   /**< DMAMUX Always Enabled slot. */
     kDmaRequestMux0AlwaysOn60       = 60|0x100U,   /**< DMAMUX Always Enabled slot. */
@@ -395,7 +424,7 @@ typedef struct {
 #define ADC_CFG1_ADICLK_SHIFT                    (0U)
 /*! ADICLK - Input Clock Select
  *  0b00..Bus clock
- *  0b01..Bus clock divided by 2(BUSCLK/2)
+ *  0b01..Bus clock divided by 2(BUSCLK/DIV2)
  *  0b10..Alternate clock (ALTCLK)
  *  0b11..Asynchronous clock (ADACK)
  */
@@ -459,6 +488,13 @@ typedef struct {
  *  0b1..Asynchronous clock and clock output is enabled regardless of the state of the ADC.
  */
 #define ADC_CFG2_ADACKEN(x)                      (((uint32_t)(((uint32_t)(x)) << ADC_CFG2_ADACKEN_SHIFT)) & ADC_CFG2_ADACKEN_MASK)
+#define ADC_CFG2_MUXSEL_MASK                     (0x10U)
+#define ADC_CFG2_MUXSEL_SHIFT                    (4U)
+/*! MUXSEL - ADC Mux Select
+ *  0b0..ADxxa channels are selected.
+ *  0b1..ADxxb channels are selected.
+ */
+#define ADC_CFG2_MUXSEL(x)                       (((uint32_t)(((uint32_t)(x)) << ADC_CFG2_MUXSEL_SHIFT)) & ADC_CFG2_MUXSEL_MASK)
 /*! @} */
 
 /*! @name R - ADC Data Result Register */
@@ -1468,19 +1504,15 @@ typedef struct {
   __IO uint8_t DCHPRI2;                            /**< Channel n Priority Register, offset: 0x101 */
   __IO uint8_t DCHPRI1;                            /**< Channel n Priority Register, offset: 0x102 */
   __IO uint8_t DCHPRI0;                            /**< Channel n Priority Register, offset: 0x103 */
-  __IO uint8_t DCHPRI7;                            /**< Channel n Priority Register, offset: 0x104 */
-  __IO uint8_t DCHPRI6;                            /**< Channel n Priority Register, offset: 0x105 */
-  __IO uint8_t DCHPRI5;                            /**< Channel n Priority Register, offset: 0x106 */
-  __IO uint8_t DCHPRI4;                            /**< Channel n Priority Register, offset: 0x107 */
-       uint8_t RESERVED_7[3832];
+       uint8_t RESERVED_7[3836];
   struct {                                         /* offset: 0x1000, array step: 0x20 */
     __IO uint32_t SADDR;                             /**< TCD Source Address, array offset: 0x1000, array step: 0x20 */
     __IO uint16_t SOFF;                              /**< TCD Signed Source Address Offset, array offset: 0x1004, array step: 0x20 */
     __IO uint16_t ATTR;                              /**< TCD Transfer Attributes, array offset: 0x1006, array step: 0x20 */
     union {                                          /* offset: 0x1008, array step: 0x20 */
-      __IO uint32_t NBYTES_MLNO;                       /**< TCD Minor Byte Count (Minor Loop Mapping Disabled), array offset: 0x1008, array step: 0x20 */
-      __IO uint32_t NBYTES_MLOFFNO;                    /**< TCD Signed Minor Loop Offset (Minor Loop Mapping Enabled and Offset Disabled), array offset: 0x1008, array step: 0x20 */
-      __IO uint32_t NBYTES_MLOFFYES;                   /**< TCD Signed Minor Loop Offset (Minor Loop Mapping and Offset Enabled), array offset: 0x1008, array step: 0x20 */
+      __IO uint32_t NBYTES_MLNO;                       /**< TCD Minor Byte Count (Minor Loop Disabled), array offset: 0x1008, array step: 0x20 */
+      __IO uint32_t NBYTES_MLOFFNO;                    /**< TCD Signed Minor Loop Offset (Minor Loop Enabled and Offset Disabled), array offset: 0x1008, array step: 0x20 */
+      __IO uint32_t NBYTES_MLOFFYES;                   /**< TCD Signed Minor Loop Offset (Minor Loop and Offset Enabled), array offset: 0x1008, array step: 0x20 */
     };
     __IO int32_t SLAST;                              /**< TCD Last Source Address Adjustment, array offset: 0x100C, array step: 0x20 */
     __IO uint32_t DADDR;                             /**< TCD Destination Address, array offset: 0x1010, array step: 0x20 */
@@ -1495,7 +1527,7 @@ typedef struct {
       __IO uint16_t BITER_ELINKNO;                     /**< TCD Beginning Minor Loop Link, Major Loop Count (Channel Linking Disabled), array offset: 0x101E, array step: 0x20 */
       __IO uint16_t BITER_ELINKYES;                    /**< TCD Beginning Minor Loop Link, Major Loop Count (Channel Linking Enabled), array offset: 0x101E, array step: 0x20 */
     };
-  } TCD[8];
+  } TCD[4];
 } DMA_Type;
 
 /* ----------------------------------------------------------------------------
@@ -1565,13 +1597,6 @@ typedef struct {
  *  0b1..Cancel the remaining data transfer. Stop the executing channel and force the minor loop to finish. The cancel takes effect after the last write of the current read/write sequence. The CX bit clears itself after the cancel has been honored. This cancel retires the channel normally as if the minor loop was completed.
  */
 #define DMA_CR_CX(x)                             (((uint32_t)(((uint32_t)(x)) << DMA_CR_CX_SHIFT)) & DMA_CR_CX_MASK)
-#define DMA_CR_ACTIVE_MASK                       (0x80000000U)
-#define DMA_CR_ACTIVE_SHIFT                      (31U)
-/*! ACTIVE - DMA Active Status
- *  0b0..eDMA is idle.
- *  0b1..eDMA is executing a channel.
- */
-#define DMA_CR_ACTIVE(x)                         (((uint32_t)(((uint32_t)(x)) << DMA_CR_ACTIVE_SHIFT)) & DMA_CR_ACTIVE_MASK)
 /*! @} */
 
 /*! @name ES - Error Status Register */
@@ -1632,7 +1657,7 @@ typedef struct {
  *  0b1..The last recorded error was a configuration error detected in the TCDn_SADDR field. TCDn_SADDR is inconsistent with TCDn_ATTR[SSIZE].
  */
 #define DMA_ES_SAE(x)                            (((uint32_t)(((uint32_t)(x)) << DMA_ES_SAE_SHIFT)) & DMA_ES_SAE_MASK)
-#define DMA_ES_ERRCHN_MASK                       (0x700U)
+#define DMA_ES_ERRCHN_MASK                       (0x300U)
 #define DMA_ES_ERRCHN_SHIFT                      (8U)
 #define DMA_ES_ERRCHN(x)                         (((uint32_t)(((uint32_t)(x)) << DMA_ES_ERRCHN_SHIFT)) & DMA_ES_ERRCHN_MASK)
 #define DMA_ES_CPE_MASK                          (0x4000U)
@@ -1688,34 +1713,6 @@ typedef struct {
  *  0b1..The DMA request signal for the corresponding channel is enabled
  */
 #define DMA_ERQ_ERQ3(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_ERQ_ERQ3_SHIFT)) & DMA_ERQ_ERQ3_MASK)
-#define DMA_ERQ_ERQ4_MASK                        (0x10U)
-#define DMA_ERQ_ERQ4_SHIFT                       (4U)
-/*! ERQ4 - Enable DMA Request 4
- *  0b0..The DMA request signal for the corresponding channel is disabled
- *  0b1..The DMA request signal for the corresponding channel is enabled
- */
-#define DMA_ERQ_ERQ4(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_ERQ_ERQ4_SHIFT)) & DMA_ERQ_ERQ4_MASK)
-#define DMA_ERQ_ERQ5_MASK                        (0x20U)
-#define DMA_ERQ_ERQ5_SHIFT                       (5U)
-/*! ERQ5 - Enable DMA Request 5
- *  0b0..The DMA request signal for the corresponding channel is disabled
- *  0b1..The DMA request signal for the corresponding channel is enabled
- */
-#define DMA_ERQ_ERQ5(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_ERQ_ERQ5_SHIFT)) & DMA_ERQ_ERQ5_MASK)
-#define DMA_ERQ_ERQ6_MASK                        (0x40U)
-#define DMA_ERQ_ERQ6_SHIFT                       (6U)
-/*! ERQ6 - Enable DMA Request 6
- *  0b0..The DMA request signal for the corresponding channel is disabled
- *  0b1..The DMA request signal for the corresponding channel is enabled
- */
-#define DMA_ERQ_ERQ6(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_ERQ_ERQ6_SHIFT)) & DMA_ERQ_ERQ6_MASK)
-#define DMA_ERQ_ERQ7_MASK                        (0x80U)
-#define DMA_ERQ_ERQ7_SHIFT                       (7U)
-/*! ERQ7 - Enable DMA Request 7
- *  0b0..The DMA request signal for the corresponding channel is disabled
- *  0b1..The DMA request signal for the corresponding channel is enabled
- */
-#define DMA_ERQ_ERQ7(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_ERQ_ERQ7_SHIFT)) & DMA_ERQ_ERQ7_MASK)
 /*! @} */
 
 /*! @name EEI - Enable Error Interrupt Register */
@@ -1748,39 +1745,11 @@ typedef struct {
  *  0b1..The assertion of the error signal for corresponding channel generates an error interrupt request
  */
 #define DMA_EEI_EEI3(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_EEI_EEI3_SHIFT)) & DMA_EEI_EEI3_MASK)
-#define DMA_EEI_EEI4_MASK                        (0x10U)
-#define DMA_EEI_EEI4_SHIFT                       (4U)
-/*! EEI4 - Enable Error Interrupt 4
- *  0b0..The error signal for corresponding channel does not generate an error interrupt
- *  0b1..The assertion of the error signal for corresponding channel generates an error interrupt request
- */
-#define DMA_EEI_EEI4(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_EEI_EEI4_SHIFT)) & DMA_EEI_EEI4_MASK)
-#define DMA_EEI_EEI5_MASK                        (0x20U)
-#define DMA_EEI_EEI5_SHIFT                       (5U)
-/*! EEI5 - Enable Error Interrupt 5
- *  0b0..The error signal for corresponding channel does not generate an error interrupt
- *  0b1..The assertion of the error signal for corresponding channel generates an error interrupt request
- */
-#define DMA_EEI_EEI5(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_EEI_EEI5_SHIFT)) & DMA_EEI_EEI5_MASK)
-#define DMA_EEI_EEI6_MASK                        (0x40U)
-#define DMA_EEI_EEI6_SHIFT                       (6U)
-/*! EEI6 - Enable Error Interrupt 6
- *  0b0..The error signal for corresponding channel does not generate an error interrupt
- *  0b1..The assertion of the error signal for corresponding channel generates an error interrupt request
- */
-#define DMA_EEI_EEI6(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_EEI_EEI6_SHIFT)) & DMA_EEI_EEI6_MASK)
-#define DMA_EEI_EEI7_MASK                        (0x80U)
-#define DMA_EEI_EEI7_SHIFT                       (7U)
-/*! EEI7 - Enable Error Interrupt 7
- *  0b0..The error signal for corresponding channel does not generate an error interrupt
- *  0b1..The assertion of the error signal for corresponding channel generates an error interrupt request
- */
-#define DMA_EEI_EEI7(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_EEI_EEI7_SHIFT)) & DMA_EEI_EEI7_MASK)
 /*! @} */
 
 /*! @name CEEI - Clear Enable Error Interrupt Register */
 /*! @{ */
-#define DMA_CEEI_CEEI_MASK                       (0x7U)
+#define DMA_CEEI_CEEI_MASK                       (0x3U)
 #define DMA_CEEI_CEEI_SHIFT                      (0U)
 #define DMA_CEEI_CEEI(x)                         (((uint8_t)(((uint8_t)(x)) << DMA_CEEI_CEEI_SHIFT)) & DMA_CEEI_CEEI_MASK)
 #define DMA_CEEI_CAEE_MASK                       (0x40U)
@@ -1801,7 +1770,7 @@ typedef struct {
 
 /*! @name SEEI - Set Enable Error Interrupt Register */
 /*! @{ */
-#define DMA_SEEI_SEEI_MASK                       (0x7U)
+#define DMA_SEEI_SEEI_MASK                       (0x3U)
 #define DMA_SEEI_SEEI_SHIFT                      (0U)
 #define DMA_SEEI_SEEI(x)                         (((uint8_t)(((uint8_t)(x)) << DMA_SEEI_SEEI_SHIFT)) & DMA_SEEI_SEEI_MASK)
 #define DMA_SEEI_SAEE_MASK                       (0x40U)
@@ -1822,7 +1791,7 @@ typedef struct {
 
 /*! @name CERQ - Clear Enable Request Register */
 /*! @{ */
-#define DMA_CERQ_CERQ_MASK                       (0x7U)
+#define DMA_CERQ_CERQ_MASK                       (0x3U)
 #define DMA_CERQ_CERQ_SHIFT                      (0U)
 #define DMA_CERQ_CERQ(x)                         (((uint8_t)(((uint8_t)(x)) << DMA_CERQ_CERQ_SHIFT)) & DMA_CERQ_CERQ_MASK)
 #define DMA_CERQ_CAER_MASK                       (0x40U)
@@ -1843,7 +1812,7 @@ typedef struct {
 
 /*! @name SERQ - Set Enable Request Register */
 /*! @{ */
-#define DMA_SERQ_SERQ_MASK                       (0x7U)
+#define DMA_SERQ_SERQ_MASK                       (0x3U)
 #define DMA_SERQ_SERQ_SHIFT                      (0U)
 #define DMA_SERQ_SERQ(x)                         (((uint8_t)(((uint8_t)(x)) << DMA_SERQ_SERQ_SHIFT)) & DMA_SERQ_SERQ_MASK)
 #define DMA_SERQ_SAER_MASK                       (0x40U)
@@ -1864,7 +1833,7 @@ typedef struct {
 
 /*! @name CDNE - Clear DONE Status Bit Register */
 /*! @{ */
-#define DMA_CDNE_CDNE_MASK                       (0x7U)
+#define DMA_CDNE_CDNE_MASK                       (0x3U)
 #define DMA_CDNE_CDNE_SHIFT                      (0U)
 #define DMA_CDNE_CDNE(x)                         (((uint8_t)(((uint8_t)(x)) << DMA_CDNE_CDNE_SHIFT)) & DMA_CDNE_CDNE_MASK)
 #define DMA_CDNE_CADN_MASK                       (0x40U)
@@ -1885,7 +1854,7 @@ typedef struct {
 
 /*! @name SSRT - Set START Bit Register */
 /*! @{ */
-#define DMA_SSRT_SSRT_MASK                       (0x7U)
+#define DMA_SSRT_SSRT_MASK                       (0x3U)
 #define DMA_SSRT_SSRT_SHIFT                      (0U)
 #define DMA_SSRT_SSRT(x)                         (((uint8_t)(((uint8_t)(x)) << DMA_SSRT_SSRT_SHIFT)) & DMA_SSRT_SSRT_MASK)
 #define DMA_SSRT_SAST_MASK                       (0x40U)
@@ -1906,7 +1875,7 @@ typedef struct {
 
 /*! @name CERR - Clear Error Register */
 /*! @{ */
-#define DMA_CERR_CERR_MASK                       (0x7U)
+#define DMA_CERR_CERR_MASK                       (0x3U)
 #define DMA_CERR_CERR_SHIFT                      (0U)
 #define DMA_CERR_CERR(x)                         (((uint8_t)(((uint8_t)(x)) << DMA_CERR_CERR_SHIFT)) & DMA_CERR_CERR_MASK)
 #define DMA_CERR_CAEI_MASK                       (0x40U)
@@ -1927,7 +1896,7 @@ typedef struct {
 
 /*! @name CINT - Clear Interrupt Request Register */
 /*! @{ */
-#define DMA_CINT_CINT_MASK                       (0x7U)
+#define DMA_CINT_CINT_MASK                       (0x3U)
 #define DMA_CINT_CINT_SHIFT                      (0U)
 #define DMA_CINT_CINT(x)                         (((uint8_t)(((uint8_t)(x)) << DMA_CINT_CINT_SHIFT)) & DMA_CINT_CINT_MASK)
 #define DMA_CINT_CAIR_MASK                       (0x40U)
@@ -1976,34 +1945,6 @@ typedef struct {
  *  0b1..The interrupt request for corresponding channel is active
  */
 #define DMA_INT_INT3(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_INT_INT3_SHIFT)) & DMA_INT_INT3_MASK)
-#define DMA_INT_INT4_MASK                        (0x10U)
-#define DMA_INT_INT4_SHIFT                       (4U)
-/*! INT4 - Interrupt Request 4
- *  0b0..The interrupt request for corresponding channel is cleared
- *  0b1..The interrupt request for corresponding channel is active
- */
-#define DMA_INT_INT4(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_INT_INT4_SHIFT)) & DMA_INT_INT4_MASK)
-#define DMA_INT_INT5_MASK                        (0x20U)
-#define DMA_INT_INT5_SHIFT                       (5U)
-/*! INT5 - Interrupt Request 5
- *  0b0..The interrupt request for corresponding channel is cleared
- *  0b1..The interrupt request for corresponding channel is active
- */
-#define DMA_INT_INT5(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_INT_INT5_SHIFT)) & DMA_INT_INT5_MASK)
-#define DMA_INT_INT6_MASK                        (0x40U)
-#define DMA_INT_INT6_SHIFT                       (6U)
-/*! INT6 - Interrupt Request 6
- *  0b0..The interrupt request for corresponding channel is cleared
- *  0b1..The interrupt request for corresponding channel is active
- */
-#define DMA_INT_INT6(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_INT_INT6_SHIFT)) & DMA_INT_INT6_MASK)
-#define DMA_INT_INT7_MASK                        (0x80U)
-#define DMA_INT_INT7_SHIFT                       (7U)
-/*! INT7 - Interrupt Request 7
- *  0b0..The interrupt request for corresponding channel is cleared
- *  0b1..The interrupt request for corresponding channel is active
- */
-#define DMA_INT_INT7(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_INT_INT7_SHIFT)) & DMA_INT_INT7_MASK)
 /*! @} */
 
 /*! @name ERR - Error Register */
@@ -2036,34 +1977,6 @@ typedef struct {
  *  0b1..An error in this channel has occurred
  */
 #define DMA_ERR_ERR3(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_ERR_ERR3_SHIFT)) & DMA_ERR_ERR3_MASK)
-#define DMA_ERR_ERR4_MASK                        (0x10U)
-#define DMA_ERR_ERR4_SHIFT                       (4U)
-/*! ERR4 - Error In Channel 4
- *  0b0..An error in this channel has not occurred
- *  0b1..An error in this channel has occurred
- */
-#define DMA_ERR_ERR4(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_ERR_ERR4_SHIFT)) & DMA_ERR_ERR4_MASK)
-#define DMA_ERR_ERR5_MASK                        (0x20U)
-#define DMA_ERR_ERR5_SHIFT                       (5U)
-/*! ERR5 - Error In Channel 5
- *  0b0..An error in this channel has not occurred
- *  0b1..An error in this channel has occurred
- */
-#define DMA_ERR_ERR5(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_ERR_ERR5_SHIFT)) & DMA_ERR_ERR5_MASK)
-#define DMA_ERR_ERR6_MASK                        (0x40U)
-#define DMA_ERR_ERR6_SHIFT                       (6U)
-/*! ERR6 - Error In Channel 6
- *  0b0..An error in this channel has not occurred
- *  0b1..An error in this channel has occurred
- */
-#define DMA_ERR_ERR6(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_ERR_ERR6_SHIFT)) & DMA_ERR_ERR6_MASK)
-#define DMA_ERR_ERR7_MASK                        (0x80U)
-#define DMA_ERR_ERR7_SHIFT                       (7U)
-/*! ERR7 - Error In Channel 7
- *  0b0..An error in this channel has not occurred
- *  0b1..An error in this channel has occurred
- */
-#define DMA_ERR_ERR7(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_ERR_ERR7_SHIFT)) & DMA_ERR_ERR7_MASK)
 /*! @} */
 
 /*! @name HRS - Hardware Request Status Register */
@@ -2096,34 +2009,6 @@ typedef struct {
  *  0b1..A hardware service request for channel 3 is present
  */
 #define DMA_HRS_HRS3(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_HRS_HRS3_SHIFT)) & DMA_HRS_HRS3_MASK)
-#define DMA_HRS_HRS4_MASK                        (0x10U)
-#define DMA_HRS_HRS4_SHIFT                       (4U)
-/*! HRS4 - Hardware Request Status Channel 4
- *  0b0..A hardware service request for channel 4 is not present
- *  0b1..A hardware service request for channel 4 is present
- */
-#define DMA_HRS_HRS4(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_HRS_HRS4_SHIFT)) & DMA_HRS_HRS4_MASK)
-#define DMA_HRS_HRS5_MASK                        (0x20U)
-#define DMA_HRS_HRS5_SHIFT                       (5U)
-/*! HRS5 - Hardware Request Status Channel 5
- *  0b0..A hardware service request for channel 5 is not present
- *  0b1..A hardware service request for channel 5 is present
- */
-#define DMA_HRS_HRS5(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_HRS_HRS5_SHIFT)) & DMA_HRS_HRS5_MASK)
-#define DMA_HRS_HRS6_MASK                        (0x40U)
-#define DMA_HRS_HRS6_SHIFT                       (6U)
-/*! HRS6 - Hardware Request Status Channel 6
- *  0b0..A hardware service request for channel 6 is not present
- *  0b1..A hardware service request for channel 6 is present
- */
-#define DMA_HRS_HRS6(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_HRS_HRS6_SHIFT)) & DMA_HRS_HRS6_MASK)
-#define DMA_HRS_HRS7_MASK                        (0x80U)
-#define DMA_HRS_HRS7_SHIFT                       (7U)
-/*! HRS7 - Hardware Request Status Channel 7
- *  0b0..A hardware service request for channel 7 is not present
- *  0b1..A hardware service request for channel 7 is present
- */
-#define DMA_HRS_HRS7(x)                          (((uint32_t)(((uint32_t)(x)) << DMA_HRS_HRS7_SHIFT)) & DMA_HRS_HRS7_MASK)
 /*! @} */
 
 /*! @name EARS - Enable Asynchronous Request in Stop Register */
@@ -2156,39 +2041,11 @@ typedef struct {
  *  0b1..Enable asynchronous DMA request for channel 3.
  */
 #define DMA_EARS_EDREQ_3(x)                      (((uint32_t)(((uint32_t)(x)) << DMA_EARS_EDREQ_3_SHIFT)) & DMA_EARS_EDREQ_3_MASK)
-#define DMA_EARS_EDREQ_4_MASK                    (0x10U)
-#define DMA_EARS_EDREQ_4_SHIFT                   (4U)
-/*! EDREQ_4 - Enable asynchronous DMA request in stop mode for channel 4
- *  0b0..Disable asynchronous DMA request for channel 4.
- *  0b1..Enable asynchronous DMA request for channel 4.
- */
-#define DMA_EARS_EDREQ_4(x)                      (((uint32_t)(((uint32_t)(x)) << DMA_EARS_EDREQ_4_SHIFT)) & DMA_EARS_EDREQ_4_MASK)
-#define DMA_EARS_EDREQ_5_MASK                    (0x20U)
-#define DMA_EARS_EDREQ_5_SHIFT                   (5U)
-/*! EDREQ_5 - Enable asynchronous DMA request in stop mode for channel 5
- *  0b0..Disable asynchronous DMA request for channel 5.
- *  0b1..Enable asynchronous DMA request for channel 5.
- */
-#define DMA_EARS_EDREQ_5(x)                      (((uint32_t)(((uint32_t)(x)) << DMA_EARS_EDREQ_5_SHIFT)) & DMA_EARS_EDREQ_5_MASK)
-#define DMA_EARS_EDREQ_6_MASK                    (0x40U)
-#define DMA_EARS_EDREQ_6_SHIFT                   (6U)
-/*! EDREQ_6 - Enable asynchronous DMA request in stop mode for channel 6
- *  0b0..Disable asynchronous DMA request for channel 6.
- *  0b1..Enable asynchronous DMA request for channel 6.
- */
-#define DMA_EARS_EDREQ_6(x)                      (((uint32_t)(((uint32_t)(x)) << DMA_EARS_EDREQ_6_SHIFT)) & DMA_EARS_EDREQ_6_MASK)
-#define DMA_EARS_EDREQ_7_MASK                    (0x80U)
-#define DMA_EARS_EDREQ_7_SHIFT                   (7U)
-/*! EDREQ_7 - Enable asynchronous DMA request in stop mode for channel 7
- *  0b0..Disable asynchronous DMA request for channel 7.
- *  0b1..Enable asynchronous DMA request for channel 7.
- */
-#define DMA_EARS_EDREQ_7(x)                      (((uint32_t)(((uint32_t)(x)) << DMA_EARS_EDREQ_7_SHIFT)) & DMA_EARS_EDREQ_7_MASK)
 /*! @} */
 
 /*! @name DCHPRI3 - Channel n Priority Register */
 /*! @{ */
-#define DMA_DCHPRI3_CHPRI_MASK                   (0x7U)
+#define DMA_DCHPRI3_CHPRI_MASK                   (0x3U)
 #define DMA_DCHPRI3_CHPRI_SHIFT                  (0U)
 #define DMA_DCHPRI3_CHPRI(x)                     (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI3_CHPRI_SHIFT)) & DMA_DCHPRI3_CHPRI_MASK)
 #define DMA_DCHPRI3_DPA_MASK                     (0x40U)
@@ -2209,7 +2066,7 @@ typedef struct {
 
 /*! @name DCHPRI2 - Channel n Priority Register */
 /*! @{ */
-#define DMA_DCHPRI2_CHPRI_MASK                   (0x7U)
+#define DMA_DCHPRI2_CHPRI_MASK                   (0x3U)
 #define DMA_DCHPRI2_CHPRI_SHIFT                  (0U)
 #define DMA_DCHPRI2_CHPRI(x)                     (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI2_CHPRI_SHIFT)) & DMA_DCHPRI2_CHPRI_MASK)
 #define DMA_DCHPRI2_DPA_MASK                     (0x40U)
@@ -2230,7 +2087,7 @@ typedef struct {
 
 /*! @name DCHPRI1 - Channel n Priority Register */
 /*! @{ */
-#define DMA_DCHPRI1_CHPRI_MASK                   (0x7U)
+#define DMA_DCHPRI1_CHPRI_MASK                   (0x3U)
 #define DMA_DCHPRI1_CHPRI_SHIFT                  (0U)
 #define DMA_DCHPRI1_CHPRI(x)                     (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI1_CHPRI_SHIFT)) & DMA_DCHPRI1_CHPRI_MASK)
 #define DMA_DCHPRI1_DPA_MASK                     (0x40U)
@@ -2251,7 +2108,7 @@ typedef struct {
 
 /*! @name DCHPRI0 - Channel n Priority Register */
 /*! @{ */
-#define DMA_DCHPRI0_CHPRI_MASK                   (0x7U)
+#define DMA_DCHPRI0_CHPRI_MASK                   (0x3U)
 #define DMA_DCHPRI0_CHPRI_SHIFT                  (0U)
 #define DMA_DCHPRI0_CHPRI(x)                     (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI0_CHPRI_SHIFT)) & DMA_DCHPRI0_CHPRI_MASK)
 #define DMA_DCHPRI0_DPA_MASK                     (0x40U)
@@ -2270,90 +2127,6 @@ typedef struct {
 #define DMA_DCHPRI0_ECP(x)                       (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI0_ECP_SHIFT)) & DMA_DCHPRI0_ECP_MASK)
 /*! @} */
 
-/*! @name DCHPRI7 - Channel n Priority Register */
-/*! @{ */
-#define DMA_DCHPRI7_CHPRI_MASK                   (0x7U)
-#define DMA_DCHPRI7_CHPRI_SHIFT                  (0U)
-#define DMA_DCHPRI7_CHPRI(x)                     (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI7_CHPRI_SHIFT)) & DMA_DCHPRI7_CHPRI_MASK)
-#define DMA_DCHPRI7_DPA_MASK                     (0x40U)
-#define DMA_DCHPRI7_DPA_SHIFT                    (6U)
-/*! DPA - Disable Preempt Ability.
- *  0b0..Channel n can suspend a lower priority channel.
- *  0b1..Channel n cannot suspend any channel, regardless of channel priority.
- */
-#define DMA_DCHPRI7_DPA(x)                       (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI7_DPA_SHIFT)) & DMA_DCHPRI7_DPA_MASK)
-#define DMA_DCHPRI7_ECP_MASK                     (0x80U)
-#define DMA_DCHPRI7_ECP_SHIFT                    (7U)
-/*! ECP - Enable Channel Preemption.
- *  0b0..Channel n cannot be suspended by a higher priority channel's service request.
- *  0b1..Channel n can be temporarily suspended by the service request of a higher priority channel.
- */
-#define DMA_DCHPRI7_ECP(x)                       (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI7_ECP_SHIFT)) & DMA_DCHPRI7_ECP_MASK)
-/*! @} */
-
-/*! @name DCHPRI6 - Channel n Priority Register */
-/*! @{ */
-#define DMA_DCHPRI6_CHPRI_MASK                   (0x7U)
-#define DMA_DCHPRI6_CHPRI_SHIFT                  (0U)
-#define DMA_DCHPRI6_CHPRI(x)                     (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI6_CHPRI_SHIFT)) & DMA_DCHPRI6_CHPRI_MASK)
-#define DMA_DCHPRI6_DPA_MASK                     (0x40U)
-#define DMA_DCHPRI6_DPA_SHIFT                    (6U)
-/*! DPA - Disable Preempt Ability.
- *  0b0..Channel n can suspend a lower priority channel.
- *  0b1..Channel n cannot suspend any channel, regardless of channel priority.
- */
-#define DMA_DCHPRI6_DPA(x)                       (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI6_DPA_SHIFT)) & DMA_DCHPRI6_DPA_MASK)
-#define DMA_DCHPRI6_ECP_MASK                     (0x80U)
-#define DMA_DCHPRI6_ECP_SHIFT                    (7U)
-/*! ECP - Enable Channel Preemption.
- *  0b0..Channel n cannot be suspended by a higher priority channel's service request.
- *  0b1..Channel n can be temporarily suspended by the service request of a higher priority channel.
- */
-#define DMA_DCHPRI6_ECP(x)                       (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI6_ECP_SHIFT)) & DMA_DCHPRI6_ECP_MASK)
-/*! @} */
-
-/*! @name DCHPRI5 - Channel n Priority Register */
-/*! @{ */
-#define DMA_DCHPRI5_CHPRI_MASK                   (0x7U)
-#define DMA_DCHPRI5_CHPRI_SHIFT                  (0U)
-#define DMA_DCHPRI5_CHPRI(x)                     (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI5_CHPRI_SHIFT)) & DMA_DCHPRI5_CHPRI_MASK)
-#define DMA_DCHPRI5_DPA_MASK                     (0x40U)
-#define DMA_DCHPRI5_DPA_SHIFT                    (6U)
-/*! DPA - Disable Preempt Ability.
- *  0b0..Channel n can suspend a lower priority channel.
- *  0b1..Channel n cannot suspend any channel, regardless of channel priority.
- */
-#define DMA_DCHPRI5_DPA(x)                       (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI5_DPA_SHIFT)) & DMA_DCHPRI5_DPA_MASK)
-#define DMA_DCHPRI5_ECP_MASK                     (0x80U)
-#define DMA_DCHPRI5_ECP_SHIFT                    (7U)
-/*! ECP - Enable Channel Preemption.
- *  0b0..Channel n cannot be suspended by a higher priority channel's service request.
- *  0b1..Channel n can be temporarily suspended by the service request of a higher priority channel.
- */
-#define DMA_DCHPRI5_ECP(x)                       (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI5_ECP_SHIFT)) & DMA_DCHPRI5_ECP_MASK)
-/*! @} */
-
-/*! @name DCHPRI4 - Channel n Priority Register */
-/*! @{ */
-#define DMA_DCHPRI4_CHPRI_MASK                   (0x7U)
-#define DMA_DCHPRI4_CHPRI_SHIFT                  (0U)
-#define DMA_DCHPRI4_CHPRI(x)                     (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI4_CHPRI_SHIFT)) & DMA_DCHPRI4_CHPRI_MASK)
-#define DMA_DCHPRI4_DPA_MASK                     (0x40U)
-#define DMA_DCHPRI4_DPA_SHIFT                    (6U)
-/*! DPA - Disable Preempt Ability.
- *  0b0..Channel n can suspend a lower priority channel.
- *  0b1..Channel n cannot suspend any channel, regardless of channel priority.
- */
-#define DMA_DCHPRI4_DPA(x)                       (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI4_DPA_SHIFT)) & DMA_DCHPRI4_DPA_MASK)
-#define DMA_DCHPRI4_ECP_MASK                     (0x80U)
-#define DMA_DCHPRI4_ECP_SHIFT                    (7U)
-/*! ECP - Enable Channel Preemption.
- *  0b0..Channel n cannot be suspended by a higher priority channel's service request.
- *  0b1..Channel n can be temporarily suspended by the service request of a higher priority channel.
- */
-#define DMA_DCHPRI4_ECP(x)                       (((uint8_t)(((uint8_t)(x)) << DMA_DCHPRI4_ECP_SHIFT)) & DMA_DCHPRI4_ECP_MASK)
-/*! @} */
-
 /*! @name SADDR - TCD Source Address */
 /*! @{ */
 #define DMA_SADDR_SADDR_MASK                     (0xFFFFFFFFU)
@@ -2362,7 +2135,7 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_SADDR */
-#define DMA_SADDR_COUNT                          (8U)
+#define DMA_SADDR_COUNT                          (4U)
 
 /*! @name SOFF - TCD Signed Source Address Offset */
 /*! @{ */
@@ -2372,7 +2145,7 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_SOFF */
-#define DMA_SOFF_COUNT                           (8U)
+#define DMA_SOFF_COUNT                           (4U)
 
 /*! @name ATTR - TCD Transfer Attributes */
 /*! @{ */
@@ -2389,8 +2162,8 @@ typedef struct {
  *  0b001..16-bit
  *  0b010..32-bit
  *  0b011..Reserved
- *  0b100..16-byte
- *  0b101..32-byte
+ *  0b100..16-byte burst
+ *  0b101..32-byte burst
  *  0b110..Reserved
  *  0b111..Reserved
  */
@@ -2404,9 +2177,9 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_ATTR */
-#define DMA_ATTR_COUNT                           (8U)
+#define DMA_ATTR_COUNT                           (4U)
 
-/*! @name NBYTES_MLNO - TCD Minor Byte Count (Minor Loop Mapping Disabled) */
+/*! @name NBYTES_MLNO - TCD Minor Byte Count (Minor Loop Disabled) */
 /*! @{ */
 #define DMA_NBYTES_MLNO_NBYTES_MASK              (0xFFFFFFFFU)
 #define DMA_NBYTES_MLNO_NBYTES_SHIFT             (0U)
@@ -2414,9 +2187,9 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_NBYTES_MLNO */
-#define DMA_NBYTES_MLNO_COUNT                    (8U)
+#define DMA_NBYTES_MLNO_COUNT                    (4U)
 
-/*! @name NBYTES_MLOFFNO - TCD Signed Minor Loop Offset (Minor Loop Mapping Enabled and Offset Disabled) */
+/*! @name NBYTES_MLOFFNO - TCD Signed Minor Loop Offset (Minor Loop Enabled and Offset Disabled) */
 /*! @{ */
 #define DMA_NBYTES_MLOFFNO_NBYTES_MASK           (0x3FFFFFFFU)
 #define DMA_NBYTES_MLOFFNO_NBYTES_SHIFT          (0U)
@@ -2438,9 +2211,9 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_NBYTES_MLOFFNO */
-#define DMA_NBYTES_MLOFFNO_COUNT                 (8U)
+#define DMA_NBYTES_MLOFFNO_COUNT                 (4U)
 
-/*! @name NBYTES_MLOFFYES - TCD Signed Minor Loop Offset (Minor Loop Mapping and Offset Enabled) */
+/*! @name NBYTES_MLOFFYES - TCD Signed Minor Loop Offset (Minor Loop and Offset Enabled) */
 /*! @{ */
 #define DMA_NBYTES_MLOFFYES_NBYTES_MASK          (0x3FFU)
 #define DMA_NBYTES_MLOFFYES_NBYTES_SHIFT         (0U)
@@ -2465,7 +2238,7 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_NBYTES_MLOFFYES */
-#define DMA_NBYTES_MLOFFYES_COUNT                (8U)
+#define DMA_NBYTES_MLOFFYES_COUNT                (4U)
 
 /*! @name SLAST - TCD Last Source Address Adjustment */
 /*! @{ */
@@ -2475,7 +2248,7 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_SLAST */
-#define DMA_SLAST_COUNT                          (8U)
+#define DMA_SLAST_COUNT                          (4U)
 
 /*! @name DADDR - TCD Destination Address */
 /*! @{ */
@@ -2485,7 +2258,7 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_DADDR */
-#define DMA_DADDR_COUNT                          (8U)
+#define DMA_DADDR_COUNT                          (4U)
 
 /*! @name DOFF - TCD Signed Destination Address Offset */
 /*! @{ */
@@ -2495,7 +2268,7 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_DOFF */
-#define DMA_DOFF_COUNT                           (8U)
+#define DMA_DOFF_COUNT                           (4U)
 
 /*! @name CITER_ELINKNO - TCD Current Minor Loop Link, Major Loop Count (Channel Linking Disabled) */
 /*! @{ */
@@ -2512,14 +2285,14 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_CITER_ELINKNO */
-#define DMA_CITER_ELINKNO_COUNT                  (8U)
+#define DMA_CITER_ELINKNO_COUNT                  (4U)
 
 /*! @name CITER_ELINKYES - TCD Current Minor Loop Link, Major Loop Count (Channel Linking Enabled) */
 /*! @{ */
 #define DMA_CITER_ELINKYES_CITER_MASK            (0x1FFU)
 #define DMA_CITER_ELINKYES_CITER_SHIFT           (0U)
 #define DMA_CITER_ELINKYES_CITER(x)              (((uint16_t)(((uint16_t)(x)) << DMA_CITER_ELINKYES_CITER_SHIFT)) & DMA_CITER_ELINKYES_CITER_MASK)
-#define DMA_CITER_ELINKYES_LINKCH_MASK           (0xE00U)
+#define DMA_CITER_ELINKYES_LINKCH_MASK           (0x600U)
 #define DMA_CITER_ELINKYES_LINKCH_SHIFT          (9U)
 #define DMA_CITER_ELINKYES_LINKCH(x)             (((uint16_t)(((uint16_t)(x)) << DMA_CITER_ELINKYES_LINKCH_SHIFT)) & DMA_CITER_ELINKYES_LINKCH_MASK)
 #define DMA_CITER_ELINKYES_ELINK_MASK            (0x8000U)
@@ -2532,7 +2305,7 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_CITER_ELINKYES */
-#define DMA_CITER_ELINKYES_COUNT                 (8U)
+#define DMA_CITER_ELINKYES_COUNT                 (4U)
 
 /*! @name DLAST_SGA - TCD Last Destination Address Adjustment/Scatter Gather Address */
 /*! @{ */
@@ -2542,7 +2315,7 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_DLAST_SGA */
-#define DMA_DLAST_SGA_COUNT                      (8U)
+#define DMA_DLAST_SGA_COUNT                      (4U)
 
 /*! @name CSR - TCD Control and Status */
 /*! @{ */
@@ -2594,13 +2367,13 @@ typedef struct {
 #define DMA_CSR_DONE_MASK                        (0x80U)
 #define DMA_CSR_DONE_SHIFT                       (7U)
 #define DMA_CSR_DONE(x)                          (((uint16_t)(((uint16_t)(x)) << DMA_CSR_DONE_SHIFT)) & DMA_CSR_DONE_MASK)
-#define DMA_CSR_MAJORLINKCH_MASK                 (0x700U)
+#define DMA_CSR_MAJORLINKCH_MASK                 (0x300U)
 #define DMA_CSR_MAJORLINKCH_SHIFT                (8U)
 #define DMA_CSR_MAJORLINKCH(x)                   (((uint16_t)(((uint16_t)(x)) << DMA_CSR_MAJORLINKCH_SHIFT)) & DMA_CSR_MAJORLINKCH_MASK)
 #define DMA_CSR_BWC_MASK                         (0xC000U)
 #define DMA_CSR_BWC_SHIFT                        (14U)
 /*! BWC - Bandwidth Control
- *  0b00..No eDMA engine stalls.
+ *  0b00..No eDMA engine stalls
  *  0b01..Reserved
  *  0b10..eDMA engine stalls for 4 cycles after each R/W.
  *  0b11..eDMA engine stalls for 8 cycles after each R/W.
@@ -2609,7 +2382,7 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_CSR */
-#define DMA_CSR_COUNT                            (8U)
+#define DMA_CSR_COUNT                            (4U)
 
 /*! @name BITER_ELINKNO - TCD Beginning Minor Loop Link, Major Loop Count (Channel Linking Disabled) */
 /*! @{ */
@@ -2626,14 +2399,14 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_BITER_ELINKNO */
-#define DMA_BITER_ELINKNO_COUNT                  (8U)
+#define DMA_BITER_ELINKNO_COUNT                  (4U)
 
 /*! @name BITER_ELINKYES - TCD Beginning Minor Loop Link, Major Loop Count (Channel Linking Enabled) */
 /*! @{ */
 #define DMA_BITER_ELINKYES_BITER_MASK            (0x1FFU)
 #define DMA_BITER_ELINKYES_BITER_SHIFT           (0U)
 #define DMA_BITER_ELINKYES_BITER(x)              (((uint16_t)(((uint16_t)(x)) << DMA_BITER_ELINKYES_BITER_SHIFT)) & DMA_BITER_ELINKYES_BITER_MASK)
-#define DMA_BITER_ELINKYES_LINKCH_MASK           (0xE00U)
+#define DMA_BITER_ELINKYES_LINKCH_MASK           (0x600U)
 #define DMA_BITER_ELINKYES_LINKCH_SHIFT          (9U)
 #define DMA_BITER_ELINKYES_LINKCH(x)             (((uint16_t)(((uint16_t)(x)) << DMA_BITER_ELINKYES_LINKCH_SHIFT)) & DMA_BITER_ELINKYES_LINKCH_MASK)
 #define DMA_BITER_ELINKYES_ELINK_MASK            (0x8000U)
@@ -2646,7 +2419,7 @@ typedef struct {
 /*! @} */
 
 /* The count of DMA_BITER_ELINKYES */
-#define DMA_BITER_ELINKYES_COUNT                 (8U)
+#define DMA_BITER_ELINKYES_COUNT                 (4U)
 
 
 /*!
@@ -2664,7 +2437,7 @@ typedef struct {
 /** Array initializer of DMA peripheral base pointers */
 #define DMA_BASE_PTRS                            { DMA0 }
 /** Interrupt vectors for the DMA peripheral type */
-#define DMA_CHN_IRQS                             { { DMA0_DMA4_IRQn, DMA1_DMA5_IRQn, DMA2_DMA6_IRQn, DMA3_DMA7_IRQn, DMA0_DMA4_IRQn, DMA1_DMA5_IRQn, DMA2_DMA6_IRQn, DMA3_DMA7_IRQn } }
+#define DMA_CHN_IRQS                             { { DMA0_IRQn, DMA1_IRQn, DMA2_IRQn, DMA3_IRQn } }
 #define DMA_ERROR_IRQS                           { DMA_Error_IRQn }
 
 /*!
@@ -2683,7 +2456,7 @@ typedef struct {
 
 /** DMAMUX - Register Layout Typedef */
 typedef struct {
-  __IO uint8_t CHCFG[8];                           /**< Channel Configuration register, array offset: 0x0, array step: 0x1 */
+  __IO uint8_t CHCFG[4];                           /**< Channel Configuration register, array offset: 0x0, array step: 0x1 */
 } DMAMUX_Type;
 
 /* ----------------------------------------------------------------------------
@@ -2700,52 +2473,45 @@ typedef struct {
 #define DMAMUX_CHCFG_SOURCE_MASK                 (0x3FU)
 #define DMAMUX_CHCFG_SOURCE_SHIFT                (0U)
 /*! SOURCE - DMA Channel Source (Slot)
- *  0b000000..Disable
- *  0b000010..UART0_Receive_Complete
- *  0b000011..UART0_Transmit_Complete
- *  0b000100..UART1_Receive_Complete
- *  0b000101..UART1_Transmit_Complete
- *  0b010000..SPI0_Receive_Complete
- *  0b010001..SPI0_Transmit_Complete
- *  0b010110..I2C0_Transmission_Complete
- *  0b011000..FTM0_CH0_Event
- *  0b011001..FTM0_CH1_Event
- *  0b011010..FTM0_CH2_Event
- *  0b011011..FTM0_CH3_Event
- *  0b011100..FTM0_CH4_Event
- *  0b011101..FTM0_CH5_Event
- *  0b011110..FTM4_CH0_Event
- *  0b011111..FTM4_CH1_Event
- *  0b100000..FTM1_CH0_Event
- *  0b100001..FTM1_CH1_Event
- *  0b100010..FTM2_CH0_Event
- *  0b100011..FTM2_CH1_Event
- *  0b100100..FTM3_CH0_Event
- *  0b100101..FTM3_CH1_Event
- *  0b100110..FTM3_CH2_Event
- *  0b100111..FTM3_CH3_Event
- *  0b101000..ADC0_COCO
- *  0b101001..ADC1_COCO
- *  0b101010..CMP0_Output
- *  0b101011..CMP1_Output
- *  0b101101..DAC0_Buffer_Limit
- *  0b101111..PDB1_Programmable_Interrupt
- *  0b110000..PDB0_Programmable_Interrupt
- *  0b110001..PORTA_Rising_Falling_Edge
- *  0b110010..PORTB_Rising_Falling_Edge
- *  0b110011..PORTC_Rising_Falling_Edge
- *  0b110100..PORTD_Rising_Falling_Edge
- *  0b110101..PORTE_Rising_Falling_Edge
- *  0b110110..FTM3_CH4_Event
- *  0b110111..FTM3_CH5_Event
- *  0b111000..FTM5_CH0_Event
- *  0b111001..FTM5_CH1_Event
- *  0b111010..DMAMUX_Always_Enabled58
- *  0b111011..DMAMUX_Always_Enabled59
- *  0b111100..DMAMUX_Always_Enabled60
- *  0b111101..DMAMUX_Always_Enabled61
- *  0b111110..DMAMUX_Always_Enabled62
- *  0b111111..DMAMUX_Always_Enabled63
+ *  0b000000..Disable_Signal
+ *  0b000010..UART0_Rx_Signal
+ *  0b000011..UART0_Tx_Signal
+ *  0b000100..UART1_Rx_Signal
+ *  0b000101..UART1_Tx_Signal
+ *  0b010000..SPI0_Rx_Signal
+ *  0b010001..SPI0_Tx_Signal
+ *  0b010110..I2C0_Signal
+ *  0b011000..FTM0_Channel0_Signal
+ *  0b011001..FTM0_Channel1_Signal
+ *  0b011010..FTM0_Channel2_Signal
+ *  0b011011..FTM0_Channel3_Signal
+ *  0b011100..FTM0_Channel4_Signal
+ *  0b011101..FTM0_Channel5_Signal
+ *  0b100000..FTM1_Channel0_Signal
+ *  0b100001..FTM1_Channel1_Signal
+ *  0b100010..FTM2_Channel0_Signal
+ *  0b100011..FTM2_Channel1_Signal
+ *  0b101000..ADC0_Signal
+ *  0b101001..ADC1_Signal
+ *  0b101010..CMP0_Signal
+ *  0b101011..CMP1_Signal
+ *  0b101101..DAC0_Signal
+ *  0b110000..PDB0_Signal
+ *  0b110001..PortA_Signal
+ *  0b110010..PortB_Signal
+ *  0b110011..PortC_Signal
+ *  0b110100..PortD_Signal
+ *  0b110101..PortE_Signal
+ *  0b110110..AlwaysOn54_Signal
+ *  0b110111..AlwaysOn55_Signal
+ *  0b111000..AlwaysOn56_Signal
+ *  0b111001..AlwaysOn57_Signal
+ *  0b111010..AlwaysOn58_Signal
+ *  0b111011..AlwaysOn59_Signal
+ *  0b111100..AlwaysOn60_Signal
+ *  0b111101..AlwaysOn61_Signal
+ *  0b111110..AlwaysOn62_Signal
+ *  0b111111..AlwaysOn63_Signal
  */
 #define DMAMUX_CHCFG_SOURCE(x)                   (((uint8_t)(((uint8_t)(x)) << DMAMUX_CHCFG_SOURCE_SHIFT)) & DMAMUX_CHCFG_SOURCE_MASK)
 #define DMAMUX_CHCFG_ENBL_MASK                   (0x80U)
@@ -2758,7 +2524,7 @@ typedef struct {
 /*! @} */
 
 /* The count of DMAMUX_CHCFG */
-#define DMAMUX_CHCFG_COUNT                       (8U)
+#define DMAMUX_CHCFG_COUNT                       (4U)
 
 
 /*!
@@ -3045,26 +2811,6 @@ typedef struct {
   __IO uint8_t FPROT2;                             /**< Program Flash Protection Registers, offset: 0x11 */
   __IO uint8_t FPROT1;                             /**< Program Flash Protection Registers, offset: 0x12 */
   __IO uint8_t FPROT0;                             /**< Program Flash Protection Registers, offset: 0x13 */
-       uint8_t RESERVED_0[4];
-  __I  uint8_t XACCH3;                             /**< Execute-only Access Registers, offset: 0x18 */
-  __I  uint8_t XACCH2;                             /**< Execute-only Access Registers, offset: 0x19 */
-  __I  uint8_t XACCH1;                             /**< Execute-only Access Registers, offset: 0x1A */
-  __I  uint8_t XACCH0;                             /**< Execute-only Access Registers, offset: 0x1B */
-  __I  uint8_t XACCL3;                             /**< Execute-only Access Registers, offset: 0x1C */
-  __I  uint8_t XACCL2;                             /**< Execute-only Access Registers, offset: 0x1D */
-  __I  uint8_t XACCL1;                             /**< Execute-only Access Registers, offset: 0x1E */
-  __I  uint8_t XACCL0;                             /**< Execute-only Access Registers, offset: 0x1F */
-  __I  uint8_t SACCH3;                             /**< Supervisor-only Access Registers, offset: 0x20 */
-  __I  uint8_t SACCH2;                             /**< Supervisor-only Access Registers, offset: 0x21 */
-  __I  uint8_t SACCH1;                             /**< Supervisor-only Access Registers, offset: 0x22 */
-  __I  uint8_t SACCH0;                             /**< Supervisor-only Access Registers, offset: 0x23 */
-  __I  uint8_t SACCL3;                             /**< Supervisor-only Access Registers, offset: 0x24 */
-  __I  uint8_t SACCL2;                             /**< Supervisor-only Access Registers, offset: 0x25 */
-  __I  uint8_t SACCL1;                             /**< Supervisor-only Access Registers, offset: 0x26 */
-  __I  uint8_t SACCL0;                             /**< Supervisor-only Access Registers, offset: 0x27 */
-  __I  uint8_t FACSS;                              /**< Flash Access Segment Size Register, offset: 0x28 */
-       uint8_t RESERVED_1[2];
-  __I  uint8_t FACSN;                              /**< Flash Access Segment Number Register, offset: 0x2B */
 } FTFA_Type;
 
 /* ----------------------------------------------------------------------------
@@ -3165,7 +2911,7 @@ typedef struct {
 #define FTFA_FSEC_FSLACC(x)                      (((uint8_t)(((uint8_t)(x)) << FTFA_FSEC_FSLACC_SHIFT)) & FTFA_FSEC_FSLACC_MASK)
 #define FTFA_FSEC_MEEN_MASK                      (0x30U)
 #define FTFA_FSEC_MEEN_SHIFT                     (4U)
-/*! MEEN - Mass Erase Enable
+/*! MEEN - Mass Erase Enable Bits
  *  0b00..Mass erase is enabled
  *  0b01..Mass erase is enabled
  *  0b10..Mass erase is disabled
@@ -3316,201 +3062,6 @@ typedef struct {
  *  0b00000001..Program flash region is not protected
  */
 #define FTFA_FPROT0_PROT(x)                      (((uint8_t)(((uint8_t)(x)) << FTFA_FPROT0_PROT_SHIFT)) & FTFA_FPROT0_PROT_MASK)
-/*! @} */
-
-/*! @name XACCH3 - Execute-only Access Registers */
-/*! @{ */
-#define FTFA_XACCH3_XA_MASK                      (0xFFU)
-#define FTFA_XACCH3_XA_SHIFT                     (0U)
-/*! XA - Execute-only access control
- *  0b00000000..Associated segment is accessible in execute mode only (as an instruction fetch)
- *  0b00000001..Associated segment is accessible as data or in execute mode
- */
-#define FTFA_XACCH3_XA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_XACCH3_XA_SHIFT)) & FTFA_XACCH3_XA_MASK)
-/*! @} */
-
-/*! @name XACCH2 - Execute-only Access Registers */
-/*! @{ */
-#define FTFA_XACCH2_XA_MASK                      (0xFFU)
-#define FTFA_XACCH2_XA_SHIFT                     (0U)
-/*! XA - Execute-only access control
- *  0b00000000..Associated segment is accessible in execute mode only (as an instruction fetch)
- *  0b00000001..Associated segment is accessible as data or in execute mode
- */
-#define FTFA_XACCH2_XA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_XACCH2_XA_SHIFT)) & FTFA_XACCH2_XA_MASK)
-/*! @} */
-
-/*! @name XACCH1 - Execute-only Access Registers */
-/*! @{ */
-#define FTFA_XACCH1_XA_MASK                      (0xFFU)
-#define FTFA_XACCH1_XA_SHIFT                     (0U)
-/*! XA - Execute-only access control
- *  0b00000000..Associated segment is accessible in execute mode only (as an instruction fetch)
- *  0b00000001..Associated segment is accessible as data or in execute mode
- */
-#define FTFA_XACCH1_XA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_XACCH1_XA_SHIFT)) & FTFA_XACCH1_XA_MASK)
-/*! @} */
-
-/*! @name XACCH0 - Execute-only Access Registers */
-/*! @{ */
-#define FTFA_XACCH0_XA_MASK                      (0xFFU)
-#define FTFA_XACCH0_XA_SHIFT                     (0U)
-/*! XA - Execute-only access control
- *  0b00000000..Associated segment is accessible in execute mode only (as an instruction fetch)
- *  0b00000001..Associated segment is accessible as data or in execute mode
- */
-#define FTFA_XACCH0_XA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_XACCH0_XA_SHIFT)) & FTFA_XACCH0_XA_MASK)
-/*! @} */
-
-/*! @name XACCL3 - Execute-only Access Registers */
-/*! @{ */
-#define FTFA_XACCL3_XA_MASK                      (0xFFU)
-#define FTFA_XACCL3_XA_SHIFT                     (0U)
-/*! XA - Execute-only access control
- *  0b00000000..Associated segment is accessible in execute mode only (as an instruction fetch)
- *  0b00000001..Associated segment is accessible as data or in execute mode
- */
-#define FTFA_XACCL3_XA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_XACCL3_XA_SHIFT)) & FTFA_XACCL3_XA_MASK)
-/*! @} */
-
-/*! @name XACCL2 - Execute-only Access Registers */
-/*! @{ */
-#define FTFA_XACCL2_XA_MASK                      (0xFFU)
-#define FTFA_XACCL2_XA_SHIFT                     (0U)
-/*! XA - Execute-only access control
- *  0b00000000..Associated segment is accessible in execute mode only (as an instruction fetch)
- *  0b00000001..Associated segment is accessible as data or in execute mode
- */
-#define FTFA_XACCL2_XA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_XACCL2_XA_SHIFT)) & FTFA_XACCL2_XA_MASK)
-/*! @} */
-
-/*! @name XACCL1 - Execute-only Access Registers */
-/*! @{ */
-#define FTFA_XACCL1_XA_MASK                      (0xFFU)
-#define FTFA_XACCL1_XA_SHIFT                     (0U)
-/*! XA - Execute-only access control
- *  0b00000000..Associated segment is accessible in execute mode only (as an instruction fetch)
- *  0b00000001..Associated segment is accessible as data or in execute mode
- */
-#define FTFA_XACCL1_XA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_XACCL1_XA_SHIFT)) & FTFA_XACCL1_XA_MASK)
-/*! @} */
-
-/*! @name XACCL0 - Execute-only Access Registers */
-/*! @{ */
-#define FTFA_XACCL0_XA_MASK                      (0xFFU)
-#define FTFA_XACCL0_XA_SHIFT                     (0U)
-/*! XA - Execute-only access control
- *  0b00000000..Associated segment is accessible in execute mode only (as an instruction fetch)
- *  0b00000001..Associated segment is accessible as data or in execute mode
- */
-#define FTFA_XACCL0_XA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_XACCL0_XA_SHIFT)) & FTFA_XACCL0_XA_MASK)
-/*! @} */
-
-/*! @name SACCH3 - Supervisor-only Access Registers */
-/*! @{ */
-#define FTFA_SACCH3_SA_MASK                      (0xFFU)
-#define FTFA_SACCH3_SA_SHIFT                     (0U)
-/*! SA - Supervisor-only access control
- *  0b00000000..Associated segment is accessible in supervisor mode only
- *  0b00000001..Associated segment is accessible in user or supervisor mode
- */
-#define FTFA_SACCH3_SA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_SACCH3_SA_SHIFT)) & FTFA_SACCH3_SA_MASK)
-/*! @} */
-
-/*! @name SACCH2 - Supervisor-only Access Registers */
-/*! @{ */
-#define FTFA_SACCH2_SA_MASK                      (0xFFU)
-#define FTFA_SACCH2_SA_SHIFT                     (0U)
-/*! SA - Supervisor-only access control
- *  0b00000000..Associated segment is accessible in supervisor mode only
- *  0b00000001..Associated segment is accessible in user or supervisor mode
- */
-#define FTFA_SACCH2_SA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_SACCH2_SA_SHIFT)) & FTFA_SACCH2_SA_MASK)
-/*! @} */
-
-/*! @name SACCH1 - Supervisor-only Access Registers */
-/*! @{ */
-#define FTFA_SACCH1_SA_MASK                      (0xFFU)
-#define FTFA_SACCH1_SA_SHIFT                     (0U)
-/*! SA - Supervisor-only access control
- *  0b00000000..Associated segment is accessible in supervisor mode only
- *  0b00000001..Associated segment is accessible in user or supervisor mode
- */
-#define FTFA_SACCH1_SA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_SACCH1_SA_SHIFT)) & FTFA_SACCH1_SA_MASK)
-/*! @} */
-
-/*! @name SACCH0 - Supervisor-only Access Registers */
-/*! @{ */
-#define FTFA_SACCH0_SA_MASK                      (0xFFU)
-#define FTFA_SACCH0_SA_SHIFT                     (0U)
-/*! SA - Supervisor-only access control
- *  0b00000000..Associated segment is accessible in supervisor mode only
- *  0b00000001..Associated segment is accessible in user or supervisor mode
- */
-#define FTFA_SACCH0_SA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_SACCH0_SA_SHIFT)) & FTFA_SACCH0_SA_MASK)
-/*! @} */
-
-/*! @name SACCL3 - Supervisor-only Access Registers */
-/*! @{ */
-#define FTFA_SACCL3_SA_MASK                      (0xFFU)
-#define FTFA_SACCL3_SA_SHIFT                     (0U)
-/*! SA - Supervisor-only access control
- *  0b00000000..Associated segment is accessible in supervisor mode only
- *  0b00000001..Associated segment is accessible in user or supervisor mode
- */
-#define FTFA_SACCL3_SA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_SACCL3_SA_SHIFT)) & FTFA_SACCL3_SA_MASK)
-/*! @} */
-
-/*! @name SACCL2 - Supervisor-only Access Registers */
-/*! @{ */
-#define FTFA_SACCL2_SA_MASK                      (0xFFU)
-#define FTFA_SACCL2_SA_SHIFT                     (0U)
-/*! SA - Supervisor-only access control
- *  0b00000000..Associated segment is accessible in supervisor mode only
- *  0b00000001..Associated segment is accessible in user or supervisor mode
- */
-#define FTFA_SACCL2_SA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_SACCL2_SA_SHIFT)) & FTFA_SACCL2_SA_MASK)
-/*! @} */
-
-/*! @name SACCL1 - Supervisor-only Access Registers */
-/*! @{ */
-#define FTFA_SACCL1_SA_MASK                      (0xFFU)
-#define FTFA_SACCL1_SA_SHIFT                     (0U)
-/*! SA - Supervisor-only access control
- *  0b00000000..Associated segment is accessible in supervisor mode only
- *  0b00000001..Associated segment is accessible in user or supervisor mode
- */
-#define FTFA_SACCL1_SA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_SACCL1_SA_SHIFT)) & FTFA_SACCL1_SA_MASK)
-/*! @} */
-
-/*! @name SACCL0 - Supervisor-only Access Registers */
-/*! @{ */
-#define FTFA_SACCL0_SA_MASK                      (0xFFU)
-#define FTFA_SACCL0_SA_SHIFT                     (0U)
-/*! SA - Supervisor-only access control
- *  0b00000000..Associated segment is accessible in supervisor mode only
- *  0b00000001..Associated segment is accessible in user or supervisor mode
- */
-#define FTFA_SACCL0_SA(x)                        (((uint8_t)(((uint8_t)(x)) << FTFA_SACCL0_SA_SHIFT)) & FTFA_SACCL0_SA_MASK)
-/*! @} */
-
-/*! @name FACSS - Flash Access Segment Size Register */
-/*! @{ */
-#define FTFA_FACSS_SGSIZE_MASK                   (0xFFU)
-#define FTFA_FACSS_SGSIZE_SHIFT                  (0U)
-#define FTFA_FACSS_SGSIZE(x)                     (((uint8_t)(((uint8_t)(x)) << FTFA_FACSS_SGSIZE_SHIFT)) & FTFA_FACSS_SGSIZE_MASK)
-/*! @} */
-
-/*! @name FACSN - Flash Access Segment Number Register */
-/*! @{ */
-#define FTFA_FACSN_NUMSG_MASK                    (0xFFU)
-#define FTFA_FACSN_NUMSG_SHIFT                   (0U)
-/*! NUMSG - Number of Segments Indicator
- *  0b00100000..Program flash memory is divided into 32 segments (64 Kbytes, 128 Kbytes)
- *  0b00101000..Program flash memory is divided into 40 segments (160 Kbytes)
- *  0b01000000..Program flash memory is divided into 64 segments (256 Kbytes, 512 Kbytes)
- */
-#define FTFA_FACSN_NUMSG(x)                      (((uint8_t)(((uint8_t)(x)) << FTFA_FACSN_NUMSG_SHIFT)) & FTFA_FACSN_NUMSG_MASK)
 /*! @} */
 
 
@@ -4928,24 +4479,12 @@ typedef struct {
 #define FTM2_BASE                                (0x4003A000u)
 /** Peripheral FTM2 base pointer */
 #define FTM2                                     ((FTM_Type *)FTM2_BASE)
-/** Peripheral FTM3 base address */
-#define FTM3_BASE                                (0x40026000u)
-/** Peripheral FTM3 base pointer */
-#define FTM3                                     ((FTM_Type *)FTM3_BASE)
-/** Peripheral FTM4 base address */
-#define FTM4_BASE                                (0x40027000u)
-/** Peripheral FTM4 base pointer */
-#define FTM4                                     ((FTM_Type *)FTM4_BASE)
-/** Peripheral FTM5 base address */
-#define FTM5_BASE                                (0x40028000u)
-/** Peripheral FTM5 base pointer */
-#define FTM5                                     ((FTM_Type *)FTM5_BASE)
 /** Array initializer of FTM peripheral base addresses */
-#define FTM_BASE_ADDRS                           { FTM0_BASE, FTM1_BASE, FTM2_BASE, FTM3_BASE, FTM4_BASE, FTM5_BASE }
+#define FTM_BASE_ADDRS                           { FTM0_BASE, FTM1_BASE, FTM2_BASE }
 /** Array initializer of FTM peripheral base pointers */
-#define FTM_BASE_PTRS                            { FTM0, FTM1, FTM2, FTM3, FTM4, FTM5 }
+#define FTM_BASE_PTRS                            { FTM0, FTM1, FTM2 }
 /** Interrupt vectors for the FTM peripheral type */
-#define FTM_IRQS                                 { FTM0_IRQn, FTM1_IRQn, FTM2_IRQn, FTM3_IRQn, FTM4_IRQn, FTM5_IRQn }
+#define FTM_IRQS                                 { FTM0_IRQn, FTM1_IRQn, FTM2_IRQn }
 
 /*!
  * @}
@@ -5469,18 +5008,12 @@ typedef struct {
   __IO uint8_t PE2;                                /**< LLWU Pin Enable 2 register, offset: 0x1 */
   __IO uint8_t PE3;                                /**< LLWU Pin Enable 3 register, offset: 0x2 */
   __IO uint8_t PE4;                                /**< LLWU Pin Enable 4 register, offset: 0x3 */
-  __IO uint8_t PE5;                                /**< LLWU Pin Enable 5 register, offset: 0x4 */
-  __IO uint8_t PE6;                                /**< LLWU Pin Enable 6 register, offset: 0x5 */
-  __IO uint8_t PE7;                                /**< LLWU Pin Enable 7 register, offset: 0x6 */
-  __IO uint8_t PE8;                                /**< LLWU Pin Enable 8 register, offset: 0x7 */
-  __IO uint8_t ME;                                 /**< LLWU Module Enable register, offset: 0x8 */
-  __IO uint8_t PF1;                                /**< LLWU Pin Flag 1 register, offset: 0x9 */
-  __IO uint8_t PF2;                                /**< LLWU Pin Flag 2 register, offset: 0xA */
-  __IO uint8_t PF3;                                /**< LLWU Pin Flag 3 register, offset: 0xB */
-  __IO uint8_t PF4;                                /**< LLWU Pin Flag 4 register, offset: 0xC */
-  __I  uint8_t MF5;                                /**< LLWU Module Flag 5 register, offset: 0xD */
-  __IO uint8_t FILT1;                              /**< LLWU Pin Filter 1 register, offset: 0xE */
-  __IO uint8_t FILT2;                              /**< LLWU Pin Filter 2 register, offset: 0xF */
+  __IO uint8_t ME;                                 /**< LLWU Module Enable register, offset: 0x4 */
+  __IO uint8_t F1;                                 /**< LLWU Flag 1 register, offset: 0x5 */
+  __IO uint8_t F2;                                 /**< LLWU Flag 2 register, offset: 0x6 */
+  __I  uint8_t F3;                                 /**< LLWU Flag 3 register, offset: 0x7 */
+  __IO uint8_t FILT1;                              /**< LLWU Pin Filter 1 register, offset: 0x8 */
+  __IO uint8_t FILT2;                              /**< LLWU Pin Filter 2 register, offset: 0x9 */
 } LLWU_Type;
 
 /* ----------------------------------------------------------------------------
@@ -5652,166 +5185,6 @@ typedef struct {
 #define LLWU_PE4_WUPE15(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE4_WUPE15_SHIFT)) & LLWU_PE4_WUPE15_MASK)
 /*! @} */
 
-/*! @name PE5 - LLWU Pin Enable 5 register */
-/*! @{ */
-#define LLWU_PE5_WUPE16_MASK                     (0x3U)
-#define LLWU_PE5_WUPE16_SHIFT                    (0U)
-/*! WUPE16 - Wakeup Pin Enable For LLWU_P16
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE5_WUPE16(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE5_WUPE16_SHIFT)) & LLWU_PE5_WUPE16_MASK)
-#define LLWU_PE5_WUPE17_MASK                     (0xCU)
-#define LLWU_PE5_WUPE17_SHIFT                    (2U)
-/*! WUPE17 - Wakeup Pin Enable For LLWU_P17
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE5_WUPE17(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE5_WUPE17_SHIFT)) & LLWU_PE5_WUPE17_MASK)
-#define LLWU_PE5_WUPE18_MASK                     (0x30U)
-#define LLWU_PE5_WUPE18_SHIFT                    (4U)
-/*! WUPE18 - Wakeup Pin Enable For LLWU_P18
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE5_WUPE18(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE5_WUPE18_SHIFT)) & LLWU_PE5_WUPE18_MASK)
-#define LLWU_PE5_WUPE19_MASK                     (0xC0U)
-#define LLWU_PE5_WUPE19_SHIFT                    (6U)
-/*! WUPE19 - Wakeup Pin Enable For LLWU_P19
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE5_WUPE19(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE5_WUPE19_SHIFT)) & LLWU_PE5_WUPE19_MASK)
-/*! @} */
-
-/*! @name PE6 - LLWU Pin Enable 6 register */
-/*! @{ */
-#define LLWU_PE6_WUPE20_MASK                     (0x3U)
-#define LLWU_PE6_WUPE20_SHIFT                    (0U)
-/*! WUPE20 - Wakeup Pin Enable For LLWU_P20
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE6_WUPE20(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE6_WUPE20_SHIFT)) & LLWU_PE6_WUPE20_MASK)
-#define LLWU_PE6_WUPE21_MASK                     (0xCU)
-#define LLWU_PE6_WUPE21_SHIFT                    (2U)
-/*! WUPE21 - Wakeup Pin Enable For LLWU_P21
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE6_WUPE21(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE6_WUPE21_SHIFT)) & LLWU_PE6_WUPE21_MASK)
-#define LLWU_PE6_WUPE22_MASK                     (0x30U)
-#define LLWU_PE6_WUPE22_SHIFT                    (4U)
-/*! WUPE22 - Wakeup Pin Enable For LLWU_P22
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE6_WUPE22(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE6_WUPE22_SHIFT)) & LLWU_PE6_WUPE22_MASK)
-#define LLWU_PE6_WUPE23_MASK                     (0xC0U)
-#define LLWU_PE6_WUPE23_SHIFT                    (6U)
-/*! WUPE23 - Wakeup Pin Enable For LLWU_P23
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE6_WUPE23(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE6_WUPE23_SHIFT)) & LLWU_PE6_WUPE23_MASK)
-/*! @} */
-
-/*! @name PE7 - LLWU Pin Enable 7 register */
-/*! @{ */
-#define LLWU_PE7_WUPE24_MASK                     (0x3U)
-#define LLWU_PE7_WUPE24_SHIFT                    (0U)
-/*! WUPE24 - Wakeup Pin Enable For LLWU_P24
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE7_WUPE24(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE7_WUPE24_SHIFT)) & LLWU_PE7_WUPE24_MASK)
-#define LLWU_PE7_WUPE25_MASK                     (0xCU)
-#define LLWU_PE7_WUPE25_SHIFT                    (2U)
-/*! WUPE25 - Wakeup Pin Enable For LLWU_P25
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE7_WUPE25(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE7_WUPE25_SHIFT)) & LLWU_PE7_WUPE25_MASK)
-#define LLWU_PE7_WUPE26_MASK                     (0x30U)
-#define LLWU_PE7_WUPE26_SHIFT                    (4U)
-/*! WUPE26 - Wakeup Pin Enable For LLWU_P26
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE7_WUPE26(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE7_WUPE26_SHIFT)) & LLWU_PE7_WUPE26_MASK)
-#define LLWU_PE7_WUPE27_MASK                     (0xC0U)
-#define LLWU_PE7_WUPE27_SHIFT                    (6U)
-/*! WUPE27 - Wakeup Pin Enable For LLWU_P27
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE7_WUPE27(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE7_WUPE27_SHIFT)) & LLWU_PE7_WUPE27_MASK)
-/*! @} */
-
-/*! @name PE8 - LLWU Pin Enable 8 register */
-/*! @{ */
-#define LLWU_PE8_WUPE28_MASK                     (0x3U)
-#define LLWU_PE8_WUPE28_SHIFT                    (0U)
-/*! WUPE28 - Wakeup Pin Enable For LLWU_P28
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE8_WUPE28(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE8_WUPE28_SHIFT)) & LLWU_PE8_WUPE28_MASK)
-#define LLWU_PE8_WUPE29_MASK                     (0xCU)
-#define LLWU_PE8_WUPE29_SHIFT                    (2U)
-/*! WUPE29 - Wakeup Pin Enable For LLWU_P29
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE8_WUPE29(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE8_WUPE29_SHIFT)) & LLWU_PE8_WUPE29_MASK)
-#define LLWU_PE8_WUPE30_MASK                     (0x30U)
-#define LLWU_PE8_WUPE30_SHIFT                    (4U)
-/*! WUPE30 - Wakeup Pin Enable For LLWU_P30
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE8_WUPE30(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE8_WUPE30_SHIFT)) & LLWU_PE8_WUPE30_MASK)
-#define LLWU_PE8_WUPE31_MASK                     (0xC0U)
-#define LLWU_PE8_WUPE31_SHIFT                    (6U)
-/*! WUPE31 - Wakeup Pin Enable For LLWU_P31
- *  0b00..External input pin disabled as wakeup input
- *  0b01..External input pin enabled with rising edge detection
- *  0b10..External input pin enabled with falling edge detection
- *  0b11..External input pin enabled with any change detection
- */
-#define LLWU_PE8_WUPE31(x)                       (((uint8_t)(((uint8_t)(x)) << LLWU_PE8_WUPE31_SHIFT)) & LLWU_PE8_WUPE31_MASK)
-/*! @} */
-
 /*! @name ME - LLWU Module Enable register */
 /*! @{ */
 #define LLWU_ME_WUME0_MASK                       (0x1U)
@@ -5872,313 +5245,193 @@ typedef struct {
 #define LLWU_ME_WUME7(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_ME_WUME7_SHIFT)) & LLWU_ME_WUME7_MASK)
 /*! @} */
 
-/*! @name PF1 - LLWU Pin Flag 1 register */
+/*! @name F1 - LLWU Flag 1 register */
 /*! @{ */
-#define LLWU_PF1_WUF0_MASK                       (0x1U)
-#define LLWU_PF1_WUF0_SHIFT                      (0U)
+#define LLWU_F1_WUF0_MASK                        (0x1U)
+#define LLWU_F1_WUF0_SHIFT                       (0U)
 /*! WUF0 - Wakeup Flag For LLWU_P0
  *  0b0..LLWU_P0 input was not a wakeup source
  *  0b1..LLWU_P0 input was a wakeup source
  */
-#define LLWU_PF1_WUF0(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_PF1_WUF0_SHIFT)) & LLWU_PF1_WUF0_MASK)
-#define LLWU_PF1_WUF1_MASK                       (0x2U)
-#define LLWU_PF1_WUF1_SHIFT                      (1U)
+#define LLWU_F1_WUF0(x)                          (((uint8_t)(((uint8_t)(x)) << LLWU_F1_WUF0_SHIFT)) & LLWU_F1_WUF0_MASK)
+#define LLWU_F1_WUF1_MASK                        (0x2U)
+#define LLWU_F1_WUF1_SHIFT                       (1U)
 /*! WUF1 - Wakeup Flag For LLWU_P1
  *  0b0..LLWU_P1 input was not a wakeup source
  *  0b1..LLWU_P1 input was a wakeup source
  */
-#define LLWU_PF1_WUF1(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_PF1_WUF1_SHIFT)) & LLWU_PF1_WUF1_MASK)
-#define LLWU_PF1_WUF2_MASK                       (0x4U)
-#define LLWU_PF1_WUF2_SHIFT                      (2U)
+#define LLWU_F1_WUF1(x)                          (((uint8_t)(((uint8_t)(x)) << LLWU_F1_WUF1_SHIFT)) & LLWU_F1_WUF1_MASK)
+#define LLWU_F1_WUF2_MASK                        (0x4U)
+#define LLWU_F1_WUF2_SHIFT                       (2U)
 /*! WUF2 - Wakeup Flag For LLWU_P2
  *  0b0..LLWU_P2 input was not a wakeup source
  *  0b1..LLWU_P2 input was a wakeup source
  */
-#define LLWU_PF1_WUF2(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_PF1_WUF2_SHIFT)) & LLWU_PF1_WUF2_MASK)
-#define LLWU_PF1_WUF3_MASK                       (0x8U)
-#define LLWU_PF1_WUF3_SHIFT                      (3U)
+#define LLWU_F1_WUF2(x)                          (((uint8_t)(((uint8_t)(x)) << LLWU_F1_WUF2_SHIFT)) & LLWU_F1_WUF2_MASK)
+#define LLWU_F1_WUF3_MASK                        (0x8U)
+#define LLWU_F1_WUF3_SHIFT                       (3U)
 /*! WUF3 - Wakeup Flag For LLWU_P3
- *  0b0..LLWU_P3 input was not a wakeup source
- *  0b1..LLWU_P3 input was a wakeup source
+ *  0b0..LLWU_P3 input was not a wake-up source
+ *  0b1..LLWU_P3 input was a wake-up source
  */
-#define LLWU_PF1_WUF3(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_PF1_WUF3_SHIFT)) & LLWU_PF1_WUF3_MASK)
-#define LLWU_PF1_WUF4_MASK                       (0x10U)
-#define LLWU_PF1_WUF4_SHIFT                      (4U)
+#define LLWU_F1_WUF3(x)                          (((uint8_t)(((uint8_t)(x)) << LLWU_F1_WUF3_SHIFT)) & LLWU_F1_WUF3_MASK)
+#define LLWU_F1_WUF4_MASK                        (0x10U)
+#define LLWU_F1_WUF4_SHIFT                       (4U)
 /*! WUF4 - Wakeup Flag For LLWU_P4
  *  0b0..LLWU_P4 input was not a wakeup source
  *  0b1..LLWU_P4 input was a wakeup source
  */
-#define LLWU_PF1_WUF4(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_PF1_WUF4_SHIFT)) & LLWU_PF1_WUF4_MASK)
-#define LLWU_PF1_WUF5_MASK                       (0x20U)
-#define LLWU_PF1_WUF5_SHIFT                      (5U)
+#define LLWU_F1_WUF4(x)                          (((uint8_t)(((uint8_t)(x)) << LLWU_F1_WUF4_SHIFT)) & LLWU_F1_WUF4_MASK)
+#define LLWU_F1_WUF5_MASK                        (0x20U)
+#define LLWU_F1_WUF5_SHIFT                       (5U)
 /*! WUF5 - Wakeup Flag For LLWU_P5
  *  0b0..LLWU_P5 input was not a wakeup source
  *  0b1..LLWU_P5 input was a wakeup source
  */
-#define LLWU_PF1_WUF5(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_PF1_WUF5_SHIFT)) & LLWU_PF1_WUF5_MASK)
-#define LLWU_PF1_WUF6_MASK                       (0x40U)
-#define LLWU_PF1_WUF6_SHIFT                      (6U)
+#define LLWU_F1_WUF5(x)                          (((uint8_t)(((uint8_t)(x)) << LLWU_F1_WUF5_SHIFT)) & LLWU_F1_WUF5_MASK)
+#define LLWU_F1_WUF6_MASK                        (0x40U)
+#define LLWU_F1_WUF6_SHIFT                       (6U)
 /*! WUF6 - Wakeup Flag For LLWU_P6
  *  0b0..LLWU_P6 input was not a wakeup source
  *  0b1..LLWU_P6 input was a wakeup source
  */
-#define LLWU_PF1_WUF6(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_PF1_WUF6_SHIFT)) & LLWU_PF1_WUF6_MASK)
-#define LLWU_PF1_WUF7_MASK                       (0x80U)
-#define LLWU_PF1_WUF7_SHIFT                      (7U)
+#define LLWU_F1_WUF6(x)                          (((uint8_t)(((uint8_t)(x)) << LLWU_F1_WUF6_SHIFT)) & LLWU_F1_WUF6_MASK)
+#define LLWU_F1_WUF7_MASK                        (0x80U)
+#define LLWU_F1_WUF7_SHIFT                       (7U)
 /*! WUF7 - Wakeup Flag For LLWU_P7
  *  0b0..LLWU_P7 input was not a wakeup source
  *  0b1..LLWU_P7 input was a wakeup source
  */
-#define LLWU_PF1_WUF7(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_PF1_WUF7_SHIFT)) & LLWU_PF1_WUF7_MASK)
+#define LLWU_F1_WUF7(x)                          (((uint8_t)(((uint8_t)(x)) << LLWU_F1_WUF7_SHIFT)) & LLWU_F1_WUF7_MASK)
 /*! @} */
 
-/*! @name PF2 - LLWU Pin Flag 2 register */
+/*! @name F2 - LLWU Flag 2 register */
 /*! @{ */
-#define LLWU_PF2_WUF8_MASK                       (0x1U)
-#define LLWU_PF2_WUF8_SHIFT                      (0U)
+#define LLWU_F2_WUF8_MASK                        (0x1U)
+#define LLWU_F2_WUF8_SHIFT                       (0U)
 /*! WUF8 - Wakeup Flag For LLWU_P8
  *  0b0..LLWU_P8 input was not a wakeup source
  *  0b1..LLWU_P8 input was a wakeup source
  */
-#define LLWU_PF2_WUF8(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_PF2_WUF8_SHIFT)) & LLWU_PF2_WUF8_MASK)
-#define LLWU_PF2_WUF9_MASK                       (0x2U)
-#define LLWU_PF2_WUF9_SHIFT                      (1U)
+#define LLWU_F2_WUF8(x)                          (((uint8_t)(((uint8_t)(x)) << LLWU_F2_WUF8_SHIFT)) & LLWU_F2_WUF8_MASK)
+#define LLWU_F2_WUF9_MASK                        (0x2U)
+#define LLWU_F2_WUF9_SHIFT                       (1U)
 /*! WUF9 - Wakeup Flag For LLWU_P9
  *  0b0..LLWU_P9 input was not a wakeup source
  *  0b1..LLWU_P9 input was a wakeup source
  */
-#define LLWU_PF2_WUF9(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_PF2_WUF9_SHIFT)) & LLWU_PF2_WUF9_MASK)
-#define LLWU_PF2_WUF10_MASK                      (0x4U)
-#define LLWU_PF2_WUF10_SHIFT                     (2U)
+#define LLWU_F2_WUF9(x)                          (((uint8_t)(((uint8_t)(x)) << LLWU_F2_WUF9_SHIFT)) & LLWU_F2_WUF9_MASK)
+#define LLWU_F2_WUF10_MASK                       (0x4U)
+#define LLWU_F2_WUF10_SHIFT                      (2U)
 /*! WUF10 - Wakeup Flag For LLWU_P10
  *  0b0..LLWU_P10 input was not a wakeup source
  *  0b1..LLWU_P10 input was a wakeup source
  */
-#define LLWU_PF2_WUF10(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF2_WUF10_SHIFT)) & LLWU_PF2_WUF10_MASK)
-#define LLWU_PF2_WUF11_MASK                      (0x8U)
-#define LLWU_PF2_WUF11_SHIFT                     (3U)
+#define LLWU_F2_WUF10(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F2_WUF10_SHIFT)) & LLWU_F2_WUF10_MASK)
+#define LLWU_F2_WUF11_MASK                       (0x8U)
+#define LLWU_F2_WUF11_SHIFT                      (3U)
 /*! WUF11 - Wakeup Flag For LLWU_P11
  *  0b0..LLWU_P11 input was not a wakeup source
  *  0b1..LLWU_P11 input was a wakeup source
  */
-#define LLWU_PF2_WUF11(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF2_WUF11_SHIFT)) & LLWU_PF2_WUF11_MASK)
-#define LLWU_PF2_WUF12_MASK                      (0x10U)
-#define LLWU_PF2_WUF12_SHIFT                     (4U)
+#define LLWU_F2_WUF11(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F2_WUF11_SHIFT)) & LLWU_F2_WUF11_MASK)
+#define LLWU_F2_WUF12_MASK                       (0x10U)
+#define LLWU_F2_WUF12_SHIFT                      (4U)
 /*! WUF12 - Wakeup Flag For LLWU_P12
  *  0b0..LLWU_P12 input was not a wakeup source
  *  0b1..LLWU_P12 input was a wakeup source
  */
-#define LLWU_PF2_WUF12(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF2_WUF12_SHIFT)) & LLWU_PF2_WUF12_MASK)
-#define LLWU_PF2_WUF13_MASK                      (0x20U)
-#define LLWU_PF2_WUF13_SHIFT                     (5U)
+#define LLWU_F2_WUF12(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F2_WUF12_SHIFT)) & LLWU_F2_WUF12_MASK)
+#define LLWU_F2_WUF13_MASK                       (0x20U)
+#define LLWU_F2_WUF13_SHIFT                      (5U)
 /*! WUF13 - Wakeup Flag For LLWU_P13
  *  0b0..LLWU_P13 input was not a wakeup source
  *  0b1..LLWU_P13 input was a wakeup source
  */
-#define LLWU_PF2_WUF13(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF2_WUF13_SHIFT)) & LLWU_PF2_WUF13_MASK)
-#define LLWU_PF2_WUF14_MASK                      (0x40U)
-#define LLWU_PF2_WUF14_SHIFT                     (6U)
+#define LLWU_F2_WUF13(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F2_WUF13_SHIFT)) & LLWU_F2_WUF13_MASK)
+#define LLWU_F2_WUF14_MASK                       (0x40U)
+#define LLWU_F2_WUF14_SHIFT                      (6U)
 /*! WUF14 - Wakeup Flag For LLWU_P14
  *  0b0..LLWU_P14 input was not a wakeup source
  *  0b1..LLWU_P14 input was a wakeup source
  */
-#define LLWU_PF2_WUF14(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF2_WUF14_SHIFT)) & LLWU_PF2_WUF14_MASK)
-#define LLWU_PF2_WUF15_MASK                      (0x80U)
-#define LLWU_PF2_WUF15_SHIFT                     (7U)
+#define LLWU_F2_WUF14(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F2_WUF14_SHIFT)) & LLWU_F2_WUF14_MASK)
+#define LLWU_F2_WUF15_MASK                       (0x80U)
+#define LLWU_F2_WUF15_SHIFT                      (7U)
 /*! WUF15 - Wakeup Flag For LLWU_P15
  *  0b0..LLWU_P15 input was not a wakeup source
  *  0b1..LLWU_P15 input was a wakeup source
  */
-#define LLWU_PF2_WUF15(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF2_WUF15_SHIFT)) & LLWU_PF2_WUF15_MASK)
+#define LLWU_F2_WUF15(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F2_WUF15_SHIFT)) & LLWU_F2_WUF15_MASK)
 /*! @} */
 
-/*! @name PF3 - LLWU Pin Flag 3 register */
+/*! @name F3 - LLWU Flag 3 register */
 /*! @{ */
-#define LLWU_PF3_WUF16_MASK                      (0x1U)
-#define LLWU_PF3_WUF16_SHIFT                     (0U)
-/*! WUF16 - Wakeup Flag For LLWU_P16
- *  0b0..LLWU_P16 input was not a wakeup source
- *  0b1..LLWU_P16 input was a wakeup source
- */
-#define LLWU_PF3_WUF16(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF3_WUF16_SHIFT)) & LLWU_PF3_WUF16_MASK)
-#define LLWU_PF3_WUF17_MASK                      (0x2U)
-#define LLWU_PF3_WUF17_SHIFT                     (1U)
-/*! WUF17 - Wakeup Flag For LLWU_P17
- *  0b0..LLWU_P17 input was not a wakeup source
- *  0b1..LLWU_P17 input was a wakeup source
- */
-#define LLWU_PF3_WUF17(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF3_WUF17_SHIFT)) & LLWU_PF3_WUF17_MASK)
-#define LLWU_PF3_WUF18_MASK                      (0x4U)
-#define LLWU_PF3_WUF18_SHIFT                     (2U)
-/*! WUF18 - Wakeup Flag For LLWU_P18
- *  0b0..LLWU_P18 input was not a wakeup source
- *  0b1..LLWU_P18 input was a wakeup source
- */
-#define LLWU_PF3_WUF18(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF3_WUF18_SHIFT)) & LLWU_PF3_WUF18_MASK)
-#define LLWU_PF3_WUF19_MASK                      (0x8U)
-#define LLWU_PF3_WUF19_SHIFT                     (3U)
-/*! WUF19 - Wakeup Flag For LLWU_P19
- *  0b0..LLWU_P19 input was not a wakeup source
- *  0b1..LLWU_P19 input was a wakeup source
- */
-#define LLWU_PF3_WUF19(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF3_WUF19_SHIFT)) & LLWU_PF3_WUF19_MASK)
-#define LLWU_PF3_WUF20_MASK                      (0x10U)
-#define LLWU_PF3_WUF20_SHIFT                     (4U)
-/*! WUF20 - Wakeup Flag For LLWU_P20
- *  0b0..LLWU_P20 input was not a wakeup source
- *  0b1..LLWU_P20 input was a wakeup source
- */
-#define LLWU_PF3_WUF20(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF3_WUF20_SHIFT)) & LLWU_PF3_WUF20_MASK)
-#define LLWU_PF3_WUF21_MASK                      (0x20U)
-#define LLWU_PF3_WUF21_SHIFT                     (5U)
-/*! WUF21 - Wakeup Flag For LLWU_P21
- *  0b0..LLWU_P21 input was not a wakeup source
- *  0b1..LLWU_P21 input was a wakeup source
- */
-#define LLWU_PF3_WUF21(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF3_WUF21_SHIFT)) & LLWU_PF3_WUF21_MASK)
-#define LLWU_PF3_WUF22_MASK                      (0x40U)
-#define LLWU_PF3_WUF22_SHIFT                     (6U)
-/*! WUF22 - Wakeup Flag For LLWU_P22
- *  0b0..LLWU_P22 input was not a wakeup source
- *  0b1..LLWU_P22 input was a wakeup source
- */
-#define LLWU_PF3_WUF22(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF3_WUF22_SHIFT)) & LLWU_PF3_WUF22_MASK)
-#define LLWU_PF3_WUF23_MASK                      (0x80U)
-#define LLWU_PF3_WUF23_SHIFT                     (7U)
-/*! WUF23 - Wakeup Flag For LLWU_P23
- *  0b0..LLWU_P23 input was not a wakeup source
- *  0b1..LLWU_P23 input was a wakeup source
- */
-#define LLWU_PF3_WUF23(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF3_WUF23_SHIFT)) & LLWU_PF3_WUF23_MASK)
-/*! @} */
-
-/*! @name PF4 - LLWU Pin Flag 4 register */
-/*! @{ */
-#define LLWU_PF4_WUF24_MASK                      (0x1U)
-#define LLWU_PF4_WUF24_SHIFT                     (0U)
-/*! WUF24 - Wakeup Flag For LLWU_P24
- *  0b0..LLWU_P24 input was not a wakeup source
- *  0b1..LLWU_P24 input was a wakeup source
- */
-#define LLWU_PF4_WUF24(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF4_WUF24_SHIFT)) & LLWU_PF4_WUF24_MASK)
-#define LLWU_PF4_WUF25_MASK                      (0x2U)
-#define LLWU_PF4_WUF25_SHIFT                     (1U)
-/*! WUF25 - Wakeup Flag For LLWU_P25
- *  0b0..LLWU_P25 input was not a wakeup source
- *  0b1..LLWU_P25 input was a wakeup source
- */
-#define LLWU_PF4_WUF25(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF4_WUF25_SHIFT)) & LLWU_PF4_WUF25_MASK)
-#define LLWU_PF4_WUF26_MASK                      (0x4U)
-#define LLWU_PF4_WUF26_SHIFT                     (2U)
-/*! WUF26 - Wakeup Flag For LLWU_P26
- *  0b0..LLWU_P26 input was not a wakeup source
- *  0b1..LLWU_P26 input was a wakeup source
- */
-#define LLWU_PF4_WUF26(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF4_WUF26_SHIFT)) & LLWU_PF4_WUF26_MASK)
-#define LLWU_PF4_WUF27_MASK                      (0x8U)
-#define LLWU_PF4_WUF27_SHIFT                     (3U)
-/*! WUF27 - Wakeup Flag For LLWU_P27
- *  0b0..LLWU_P27 input was not a wakeup source
- *  0b1..LLWU_P27 input was a wakeup source
- */
-#define LLWU_PF4_WUF27(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF4_WUF27_SHIFT)) & LLWU_PF4_WUF27_MASK)
-#define LLWU_PF4_WUF28_MASK                      (0x10U)
-#define LLWU_PF4_WUF28_SHIFT                     (4U)
-/*! WUF28 - Wakeup Flag For LLWU_P28
- *  0b0..LLWU_P28 input was not a wakeup source
- *  0b1..LLWU_P28 input was a wakeup source
- */
-#define LLWU_PF4_WUF28(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF4_WUF28_SHIFT)) & LLWU_PF4_WUF28_MASK)
-#define LLWU_PF4_WUF29_MASK                      (0x20U)
-#define LLWU_PF4_WUF29_SHIFT                     (5U)
-/*! WUF29 - Wakeup Flag For LLWU_P29
- *  0b0..LLWU_P29 input was not a wakeup source
- *  0b1..LLWU_P29 input was a wakeup source
- */
-#define LLWU_PF4_WUF29(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF4_WUF29_SHIFT)) & LLWU_PF4_WUF29_MASK)
-#define LLWU_PF4_WUF30_MASK                      (0x40U)
-#define LLWU_PF4_WUF30_SHIFT                     (6U)
-/*! WUF30 - Wakeup Flag For LLWU_P30
- *  0b0..LLWU_P30 input was not a wakeup source
- *  0b1..LLWU_P30 input was a wakeup source
- */
-#define LLWU_PF4_WUF30(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF4_WUF30_SHIFT)) & LLWU_PF4_WUF30_MASK)
-#define LLWU_PF4_WUF31_MASK                      (0x80U)
-#define LLWU_PF4_WUF31_SHIFT                     (7U)
-/*! WUF31 - Wakeup Flag For LLWU_P31
- *  0b0..LLWU_P31 input was not a wakeup source
- *  0b1..LLWU_P31 input was a wakeup source
- */
-#define LLWU_PF4_WUF31(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_PF4_WUF31_SHIFT)) & LLWU_PF4_WUF31_MASK)
-/*! @} */
-
-/*! @name MF5 - LLWU Module Flag 5 register */
-/*! @{ */
-#define LLWU_MF5_MWUF0_MASK                      (0x1U)
-#define LLWU_MF5_MWUF0_SHIFT                     (0U)
+#define LLWU_F3_MWUF0_MASK                       (0x1U)
+#define LLWU_F3_MWUF0_SHIFT                      (0U)
 /*! MWUF0 - Wakeup flag For module 0
  *  0b0..Module 0 input was not a wakeup source
  *  0b1..Module 0 input was a wakeup source
  */
-#define LLWU_MF5_MWUF0(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_MF5_MWUF0_SHIFT)) & LLWU_MF5_MWUF0_MASK)
-#define LLWU_MF5_MWUF1_MASK                      (0x2U)
-#define LLWU_MF5_MWUF1_SHIFT                     (1U)
+#define LLWU_F3_MWUF0(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F3_MWUF0_SHIFT)) & LLWU_F3_MWUF0_MASK)
+#define LLWU_F3_MWUF1_MASK                       (0x2U)
+#define LLWU_F3_MWUF1_SHIFT                      (1U)
 /*! MWUF1 - Wakeup flag For module 1
  *  0b0..Module 1 input was not a wakeup source
  *  0b1..Module 1 input was a wakeup source
  */
-#define LLWU_MF5_MWUF1(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_MF5_MWUF1_SHIFT)) & LLWU_MF5_MWUF1_MASK)
-#define LLWU_MF5_MWUF2_MASK                      (0x4U)
-#define LLWU_MF5_MWUF2_SHIFT                     (2U)
+#define LLWU_F3_MWUF1(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F3_MWUF1_SHIFT)) & LLWU_F3_MWUF1_MASK)
+#define LLWU_F3_MWUF2_MASK                       (0x4U)
+#define LLWU_F3_MWUF2_SHIFT                      (2U)
 /*! MWUF2 - Wakeup flag For module 2
  *  0b0..Module 2 input was not a wakeup source
  *  0b1..Module 2 input was a wakeup source
  */
-#define LLWU_MF5_MWUF2(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_MF5_MWUF2_SHIFT)) & LLWU_MF5_MWUF2_MASK)
-#define LLWU_MF5_MWUF3_MASK                      (0x8U)
-#define LLWU_MF5_MWUF3_SHIFT                     (3U)
+#define LLWU_F3_MWUF2(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F3_MWUF2_SHIFT)) & LLWU_F3_MWUF2_MASK)
+#define LLWU_F3_MWUF3_MASK                       (0x8U)
+#define LLWU_F3_MWUF3_SHIFT                      (3U)
 /*! MWUF3 - Wakeup flag For module 3
  *  0b0..Module 3 input was not a wakeup source
  *  0b1..Module 3 input was a wakeup source
  */
-#define LLWU_MF5_MWUF3(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_MF5_MWUF3_SHIFT)) & LLWU_MF5_MWUF3_MASK)
-#define LLWU_MF5_MWUF4_MASK                      (0x10U)
-#define LLWU_MF5_MWUF4_SHIFT                     (4U)
+#define LLWU_F3_MWUF3(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F3_MWUF3_SHIFT)) & LLWU_F3_MWUF3_MASK)
+#define LLWU_F3_MWUF4_MASK                       (0x10U)
+#define LLWU_F3_MWUF4_SHIFT                      (4U)
 /*! MWUF4 - Wakeup flag For module 4
  *  0b0..Module 4 input was not a wakeup source
  *  0b1..Module 4 input was a wakeup source
  */
-#define LLWU_MF5_MWUF4(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_MF5_MWUF4_SHIFT)) & LLWU_MF5_MWUF4_MASK)
-#define LLWU_MF5_MWUF5_MASK                      (0x20U)
-#define LLWU_MF5_MWUF5_SHIFT                     (5U)
+#define LLWU_F3_MWUF4(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F3_MWUF4_SHIFT)) & LLWU_F3_MWUF4_MASK)
+#define LLWU_F3_MWUF5_MASK                       (0x20U)
+#define LLWU_F3_MWUF5_SHIFT                      (5U)
 /*! MWUF5 - Wakeup flag For module 5
  *  0b0..Module 5 input was not a wakeup source
  *  0b1..Module 5 input was a wakeup source
  */
-#define LLWU_MF5_MWUF5(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_MF5_MWUF5_SHIFT)) & LLWU_MF5_MWUF5_MASK)
-#define LLWU_MF5_MWUF6_MASK                      (0x40U)
-#define LLWU_MF5_MWUF6_SHIFT                     (6U)
+#define LLWU_F3_MWUF5(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F3_MWUF5_SHIFT)) & LLWU_F3_MWUF5_MASK)
+#define LLWU_F3_MWUF6_MASK                       (0x40U)
+#define LLWU_F3_MWUF6_SHIFT                      (6U)
 /*! MWUF6 - Wakeup flag For module 6
  *  0b0..Module 6 input was not a wakeup source
  *  0b1..Module 6 input was a wakeup source
  */
-#define LLWU_MF5_MWUF6(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_MF5_MWUF6_SHIFT)) & LLWU_MF5_MWUF6_MASK)
-#define LLWU_MF5_MWUF7_MASK                      (0x80U)
-#define LLWU_MF5_MWUF7_SHIFT                     (7U)
+#define LLWU_F3_MWUF6(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F3_MWUF6_SHIFT)) & LLWU_F3_MWUF6_MASK)
+#define LLWU_F3_MWUF7_MASK                       (0x80U)
+#define LLWU_F3_MWUF7_SHIFT                      (7U)
 /*! MWUF7 - Wakeup flag For module 7
  *  0b0..Module 7 input was not a wakeup source
  *  0b1..Module 7 input was a wakeup source
  */
-#define LLWU_MF5_MWUF7(x)                        (((uint8_t)(((uint8_t)(x)) << LLWU_MF5_MWUF7_SHIFT)) & LLWU_MF5_MWUF7_MASK)
+#define LLWU_F3_MWUF7(x)                         (((uint8_t)(((uint8_t)(x)) << LLWU_F3_MWUF7_SHIFT)) & LLWU_F3_MWUF7_MASK)
 /*! @} */
 
 /*! @name FILT1 - LLWU Pin Filter 1 register */
 /*! @{ */
-#define LLWU_FILT1_FILTSEL_MASK                  (0x1FU)
+#define LLWU_FILT1_FILTSEL_MASK                  (0xFU)
 #define LLWU_FILT1_FILTSEL_SHIFT                 (0U)
 /*! FILTSEL - Filter Pin Select
- *  0b00000..Select LLWU_P0 for filter
- *  0b11111..Select LLWU_P31 for filter
+ *  0b0000..Select LLWU_P0 for filter
+ *  0b1111..Select LLWU_P15 for filter
  */
 #define LLWU_FILT1_FILTSEL(x)                    (((uint8_t)(((uint8_t)(x)) << LLWU_FILT1_FILTSEL_SHIFT)) & LLWU_FILT1_FILTSEL_MASK)
 #define LLWU_FILT1_FILTE_MASK                    (0x60U)
@@ -6201,11 +5454,11 @@ typedef struct {
 
 /*! @name FILT2 - LLWU Pin Filter 2 register */
 /*! @{ */
-#define LLWU_FILT2_FILTSEL_MASK                  (0x1FU)
+#define LLWU_FILT2_FILTSEL_MASK                  (0xFU)
 #define LLWU_FILT2_FILTSEL_SHIFT                 (0U)
 /*! FILTSEL - Filter Pin Select
- *  0b00000..Select LLWU_P0 for filter
- *  0b11111..Select LLWU_P31 for filter
+ *  0b0000..Select LLWU_P0 for filter
+ *  0b1111..Select LLWU_P15 for filter
  */
 #define LLWU_FILT2_FILTSEL(x)                    (((uint8_t)(((uint8_t)(x)) << LLWU_FILT2_FILTSEL_SHIFT)) & LLWU_FILT2_FILTSEL_MASK)
 #define LLWU_FILT2_FILTE_MASK                    (0x60U)
@@ -8085,16 +7338,12 @@ typedef struct {
 #define PDB0_BASE                                (0x40036000u)
 /** Peripheral PDB0 base pointer */
 #define PDB0                                     ((PDB_Type *)PDB0_BASE)
-/** Peripheral PDB1 base address */
-#define PDB1_BASE                                (0x40031000u)
-/** Peripheral PDB1 base pointer */
-#define PDB1                                     ((PDB_Type *)PDB1_BASE)
 /** Array initializer of PDB peripheral base addresses */
-#define PDB_BASE_ADDRS                           { PDB0_BASE, PDB1_BASE }
+#define PDB_BASE_ADDRS                           { PDB0_BASE }
 /** Array initializer of PDB peripheral base pointers */
-#define PDB_BASE_PTRS                            { PDB0, PDB1 }
+#define PDB_BASE_PTRS                            { PDB0 }
 /** Interrupt vectors for the PDB peripheral type */
-#define PDB_IRQS                                 { PDB0_PDB1_IRQn, PDB0_PDB1_IRQn }
+#define PDB_IRQS                                 { PDB0_IRQn }
 
 /*!
  * @}
@@ -8241,7 +7490,7 @@ typedef struct {
 /** Array initializer of PMC peripheral base pointers */
 #define PMC_BASE_PTRS                            { PMC }
 /** Interrupt vectors for the PMC peripheral type */
-#define PMC_IRQS                                 { LVD_LVW_IRQn }
+#define PMC_IRQS                                 { PMC_IRQn }
 
 /*!
  * @}
@@ -8328,19 +7577,19 @@ typedef struct {
 #define PORT_PCR_IRQC_MASK                       (0xF0000U)
 #define PORT_PCR_IRQC_SHIFT                      (16U)
 /*! IRQC - Interrupt Configuration
- *  0b0000..Interrupt Status Flag (ISF) is disabled.
- *  0b0001..ISF flag and DMA request on rising edge.
- *  0b0010..ISF flag and DMA request on falling edge.
- *  0b0011..ISF flag and DMA request on either edge.
+ *  0b0000..Flag is disabled.
+ *  0b0001..Flag and DMA request on rising edge.
+ *  0b0010..Flag and DMA request on falling edge.
+ *  0b0011..Flag and DMA request on either edge.
  *  0b0100..Reserved.
  *  0b0101..Reserved.
  *  0b0110..Reserved.
  *  0b0111..Reserved.
- *  0b1000..ISF flag and Interrupt when logic 0.
- *  0b1001..ISF flag and Interrupt on rising-edge.
- *  0b1010..ISF flag and Interrupt on falling-edge.
- *  0b1011..ISF flag and Interrupt on either edge.
- *  0b1100..ISF flag and Interrupt when logic 1.
+ *  0b1000..Flag and Interrupt when logic 0.
+ *  0b1001..Flag and Interrupt on rising-edge.
+ *  0b1010..Flag and Interrupt on falling-edge.
+ *  0b1011..Flag and Interrupt on either edge.
+ *  0b1100..Flag and Interrupt when logic 1.
  *  0b1101..Reserved.
  *  0b1110..Reserved.
  *  0b1111..Reserved.
@@ -8786,26 +8035,26 @@ typedef struct {
        uint8_t RESERVED_1[4];
   __IO uint32_t SOPT4;                             /**< System Options Register 4, offset: 0x100C */
   __IO uint32_t SOPT5;                             /**< System Options Register 5, offset: 0x1010 */
-  __IO uint32_t SOPT6;                             /**< Systems Option Register 6, offset: 0x1014 */
+       uint8_t RESERVED_2[4];
   __IO uint32_t SOPT7;                             /**< System Options Register 7, offset: 0x1018 */
   __IO uint32_t SOPT8;                             /**< System Options Register 8, offset: 0x101C */
-  __IO uint32_t SOPT9;                             /**< System Options Register 9, offset: 0x1020 */
+       uint8_t RESERVED_3[4];
   __I  uint32_t SDID;                              /**< System Device Identification Register, offset: 0x1024 */
-       uint8_t RESERVED_2[12];
+       uint8_t RESERVED_4[12];
   __IO uint32_t SCGC4;                             /**< System Clock Gating Control Register 4, offset: 0x1034 */
   __IO uint32_t SCGC5;                             /**< System Clock Gating Control Register 5, offset: 0x1038 */
   __IO uint32_t SCGC6;                             /**< System Clock Gating Control Register 6, offset: 0x103C */
   __IO uint32_t SCGC7;                             /**< System Clock Gating Control Register 7, offset: 0x1040 */
   __IO uint32_t CLKDIV1;                           /**< System Clock Divider Register 1, offset: 0x1044 */
-       uint8_t RESERVED_3[4];
+       uint8_t RESERVED_5[4];
   __IO uint32_t FCFG1;                             /**< Flash Configuration Register 1, offset: 0x104C */
   __I  uint32_t FCFG2;                             /**< Flash Configuration Register 2, offset: 0x1050 */
-       uint8_t RESERVED_4[4];
+       uint8_t RESERVED_6[4];
   __I  uint32_t UIDMH;                             /**< Unique Identification Register Mid-High, offset: 0x1058 */
   __I  uint32_t UIDML;                             /**< Unique Identification Register Mid Low, offset: 0x105C */
   __I  uint32_t UIDL;                              /**< Unique Identification Register Low, offset: 0x1060 */
-       uint8_t RESERVED_5[156];
-  __IO uint32_t WDOGC;                             /**< WDOG Control Register, offset: 0x1100 */
+       uint8_t RESERVED_7[156];
+  __IO uint32_t WDOGCTRL;                          /**< WDOG Control Register, offset: 0x1100 */
 } SIM_Type;
 
 /* ----------------------------------------------------------------------------
@@ -8889,91 +8138,91 @@ typedef struct {
 #define SIM_SOPT4_FTM0TRG0SRC_MASK               (0x80U)
 #define SIM_SOPT4_FTM0TRG0SRC_SHIFT              (7U)
 /*! FTM0TRG0SRC - FlexTimer 0 Hardware Trigger 0 Source Select
- *  0b0..CMP0 output drives FTM0 hardware trigger 0
+ *  0b0..HSCMP0 output drives FTM0 hardware trigger 0
  *  0b1..FTM1 channel match drives FTM0 hardware trigger 0
  */
 #define SIM_SOPT4_FTM0TRG0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM0TRG0SRC_SHIFT)) & SIM_SOPT4_FTM0TRG0SRC_MASK)
 #define SIM_SOPT4_FTM0TRG1SRC_MASK               (0x100U)
 #define SIM_SOPT4_FTM0TRG1SRC_SHIFT              (8U)
 /*! FTM0TRG1SRC - FlexTimer 0 Hardware Trigger 1 Source Select
- *  0b0..PDB0 channel 1 trigger drives FTM0 hardware trigger 1
+ *  0b0..PDB channel 1 trigger drives FTM0 hardware trigger 1
  *  0b1..FTM2 channel match drives FTM0 hardware trigger 1
  */
 #define SIM_SOPT4_FTM0TRG1SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM0TRG1SRC_SHIFT)) & SIM_SOPT4_FTM0TRG1SRC_MASK)
 #define SIM_SOPT4_FTM0TRG2SRC_MASK               (0x200U)
 #define SIM_SOPT4_FTM0TRG2SRC_SHIFT              (9U)
 /*! FTM0TRG2SRC - FlexTimer 0 Hardware Trigger 2 Source Select
- *  0b0..CMP0 output drives FTM0 hardware trigger 2
- *  0b1..CMP1 output drives FTM0 hardware trigger 2
+ *  0b0..HSCMP0 output drives FTM0 hardware trigger 2
+ *  0b1..HSCMP1 output drives FTM0 hardware trigger 2
  */
 #define SIM_SOPT4_FTM0TRG2SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM0TRG2SRC_SHIFT)) & SIM_SOPT4_FTM0TRG2SRC_MASK)
 #define SIM_SOPT4_FTM1TRG0SRC_MASK               (0x400U)
 #define SIM_SOPT4_FTM1TRG0SRC_SHIFT              (10U)
 /*! FTM1TRG0SRC - FlexTimer 1 Hardware Trigger 0 Source Select
- *  0b0..CMP0 output drives FTM1 hardware trigger 0
+ *  0b0..HSCMP0 output drives FTM1 hardware trigger 0
  *  0b1..FTM0 channel match drives FTM1 hardware trigger 0
  */
 #define SIM_SOPT4_FTM1TRG0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM1TRG0SRC_SHIFT)) & SIM_SOPT4_FTM1TRG0SRC_MASK)
 #define SIM_SOPT4_FTM1TRG1SRC_MASK               (0x800U)
 #define SIM_SOPT4_FTM1TRG1SRC_SHIFT              (11U)
 /*! FTM1TRG1SRC - FlexTimer 1 Hardware Trigger 1 Source Select
- *  0b0..PDB0 channel 1 trigger drives FTM1 hardware trigger 1
+ *  0b0..PDB channel 1 trigger drives FTM1 hardware trigger 1
  *  0b1..FTM2 channel match drives FTM1 hardware trigger 1
  */
 #define SIM_SOPT4_FTM1TRG1SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM1TRG1SRC_SHIFT)) & SIM_SOPT4_FTM1TRG1SRC_MASK)
 #define SIM_SOPT4_FTM1TRG2SRC_MASK               (0x1000U)
 #define SIM_SOPT4_FTM1TRG2SRC_SHIFT              (12U)
 /*! FTM1TRG2SRC - FlexTimer 1 Hardware Trigger 2 Source Select
- *  0b0..CMP0 output drives FTM1 hardware trigger 2
- *  0b1..CMP1 output drives FTM1 hardware trigger 2
+ *  0b0..HSCMP0 output drives FTM1 hardware trigger 2
+ *  0b1..HSCMP1 output drives FTM1 hardware trigger 2
  */
 #define SIM_SOPT4_FTM1TRG2SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM1TRG2SRC_SHIFT)) & SIM_SOPT4_FTM1TRG2SRC_MASK)
 #define SIM_SOPT4_FTM2TRG0SRC_MASK               (0x2000U)
 #define SIM_SOPT4_FTM2TRG0SRC_SHIFT              (13U)
 /*! FTM2TRG0SRC - FlexTimer 2 Hardware Trigger 0 Source Select
- *  0b0..CMP0 output drives FTM2 hardware trigger 0
+ *  0b0..HSCMP0 output drives FTM2 hardware trigger 0
  *  0b1..FTM0 channel match drives FTM2 hardware trigger 0
  */
 #define SIM_SOPT4_FTM2TRG0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM2TRG0SRC_SHIFT)) & SIM_SOPT4_FTM2TRG0SRC_MASK)
 #define SIM_SOPT4_FTM2TRG1SRC_MASK               (0x4000U)
 #define SIM_SOPT4_FTM2TRG1SRC_SHIFT              (14U)
 /*! FTM2TRG1SRC - FlexTimer 2 Hardware Trigger 1 Source Select
- *  0b0..PDB0 output trigger 1 drives FTM2 hardware trigger 1
+ *  0b0..PDB output trigger 1 drives FTM2 hardware trigger 1
  *  0b1..FTM1 channel match drives FTM2 hardware trigger 1
  */
 #define SIM_SOPT4_FTM2TRG1SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM2TRG1SRC_SHIFT)) & SIM_SOPT4_FTM2TRG1SRC_MASK)
 #define SIM_SOPT4_FTM2TRG2SRC_MASK               (0x8000U)
 #define SIM_SOPT4_FTM2TRG2SRC_SHIFT              (15U)
 /*! FTM2TRG2SRC - FlexTimer 2 Hardware Trigger 2 Source Select
- *  0b0..CMP0 output drives FTM2 hardware trigger 2
- *  0b1..CMP1 output drives FTM2 hardware trigger 2
+ *  0b0..HSCMP0 output drives FTM2 hardware trigger 2
+ *  0b1..HSCMP1 output drives FTM2 hardware trigger 2
  */
 #define SIM_SOPT4_FTM2TRG2SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM2TRG2SRC_SHIFT)) & SIM_SOPT4_FTM2TRG2SRC_MASK)
-#define SIM_SOPT4_FTM1CH0SRC_MASK                (0xC0000U)
-#define SIM_SOPT4_FTM1CH0SRC_SHIFT               (18U)
-/*! FTM1CH0SRC - FTM1 Channel 0 Input Capture Source Select
+#define SIM_SOPT4_FTM1ICH0SRC_MASK               (0xC0000U)
+#define SIM_SOPT4_FTM1ICH0SRC_SHIFT              (18U)
+/*! FTM1ICH0SRC - FTM1 Channel 0 Input Capture Source Select
  *  0b00..FTM1_CH0 signal
  *  0b01..CMP0 output
  *  0b10..CMP1 output
  *  0b11..Reserved
  */
-#define SIM_SOPT4_FTM1CH0SRC(x)                  (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM1CH0SRC_SHIFT)) & SIM_SOPT4_FTM1CH0SRC_MASK)
-#define SIM_SOPT4_FTM2CH0SRC_MASK                (0x300000U)
-#define SIM_SOPT4_FTM2CH0SRC_SHIFT               (20U)
-/*! FTM2CH0SRC - FTM2 Channel 0 Input Capture Source Select
+#define SIM_SOPT4_FTM1ICH0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM1ICH0SRC_SHIFT)) & SIM_SOPT4_FTM1ICH0SRC_MASK)
+#define SIM_SOPT4_FTM2ICH0SRC_MASK               (0x300000U)
+#define SIM_SOPT4_FTM2ICH0SRC_SHIFT              (20U)
+/*! FTM2ICH0SRC - FTM2 Channel 0 Input Capture Source Select
  *  0b00..FTM2_CH0 signal
  *  0b01..CMP0 output
  *  0b10..CMP1 output
  *  0b11..Reserved
  */
-#define SIM_SOPT4_FTM2CH0SRC(x)                  (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM2CH0SRC_SHIFT)) & SIM_SOPT4_FTM2CH0SRC_MASK)
-#define SIM_SOPT4_FTM2CH1SRC_MASK                (0x400000U)
-#define SIM_SOPT4_FTM2CH1SRC_SHIFT               (22U)
-/*! FTM2CH1SRC - FTM2 Channel 1 Input Capture Source Select
+#define SIM_SOPT4_FTM2ICH0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM2ICH0SRC_SHIFT)) & SIM_SOPT4_FTM2ICH0SRC_MASK)
+#define SIM_SOPT4_FTM2ICH1SRC_MASK               (0x400000U)
+#define SIM_SOPT4_FTM2ICH1SRC_SHIFT              (22U)
+/*! FTM2ICH1SRC - FTM2 Channel 1 Input Capture Source Select
  *  0b0..FTM2_CH1 pin is fed to FTM2 CH1
  *  0b1..FTM2_CH1 pin XOR FTM2_CH0 pin XOR FTM1_CH1 pin is fed to FTM2 CH1 If this field is set, then the three input pins feed FTM2 channel 1 input capture. In this case, FTM1 channel 1 cannot be used for input capture of FTM1, as it has no pin. FTM1 channel1 can be used for Output Compare mode of FTM1, though without an output.
  */
-#define SIM_SOPT4_FTM2CH1SRC(x)                  (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM2CH1SRC_SHIFT)) & SIM_SOPT4_FTM2CH1SRC_MASK)
+#define SIM_SOPT4_FTM2ICH1SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT4_FTM2ICH1SRC_SHIFT)) & SIM_SOPT4_FTM2ICH1SRC_MASK)
 #define SIM_SOPT4_FTM0CLKSEL_MASK                (0x3000000U)
 #define SIM_SOPT4_FTM0CLKSEL_SHIFT               (24U)
 /*! FTM0CLKSEL - FTM0 External Clock Pin Select
@@ -9057,160 +8306,27 @@ typedef struct {
 #define SIM_SOPT5_UART1ODE(x)                    (((uint32_t)(((uint32_t)(x)) << SIM_SOPT5_UART1ODE_SHIFT)) & SIM_SOPT5_UART1ODE_MASK)
 /*! @} */
 
-/*! @name SOPT6 - Systems Option Register 6 */
-/*! @{ */
-#define SIM_SOPT6_FTM3FLT0_MASK                  (0x1U)
-#define SIM_SOPT6_FTM3FLT0_SHIFT                 (0U)
-/*! FTM3FLT0 - FTM3 Fault 0 Select
- *  0b0..FTM3_FLT0 pin
- *  0b1..CMP0 out
- */
-#define SIM_SOPT6_FTM3FLT0(x)                    (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM3FLT0_SHIFT)) & SIM_SOPT6_FTM3FLT0_MASK)
-#define SIM_SOPT6_FTM4FLT0_MASK                  (0x4U)
-#define SIM_SOPT6_FTM4FLT0_SHIFT                 (2U)
-/*! FTM4FLT0 - FTM4 Fault 0 Select
- *  0b0..FTM4_FLT0 pin
- *  0b1..CMP0 out
- */
-#define SIM_SOPT6_FTM4FLT0(x)                    (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM4FLT0_SHIFT)) & SIM_SOPT6_FTM4FLT0_MASK)
-#define SIM_SOPT6_FTM5FLT0_MASK                  (0x8U)
-#define SIM_SOPT6_FTM5FLT0_SHIFT                 (3U)
-/*! FTM5FLT0 - FTM5 Fault 0 Select
- *  0b0..FTM5_FLT0 pin
- *  0b1..CMP0 out
- */
-#define SIM_SOPT6_FTM5FLT0(x)                    (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM5FLT0_SHIFT)) & SIM_SOPT6_FTM5FLT0_MASK)
-#define SIM_SOPT6_FTM3TRG0SRC_MASK               (0x80U)
-#define SIM_SOPT6_FTM3TRG0SRC_SHIFT              (7U)
-/*! FTM3TRG0SRC - FlexTimer 3 Hardware Trigger 0 Source Select
- *  0b0..CMP0 output drives FTM3 hardware trigger 0
- *  0b1..FTM5 channel match drives FTM3 hardware trigger 0
- */
-#define SIM_SOPT6_FTM3TRG0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM3TRG0SRC_SHIFT)) & SIM_SOPT6_FTM3TRG0SRC_MASK)
-#define SIM_SOPT6_FTM3TRG1SRC_MASK               (0x100U)
-#define SIM_SOPT6_FTM3TRG1SRC_SHIFT              (8U)
-/*! FTM3TRG1SRC - FlexTimer 3 Hardware Trigger 1 Source Select
- *  0b0..PDB1 output drives FTM3 hardware trigger 1
- *  0b1..FTM4 channel match drives FTM3 hardware trigger 1
- */
-#define SIM_SOPT6_FTM3TRG1SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM3TRG1SRC_SHIFT)) & SIM_SOPT6_FTM3TRG1SRC_MASK)
-#define SIM_SOPT6_FTM3TRG2SRC_MASK               (0x200U)
-#define SIM_SOPT6_FTM3TRG2SRC_SHIFT              (9U)
-/*! FTM3TRG2SRC - FlexTimer 3 Hardware Trigger 2 Source Select
- *  0b0..CMP0 output drives FTM3 hardware trigger 2
- *  0b1..CMP1 output drives FTM3 hardware trigger 2
- */
-#define SIM_SOPT6_FTM3TRG2SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM3TRG2SRC_SHIFT)) & SIM_SOPT6_FTM3TRG2SRC_MASK)
-#define SIM_SOPT6_FTM4TRG0SRC_MASK               (0x400U)
-#define SIM_SOPT6_FTM4TRG0SRC_SHIFT              (10U)
-/*! FTM4TRG0SRC - FlexTimer 4 Hardware Trigger 0 Source Select
- *  0b0..CMP0 output drives FTM4 hardware trigger 0
- *  0b1..FTM3 channel match drives FTM4 hardware trigger 0
- */
-#define SIM_SOPT6_FTM4TRG0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM4TRG0SRC_SHIFT)) & SIM_SOPT6_FTM4TRG0SRC_MASK)
-#define SIM_SOPT6_FTM4TRG1SRC_MASK               (0x800U)
-#define SIM_SOPT6_FTM4TRG1SRC_SHIFT              (11U)
-/*! FTM4TRG1SRC - FlexTimer 4 Hardware Trigger 1 Source Select
- *  0b0..PDB1 output trigger 1 drives FTM4 hardware trigger 1
- *  0b1..FTM5 channel match drives FTM4 hardware trigger 1
- */
-#define SIM_SOPT6_FTM4TRG1SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM4TRG1SRC_SHIFT)) & SIM_SOPT6_FTM4TRG1SRC_MASK)
-#define SIM_SOPT6_FTM4TRG2SRC_MASK               (0x1000U)
-#define SIM_SOPT6_FTM4TRG2SRC_SHIFT              (12U)
-/*! FTM4TRG2SRC - FlexTimer 4 Hardware Trigger 2 Source Select
- *  0b0..CMP0 output drives FTM4 hardware trigger 2
- *  0b1..CMP1 output drives FTM4 hardware trigger 2
- */
-#define SIM_SOPT6_FTM4TRG2SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM4TRG2SRC_SHIFT)) & SIM_SOPT6_FTM4TRG2SRC_MASK)
-#define SIM_SOPT6_FTM5TRG0SRC_MASK               (0x2000U)
-#define SIM_SOPT6_FTM5TRG0SRC_SHIFT              (13U)
-/*! FTM5TRG0SRC - FlexTimer 5 Hardware Trigger 0 Source Select
- *  0b0..CMP0 output drives FTM5 hardware trigger 0
- *  0b1..FTM3 channel match drives FTM5 hardware trigger 0
- */
-#define SIM_SOPT6_FTM5TRG0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM5TRG0SRC_SHIFT)) & SIM_SOPT6_FTM5TRG0SRC_MASK)
-#define SIM_SOPT6_FTM5TRG1SRC_MASK               (0x4000U)
-#define SIM_SOPT6_FTM5TRG1SRC_SHIFT              (14U)
-/*! FTM5TRG1SRC - FlexTimer 5 Hardware Trigger 1 Source Select
- *  0b0..PDB1 output trigger 1 drives FTM5 hardware trigger 1
- *  0b1..FTM4 channel match drives FTM5 hardware trigger 1
- */
-#define SIM_SOPT6_FTM5TRG1SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM5TRG1SRC_SHIFT)) & SIM_SOPT6_FTM5TRG1SRC_MASK)
-#define SIM_SOPT6_FTM5TRG2SRC_MASK               (0x8000U)
-#define SIM_SOPT6_FTM5TRG2SRC_SHIFT              (15U)
-/*! FTM5TRG2SRC - FlexTimer 5 Hardware Trigger 2 Source Select
- *  0b0..CMP0 output drives FTM5 hardware trigger 2
- *  0b1..CMP1 output drives FTM5 hardware trigger 2
- */
-#define SIM_SOPT6_FTM5TRG2SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM5TRG2SRC_SHIFT)) & SIM_SOPT6_FTM5TRG2SRC_MASK)
-#define SIM_SOPT6_FTM4CH0SRC_MASK                (0xC0000U)
-#define SIM_SOPT6_FTM4CH0SRC_SHIFT               (18U)
-/*! FTM4CH0SRC - FTM4 channel 0 input capture source select
- *  0b00..FTM4_CH0 signal
- *  0b01..CMP0 output
- *  0b10..CMP1 output
- *  0b11..Reserved
- */
-#define SIM_SOPT6_FTM4CH0SRC(x)                  (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM4CH0SRC_SHIFT)) & SIM_SOPT6_FTM4CH0SRC_MASK)
-#define SIM_SOPT6_FTM5CH0SRC_MASK                (0x300000U)
-#define SIM_SOPT6_FTM5CH0SRC_SHIFT               (20U)
-/*! FTM5CH0SRC - FTM5 channel 0 input capture source select
- *  0b00..FTM5_CH0 signal
- *  0b01..CMP0 output
- *  0b10..CMP1 output
- *  0b11..Reserved
- */
-#define SIM_SOPT6_FTM5CH0SRC(x)                  (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM5CH0SRC_SHIFT)) & SIM_SOPT6_FTM5CH0SRC_MASK)
-#define SIM_SOPT6_FTM3CLKSEL_MASK                (0x3000000U)
-#define SIM_SOPT6_FTM3CLKSEL_SHIFT               (24U)
-/*! FTM3CLKSEL - FTM3 External Clock Pin Select
- *  0b00..FTM3 external clock driven by FTM_CLKIN0 pin
- *  0b01..FTM3 external clock driven by FTM_CLKIN1 pin
- *  0b10..FTM3 external clock driven by FTM_CLKIN2 pin
- *  0b11..Reserved
- */
-#define SIM_SOPT6_FTM3CLKSEL(x)                  (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM3CLKSEL_SHIFT)) & SIM_SOPT6_FTM3CLKSEL_MASK)
-#define SIM_SOPT6_FTM4CLKSEL_MASK                (0xC000000U)
-#define SIM_SOPT6_FTM4CLKSEL_SHIFT               (26U)
-/*! FTM4CLKSEL - FTM4 External Clock Pin Select
- *  0b00..FTM4 external clock driven by FTM_CLKIN0 pin
- *  0b01..FTM4 external clock driven by FTM_CLKIN1 pin
- *  0b10..FTM4 external clock driven by FTM_CLKIN2 pin
- *  0b11..Reserved
- */
-#define SIM_SOPT6_FTM4CLKSEL(x)                  (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM4CLKSEL_SHIFT)) & SIM_SOPT6_FTM4CLKSEL_MASK)
-#define SIM_SOPT6_FTM5CLKSEL_MASK                (0x30000000U)
-#define SIM_SOPT6_FTM5CLKSEL_SHIFT               (28U)
-/*! FTM5CLKSEL - FTM5 External Clock Pin Select
- *  0b00..FTM5 external clock driven by FTM_CLKIN0 pin
- *  0b01..FTM5 external clock driven by FTM_CLKIN1 pin
- *  0b10..FTM5 external clock driven by FTM_CLKIN2 pin
- *  0b11..Reserved
- */
-#define SIM_SOPT6_FTM5CLKSEL(x)                  (((uint32_t)(((uint32_t)(x)) << SIM_SOPT6_FTM5CLKSEL_SHIFT)) & SIM_SOPT6_FTM5CLKSEL_MASK)
-/*! @} */
-
 /*! @name SOPT7 - System Options Register 7 */
 /*! @{ */
 #define SIM_SOPT7_ADC0TRGSEL_MASK                (0xFU)
 #define SIM_SOPT7_ADC0TRGSEL_SHIFT               (0U)
 /*! ADC0TRGSEL - ADC0 Trigger Select
- *  0b0000..External trigger pin input (PDB_EXTRG0)
- *  0b0001..CMP0 output
- *  0b0010..CMP1 output
- *  0b0011..External trigger pin input (PDB_EXTRG1)
+ *  0b0000..External trigger pin input (PDB0_EXTRG)
+ *  0b0001..HSCMP0 output
+ *  0b0010..HSCMP1 output
+ *  0b0011..Reserved
  *  0b0100..DMA channel 0 transfer last write complete
  *  0b0101..DMA channel 1 transfer last write complete
  *  0b0110..DMA channel 2 transfer last write complete
  *  0b0111..DMA channel 3 transfer last write complete
- *  0b1000..FTM0 intialtrig or external trig output
- *  0b1001..FTM1 intial trig or external trig output
- *  0b1010..FTM2 intial trig or external trig output
- *  0b1011..FTM3 intial trig or external trig output
- *  0b1100..FTM4 intial trig or external trig output
- *  0b1101..FTM5 intial trig or external trig output
+ *  0b1000..FTM0 trigger
+ *  0b1001..FTM1 trigger
+ *  0b1010..FTM2 trigger
+ *  0b1011..Reserved
+ *  0b1100..Reserved
+ *  0b1101..Reserved
  *  0b1110..LPTMR0 trigger
- *  0b1111..Reserved
+ *  0b1011..Reserved
  */
 #define SIM_SOPT7_ADC0TRGSEL(x)                  (((uint32_t)(((uint32_t)(x)) << SIM_SOPT7_ADC0TRGSEL_SHIFT)) & SIM_SOPT7_ADC0TRGSEL_MASK)
 #define SIM_SOPT7_ADC0PRETRGSEL_MASK             (0x10U)
@@ -9220,34 +8336,32 @@ typedef struct {
  *  0b1..Pre-trigger B for ADC0. Setting this bit will result in ADHWTSA=0 and ADHWTSB=1.
  */
 #define SIM_SOPT7_ADC0PRETRGSEL(x)               (((uint32_t)(((uint32_t)(x)) << SIM_SOPT7_ADC0PRETRGSEL_SHIFT)) & SIM_SOPT7_ADC0PRETRGSEL_MASK)
-#define SIM_SOPT7_ADC0ALTTRGEN_MASK              (0xC0U)
-#define SIM_SOPT7_ADC0ALTTRGEN_SHIFT             (6U)
-/*! ADC0ALTTRGEN
- *  0b00..PDB0 CH0 triggers ADC0
- *  0b01..PDB1 CH0 triggers ADC0
- *  0b10..Alt trigger source as per ADC0TRGSEL
- *  0b11..PDB0 CH0 OR PDB1 CH0 trigger ADC0
+#define SIM_SOPT7_ADC0ALTTRGEN_MASK              (0x80U)
+#define SIM_SOPT7_ADC0ALTTRGEN_SHIFT             (7U)
+/*! ADC0ALTTRGEN - ADC0 Alternate Trigger Enable
+ *  0b0..PDB trigger selected for ADC0
+ *  0b1..Alternate trigger selected for ADC0 as defined by ADC0TRGSEL
  */
 #define SIM_SOPT7_ADC0ALTTRGEN(x)                (((uint32_t)(((uint32_t)(x)) << SIM_SOPT7_ADC0ALTTRGEN_SHIFT)) & SIM_SOPT7_ADC0ALTTRGEN_MASK)
 #define SIM_SOPT7_ADC1TRGSEL_MASK                (0xF00U)
 #define SIM_SOPT7_ADC1TRGSEL_SHIFT               (8U)
 /*! ADC1TRGSEL - ADC1 Trigger Select
- *  0b0000..External trigger pin input (PDB_EXTRG0)
- *  0b0001..CMP0 output
- *  0b0010..CMP1 output
- *  0b0011..External trigger pin input (PDB_EXTRG1)
+ *  0b0000..External trigger pin input (PDB0_EXTRG)
+ *  0b0001..HSCMP0 output
+ *  0b0010..HSCMP1 output
+ *  0b0011..Reserved
  *  0b0100..DMA channel 0 transfer last write complete
  *  0b0101..DMA channel 1 transfer last write complete
  *  0b0110..DMA channel 2 transfer last write complete
  *  0b0111..DMA channel 3 transfer last write complete
- *  0b1000..FTM0 intialtrig or external trig output
- *  0b1001..FTM1 intial trig or external trig output
- *  0b1010..FTM2 intial trig or external trig output
- *  0b1011..FTM3 intial trig or external trig output
- *  0b1100..FTM4 intial trig or external trig output
- *  0b1101..FTM5 intial trig or external trig output
+ *  0b1000..FTM0 trigger
+ *  0b1001..FTM1 trigger
+ *  0b1010..FTM2 trigger
+ *  0b1011..Reserved
+ *  0b1100..Reserved
+ *  0b1101..Reserved
  *  0b1110..LPTMR0 trigger
- *  0b1111..Reserved
+ *  0b1011..Reserved
  */
 #define SIM_SOPT7_ADC1TRGSEL(x)                  (((uint32_t)(((uint32_t)(x)) << SIM_SOPT7_ADC1TRGSEL_SHIFT)) & SIM_SOPT7_ADC1TRGSEL_MASK)
 #define SIM_SOPT7_ADC1PRETRGSEL_MASK             (0x1000U)
@@ -9257,13 +8371,11 @@ typedef struct {
  *  0b1..Pre-trigger B for ADC1. Setting this bit will result in ADHWTSA=0 and ADHWTSB=1.
  */
 #define SIM_SOPT7_ADC1PRETRGSEL(x)               (((uint32_t)(((uint32_t)(x)) << SIM_SOPT7_ADC1PRETRGSEL_SHIFT)) & SIM_SOPT7_ADC1PRETRGSEL_MASK)
-#define SIM_SOPT7_ADC1ALTTRGEN_MASK              (0xC000U)
-#define SIM_SOPT7_ADC1ALTTRGEN_SHIFT             (14U)
-/*! ADC1ALTTRGEN
- *  0b00..PDB0 CH1 triggers ADC1
- *  0b01..PDB1 CH1 triggers ADC1
- *  0b10..Alt trigger source ADC1TRGSEL
- *  0b11..PDB0 CH1 OR PDB1 CH1 trigger ADC1
+#define SIM_SOPT7_ADC1ALTTRGEN_MASK              (0x8000U)
+#define SIM_SOPT7_ADC1ALTTRGEN_SHIFT             (15U)
+/*! ADC1ALTTRGEN - ADC1 Alternate Trigger Enable
+ *  0b0..PDB trigger selected for ADC1
+ *  0b1..Alternate trigger selected for ADC1 as defined by ADC1TRGSEL.
  */
 #define SIM_SOPT7_ADC1ALTTRGEN(x)                (((uint32_t)(((uint32_t)(x)) << SIM_SOPT7_ADC1ALTTRGEN_SHIFT)) & SIM_SOPT7_ADC1ALTTRGEN_MASK)
 #define SIM_SOPT7_ADC0ALTCLKSRC_MASK             (0x3000000U)
@@ -9309,161 +8421,69 @@ typedef struct {
  *  0b1..If TRIG0 is enabled, this refreshes the FTM2CNTIN and all buffered registers of the FTM2 (must write 0 first then write 1); this masks the hardware trigger.
  */
 #define SIM_SOPT8_FTM2SYNCBIT(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM2SYNCBIT_SHIFT)) & SIM_SOPT8_FTM2SYNCBIT_MASK)
-#define SIM_SOPT8_FTM3SYNCBIT_MASK               (0x8U)
-#define SIM_SOPT8_FTM3SYNCBIT_SHIFT              (3U)
-/*! FTM3SYNCBIT - FlexTimer 3 Hardware Trigger 0 configure by software
- *  0b0..No effect to FTM3; this allows the hardware trigger options to function as expected. See SOPT6[FTM3TRG0SRC].
- *  0b1..If TRIG0 is enabled, this refreshes the FTM3CNTIN and allbuffered registers of the FTM3 (must write 0 first then write 1); this masks the hardware trigger.
+#define SIM_SOPT8_CARRIER_SELECT_MASK            (0x100U)
+#define SIM_SOPT8_CARRIER_SELECT_SHIFT           (8U)
+/*! CARRIER_SELECT - Carrier frequency selection for FTM0/2 output channel
+ *  0b0..FTM1_CH1 output provides the carrier signal for Timer Modulation mode
+ *  0b1..LPTMR0 prescaler output provides the carrier signal for Timer Modulation mode
  */
-#define SIM_SOPT8_FTM3SYNCBIT(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM3SYNCBIT_SHIFT)) & SIM_SOPT8_FTM3SYNCBIT_MASK)
-#define SIM_SOPT8_FTM4SYNCBIT_MASK               (0x10U)
-#define SIM_SOPT8_FTM4SYNCBIT_SHIFT              (4U)
-/*! FTM4SYNCBIT - FlexTimer 4 Hardware Trigger 0 configure by software
- *  0b0..No effect to FTM4; this allows the hardware trigger options to function as expected. See SOPT6[FTM4TRG0SRC].
- *  0b1..If TRIG0 is enabled, this refreshes the FTM4CNTIN and allbuffered registers of the FTM4 (must write 0 first then write 1); this masks the hardware trigger.
- */
-#define SIM_SOPT8_FTM4SYNCBIT(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM4SYNCBIT_SHIFT)) & SIM_SOPT8_FTM4SYNCBIT_MASK)
-#define SIM_SOPT8_FTM5SYNCBIT_MASK               (0x20U)
-#define SIM_SOPT8_FTM5SYNCBIT_SHIFT              (5U)
-/*! FTM5SYNCBIT - FlexTimer 5 Hardware Trigger 0 configure by software
- *  0b0..No effect on FTM5; this allows the hardware trigger options to function as expected. See SOPT6[FTM5TRG0SRC].
- *  0b1..If TRIG0 is enabled, this refreshes the FTM5CNTIN and allbuffered registers of the FTM5 (must write 0 first then write 1); this masks the hardware trigger.
- */
-#define SIM_SOPT8_FTM5SYNCBIT(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM5SYNCBIT_SHIFT)) & SIM_SOPT8_FTM5SYNCBIT_MASK)
-#define SIM_SOPT8_CARRIER_SELECT0_MASK           (0x300U)
-#define SIM_SOPT8_CARRIER_SELECT0_SHIFT          (8U)
-/*! CARRIER_SELECT0 - Carrier frequency selection for FTM0/2 output channel
- *  0b00..FTM1_CH1 output provides the carrier signal for Timer Modulation mode
- *  0b01..LPTMR0 prescaler output provides the carrier signal for Timer Modulation mode
- *  0b10..FTM5_CH1 output provides the carrier signal for Timer Modulation mode
- *  0b11..Reserved
- */
-#define SIM_SOPT8_CARRIER_SELECT0(x)             (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_CARRIER_SELECT0_SHIFT)) & SIM_SOPT8_CARRIER_SELECT0_MASK)
+#define SIM_SOPT8_CARRIER_SELECT(x)              (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_CARRIER_SELECT_SHIFT)) & SIM_SOPT8_CARRIER_SELECT_MASK)
 #define SIM_SOPT8_FTM0OCH0SRC_MASK               (0x10000U)
 #define SIM_SOPT8_FTM0OCH0SRC_SHIFT              (16U)
 /*! FTM0OCH0SRC - FTM0 channel 0 output PWM/OCMP mode source select
  *  0b0..FTM0CH0 pin is the output of FTM0 channel 0 PWM/OCMP
- *  0b1..FTM0CH0 pin is the output of FTM0 channel 0 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT0
+ *  0b1..FTM0CH0 pin is the output of FTM0 channel 0 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT
  */
 #define SIM_SOPT8_FTM0OCH0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM0OCH0SRC_SHIFT)) & SIM_SOPT8_FTM0OCH0SRC_MASK)
 #define SIM_SOPT8_FTM0OCH1SRC_MASK               (0x20000U)
 #define SIM_SOPT8_FTM0OCH1SRC_SHIFT              (17U)
 /*! FTM0OCH1SRC - FTM0 channel 1 output PWM/OCMP mode source select
  *  0b0..FTM0CH1 pin is the output of FTM0 channel 1 PWM/OCMP
- *  0b1..FTM0CH1 pin is the output of FTM0 channel 1 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT0
+ *  0b1..FTM0CH1 pin is the output of FTM0 channel 1 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT
  */
 #define SIM_SOPT8_FTM0OCH1SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM0OCH1SRC_SHIFT)) & SIM_SOPT8_FTM0OCH1SRC_MASK)
 #define SIM_SOPT8_FTM0OCH2SRC_MASK               (0x40000U)
 #define SIM_SOPT8_FTM0OCH2SRC_SHIFT              (18U)
 /*! FTM0OCH2SRC - FTM0 channel 2 output PWM/OCMP mode source select
  *  0b0..FTM0CH2 pin is the output of FTM0 channel 2 PWM/OCMP
- *  0b1..FTM0CH2 pin is the output of FTM0 channel 2 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT0
+ *  0b1..FTM0CH2 pin is the output of FTM0 channel 2 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT
  */
 #define SIM_SOPT8_FTM0OCH2SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM0OCH2SRC_SHIFT)) & SIM_SOPT8_FTM0OCH2SRC_MASK)
 #define SIM_SOPT8_FTM0OCH3SRC_MASK               (0x80000U)
 #define SIM_SOPT8_FTM0OCH3SRC_SHIFT              (19U)
 /*! FTM0OCH3SRC - FTM0 channel 3 output PWM/OCMP mode source select
  *  0b0..FTM0CH3 pin is the output of FTM0 channel 3 PWM/OCMP
- *  0b1..FTM0CH3 pin is the output of FTM0 channel 3 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT0
+ *  0b1..FTM0CH3 pin is the output of FTM0 channel 3 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT
  */
 #define SIM_SOPT8_FTM0OCH3SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM0OCH3SRC_SHIFT)) & SIM_SOPT8_FTM0OCH3SRC_MASK)
 #define SIM_SOPT8_FTM0OCH4SRC_MASK               (0x100000U)
 #define SIM_SOPT8_FTM0OCH4SRC_SHIFT              (20U)
 /*! FTM0OCH4SRC - FTM0 channel 4 output PWM/OCMP mode source select
  *  0b0..FTM0CH4 pin is the output of FTM0 channel 4 PWM/OCMP
- *  0b1..FTM0CH4 pin is the output of FTM0 channel 4 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT0
+ *  0b1..FTM0CH4 pin is the output of FTM0 channel 4 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT
  */
 #define SIM_SOPT8_FTM0OCH4SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM0OCH4SRC_SHIFT)) & SIM_SOPT8_FTM0OCH4SRC_MASK)
 #define SIM_SOPT8_FTM0OCH5SRC_MASK               (0x200000U)
 #define SIM_SOPT8_FTM0OCH5SRC_SHIFT              (21U)
 /*! FTM0OCH5SRC - FTM0 channel 5 output PWM/OCMP mode source select
  *  0b0..FTM0CH5 pin is the output of FTM0 channel 5 PWM/OCMP
- *  0b1..FTM0CH5 pin is the output of FTM0 channel 5 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT0
+ *  0b1..FTM0CH5 pin is the output of FTM0 channel 5 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT
  */
 #define SIM_SOPT8_FTM0OCH5SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM0OCH5SRC_SHIFT)) & SIM_SOPT8_FTM0OCH5SRC_MASK)
 #define SIM_SOPT8_FTM2OCH0SRC_MASK               (0x400000U)
 #define SIM_SOPT8_FTM2OCH0SRC_SHIFT              (22U)
 /*! FTM2OCH0SRC - FTM2 channel 0 output PWM/OCMP mode source select
  *  0b0..FTM2CH0 pin is the output of FTM2 channel 0 PWM/OCMP
- *  0b1..FTM2CH0 pin is the output of FTM2 channel 0 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT0
+ *  0b1..FTM2CH0 pin is the output of FTM2 channel 0 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT
  */
 #define SIM_SOPT8_FTM2OCH0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM2OCH0SRC_SHIFT)) & SIM_SOPT8_FTM2OCH0SRC_MASK)
 #define SIM_SOPT8_FTM2OCH1SRC_MASK               (0x800000U)
 #define SIM_SOPT8_FTM2OCH1SRC_SHIFT              (23U)
 /*! FTM2OCH1SRC - FTM2 channel 1 output PWM/OCMP mode source select
  *  0b0..FTM2CH1 pin is the output of FTM2 channel 1 PWM/OCMP
- *  0b1..FTM2CH1 pin is the output of FTM2 channel 1 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT0
+ *  0b1..FTM2CH1 pin is the output of FTM2 channel 1 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT
  */
 #define SIM_SOPT8_FTM2OCH1SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT8_FTM2OCH1SRC_SHIFT)) & SIM_SOPT8_FTM2OCH1SRC_MASK)
-/*! @} */
-
-/*! @name SOPT9 - System Options Register 9 */
-/*! @{ */
-#define SIM_SOPT9_CARRIER_SELECT1_MASK           (0x300U)
-#define SIM_SOPT9_CARRIER_SELECT1_SHIFT          (8U)
-/*! CARRIER_SELECT1 - Carrier frequency selection for FTM3/4 output channel
- *  0b00..FTM1_CH1 output provides the carrier signal for Timer Modulation mode
- *  0b01..LPTMR0 prescaler output provides the carrier signal for Timer Modulation mode
- *  0b10..FTM5_CH1 output provides the carrier signal for Timer Modulation mode
- *  0b11..Reserved
- */
-#define SIM_SOPT9_CARRIER_SELECT1(x)             (((uint32_t)(((uint32_t)(x)) << SIM_SOPT9_CARRIER_SELECT1_SHIFT)) & SIM_SOPT9_CARRIER_SELECT1_MASK)
-#define SIM_SOPT9_FTM3OCH0SRC_MASK               (0x10000U)
-#define SIM_SOPT9_FTM3OCH0SRC_SHIFT              (16U)
-/*! FTM3OCH0SRC - FTM3 channel 0 output PWM/OCMP mode source select
- *  0b0..FTM3CH0 pin is the output of FTM3 channel 0 PWM/OCMP
- *  0b1..FTM3CH0 pin is the output of FTM3 channel 0 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT1
- */
-#define SIM_SOPT9_FTM3OCH0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT9_FTM3OCH0SRC_SHIFT)) & SIM_SOPT9_FTM3OCH0SRC_MASK)
-#define SIM_SOPT9_FTM3OCH1SRC_MASK               (0x20000U)
-#define SIM_SOPT9_FTM3OCH1SRC_SHIFT              (17U)
-/*! FTM3OCH1SRC - FTM3 channel 1 output PWM/OCMP mode source select
- *  0b0..FTM3CH1 pin is the output of FTM3 channel 1 PWM/OCMP
- *  0b1..FTM3CH1 pin is the output of FTM3 channel 1 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT1
- */
-#define SIM_SOPT9_FTM3OCH1SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT9_FTM3OCH1SRC_SHIFT)) & SIM_SOPT9_FTM3OCH1SRC_MASK)
-#define SIM_SOPT9_FTM3OCH2SRC_MASK               (0x40000U)
-#define SIM_SOPT9_FTM3OCH2SRC_SHIFT              (18U)
-/*! FTM3OCH2SRC - FTM3 channel 2 output PWM/OCMP mode source select
- *  0b0..FTM3CH2 pin is the output of FTM3 channel 2 PWM/OCMP
- *  0b1..FTM3CH2 pin is the output of FTM3 channel 2 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT1
- */
-#define SIM_SOPT9_FTM3OCH2SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT9_FTM3OCH2SRC_SHIFT)) & SIM_SOPT9_FTM3OCH2SRC_MASK)
-#define SIM_SOPT9_FTM3OCH3SRC_MASK               (0x80000U)
-#define SIM_SOPT9_FTM3OCH3SRC_SHIFT              (19U)
-/*! FTM3OCH3SRC - FTM3 channel 3 output PWM/OCMP mode source select
- *  0b0..FTM3CH3 pin is the output of FTM3 channel 3 PWM/OCMP
- *  0b1..FTM3CH3 pin is the output of FTM3 channel 3 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT1
- */
-#define SIM_SOPT9_FTM3OCH3SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT9_FTM3OCH3SRC_SHIFT)) & SIM_SOPT9_FTM3OCH3SRC_MASK)
-#define SIM_SOPT9_FTM3OCH4SRC_MASK               (0x100000U)
-#define SIM_SOPT9_FTM3OCH4SRC_SHIFT              (20U)
-/*! FTM3OCH4SRC - FTM3 channel 4 output PWM/OCMP mode source select
- *  0b0..FTM3CH4 pin is the output of FTM3 channel 4 PWM/OCMP
- *  0b1..FTM3CH4 pin is the output of FTM3 channel 4 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT1
- */
-#define SIM_SOPT9_FTM3OCH4SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT9_FTM3OCH4SRC_SHIFT)) & SIM_SOPT9_FTM3OCH4SRC_MASK)
-#define SIM_SOPT9_FTM3OCH5SRC_MASK               (0x200000U)
-#define SIM_SOPT9_FTM3OCH5SRC_SHIFT              (21U)
-/*! FTM3OCH5SRC - FTM3 channel 5 output PWM/OCMP mode source select
- *  0b0..FTM3CH5 pin is the output of FTM3 channel 5 PWM/OCMP
- *  0b1..FTM3CH5 pin is the output of FTM3 channel 5 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT1
- */
-#define SIM_SOPT9_FTM3OCH5SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT9_FTM3OCH5SRC_SHIFT)) & SIM_SOPT9_FTM3OCH5SRC_MASK)
-#define SIM_SOPT9_FTM4OCH0SRC_MASK               (0x400000U)
-#define SIM_SOPT9_FTM4OCH0SRC_SHIFT              (22U)
-/*! FTM4OCH0SRC - FTM4 channel 0 output PWM/OCMP mode source select
- *  0b0..FTM4CH0 pin is the output of FTM4 channel 0 PWM/OCMP
- *  0b1..FTM4CH0 pin is the output of FTM4 channel 0 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT1
- */
-#define SIM_SOPT9_FTM4OCH0SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT9_FTM4OCH0SRC_SHIFT)) & SIM_SOPT9_FTM4OCH0SRC_MASK)
-#define SIM_SOPT9_FTM4OCH1SRC_MASK               (0x800000U)
-#define SIM_SOPT9_FTM4OCH1SRC_SHIFT              (23U)
-/*! FTM4OCH1SRC - FTM4 channel 1 output PWM/OCMP mode source select
- *  0b0..FTM4CH1 pin is the output of FTM4 channel 1 PWM/OCMP
- *  0b1..FTM4CH1 pin is the output of FTM4 channel 1 PWM/OCMP modulating the carrier frequency, as per CARRIER_SELECT1
- */
-#define SIM_SOPT9_FTM4OCH1SRC(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_SOPT9_FTM4OCH1SRC_SHIFT)) & SIM_SOPT9_FTM4OCH1SRC_MASK)
 /*! @} */
 
 /*! @name SDID - System Device Identification Register */
@@ -9474,9 +8494,9 @@ typedef struct {
  *  0b0000..Reserved
  *  0b0001..Reserved
  *  0b0010..32-pin
- *  0b0011..Reserved
+ *  0b0011..44-pin
  *  0b0100..48-pin
- *  0b0101..64-pin
+ *  0b0101..Reserved
  *  0b0110..Reserved
  *  0b0111..Reserved
  *  0b1000..Reserved
@@ -9497,13 +8517,13 @@ typedef struct {
 #define SIM_SDID_REVID(x)                        (((uint32_t)(((uint32_t)(x)) << SIM_SDID_REVID_SHIFT)) & SIM_SDID_REVID_MASK)
 #define SIM_SDID_SRAMSIZE_MASK                   (0xF0000U)
 #define SIM_SDID_SRAMSIZE_SHIFT                  (16U)
-/*! SRAMSIZE
+/*! SRAMSIZE - System SRAM Size
  *  0b0000..Reserved
  *  0b0001..Reserved
  *  0b0010..Reserved
- *  0b0011..Reserved
- *  0b0100..Reserved
- *  0b0101..16 KB
+ *  0b0011..4 KB
+ *  0b0100..8 KB
+ *  0b0101..Reserved
  *  0b0110..Reserved
  *  0b0111..Reserved
  */
@@ -9518,13 +8538,12 @@ typedef struct {
 #define SIM_SDID_SUBFAMID_SHIFT                  (24U)
 /*! SUBFAMID - V Sub-family ID
  *  0b0000..MKV10xxxx
- *  0b0001..MKV11xxxx
  */
 #define SIM_SDID_SUBFAMID(x)                     (((uint32_t)(((uint32_t)(x)) << SIM_SDID_SUBFAMID_SHIFT)) & SIM_SDID_SUBFAMID_MASK)
 #define SIM_SDID_FAMID_MASK                      (0xF0000000U)
 #define SIM_SDID_FAMID_SHIFT                     (28U)
 /*! FAMID - V-Family ID
- *  0b0001..MKV1xZx
+ *  0b0001..MKV10Zx
  */
 #define SIM_SDID_FAMID(x)                        (((uint32_t)(((uint32_t)(x)) << SIM_SDID_FAMID_SHIFT)) & SIM_SDID_FAMID_MASK)
 /*! @} */
@@ -9630,34 +8649,6 @@ typedef struct {
  *  0b1..Clock enabled
  */
 #define SIM_SCGC6_DMAMUX(x)                      (((uint32_t)(((uint32_t)(x)) << SIM_SCGC6_DMAMUX_SHIFT)) & SIM_SCGC6_DMAMUX_MASK)
-#define SIM_SCGC6_FLEXCAN0_MASK                  (0x10U)
-#define SIM_SCGC6_FLEXCAN0_SHIFT                 (4U)
-/*! FLEXCAN0 - FLEXCAN0 Clock Gate Control
- *  0b0..Clock disabled
- *  0b1..Clock enabled
- */
-#define SIM_SCGC6_FLEXCAN0(x)                    (((uint32_t)(((uint32_t)(x)) << SIM_SCGC6_FLEXCAN0_SHIFT)) & SIM_SCGC6_FLEXCAN0_MASK)
-#define SIM_SCGC6_FTM3_MASK                      (0x40U)
-#define SIM_SCGC6_FTM3_SHIFT                     (6U)
-/*! FTM3 - FTM3 Clock Gate Control
- *  0b0..Clock disabled
- *  0b1..Clock enabled
- */
-#define SIM_SCGC6_FTM3(x)                        (((uint32_t)(((uint32_t)(x)) << SIM_SCGC6_FTM3_SHIFT)) & SIM_SCGC6_FTM3_MASK)
-#define SIM_SCGC6_FTM4_MASK                      (0x80U)
-#define SIM_SCGC6_FTM4_SHIFT                     (7U)
-/*! FTM4 - FTM4 Clock Gate Control
- *  0b0..Clock disabled
- *  0b1..Clock enabled
- */
-#define SIM_SCGC6_FTM4(x)                        (((uint32_t)(((uint32_t)(x)) << SIM_SCGC6_FTM4_SHIFT)) & SIM_SCGC6_FTM4_MASK)
-#define SIM_SCGC6_FTM5_MASK                      (0x100U)
-#define SIM_SCGC6_FTM5_SHIFT                     (8U)
-/*! FTM5 - FTM5 Clock Gate Control
- *  0b0..Clock disabled
- *  0b1..Clock enabled
- */
-#define SIM_SCGC6_FTM5(x)                        (((uint32_t)(((uint32_t)(x)) << SIM_SCGC6_FTM5_SHIFT)) & SIM_SCGC6_FTM5_MASK)
 #define SIM_SCGC6_SPI0_MASK                      (0x1000U)
 #define SIM_SCGC6_SPI0_SHIFT                     (12U)
 /*! SPI0 - SPI0 Clock Gate Control
@@ -9665,13 +8656,6 @@ typedef struct {
  *  0b1..Clock enabled
  */
 #define SIM_SCGC6_SPI0(x)                        (((uint32_t)(((uint32_t)(x)) << SIM_SCGC6_SPI0_SHIFT)) & SIM_SCGC6_SPI0_MASK)
-#define SIM_SCGC6_PDB1_MASK                      (0x20000U)
-#define SIM_SCGC6_PDB1_SHIFT                     (17U)
-/*! PDB1 - PDB1 Clock Gate Control
- *  0b0..Clock disabled
- *  0b1..Clock enabled
- */
-#define SIM_SCGC6_PDB1(x)                        (((uint32_t)(((uint32_t)(x)) << SIM_SCGC6_PDB1_SHIFT)) & SIM_SCGC6_PDB1_MASK)
 #define SIM_SCGC6_CRC_MASK                       (0x40000U)
 #define SIM_SCGC6_CRC_SHIFT                      (18U)
 /*! CRC - CRC Clock Gate Control
@@ -9679,13 +8663,13 @@ typedef struct {
  *  0b1..Clock enabled
  */
 #define SIM_SCGC6_CRC(x)                         (((uint32_t)(((uint32_t)(x)) << SIM_SCGC6_CRC_SHIFT)) & SIM_SCGC6_CRC_MASK)
-#define SIM_SCGC6_PDB0_MASK                      (0x400000U)
-#define SIM_SCGC6_PDB0_SHIFT                     (22U)
-/*! PDB0 - PDB0 Clock Gate Control
+#define SIM_SCGC6_PDB_MASK                       (0x400000U)
+#define SIM_SCGC6_PDB_SHIFT                      (22U)
+/*! PDB - PDB Clock Gate Control
  *  0b0..Clock disabled
  *  0b1..Clock enabled
  */
-#define SIM_SCGC6_PDB0(x)                        (((uint32_t)(((uint32_t)(x)) << SIM_SCGC6_PDB0_SHIFT)) & SIM_SCGC6_PDB0_MASK)
+#define SIM_SCGC6_PDB(x)                         (((uint32_t)(((uint32_t)(x)) << SIM_SCGC6_PDB_SHIFT)) & SIM_SCGC6_PDB_MASK)
 #define SIM_SCGC6_FTM0_MASK                      (0x1000000U)
 #define SIM_SCGC6_FTM0_SHIFT                     (24U)
 /*! FTM0 - FTM0 Clock Gate Control
@@ -9857,15 +8841,15 @@ typedef struct {
 #define SIM_UIDL_UID(x)                          (((uint32_t)(((uint32_t)(x)) << SIM_UIDL_UID_SHIFT)) & SIM_UIDL_UID_MASK)
 /*! @} */
 
-/*! @name WDOGC - WDOG Control Register */
+/*! @name WDOGCTRL - WDOG Control Register */
 /*! @{ */
-#define SIM_WDOGC_WDOGCLKS_MASK                  (0x2U)
-#define SIM_WDOGC_WDOGCLKS_SHIFT                 (1U)
+#define SIM_WDOGCTRL_WDOGCLKS_MASK               (0x2U)
+#define SIM_WDOGCTRL_WDOGCLKS_SHIFT              (1U)
 /*! WDOGCLKS - WDOG Clock Select
  *  0b0..Internal 1 kHz clock is source to WDOG
  *  0b1..MCGIRCLK is source to WDOG
  */
-#define SIM_WDOGC_WDOGCLKS(x)                    (((uint32_t)(((uint32_t)(x)) << SIM_WDOGC_WDOGCLKS_SHIFT)) & SIM_WDOGC_WDOGCLKS_MASK)
+#define SIM_WDOGCTRL_WDOGCLKS(x)                 (((uint32_t)(((uint32_t)(x)) << SIM_WDOGCTRL_WDOGCLKS_SHIFT)) & SIM_WDOGCTRL_WDOGCLKS_MASK)
 /*! @} */
 
 
@@ -9981,6 +8965,13 @@ typedef struct {
  *  0b111..Reserved
  */
 #define SMC_STOPCTRL_VLLSM(x)                    (((uint8_t)(((uint8_t)(x)) << SMC_STOPCTRL_VLLSM_SHIFT)) & SMC_STOPCTRL_VLLSM_MASK)
+#define SMC_STOPCTRL_LPOPO_MASK                  (0x8U)
+#define SMC_STOPCTRL_LPOPO_SHIFT                 (3U)
+/*! LPOPO - LPO Power Option
+ *  0b0..LPO clock is enabled in VLLSx
+ *  0b1..LPO clock is disabled in VLLSx
+ */
+#define SMC_STOPCTRL_LPOPO(x)                    (((uint8_t)(((uint8_t)(x)) << SMC_STOPCTRL_LPOPO_SHIFT)) & SMC_STOPCTRL_LPOPO_MASK)
 #define SMC_STOPCTRL_PORPO_MASK                  (0x20U)
 #define SMC_STOPCTRL_PORPO_SHIFT                 (5U)
 /*! PORPO - POR Power Option
@@ -10151,7 +9142,7 @@ typedef struct {
 #define SPI_MCR_ROOE(x)                          (((uint32_t)(((uint32_t)(x)) << SPI_MCR_ROOE_SHIFT)) & SPI_MCR_ROOE_MASK)
 #define SPI_MCR_MTFE_MASK                        (0x4000000U)
 #define SPI_MCR_MTFE_SHIFT                       (26U)
-/*! MTFE - Modified Transfer Format Enable
+/*! MTFE - Modified Timing Format Enable
  *  0b0..Modified SPI transfer format disabled.
  *  0b1..Modified SPI transfer format enabled.
  */
@@ -11068,7 +10059,7 @@ typedef struct {
 #define UART_MODEM_TXRTSE_SHIFT                  (1U)
 /*! TXRTSE - Transmitter request-to-send enable
  *  0b0..The transmitter has no effect on RTS.
- *  0b1..When a character is placed into an empty transmitter data buffer , RTS asserts one bit time before the start bit is transmitted. RTS deasserts one bit time after all characters in the transmitter data buffer and shift register are completely sent, including the last stop bit. (FIFO) Ensure that C2[TE] is asserted before assertion of this bit.
+ *  0b1..When a character is placed into an empty transmitter data buffer , RTS asserts one bit time before the start bit is transmitted. RTS deasserts one bit time after all characters in the transmitter data buffer and shift register are completely sent, including the last stop bit. (FIFO) (FIFO)
  */
 #define UART_MODEM_TXRTSE(x)                     (((uint8_t)(((uint8_t)(x)) << UART_MODEM_TXRTSE_SHIFT)) & UART_MODEM_TXRTSE_MASK)
 #define UART_MODEM_TXRTSPOL_MASK                 (0x4U)
@@ -11259,7 +10250,6 @@ typedef struct {
 /** Interrupt vectors for the UART peripheral type */
 #define UART_RX_TX_IRQS                          { UART0_IRQn, UART1_IRQn }
 #define UART_ERR_IRQS                            { UART0_IRQn, UART1_IRQn }
-#define UART_LON_IRQS                            { UART0_IRQn, NotAvail_IRQn }
 
 /*!
  * @}
@@ -11699,20 +10689,1329 @@ typedef struct {
 #define MCG_C2_RANGE0_SHIFT                      MCG_C2_RANGE_SHIFT
 #define MCG_C2_RANGE0(x)                         MCG_C2_RANGE(x)
 #define DSPI0                                    SPI0
+#define FLEXCAN0                                 CAN0
 #define DMAMUX0                                  DMAMUX
-#define DMA0_04_IRQn                             DMA0_DMA4_IRQn
-#define DMA0_15_IRQn                             DMA1_DMA5_IRQn
-#define DMA0_26_IRQn                             DMA2_DMA6_IRQn
-#define DMA0_37_IRQn                             DMA3_DMA7_IRQn
-#define DMA0_04_DriverIRQHandler                 DMA0_DMA4_DriverIRQHandler
-#define DMA0_15_DriverIRQHandler                 DMA1_DMA5_DriverIRQHandler
-#define DMA0_26_DriverIRQHandler                 DMA2_DMA6_DriverIRQHandler
-#define DMA0_37_DriverIRQHandler                 DMA3_DMA7_DriverIRQHandler
 
 /*!
  * @}
  */ /* end of group SDK_Compatibility_Symbols */
 
 
-#endif  /* _MKV10Z1287_H_ */
+#endif  /* _MKV10Z7_H_ */
+
+
+/* ---- end of MKV10Z7.h ---- */
+/* CPU specific feature definitions */
+/* ---- MKV10Z7_features.h (inlined for MikroE implementation) ---- */
+/*
+** ###################################################################
+**     Version:             rev. 1.7, 2015-06-08
+**     Build:               b220803
+**
+**     Abstract:
+**         Chip specific module features.
+**
+**     Copyright 2016 Freescale Semiconductor, Inc.
+**     Copyright 2016-2022 NXP
+**     All rights reserved.
+**
+**     SPDX-License-Identifier: BSD-3-Clause
+**
+**     http:                 www.nxp.com
+**     mail:                 support@nxp.com
+**
+**     Revisions:
+**     - rev. 1.0 (2013-05-09)
+**         Initial version.
+**     - rev. 1.1 (2014-01-30)
+**         Added single maximum value generation and a constrain to varying feature values that only numbers can have maximum.
+**     - rev. 1.2 (2014-02-20)
+**         ADC module - removed PGA registers
+**         UART0 module - removed CEA709.1 registers
+**     - rev. 1.3 (2014-08-28)
+**         Update of system files - default clock configuration changed.
+**         Update of startup files - possibility to override DefaultISR added.
+**     - rev. 1.4 (2015-01-21)
+**         Added FSL_FEATURE_SOC_peripheral_COUNT with number of peripheral instances
+**     - rev. 1.5 (2015-05-19)
+**         FSL_FEATURE_SOC_CAU_COUNT remamed to FSL_FEATURE_SOC_MMCAU_COUNT.
+**         Added FSL_FEATURE_SOC_peripheral_COUNT for TRNG and HSADC.
+**     - rev. 1.6 (2015-05-25)
+**         Added FSL_FEATURE_FLASH_PFLASH_START_ADDRESS
+**     - rev. 1.7 (2015-06-08)
+**         FTM features BUS_CLOCK and FAST_CLOCK removed.
+**
+** ###################################################################
+*/
+
+#ifndef _MKV10Z7_FEATURES_H_
+#define _MKV10Z7_FEATURES_H_
+
+/* SOC module features */
+
+/* @brief ADC16 availability on the SoC. */
+#define FSL_FEATURE_SOC_ADC16_COUNT (2)
+/* @brief CMP availability on the SoC. */
+#define FSL_FEATURE_SOC_CMP_COUNT (2)
+/* @brief CRC availability on the SoC. */
+#define FSL_FEATURE_SOC_CRC_COUNT (1)
+/* @brief DAC availability on the SoC. */
+#define FSL_FEATURE_SOC_DAC_COUNT (1)
+/* @brief EDMA availability on the SoC. */
+#define FSL_FEATURE_SOC_EDMA_COUNT (1)
+/* @brief DMAMUX availability on the SoC. */
+#define FSL_FEATURE_SOC_DMAMUX_COUNT (1)
+/* @brief DSPI availability on the SoC. */
+#define FSL_FEATURE_SOC_DSPI_COUNT (1)
+/* @brief EWM availability on the SoC. */
+#define FSL_FEATURE_SOC_EWM_COUNT (1)
+/* @brief FTFA availability on the SoC. */
+#define FSL_FEATURE_SOC_FTFA_COUNT (1)
+/* @brief FTM availability on the SoC. */
+#define FSL_FEATURE_SOC_FTM_COUNT (3)
+/* @brief GPIO availability on the SoC. */
+#define FSL_FEATURE_SOC_GPIO_COUNT (5)
+/* @brief I2C availability on the SoC. */
+#define FSL_FEATURE_SOC_I2C_COUNT (1)
+/* @brief LLWU availability on the SoC. */
+#define FSL_FEATURE_SOC_LLWU_COUNT (1)
+/* @brief LPTMR availability on the SoC. */
+#define FSL_FEATURE_SOC_LPTMR_COUNT (1)
+/* @brief MCG availability on the SoC. */
+#define FSL_FEATURE_SOC_MCG_COUNT (1)
+/* @brief MCM availability on the SoC. */
+#define FSL_FEATURE_SOC_MCM_COUNT (1)
+/* @brief MMDVSQ availability on the SoC. */
+#define FSL_FEATURE_SOC_MMDVSQ_COUNT (1)
+/* @brief MTB availability on the SoC. */
+#define FSL_FEATURE_SOC_MTB_COUNT (1)
+/* @brief MTBDWT availability on the SoC. */
+#define FSL_FEATURE_SOC_MTBDWT_COUNT (1)
+/* @brief OSC availability on the SoC. */
+#define FSL_FEATURE_SOC_OSC_COUNT (1)
+/* @brief PDB availability on the SoC. */
+#define FSL_FEATURE_SOC_PDB_COUNT (1)
+/* @brief PMC availability on the SoC. */
+#define FSL_FEATURE_SOC_PMC_COUNT (1)
+/* @brief PORT availability on the SoC. */
+#define FSL_FEATURE_SOC_PORT_COUNT (5)
+/* @brief RCM availability on the SoC. */
+#define FSL_FEATURE_SOC_RCM_COUNT (1)
+/* @brief ROM availability on the SoC. */
+#define FSL_FEATURE_SOC_ROM_COUNT (1)
+/* @brief SIM availability on the SoC. */
+#define FSL_FEATURE_SOC_SIM_COUNT (1)
+/* @brief SMC availability on the SoC. */
+#define FSL_FEATURE_SOC_SMC_COUNT (1)
+/* @brief UART availability on the SoC. */
+#define FSL_FEATURE_SOC_UART_COUNT (2)
+/* @brief WDOG availability on the SoC. */
+#define FSL_FEATURE_SOC_WDOG_COUNT (1)
+
+/* ADC16 module features */
+
+/* @brief Has Programmable Gain Amplifier (PGA) in ADC (register PGA). */
+#define FSL_FEATURE_ADC16_HAS_PGA (0)
+/* @brief Has PGA chopping control in ADC (bit PGA[PGACHPb] or PGA[PGACHP]). */
+#define FSL_FEATURE_ADC16_HAS_PGA_CHOPPING (0)
+/* @brief Has PGA offset measurement mode in ADC (bit PGA[PGAOFSM]). */
+#define FSL_FEATURE_ADC16_HAS_PGA_OFFSET_MEASUREMENT (0)
+/* @brief Has DMA support (bit SC2[DMAEN] or SC4[DMAEN]). */
+#define FSL_FEATURE_ADC16_HAS_DMA (1)
+/* @brief Has differential mode (bitfield SC1x[DIFF]). */
+#define FSL_FEATURE_ADC16_HAS_DIFF_MODE (1)
+/* @brief Has FIFO (bit SC4[AFDEP]). */
+#define FSL_FEATURE_ADC16_HAS_FIFO (0)
+/* @brief FIFO size if available (bitfield SC4[AFDEP]). */
+#define FSL_FEATURE_ADC16_FIFO_SIZE (0)
+/* @brief Has channel set a/b multiplexor (bitfield CFG2[MUXSEL]). */
+#define FSL_FEATURE_ADC16_HAS_MUX_SELECT (1)
+/* @brief Has HW trigger masking (bitfield SC5[HTRGMASKE]. */
+#define FSL_FEATURE_ADC16_HAS_HW_TRIGGER_MASK (0)
+/* @brief Has calibration feature (bit SC3[CAL] and registers CLPx, CLMx). */
+#define FSL_FEATURE_ADC16_HAS_CALIBRATION (1)
+/* @brief Has HW averaging (bit SC3[AVGE]). */
+#define FSL_FEATURE_ADC16_HAS_HW_AVERAGE (1)
+/* @brief Has offset correction (register OFS). */
+#define FSL_FEATURE_ADC16_HAS_OFFSET_CORRECTION (1)
+/* @brief Maximum ADC resolution. */
+#define FSL_FEATURE_ADC16_MAX_RESOLUTION (16)
+/* @brief Number of SC1x and Rx register pairs (conversion control and result registers). */
+#define FSL_FEATURE_ADC16_CONVERSION_CONTROL_COUNT (2)
+
+/* CMP module features */
+
+/* @brief Has Trigger mode in CMP (register bit field CR1[TRIGM]). */
+#define FSL_FEATURE_CMP_HAS_TRIGGER_MODE (1)
+/* @brief Has Window mode in CMP (register bit field CR1[WE]). */
+#define FSL_FEATURE_CMP_HAS_WINDOW_MODE (1)
+/* @brief Has External sample supported in CMP (register bit field CR1[SE]). */
+#define FSL_FEATURE_CMP_HAS_EXTERNAL_SAMPLE_SUPPORT (1)
+/* @brief Has DMA support in CMP (register bit field SCR[DMAEN]). */
+#define FSL_FEATURE_CMP_HAS_DMA (1)
+/* @brief Has Pass Through mode in CMP (register bit field MUXCR[PSTM]). */
+#define FSL_FEATURE_CMP_HAS_PASS_THROUGH_MODE (0)
+/* @brief Has DAC Test function in CMP (register DACTEST). */
+#define FSL_FEATURE_CMP_HAS_DAC_TEST (0)
+
+/* CRC module features */
+
+/* @brief Has data register with name CRC */
+#define FSL_FEATURE_CRC_HAS_CRC_REG (0)
+
+/* DAC module features */
+
+/* @brief Define the size of hardware buffer */
+#define FSL_FEATURE_DAC_BUFFER_SIZE (2)
+/* @brief Define whether the buffer supports watermark event detection or not. */
+#define FSL_FEATURE_DAC_HAS_WATERMARK_DETECTION (1)
+/* @brief Define whether the buffer supports watermark selection detection or not. */
+#define FSL_FEATURE_DAC_HAS_WATERMARK_SELECTION (0)
+/* @brief Define whether the buffer supports watermark event 1 word before buffer upper limit. */
+#define FSL_FEATURE_DAC_HAS_WATERMARK_1_WORD (0)
+/* @brief Define whether the buffer supports watermark event 2 words before buffer upper limit. */
+#define FSL_FEATURE_DAC_HAS_WATERMARK_2_WORDS (0)
+/* @brief Define whether the buffer supports watermark event 3 words before buffer upper limit. */
+#define FSL_FEATURE_DAC_HAS_WATERMARK_3_WORDS (0)
+/* @brief Define whether the buffer supports watermark event 4 words before buffer upper limit. */
+#define FSL_FEATURE_DAC_HAS_WATERMARK_4_WORDS (0)
+/* @brief Define whether FIFO buffer mode is available or not. */
+#define FSL_FEATURE_DAC_HAS_BUFFER_FIFO_MODE (0)
+/* @brief Define whether swing buffer mode is available or not.. */
+#define FSL_FEATURE_DAC_HAS_BUFFER_SWING_MODE (0)
+
+/* EDMA module features */
+
+/* @brief Number of DMA channels (related to number of registers TCD, DCHPRI, bit fields ERQ[ERQn], EEI[EEIn], INT[INTn], ERR[ERRn], HRS[HRSn] and bit field widths ES[ERRCHN], CEEI[CEEI], SEEI[SEEI], CERQ[CERQ], SERQ[SERQ], CDNE[CDNE], SSRT[SSRT], CERR[CERR], CINT[CINT], TCDn_CITER_ELINKYES[LINKCH], TCDn_CSR[MAJORLINKCH], TCDn_BITER_ELINKYES[LINKCH]). (Valid only for eDMA modules.) */
+#define FSL_FEATURE_EDMA_MODULE_CHANNEL (4)
+/* @brief Total number of DMA channels on all modules. */
+#define FSL_FEATURE_EDMA_DMAMUX_CHANNELS (4)
+/* @brief Number of DMA channel groups (register bit fields CR[ERGA], CR[GRPnPRI], ES[GPE], DCHPRIn[GRPPRI]). (Valid only for eDMA modules.) */
+#define FSL_FEATURE_EDMA_CHANNEL_GROUP_COUNT (1)
+/* @brief Has DMA_Error interrupt vector. */
+#define FSL_FEATURE_EDMA_HAS_ERROR_IRQ (1)
+/* @brief Number of DMA channels with asynchronous request capability (register EARS). (Valid only for eDMA modules.) */
+#define FSL_FEATURE_EDMA_ASYNCHRO_REQUEST_CHANNEL_COUNT (4)
+/* @brief Channel IRQ entry shared offset. */
+#define FSL_FEATURE_EDMA_MODULE_CHANNEL_IRQ_ENTRY_SHARED_OFFSET (0)
+/* @brief If 8 bytes transfer supported. */
+#define FSL_FEATURE_EDMA_SUPPORT_8_BYTES_TRANSFER (0)
+/* @brief If 16 bytes transfer supported. */
+#define FSL_FEATURE_EDMA_SUPPORT_16_BYTES_TRANSFER (1)
+
+/* DMAMUX module features */
+
+/* @brief Number of DMA channels (related to number of register CHCFGn). */
+#define FSL_FEATURE_DMAMUX_MODULE_CHANNEL (4)
+/* @brief Total number of DMA channels on all modules. */
+#define FSL_FEATURE_DMAMUX_DMAMUX_CHANNELS (4)
+/* @brief Has the periodic trigger capability for the triggered DMA channel (register bit CHCFG0[TRIG]). */
+#define FSL_FEATURE_DMAMUX_HAS_TRIG (0)
+/* @brief Register CHCFGn width. */
+#define FSL_FEATURE_DMAMUX_CHCFG_REGISTER_WIDTH (8)
+
+/* EWM module features */
+
+/* @brief Has clock select (register CLKCTRL). */
+#define FSL_FEATURE_EWM_HAS_CLOCK_SELECT (1)
+/* @brief Has clock prescaler (register CLKPRESCALER). */
+#define FSL_FEATURE_EWM_HAS_PRESCALER (1)
+
+/* FGPIO module features */
+
+/* No feature definitions */
+
+/* FLASH module features */
+
+    /* @brief Is of type FTFA. */
+    #define FSL_FEATURE_FLASH_IS_FTFA (1)
+    /* @brief Is of type FTFE. */
+    #define FSL_FEATURE_FLASH_IS_FTFE (0)
+    /* @brief Is of type FTFL. */
+    #define FSL_FEATURE_FLASH_IS_FTFL (0)
+    /* @brief Has flags indicating the status of the FlexRAM (register bits FCNFG[EEERDY], FCNFG[RAMRDY] and FCNFG[PFLSH]). */
+    #define FSL_FEATURE_FLASH_HAS_FLEX_RAM_FLAGS (0)
+    /* @brief Has program flash swapping status flag (register bit FCNFG[SWAP]). */
+    #define FSL_FEATURE_FLASH_HAS_PFLASH_SWAPPING_STATUS_FLAG (0)
+    /* @brief Has EEPROM region protection (register FEPROT). */
+    #define FSL_FEATURE_FLASH_HAS_EEROM_REGION_PROTECTION (0)
+    /* @brief Has data flash region protection (register FDPROT). */
+    #define FSL_FEATURE_FLASH_HAS_DATA_FLASH_REGION_PROTECTION (0)
+    /* @brief Has flash access control (registers XACCHn, SACCHn, where n is a number, FACSS and FACSN). */
+    #define FSL_FEATURE_FLASH_HAS_ACCESS_CONTROL (0)
+    /* @brief Has flash cache control in FMC module. */
+    #define FSL_FEATURE_FLASH_HAS_FMC_FLASH_CACHE_CONTROLS (0)
+    /* @brief Has flash cache control in MCM module. */
+    #define FSL_FEATURE_FLASH_HAS_MCM_FLASH_CACHE_CONTROLS (1)
+    /* @brief Has flash cache control in MSCM module. */
+    #define FSL_FEATURE_FLASH_HAS_MSCM_FLASH_CACHE_CONTROLS (0)
+    /* @brief Has prefetch speculation control in flash, such as kv5x. */
+    #define FSL_FEATURE_FLASH_PREFETCH_SPECULATION_CONTROL_IN_FLASH (0)
+    /* @brief P-Flash flash size coding rule version, value 0 for K1 and K2, value 1 for K3. */
+    #define FSL_FEATURE_FLASH_SIZE_ENCODING_RULE_VERSION (0)
+    /* @brief P-Flash start address. */
+    #define FSL_FEATURE_FLASH_PFLASH_START_ADDRESS (0x00000000)
+    /* @brief P-Flash block count. */
+    #define FSL_FEATURE_FLASH_PFLASH_BLOCK_COUNT (1)
+    /* @brief P-Flash block size. */
+    #define FSL_FEATURE_FLASH_PFLASH_BLOCK_SIZE (16384)
+    /* @brief P-Flash sector size. */
+    #define FSL_FEATURE_FLASH_PFLASH_BLOCK_SECTOR_SIZE (1024)
+    /* @brief P-Flash write unit size. */
+    #define FSL_FEATURE_FLASH_PFLASH_BLOCK_WRITE_UNIT_SIZE (4)
+    /* @brief P-Flash data path width. */
+    #define FSL_FEATURE_FLASH_PFLASH_BLOCK_DATA_PATH_WIDTH (4)
+    /* @brief P-Flash block swap feature. */
+    #define FSL_FEATURE_FLASH_HAS_PFLASH_BLOCK_SWAP (0)
+    /* @brief P-Flash protection region count. */
+    #define FSL_FEATURE_FLASH_PFLASH_PROTECTION_REGION_COUNT (32)
+    /* @brief Has FlexNVM memory. */
+    #define FSL_FEATURE_FLASH_HAS_FLEX_NVM (0)
+    /* @brief Has FlexNVM alias. */
+    #define FSL_FEATURE_FLASH_HAS_FLEX_NVM_ALIAS (0)
+    /* @brief FlexNVM start address. (Valid only if FlexNVM is available.) */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_START_ADDRESS (0x00000000)
+    /* @brief FlexNVM alias start address. (Valid only if FlexNVM alias is available.) */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_ALIAS_START_ADDRESS (0x00000000)
+    /* @brief FlexNVM block count. */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_BLOCK_COUNT (0)
+    /* @brief FlexNVM block size. */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_BLOCK_SIZE (0)
+    /* @brief FlexNVM sector size. */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_BLOCK_SECTOR_SIZE (0)
+    /* @brief FlexNVM write unit size. */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_BLOCK_WRITE_UNIT_SIZE (0)
+    /* @brief FlexNVM data path width. */
+    #define FSL_FEATURE_FLASH_FLEX_BLOCK_DATA_PATH_WIDTH (0)
+    /* @brief Has FlexRAM memory. */
+    #define FSL_FEATURE_FLASH_HAS_FLEX_RAM (0)
+    /* @brief FlexRAM start address. (Valid only if FlexRAM is available.) */
+    #define FSL_FEATURE_FLASH_FLEX_RAM_START_ADDRESS (0x00000000)
+    /* @brief FlexRAM size. */
+    #define FSL_FEATURE_FLASH_FLEX_RAM_SIZE (0)
+    /* @brief Has 0x00 Read 1s Block command. */
+    #define FSL_FEATURE_FLASH_HAS_READ_1S_BLOCK_CMD (0)
+    /* @brief Has 0x01 Read 1s Section command. */
+    #define FSL_FEATURE_FLASH_HAS_READ_1S_SECTION_CMD (1)
+    /* @brief Has 0x02 Program Check command. */
+    #define FSL_FEATURE_FLASH_HAS_PROGRAM_CHECK_CMD (1)
+    /* @brief Has 0x03 Read Resource command. */
+    #define FSL_FEATURE_FLASH_HAS_READ_RESOURCE_CMD (1)
+    /* @brief Has 0x06 Program Longword command. */
+    #define FSL_FEATURE_FLASH_HAS_PROGRAM_LONGWORD_CMD (1)
+    /* @brief Has 0x07 Program Phrase command. */
+    #define FSL_FEATURE_FLASH_HAS_PROGRAM_PHRASE_CMD (0)
+    /* @brief Has 0x08 Erase Flash Block command. */
+    #define FSL_FEATURE_FLASH_HAS_ERASE_FLASH_BLOCK_CMD (0)
+    /* @brief Has 0x09 Erase Flash Sector command. */
+    #define FSL_FEATURE_FLASH_HAS_ERASE_FLASH_SECTOR_CMD (1)
+    /* @brief Has 0x0B Program Section command. */
+    #define FSL_FEATURE_FLASH_HAS_PROGRAM_SECTION_CMD (0)
+    /* @brief Has 0x40 Read 1s All Blocks command. */
+    #define FSL_FEATURE_FLASH_HAS_READ_1S_ALL_BLOCKS_CMD (1)
+    /* @brief Has 0x41 Read Once command. */
+    #define FSL_FEATURE_FLASH_HAS_READ_ONCE_CMD (1)
+    /* @brief Has 0x43 Program Once command. */
+    #define FSL_FEATURE_FLASH_HAS_PROGRAM_ONCE_CMD (1)
+    /* @brief Has 0x44 Erase All Blocks command. */
+    #define FSL_FEATURE_FLASH_HAS_ERASE_ALL_BLOCKS_CMD (1)
+    /* @brief Has 0x45 Verify Backdoor Access Key command. */
+    #define FSL_FEATURE_FLASH_HAS_VERIFY_BACKDOOR_ACCESS_KEY_CMD (1)
+    /* @brief Has 0x46 Swap Control command. */
+    #define FSL_FEATURE_FLASH_HAS_SWAP_CONTROL_CMD (0)
+    /* @brief Has 0x49 Erase All Blocks Unsecure command. */
+    #define FSL_FEATURE_FLASH_HAS_ERASE_ALL_BLOCKS_UNSECURE_CMD (0)
+    /* @brief Has 0x4A Read 1s All Execute-only Segments command. */
+    #define FSL_FEATURE_FLASH_HAS_READ_1S_ALL_EXECUTE_ONLY_SEGMENTS_CMD (0)
+    /* @brief Has 0x4B Erase All Execute-only Segments command. */
+    #define FSL_FEATURE_FLASH_HAS_ERASE_ALL_EXECUTE_ONLY_SEGMENTS_CMD (0)
+    /* @brief Has 0x80 Program Partition command. */
+    #define FSL_FEATURE_FLASH_HAS_PROGRAM_PARTITION_CMD (0)
+    /* @brief Has 0x81 Set FlexRAM Function command. */
+    #define FSL_FEATURE_FLASH_HAS_SET_FLEXRAM_FUNCTION_CMD (0)
+    /* @brief P-Flash Erase/Read 1st all block command address alignment. */
+    #define FSL_FEATURE_FLASH_PFLASH_BLOCK_CMD_ADDRESS_ALIGMENT (4)
+    /* @brief P-Flash Erase sector command address alignment. */
+    #define FSL_FEATURE_FLASH_PFLASH_SECTOR_CMD_ADDRESS_ALIGMENT (4)
+    /* @brief P-Flash Rrogram/Verify section command address alignment. */
+    #define FSL_FEATURE_FLASH_PFLASH_SECTION_CMD_ADDRESS_ALIGMENT (4)
+    /* @brief P-Flash Read resource command address alignment. */
+    #define FSL_FEATURE_FLASH_PFLASH_RESOURCE_CMD_ADDRESS_ALIGMENT (4)
+    /* @brief P-Flash Program check command address alignment. */
+    #define FSL_FEATURE_FLASH_PFLASH_CHECK_CMD_ADDRESS_ALIGMENT (4)
+    /* @brief P-Flash Program check command address alignment. */
+    #define FSL_FEATURE_FLASH_PFLASH_SWAP_CONTROL_CMD_ADDRESS_ALIGMENT (0)
+    /* @brief FlexNVM Erase/Read 1st all block command address alignment. */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_BLOCK_CMD_ADDRESS_ALIGMENT (0)
+    /* @brief FlexNVM Erase sector command address alignment. */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_SECTOR_CMD_ADDRESS_ALIGMENT (0)
+    /* @brief FlexNVM Rrogram/Verify section command address alignment. */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_SECTION_CMD_ADDRESS_ALIGMENT (0)
+    /* @brief FlexNVM Read resource command address alignment. */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_RESOURCE_CMD_ADDRESS_ALIGMENT (0)
+    /* @brief FlexNVM Program check command address alignment. */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_CHECK_CMD_ADDRESS_ALIGMENT (0)
+    /* @brief FlexNVM partition code 0000 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_0000 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 0001 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_0001 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 0010 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_0010 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 0011 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_0011 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 0100 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_0100 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 0101 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_0101 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 0110 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_0110 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 0111 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_0111 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 1000 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_1000 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 1001 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_1001 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 1010 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_1010 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 1011 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_1011 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 1100 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_1100 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 1101 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_1101 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 1110 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_1110 (0xFFFFFFFFU)
+    /* @brief FlexNVM partition code 1111 mapping to data flash size in bytes (0xFFFFFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_DFLASH_SIZE_FOR_DEPART_1111 (0xFFFFFFFFU)
+    /* @brief Emulated eeprom size code 0000 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_0000 (0xFFFF)
+    /* @brief Emulated eeprom size code 0001 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_0001 (0xFFFF)
+    /* @brief Emulated eeprom size code 0010 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_0010 (0xFFFF)
+    /* @brief Emulated eeprom size code 0011 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_0011 (0xFFFF)
+    /* @brief Emulated eeprom size code 0100 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_0100 (0xFFFF)
+    /* @brief Emulated eeprom size code 0101 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_0101 (0xFFFF)
+    /* @brief Emulated eeprom size code 0110 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_0110 (0xFFFF)
+    /* @brief Emulated eeprom size code 0111 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_0111 (0xFFFF)
+    /* @brief Emulated eeprom size code 1000 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_1000 (0xFFFF)
+    /* @brief Emulated eeprom size code 1001 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_1001 (0xFFFF)
+    /* @brief Emulated eeprom size code 1010 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_1010 (0xFFFF)
+    /* @brief Emulated eeprom size code 1011 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_1011 (0xFFFF)
+    /* @brief Emulated eeprom size code 1100 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_1100 (0xFFFF)
+    /* @brief Emulated eeprom size code 1101 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_1101 (0xFFFF)
+    /* @brief Emulated eeprom size code 1110 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_1110 (0xFFFF)
+    /* @brief Emulated eeprom size code 1111 mapping to emulated eeprom size in bytes (0xFFFF = reserved). */
+    #define FSL_FEATURE_FLASH_FLEX_NVM_EEPROM_SIZE_FOR_EEESIZE_1111 (0xFFFF)
+
+/* FTM module features */
+
+/* @brief Number of channels. */
+#define FSL_FEATURE_FTM_CHANNEL_COUNTn(x) \
+    (((x) == FTM0) ? (6) : \
+    (((x) == FTM1) ? (2) : \
+    (((x) == FTM2) ? (2) : (-1))))
+/* @brief Has counter reset by the selected input capture event (register bits C0SC[ICRST], C1SC[ICRST], ...). */
+#define FSL_FEATURE_FTM_HAS_COUNTER_RESET_BY_CAPTURE_EVENT (1)
+/* @brief Has extended deadtime value. */
+#define FSL_FEATURE_FTM_HAS_EXTENDED_DEADTIME_VALUE (0)
+/* @brief Enable pwm output for the module. */
+#define FSL_FEATURE_FTM_HAS_ENABLE_PWM_OUTPUT (0)
+/* @brief Has half-cycle reload for the module. */
+#define FSL_FEATURE_FTM_HAS_HALFCYCLE_RELOAD (0)
+/* @brief Has reload interrupt. */
+#define FSL_FEATURE_FTM_HAS_RELOAD_INTERRUPT (0)
+/* @brief Has reload initialization trigger. */
+#define FSL_FEATURE_FTM_HAS_RELOAD_INITIALIZATION_TRIGGER (0)
+/* @brief Has DMA support, bitfield CnSC[DMA]. */
+#define FSL_FEATURE_FTM_HAS_DMA_SUPPORT (1)
+/* @brief If channel 6 is used to generate channel trigger, bitfield EXTTRIG[CH6TRIG]. */
+#define FSL_FEATURE_FTM_HAS_CHANNEL6_TRIGGER (0)
+/* @brief If channel 7 is used to generate channel trigger, bitfield EXTTRIG[CH7TRIG]. */
+#define FSL_FEATURE_FTM_HAS_CHANNEL7_TRIGGER (0)
+/* @brief Has no QDCTRL. */
+#define FSL_FEATURE_FTM_HAS_NO_QDCTRL (0)
+/* @brief If instance has only TPM function. */
+#define FSL_FEATURE_FTM_IS_TPM_ONLY_INSTANCEn(x) (0)
+/* @brief Has frequency of the reload opportunities, bitfield CONF[LDFQ]. */
+#define FSL_FEATURE_FTM_HAS_CONF_LDFQ_BIT (0)
+
+/* GPIO module features */
+
+/* @brief Has GPIO attribute checker register (GACR). */
+#define FSL_FEATURE_GPIO_HAS_ATTRIBUTE_CHECKER (0)
+
+/* I2C module features */
+
+/* @brief Has System Management Bus support (registers SMB, A2, SLTL and SLTH). */
+#define FSL_FEATURE_I2C_HAS_SMBUS (1)
+/* @brief Maximum supported baud rate in kilobit per second. */
+#define FSL_FEATURE_I2C_MAX_BAUD_KBPS (400)
+/* @brief Is affected by errata with ID 6070 (repeat start cannot be generated if the F[MULT] bit field is set to a non-zero value). */
+#define FSL_FEATURE_I2C_HAS_ERRATA_6070 (0)
+/* @brief Has DMA support (register bit C1[DMAEN]). */
+#define FSL_FEATURE_I2C_HAS_DMA_SUPPORT (1)
+/* @brief Has I2C bus start and stop detection (register bits FLT[SSIE], FLT[STARTF] and FLT[STOPF]). */
+#define FSL_FEATURE_I2C_HAS_START_STOP_DETECT (1)
+/* @brief Has I2C bus stop detection (register bits FLT[STOPIE] and FLT[STOPF]). */
+#define FSL_FEATURE_I2C_HAS_STOP_DETECT (0)
+/* @brief Has I2C bus stop hold off (register bit FLT[SHEN]). */
+#define FSL_FEATURE_I2C_HAS_STOP_HOLD_OFF (1)
+/* @brief Maximum width of the glitch filter in number of bus clocks. */
+#define FSL_FEATURE_I2C_MAX_GLITCH_FILTER_WIDTH (15)
+/* @brief Has control of the drive capability of the I2C pins. */
+#define FSL_FEATURE_I2C_HAS_HIGH_DRIVE_SELECTION (1)
+/* @brief Has double buffering support (register S2). */
+#define FSL_FEATURE_I2C_HAS_DOUBLE_BUFFERING (0)
+/* @brief Has double buffer enable. */
+#define FSL_FEATURE_I2C_HAS_DOUBLE_BUFFER_ENABLE (0)
+
+/* LLWU module features */
+
+    /* @brief Maximum number of pins (maximal index plus one) connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN (16)
+    /* @brief Has pins 8-15 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_EXTERNAL_PIN_GROUP2 (1)
+    /* @brief Maximum number of internal modules connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_INTERNAL_MODULE (3)
+    /* @brief Number of digital filters. */
+    #define FSL_FEATURE_LLWU_HAS_PIN_FILTER (2)
+    /* @brief Has MF register. */
+    #define FSL_FEATURE_LLWU_HAS_MF (0)
+    /* @brief Has PF register. */
+    #define FSL_FEATURE_LLWU_HAS_PF (0)
+    /* @brief Has possibility to enable reset in low leakage power mode and enable digital filter for RESET pin (register LLWU_RST). */
+    #define FSL_FEATURE_LLWU_HAS_RESET_ENABLE (0)
+    /* @brief Has no internal module wakeup flag register. */
+    #define FSL_FEATURE_LLWU_HAS_NO_INTERNAL_MODULE_WAKEUP_FLAG_REG (0)
+    /* @brief Has external pin 0 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN0 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN0_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN0_GPIO_PIN (0)
+    /* @brief Has external pin 1 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN1 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN1_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN1_GPIO_PIN (0)
+    /* @brief Has external pin 2 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN2 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN2_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN2_GPIO_PIN (0)
+    /* @brief Has external pin 3 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN3 (1)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN3_GPIO_IDX (GPIOA_IDX)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN3_GPIO_PIN (4)
+    /* @brief Has external pin 4 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN4 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN4_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN4_GPIO_PIN (0)
+    /* @brief Has external pin 5 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN5 (1)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN5_GPIO_IDX (GPIOB_IDX)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN5_GPIO_PIN (0)
+    /* @brief Has external pin 6 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN6 (1)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN6_GPIO_IDX (GPIOC_IDX)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN6_GPIO_PIN (1)
+    /* @brief Has external pin 7 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN7 (1)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN7_GPIO_IDX (GPIOC_IDX)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN7_GPIO_PIN (3)
+    /* @brief Has external pin 8 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN8 (1)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN8_GPIO_IDX (GPIOC_IDX)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN8_GPIO_PIN (4)
+    /* @brief Has external pin 9 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN9 (1)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN9_GPIO_IDX (GPIOC_IDX)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN9_GPIO_PIN (5)
+    /* @brief Has external pin 10 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN10 (1)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN10_GPIO_IDX (GPIOC_IDX)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN10_GPIO_PIN (6)
+    /* @brief Has external pin 11 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN11 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN11_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN11_GPIO_PIN (0)
+    /* @brief Has external pin 12 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN12 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN12_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN12_GPIO_PIN (0)
+    /* @brief Has external pin 13 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN13 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN13_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN13_GPIO_PIN (0)
+    /* @brief Has external pin 14 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN14 (1)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN14_GPIO_IDX (GPIOD_IDX)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN14_GPIO_PIN (4)
+    /* @brief Has external pin 15 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN15 (1)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN15_GPIO_IDX (GPIOD_IDX)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN15_GPIO_PIN (6)
+    /* @brief Has external pin 16 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN16 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN16_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN16_GPIO_PIN (0)
+    /* @brief Has external pin 17 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN17 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN17_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN17_GPIO_PIN (0)
+    /* @brief Has external pin 18 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN18 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN18_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN18_GPIO_PIN (0)
+    /* @brief Has external pin 19 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN19 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN19_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN19_GPIO_PIN (0)
+    /* @brief Has external pin 20 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN20 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN20_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN20_GPIO_PIN (0)
+    /* @brief Has external pin 21 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN21 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN21_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN21_GPIO_PIN (0)
+    /* @brief Has external pin 22 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN22 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN22_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN22_GPIO_PIN (0)
+    /* @brief Has external pin 23 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN23 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN23_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN23_GPIO_PIN (0)
+    /* @brief Has external pin 24 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN24 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN24_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN24_GPIO_PIN (0)
+    /* @brief Has external pin 25 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN25 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN25_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN25_GPIO_PIN (0)
+    /* @brief Has external pin 26 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN26 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN26_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN26_GPIO_PIN (0)
+    /* @brief Has external pin 27 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN27 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN27_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN27_GPIO_PIN (0)
+    /* @brief Has external pin 28 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN28 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN28_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN28_GPIO_PIN (0)
+    /* @brief Has external pin 29 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN29 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN29_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN29_GPIO_PIN (0)
+    /* @brief Has external pin 30 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN30 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN30_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN30_GPIO_PIN (0)
+    /* @brief Has external pin 31 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_EXTERNAL_PIN31 (0)
+    /* @brief Index of port of external pin. */
+    #define FSL_FEATURE_LLWU_PIN31_GPIO_IDX (0)
+    /* @brief Number of external pin port on specified port. */
+    #define FSL_FEATURE_LLWU_PIN31_GPIO_PIN (0)
+    /* @brief Has internal module 0 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_INTERNAL_MODULE0 (1)
+    /* @brief Has internal module 1 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_INTERNAL_MODULE1 (1)
+    /* @brief Has internal module 2 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_INTERNAL_MODULE2 (1)
+    /* @brief Has internal module 3 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_INTERNAL_MODULE3 (0)
+    /* @brief Has internal module 4 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_INTERNAL_MODULE4 (0)
+    /* @brief Has internal module 5 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_INTERNAL_MODULE5 (0)
+    /* @brief Has internal module 6 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_INTERNAL_MODULE6 (0)
+    /* @brief Has internal module 7 connected to LLWU device. */
+    #define FSL_FEATURE_LLWU_HAS_INTERNAL_MODULE7 (0)
+    /* @brief Has Version ID Register (LLWU_VERID). */
+    #define FSL_FEATURE_LLWU_HAS_VERID (0)
+    /* @brief Has Parameter Register (LLWU_PARAM). */
+    #define FSL_FEATURE_LLWU_HAS_PARAM (0)
+    /* @brief Width of registers of the LLWU. */
+    #define FSL_FEATURE_LLWU_REG_BITWIDTH (8)
+    /* @brief Has DMA Enable register (LLWU_DE). */
+    #define FSL_FEATURE_LLWU_HAS_DMA_ENABLE_REG (0)
+
+/* LPTMR module features */
+
+/* @brief Has shared interrupt handler with another LPTMR module. */
+#define FSL_FEATURE_LPTMR_HAS_SHARED_IRQ_HANDLER (0)
+/* @brief Whether LPTMR counter is 32 bits width. */
+#define FSL_FEATURE_LPTMR_CNR_WIDTH_IS_32B (0)
+/* @brief Has timer DMA request enable (register bit CSR[TDRE]). */
+#define FSL_FEATURE_LPTMR_HAS_CSR_TDRE (0)
+
+/* MCG module features */
+
+/* @brief PRDIV base value (divider of register bit field [PRDIV] zero value). */
+#define FSL_FEATURE_MCG_PLL_PRDIV_BASE (0)
+/* @brief Maximum PLL external reference divider value (max. value of register bit field C5[PRVDIV]). */
+#define FSL_FEATURE_MCG_PLL_PRDIV_MAX (0)
+/* @brief VCO divider base value (multiply factor of register bit field C6[VDIV] zero value). */
+#define FSL_FEATURE_MCG_PLL_VDIV_BASE (0)
+/* @brief PLL reference clock low range. OSCCLK/PLL_R. */
+#define FSL_FEATURE_MCG_PLL_REF_MIN (0)
+/* @brief PLL reference clock high range. OSCCLK/PLL_R. */
+#define FSL_FEATURE_MCG_PLL_REF_MAX (0)
+/* @brief The PLL clock is divided by 2 before VCO divider. */
+#define FSL_FEATURE_MCG_HAS_PLL_INTERNAL_DIV (0)
+/* @brief FRDIV supports 1280. */
+#define FSL_FEATURE_MCG_FRDIV_SUPPORT_1280 (1)
+/* @brief FRDIV supports 1536. */
+#define FSL_FEATURE_MCG_FRDIV_SUPPORT_1536 (1)
+/* @brief MCGFFCLK divider. */
+#define FSL_FEATURE_MCG_FFCLK_DIV (1)
+/* @brief Is PLL clock divided by 2 before MCG PLL/FLL clock selection in the SIM module. */
+#define FSL_FEATURE_MCG_HAS_PLL_EXTRA_DIV (1)
+/* @brief Has 32kHz RTC external reference clock (register bits C8[LOCS1], C8[CME1], C8[LOCRE1] and RTC module are present). */
+#define FSL_FEATURE_MCG_HAS_RTC_32K (0)
+/* @brief Has PLL1 external reference clock (registers C10, C11, C12, S2). */
+#define FSL_FEATURE_MCG_HAS_PLL1 (0)
+/* @brief Has 48MHz internal oscillator. */
+#define FSL_FEATURE_MCG_HAS_IRC_48M (0)
+/* @brief Has OSC1 external oscillator (registers C10, C11, C12, S2). */
+#define FSL_FEATURE_MCG_HAS_OSC1 (0)
+/* @brief Has fast internal reference clock fine trim (register bit C2[FCFTRIM]). */
+#define FSL_FEATURE_MCG_HAS_FCFTRIM (1)
+/* @brief Has PLL loss of lock reset (register bit C8[LOLRE]). */
+#define FSL_FEATURE_MCG_HAS_LOLRE (0)
+/* @brief Has MCG OSC clock selection (register bit C7[OSCSEL]). */
+#define FSL_FEATURE_MCG_USE_OSCSEL (0)
+/* @brief Has PLL external reference selection (register bits C5[PLLREFSEL0] and C11[PLLREFSEL1]). */
+#define FSL_FEATURE_MCG_USE_PLLREFSEL (0)
+/* @brief TBD */
+#define FSL_FEATURE_MCG_USE_SYSTEM_CLOCK (0)
+/* @brief Has phase-locked loop (PLL) (register C5 and bits C6[VDIV], C6[PLLS], C6[LOLIE0], S[PLLST], S[LOCK0], S[LOLS]). */
+#define FSL_FEATURE_MCG_HAS_PLL (0)
+/* @brief PLL/OSC related register bit fields have PLL/OSC index in their name. */
+#define FSL_FEATURE_MCG_HAS_PLL_OSC_INDEX (1)
+/* @brief Has frequency-locked loop (FLL) (register ATCVH, ATCVL and bits C1[IREFS], C1[FRDIV]). */
+#define FSL_FEATURE_MCG_HAS_FLL (1)
+/* @brief Has PLL external to MCG (C9[PLL_CME], C9[PLL_LOCRE], C9[EXT_PLL_LOCS]). */
+#define FSL_FEATURE_MCG_HAS_EXTERNAL_PLL (0)
+/* @brief Has crystal oscillator or external reference clock low power controls (register bits C2[HGO], C2[RANGE]). */
+#define FSL_FEATURE_MCG_HAS_EXT_REF_LOW_POWER_CONTROL (1)
+/* @brief Has PLL/FLL selection as MCG output (register bit C6[PLLS]). */
+#define FSL_FEATURE_MCG_HAS_PLL_FLL_SELECTION (0)
+/* @brief Has PLL output selection (PLL0/PLL1, PLL/external PLL) (register bit C11[PLLCS]). */
+#define FSL_FEATURE_MCG_HAS_PLL_OUTPUT_SELECTION (0)
+/* @brief Has automatic trim machine (registers ATCVH, ATCVL and bits SC[ATMF], SC[ATMS], SC[ATME]). */
+#define FSL_FEATURE_MCG_HAS_AUTO_TRIM_MACHINE (1)
+/* @brief Has external clock monitor (register bit C6[CME]). */
+#define FSL_FEATURE_MCG_HAS_EXTERNAL_CLOCK_MONITOR (1)
+/* @brief Has low frequency internal reference clock (IRC) (registers LTRIMRNG, LFRIM, LSTRIM and bit MC[LIRC_DIV2]). */
+#define FSL_FEATURE_MCG_HAS_LOW_FREQ_IRC (0)
+/* @brief Has high frequency internal reference clock (IRC) (registers HCTRIM, HTTRIM, HFTRIM and bit MC[HIRCEN]). */
+#define FSL_FEATURE_MCG_HAS_HIGH_FREQ_IRC (0)
+/* @brief Has PEI mode or PBI mode. */
+#define FSL_FEATURE_MCG_HAS_PLL_INTERNAL_MODE (0)
+/* @brief Reset clock mode is BLPI. */
+#define FSL_FEATURE_MCG_RESET_IS_BLPI (0)
+
+/* MMDVSQ module features */
+
+/* No feature definitions */
+
+/* interrupt module features */
+
+/* @brief Lowest interrupt request number. */
+#define FSL_FEATURE_INTERRUPT_IRQ_MIN (-14)
+/* @brief Highest interrupt request number. */
+#define FSL_FEATURE_INTERRUPT_IRQ_MAX (31)
+
+/* OSC module features */
+
+/* @brief Has OSC1 external oscillator. */
+#define FSL_FEATURE_OSC_HAS_OSC1 (0)
+/* @brief Has OSC0 external oscillator. */
+#define FSL_FEATURE_OSC_HAS_OSC0 (1)
+/* @brief Has OSC external oscillator (without index). */
+#define FSL_FEATURE_OSC_HAS_OSC (0)
+/* @brief Number of OSC external oscillators. */
+#define FSL_FEATURE_OSC_OSC_COUNT (1)
+/* @brief Has external reference clock divider (register bit field DIV[ERPS]). */
+#define FSL_FEATURE_OSC_HAS_EXT_REF_CLOCK_DIVIDER (0)
+
+/* PDB module features */
+
+/* @brief Has DAC support. */
+#define FSL_FEATURE_PDB_HAS_DAC (1)
+/* @brief Has shared interrupt handler (has not individual interrupt handler for each channel). */
+#define FSL_FEATURE_PDB_HAS_SHARED_IRQ_HANDLER (0)
+/* @brief PDB channel number). */
+#define FSL_FEATURE_PDB_CHANNEL_COUNT (2)
+/* @brief Channel pre-trigger nunmber (related to number of registers CHmDLYn). */
+#define FSL_FEATURE_PDB_CHANNEL_PRE_TRIGGER_COUNT (2)
+/* @brief DAC interval trigger number). */
+#define FSL_FEATURE_PDB_DAC_INTERVAL_TRIGGER_COUNT (1)
+/* @brief Pulse out number). */
+#define FSL_FEATURE_PDB_PULSE_OUT_COUNT (2)
+
+/* PMC module features */
+
+/* @brief Has Bandgap Enable In VLPx Operation support. */
+#define FSL_FEATURE_PMC_HAS_BGEN (1)
+/* @brief Has Bandgap Buffer Enable. */
+#define FSL_FEATURE_PMC_HAS_BGBE (1)
+/* @brief Has Bandgap Buffer Drive Select. */
+#define FSL_FEATURE_PMC_HAS_BGBDS (0)
+/* @brief Has Low-Voltage Detect Voltage Select support. */
+#define FSL_FEATURE_PMC_HAS_LVDV (1)
+/* @brief Has Low-Voltage Warning Voltage Select support. */
+#define FSL_FEATURE_PMC_HAS_LVWV (1)
+/* @brief Has LPO. */
+#define FSL_FEATURE_PMC_HAS_LPO (0)
+/* @brief Has VLPx option PMC_REGSC[VLPO]. */
+#define FSL_FEATURE_PMC_HAS_VLPO (0)
+/* @brief Has acknowledge isolation support. */
+#define FSL_FEATURE_PMC_HAS_ACKISO (1)
+/* @brief Has Regulator In Full Performance Mode Status Bit PMC_REGSC[REGFPM]. */
+#define FSL_FEATURE_PMC_HAS_REGFPM (0)
+/* @brief Has Regulator In Run Regulation Status Bit PMC_REGSC[REGONS]. */
+#define FSL_FEATURE_PMC_HAS_REGONS (1)
+/* @brief Has PMC_HVDSC1. */
+#define FSL_FEATURE_PMC_HAS_HVDSC1 (0)
+/* @brief Has PMC_PARAM. */
+#define FSL_FEATURE_PMC_HAS_PARAM (0)
+/* @brief Has PMC_VERID. */
+#define FSL_FEATURE_PMC_HAS_VERID (0)
+
+/* PORT module features */
+
+/* @brief Has control lock (register bit PCR[LK]). */
+#define FSL_FEATURE_PORT_HAS_PIN_CONTROL_LOCK (0)
+/* @brief Has open drain control (register bit PCR[ODE]). */
+#define FSL_FEATURE_PORT_HAS_OPEN_DRAIN (0)
+/* @brief Has digital filter (registers DFER, DFCR and DFWR). */
+#define FSL_FEATURE_PORT_HAS_DIGITAL_FILTER (0)
+/* @brief Has DMA request (register bit field PCR[IRQC] values). */
+#define FSL_FEATURE_PORT_HAS_DMA_REQUEST (1)
+/* @brief Has pull resistor selection available. */
+#define FSL_FEATURE_PORT_HAS_PULL_SELECTION (1)
+/* @brief Has pull resistor enable (register bit PCR[PE]). */
+#define FSL_FEATURE_PORT_HAS_PULL_ENABLE (1)
+/* @brief Has slew rate control (register bit PCR[SRE]). */
+#define FSL_FEATURE_PORT_HAS_SLEW_RATE (1)
+/* @brief Has passive filter (register bit field PCR[PFE]). */
+#define FSL_FEATURE_PORT_HAS_PASSIVE_FILTER (1)
+/* @brief Has drive strength control (register bit PCR[DSE]). */
+#define FSL_FEATURE_PORT_HAS_DRIVE_STRENGTH (1)
+/* @brief Has separate drive strength register (HDRVE). */
+#define FSL_FEATURE_PORT_HAS_DRIVE_STRENGTH_REGISTER (0)
+/* @brief Has glitch filter (register IOFLT). */
+#define FSL_FEATURE_PORT_HAS_GLITCH_FILTER (0)
+/* @brief Defines width of PCR[MUX] field. */
+#define FSL_FEATURE_PORT_PCR_MUX_WIDTH (3)
+/* @brief Defines whether PCR[IRQC] bit-field has flag states. */
+#define FSL_FEATURE_PORT_HAS_IRQC_FLAG (0)
+/* @brief Defines whether PCR[IRQC] bit-field has trigger states. */
+#define FSL_FEATURE_PORT_HAS_IRQC_TRIGGER (0)
+
+/* RCM module features */
+
+/* @brief Has Loss-of-Lock Reset support. */
+#define FSL_FEATURE_RCM_HAS_LOL (0)
+/* @brief Has Loss-of-Clock Reset support. */
+#define FSL_FEATURE_RCM_HAS_LOC (1)
+/* @brief Has JTAG generated Reset support. */
+#define FSL_FEATURE_RCM_HAS_JTAG (0)
+/* @brief Has EzPort generated Reset support. */
+#define FSL_FEATURE_RCM_HAS_EZPORT (0)
+/* @brief Has bit-field indicating EZP_MS_B pin state during last reset. */
+#define FSL_FEATURE_RCM_HAS_EZPMS (0)
+/* @brief Has boot ROM configuration, MR[BOOTROM], FM[FORCEROM] */
+#define FSL_FEATURE_RCM_HAS_BOOTROM (0)
+/* @brief Has sticky system reset status register RCM_SSRS0 and RCM_SSRS1. */
+#define FSL_FEATURE_RCM_HAS_SSRS (0)
+/* @brief Has Version ID Register (RCM_VERID). */
+#define FSL_FEATURE_RCM_HAS_VERID (0)
+/* @brief Has Parameter Register (RCM_PARAM). */
+#define FSL_FEATURE_RCM_HAS_PARAM (0)
+/* @brief Has Reset Interrupt Enable Register RCM_SRIE. */
+#define FSL_FEATURE_RCM_HAS_SRIE (0)
+/* @brief Width of registers of the RCM. */
+#define FSL_FEATURE_RCM_REG_WIDTH (8)
+/* @brief Has Core 1 generated Reset support RCM_SRS[CORE1] */
+#define FSL_FEATURE_RCM_HAS_CORE1 (0)
+/* @brief Has MDM-AP system reset support RCM_SRS1[MDM_AP] */
+#define FSL_FEATURE_RCM_HAS_MDM_AP (1)
+/* @brief Has wakeup reset feature. Register bit SRS[WAKEUP]. */
+#define FSL_FEATURE_RCM_HAS_WAKEUP (1)
+
+/* SIM module features */
+
+/* @brief Has USB FS divider. */
+#define FSL_FEATURE_SIM_USBFS_USE_SPECIAL_DIVIDER (0)
+/* @brief Is PLL clock divided by 2 before MCG PLL/FLL clock selection. */
+#define FSL_FEATURE_SIM_PLLCLK_USE_SPECIAL_DIVIDER (0)
+/* @brief Has RAM size specification (register bit field SOPT1[RAMSIZE]). */
+#define FSL_FEATURE_SIM_OPT_HAS_RAMSIZE (0)
+/* @brief Has 32k oscillator clock output (register bit SOPT1[OSC32KOUT]). */
+#define FSL_FEATURE_SIM_OPT_HAS_OSC32K_OUT (0)
+/* @brief Has 32k oscillator clock selection (register bit field SOPT1[OSC32KSEL]). */
+#define FSL_FEATURE_SIM_OPT_HAS_OSC32K_SELECTION (1)
+/* @brief 32k oscillator clock selection width (width of register bit field SOPT1[OSC32KSEL]). */
+#define FSL_FEATURE_SIM_OPT_OSC32K_SELECTION_WIDTH (2)
+/* @brief Has RTC clock output selection (register bit SOPT2[RTCCLKOUTSEL]). */
+#define FSL_FEATURE_SIM_OPT_HAS_RTC_CLOCK_OUT_SELECTION (0)
+/* @brief Has USB voltage regulator (register bits SOPT1[USBVSTBY], SOPT1[USBSSTBY], SOPT1[USBREGEN], SOPT1CFG[URWE], SOPT1CFG[UVSWE], SOPT1CFG[USSWE]). */
+#define FSL_FEATURE_SIM_OPT_HAS_USB_VOLTAGE_REGULATOR (0)
+/* @brief USB has integrated PHY (register bits USBPHYCTL[USBVREGSEL], USBPHYCTL[USBVREGPD], USBPHYCTL[USB3VOUTTRG], USBPHYCTL[USBDISILIM], SOPT2[USBSLSRC], SOPT2[USBREGEN]). */
+#define FSL_FEATURE_SIM_OPT_HAS_USB_PHY (0)
+/* @brief Has PTD7 pad drive strength control (register bit SOPT2[PTD7PAD]). */
+#define FSL_FEATURE_SIM_OPT_HAS_PTD7PAD (0)
+/* @brief Has FlexBus security level selection (register bit SOPT2[FBSL]). */
+#define FSL_FEATURE_SIM_OPT_HAS_FBSL (0)
+/* @brief Has number of FlexBus hold cycle before FlexBus can release bus (register bit SOPT6[PCR]). */
+#define FSL_FEATURE_SIM_OPT_HAS_PCR (0)
+/* @brief Has number of NFC hold cycle in case of FlexBus request (register bit SOPT6[MCC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_MCC (0)
+/* @brief Has UART open drain enable (register bits UARTnODE, where n is a number, in register SOPT5). */
+#define FSL_FEATURE_SIM_OPT_HAS_ODE (1)
+/* @brief Number of LPUART modules (number of register bits LPUARTn, where n is a number, in register SCGC5). */
+#define FSL_FEATURE_SIM_OPT_LPUART_COUNT (0)
+/* @brief Number of UART modules (number of register bits UARTn, where n is a number, in register SCGC4). */
+#define FSL_FEATURE_SIM_OPT_UART_COUNT (2)
+/* @brief Has UART0 open drain enable (register bit SOPT5[UART0ODE]). */
+#define FSL_FEATURE_SIM_OPT_HAS_UART0_ODE (1)
+/* @brief Has UART1 open drain enable (register bit SOPT5[UART1ODE]). */
+#define FSL_FEATURE_SIM_OPT_HAS_UART1_ODE (1)
+/* @brief Has UART2 open drain enable (register bit SOPT5[UART2ODE]). */
+#define FSL_FEATURE_SIM_OPT_HAS_UART2_ODE (0)
+/* @brief Has LPUART0 open drain enable (register bit SOPT5[LPUART0ODE]). */
+#define FSL_FEATURE_SIM_OPT_HAS_LPUART0_ODE (0)
+/* @brief Has LPUART1 open drain enable (register bit SOPT5[LPUART1ODE]). */
+#define FSL_FEATURE_SIM_OPT_HAS_LPUART1_ODE (0)
+/* @brief Has CMT/UART pad drive strength control (register bit SOPT2[CMTUARTPAD]). */
+#define FSL_FEATURE_SIM_OPT_HAS_CMTUARTPAD (0)
+/* @brief Has LPUART0 transmit data source selection (register bit SOPT5[LPUART0TXSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_LPUART0_TX_SRC (0)
+/* @brief Has LPUART0 receive data source selection (register bit SOPT5[LPUART0RXSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_LPUART0_RX_SRC (0)
+/* @brief Has LPUART1 transmit data source selection (register bit SOPT5[LPUART1TXSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_LPUART1_TX_SRC (0)
+/* @brief Has LPUART1 receive data source selection (register bit SOPT5[LPUART1RXSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_LPUART1_RX_SRC (0)
+/* @brief Has UART0 transmit data source selection (register bit SOPT5[UART0TXSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_UART0_TX_SRC (1)
+/* @brief UART0 transmit data source selection width (width of register bit SOPT5[UART0TXSRC]). */
+#define FSL_FEATURE_SIM_OPT_UART0_TX_SRC_WIDTH (2)
+/* @brief Has UART0 receive data source selection (register bit SOPT5[UART0RXSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_UART0_RX_SRC (1)
+/* @brief UART0 receive data source selection width (width of register bit SOPT5[UART0RXSRC]). */
+#define FSL_FEATURE_SIM_OPT_UART0_RX_SRC_WIDTH (2)
+/* @brief Has UART1 transmit data source selection (register bit SOPT5[UART1TXSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_UART1_TX_SRC (1)
+/* @brief Has UART1 receive data source selection (register bit SOPT5[UART1RXSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_UART1_RX_SRC (1)
+/* @brief UART1 receive data source selection width (width of register bit SOPT5[UART1RXSRC]). */
+#define FSL_FEATURE_SIM_OPT_UART1_RX_SRC_WIDTH (2)
+/* @brief Has FTM module(s) configuration. */
+#define FSL_FEATURE_SIM_OPT_HAS_FTM (1)
+/* @brief Number of FTM modules. */
+#define FSL_FEATURE_SIM_OPT_FTM_COUNT (3)
+/* @brief Number of FTM triggers with selectable source. */
+#define FSL_FEATURE_SIM_OPT_FTM_TRIGGER_COUNT (2)
+/* @brief Has FTM0 triggers source selection (register bits SOPT4[FTM0TRGnSRC], where n is a number). */
+#define FSL_FEATURE_SIM_OPT_HAS_FTM0_TRIGGER (1)
+/* @brief Has FTM3 triggers source selection (register bits SOPT4[FTM3TRGnSRC], where n is a number). */
+#define FSL_FEATURE_SIM_OPT_HAS_FTM3_TRIGGER (0)
+/* @brief Has FTM1 channel 0 input capture source selection (register bit SOPT4[FTM1CH0SRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_FTM1_CHANNELS (1)
+/* @brief Has FTM2 channel 0 input capture source selection (register bit SOPT4[FTM2CH0SRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_FTM2_CHANNELS (1)
+/* @brief Has FTM3 channel 0 input capture source selection (register bit SOPT4[FTM3CH0SRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_FTM3_CHANNELS (0)
+/* @brief Has FTM2 channel 1 input capture source selection (register bit SOPT4[FTM2CH1SRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_FTM2_CHANNEL1 (1)
+/* @brief Number of configurable FTM0 fault detection input (number of register bits SOPT4[FTM0FLTn], where n is a number starting from zero). */
+#define FSL_FEATURE_SIM_OPT_FTM0_FAULT_COUNT (2)
+/* @brief Number of configurable FTM1 fault detection input (number of register bits SOPT4[FTM1FLTn], where n is a number starting from zero). */
+#define FSL_FEATURE_SIM_OPT_FTM1_FAULT_COUNT (1)
+/* @brief Number of configurable FTM2 fault detection input (number of register bits SOPT4[FTM2FLTn], where n is a number starting from zero). */
+#define FSL_FEATURE_SIM_OPT_FTM2_FAULT_COUNT (1)
+/* @brief Number of configurable FTM3 fault detection input (number of register bits SOPT4[FTM3FLTn], where n is a number starting from zero). */
+#define FSL_FEATURE_SIM_OPT_FTM3_FAULT_COUNT (0)
+/* @brief Has FTM hardware trigger 0 software synchronization (register bit SOPT8[FTMnSYNCBIT], where n is a module instance index). */
+#define FSL_FEATURE_SIM_OPT_HAS_FTM_TRIGGER_SYNC (1)
+/* @brief Has FTM channels output source selection (register bit SOPT8[FTMxOCHnSRC], where x is a module instance index and n is a channel index). */
+#define FSL_FEATURE_SIM_OPT_HAS_FTM_CHANNELS_OUTPUT_SRC (1)
+/* @brief Has TPM module(s) configuration. */
+#define FSL_FEATURE_SIM_OPT_HAS_TPM (0)
+/* @brief The highest TPM module index. */
+#define FSL_FEATURE_SIM_OPT_MAX_TPM_INDEX (0)
+/* @brief Has TPM module with index 0. */
+#define FSL_FEATURE_SIM_OPT_HAS_TPM0 (0)
+/* @brief Has TPM0 clock selection (register bit field SOPT4[TPM0CLKSEL]). */
+#define FSL_FEATURE_SIM_OPT_HAS_TPM0_CLK_SEL (0)
+/* @brief Is TPM channels configuration in the SOPT4 (not SOPT9) register (register bits TPMnCH0SRC, TPMnCLKSEL, where n is a module instance index). */
+#define FSL_FEATURE_SIM_OPT_HAS_TPM_CHANNELS_CONFIG_IN_SOPT4_REG (0)
+/* @brief Has TPM1 channel 0 input capture source selection (register bit field SOPT4[TPM1CH0SRC] or SOPT9[TPM1CH0SRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_TPM1_CH0_SRC_SELECTION (0)
+/* @brief Has TPM1 clock selection (register bit field SOPT4[TPM1CLKSEL]). */
+#define FSL_FEATURE_SIM_OPT_HAS_TPM1_CLK_SEL (0)
+/* @brief TPM1 channel 0 input capture source selection width (width of register bit field SOPT4[TPM1CH0SRC] or SOPT9[TPM1CH0SRC]). */
+#define FSL_FEATURE_SIM_OPT_TPM1_CH0_SRC_SELECTION_WIDTH (0)
+/* @brief Has TPM2 channel 0 input capture source selection (register bit field SOPT4[TPM2CH0SRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_TPM2_CH0_SRC_SELECTION (0)
+/* @brief Has TPM2 clock selection (register bit field SOPT4[TPM2CLKSEL]). */
+#define FSL_FEATURE_SIM_OPT_HAS_TPM2_CLK_SEL (0)
+/* @brief Has PLL/FLL clock selection (register bit field SOPT2[PLLFLLSEL]). */
+#define FSL_FEATURE_SIM_OPT_HAS_PLL_FLL_SELECTION (0)
+/* @brief PLL/FLL clock selection width (width of register bit field SOPT2[PLLFLLSEL]). */
+#define FSL_FEATURE_SIM_OPT_PLL_FLL_SELECTION_WIDTH (0)
+/* @brief Has NFC clock source selection (register bit SOPT2[NFCSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_NFCSRC (0)
+/* @brief Has eSDHC clock source selection (register bit SOPT2[ESDHCSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_ESDHCSRC (0)
+/* @brief Has SDHC clock source selection (register bit SOPT2[SDHCSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_SDHCSRC (0)
+/* @brief Has LCDC clock source selection (register bits SOPT2[LCDCSRC], SOPT2[LCDC_CLKSEL]). */
+#define FSL_FEATURE_SIM_OPT_HAS_LCDCSRC (0)
+/* @brief Has ENET timestamp clock source selection (register bit SOPT2[TIMESRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_TIMESRC (0)
+/* @brief Has ENET RMII clock source selection (register bit SOPT2[RMIISRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_RMIISRC (0)
+/* @brief Has USB clock source selection (register bit SOPT2[USBSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_USBSRC (0)
+/* @brief Has USB FS clock source selection (register bit SOPT2[USBFSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_USBFSRC (0)
+/* @brief Has USB HS clock source selection (register bit SOPT2[USBHSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_USBHSRC (0)
+/* @brief Has LPUART clock source selection (register bit SOPT2[LPUARTSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_LPUARTSRC (0)
+/* @brief Has LPUART0 clock source selection (register bit SOPT2[LPUART0SRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_LPUART0SRC (0)
+/* @brief Has LPUART1 clock source selection (register bit SOPT2[LPUART1SRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_LPUART1SRC (0)
+/* @brief Has FLEXIOSRC clock source selection (register bit SOPT2[FLEXIOSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_FLEXIOSRC (0)
+/* @brief Has UART0 clock source selection (register bit SOPT2[UART0SRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_UART0SRC (0)
+/* @brief Has TPM clock source selection (register bit SOPT2[TPMSRC]). */
+#define FSL_FEATURE_SIM_OPT_HAS_TPMSRC (0)
+/* @brief Has debug trace clock selection (register bit SOPT2[TRACECLKSEL]). */
+#define FSL_FEATURE_SIM_OPT_HAS_TRACE_CLKSEL (0)
+/* @brief Number of ADC modules (register bits SOPT7[ADCnTRGSEL], SOPT7[ADCnPRETRGSEL], SOPT7[ADCnALTTRGSEL], where n is a module instance index). */
+#define FSL_FEATURE_SIM_OPT_ADC_COUNT (2)
+/* @brief ADC0 alternate trigger enable width (width of bit field ADC0ALTTRGEN of register SOPT7). */
+#define FSL_FEATURE_SIM_OPT_ADC0ALTTRGEN_WIDTH (1)
+/* @brief ADC1 alternate trigger enable width (width of bit field ADC1ALTTRGEN of register SOPT7). */
+#define FSL_FEATURE_SIM_OPT_ADC1ALTTRGEN_WIDTH (1)
+/* @brief ADC2 alternate trigger enable width (width of bit field ADC2ALTTRGEN of register SOPT7). */
+#define FSL_FEATURE_SIM_OPT_ADC2ALTTRGEN_WIDTH (0)
+/* @brief ADC3 alternate trigger enable width (width of bit field ADC3ALTTRGEN of register SOPT7). */
+#define FSL_FEATURE_SIM_OPT_ADC3ALTTRGEN_WIDTH (0)
+/* @brief HSADC0 converter A alternate trigger enable width (width of bit field HSADC0AALTTRGEN of register SOPT7). */
+#define FSL_FEATURE_SIM_OPT_HSADC0AALTTRGEN_WIDTH (0)
+/* @brief HSADC1 converter A alternate trigger enable width (width of bit field HSADC1AALTTRGEN of register SOPT7). */
+#define FSL_FEATURE_SIM_OPT_HSADC1AALTTRGEN_WIDTH (0)
+/* @brief ADC converter A alternate trigger enable width (width of bit field ADCAALTTRGEN of register SOPT7). */
+#define FSL_FEATURE_SIM_OPT_ADCAALTTRGEN_WIDTH (0)
+/* @brief HSADC0 converter B alternate trigger enable width (width of bit field HSADC0BALTTRGEN of register SOPT7). */
+#define FSL_FEATURE_SIM_OPT_HSADC0BALTTRGEN_WIDTH (0)
+/* @brief HSADC1 converter B alternate trigger enable width (width of bit field HSADC1BALTTRGEN of register SOPT7). */
+#define FSL_FEATURE_SIM_OPT_HSADC1BALTTRGEN_WIDTH (0)
+/* @brief ADC converter B alternate trigger enable width (width of bit field ADCBALTTRGEN of register SOPT7). */
+#define FSL_FEATURE_SIM_OPT_ADCBALTTRGEN_WIDTH (0)
+/* @brief Has clock 2 output divider (register bit field CLKDIV1[OUTDIV2]). */
+#define FSL_FEATURE_SIM_DIVIDER_HAS_OUTDIV2 (0)
+/* @brief Has clock 3 output divider (register bit field CLKDIV1[OUTDIV3]). */
+#define FSL_FEATURE_SIM_DIVIDER_HAS_OUTDIV3 (0)
+/* @brief Has clock 4 output divider (register bit field CLKDIV1[OUTDIV4]). */
+#define FSL_FEATURE_SIM_DIVIDER_HAS_OUTDIV4 (1)
+/* @brief Clock 4 output divider width (width of register bit field CLKDIV1[OUTDIV4]). */
+#define FSL_FEATURE_SIM_DIVIDER_OUTDIV4_WIDTH (3)
+/* @brief Has clock 5 output divider (register bit field CLKDIV1[OUTDIV5]). */
+#define FSL_FEATURE_SIM_DIVIDER_HAS_OUTDIV5 (1)
+/* @brief Has USB clock divider (register bit field CLKDIV2[USBDIV] and CLKDIV2[USBFRAC]). */
+#define FSL_FEATURE_SIM_DIVIDER_HAS_USBDIV (0)
+/* @brief Has USB FS clock divider (register bit field CLKDIV2[USBFSDIV] and CLKDIV2[USBFSFRAC]). */
+#define FSL_FEATURE_SIM_DIVIDER_HAS_USBFSDIV (0)
+/* @brief Has USB HS clock divider (register bit field CLKDIV2[USBHSDIV] and CLKDIV2[USBHSFRAC]). */
+#define FSL_FEATURE_SIM_DIVIDER_HAS_USBHSDIV (0)
+/* @brief Has PLL/FLL clock divider (register bit field CLKDIV3[PLLFLLDIV] and CLKDIV3[PLLFLLFRAC]). */
+#define FSL_FEATURE_SIM_DIVIDER_HAS_PLLFLLDIV (0)
+/* @brief Has LCDC clock divider (register bit field CLKDIV3[LCDCDIV] and CLKDIV3[LCDCFRAC]). */
+#define FSL_FEATURE_SIM_DIVIDER_HAS_LCDCDIV (0)
+/* @brief Has trace clock divider (register bit field CLKDIV4[TRACEDIV] and CLKDIV4[TRACEFRAC]). */
+#define FSL_FEATURE_SIM_DIVIDER_HAS_TRACEDIV (0)
+/* @brief Has NFC clock divider (register bit field CLKDIV4[NFCDIV] and CLKDIV4[NFCFRAC]). */
+#define FSL_FEATURE_SIM_DIVIDER_HAS_NFCDIV (0)
+/* @brief Has Kinetis family ID (register bit field SDID[FAMILYID]). */
+#define FSL_FEATURE_SIM_SDID_HAS_FAMILYID (0)
+/* @brief Has Kinetis family ID (register bit field SDID[FAMID]). */
+#define FSL_FEATURE_SIM_SDID_HAS_FAMID (1)
+/* @brief Has Kinetis sub-family ID (register bit field SDID[SUBFAMID]). */
+#define FSL_FEATURE_SIM_SDID_HAS_SUBFAMID (1)
+/* @brief Has Kinetis series ID (register bit field SDID[SERIESID]). */
+#define FSL_FEATURE_SIM_SDID_HAS_SERIESID (0)
+/* @brief Has device die ID (register bit field SDID[DIEID]). */
+#define FSL_FEATURE_SIM_SDID_HAS_DIEID (1)
+/* @brief Has system SRAM size specifier (register bit field SDID[SRAMSIZE]). */
+#define FSL_FEATURE_SIM_SDID_HAS_SRAMSIZE (1)
+/* @brief Has flash mode (register bit FCFG1[FLASHDOZE]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_FLASHDOZE (1)
+/* @brief Has flash disable (register bit FCFG1[FLASHDIS]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_FLASHDIS (1)
+/* @brief Has FTFE disable (register bit FCFG1[FTFDIS]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_FTFDIS (0)
+/* @brief Has FlexNVM size specifier (register bit field FCFG1[NVMSIZE]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_NVMSIZE (0)
+/* @brief Has EEPROM size specifier (register bit field FCFG1[EESIZE]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_EESIZE (0)
+/* @brief Has FlexNVM partition (register bit field FCFG1[DEPART]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_DEPART (0)
+/* @brief Maximum flash address block 0 address specifier (register bit field FCFG2[MAXADDR0]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_MAXADDR0 (0)
+/* @brief Maximum flash address block 1 address specifier (register bit field FCFG2[MAXADDR1]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_MAXADDR1 (0)
+/* @brief Maximum flash address block 0 or 1 address specifier (register bit field FCFG2[MAXADDR01]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_MAXADDR01 (0)
+/* @brief Maximum flash address block 2 or 3 address specifier (register bit field FCFG2[MAXADDR23]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_MAXADDR23 (0)
+/* @brief Has program flash availability specifier (register bit FCFG2[PFLSH]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_PFLSH (0)
+/* @brief Has program flash swapping (register bit FCFG2[SWAPPFLSH]). */
+#define FSL_FEATURE_SIM_FCFG_HAS_PFLSH_SWAP (0)
+/* @brief Has miscellanious control register (register MCR). */
+#define FSL_FEATURE_SIM_HAS_MISC_CONTROLS (0)
+/* @brief Has COP watchdog (registers COPC and SRVCOP). */
+#define FSL_FEATURE_SIM_HAS_COP_WATCHDOG (0)
+/* @brief Has COP watchdog stop (register bits COPC[COPSTPEN], COPC[COPDBGEN] and COPC[COPCLKSEL]). */
+#define FSL_FEATURE_SIM_HAS_COP_STOP (0)
+/* @brief Has LLWU clock gate bit (e.g SIM_SCGC4). */
+#define FSL_FEATURE_SIM_HAS_SCGC_LLWU (0)
+/* @brief Has UIDH registers. */
+#define FSL_FEATURE_SIM_HAS_UIDH (0)
+/* @brief Has UIDM registers. */
+#define FSL_FEATURE_SIM_HAS_UIDM (0)
+
+/* SMC module features */
+
+/* @brief Has partial stop option (register bit STOPCTRL[PSTOPO]). */
+#define FSL_FEATURE_SMC_HAS_PSTOPO (1)
+/* @brief Has LPO power option (register bit STOPCTRL[LPOPO]). */
+#define FSL_FEATURE_SMC_HAS_LPOPO (1)
+/* @brief Has POR power option (register bit STOPCTRL[PORPO] or VLLSCTRL[PORPO]). */
+#define FSL_FEATURE_SMC_HAS_PORPO (1)
+/* @brief Has low power wakeup on interrupt (register bit PMCTRL[LPWUI]). */
+#define FSL_FEATURE_SMC_HAS_LPWUI (0)
+/* @brief Has LLS or VLLS mode control (register bit STOPCTRL[LLSM]). */
+#define FSL_FEATURE_SMC_HAS_LLS_SUBMODE (0)
+/* @brief Has VLLS mode control (register bit VLLSCTRL[VLLSM]). */
+#define FSL_FEATURE_SMC_USE_VLLSCTRL_REG (0)
+/* @brief Has VLLS mode control (register bit STOPCTRL[VLLSM]). */
+#define FSL_FEATURE_SMC_USE_STOPCTRL_VLLSM (1)
+/* @brief Has RAM partition 2 power option (register bit STOPCTRL[RAM2PO]). */
+#define FSL_FEATURE_SMC_HAS_RAM2_POWER_OPTION (0)
+/* @brief Has high speed run mode (register bit PMPROT[AHSRUN]). */
+#define FSL_FEATURE_SMC_HAS_HIGH_SPEED_RUN_MODE (0)
+/* @brief Has low leakage stop mode (register bit PMPROT[ALLS]). */
+#define FSL_FEATURE_SMC_HAS_LOW_LEAKAGE_STOP_MODE (0)
+/* @brief Has very low leakage stop mode (register bit PMPROT[AVLLS]). */
+#define FSL_FEATURE_SMC_HAS_VERY_LOW_LEAKAGE_STOP_MODE (1)
+/* @brief Has stop submode. */
+#define FSL_FEATURE_SMC_HAS_SUB_STOP_MODE (1)
+/* @brief Has stop submode 0(VLLS0). */
+#define FSL_FEATURE_SMC_HAS_STOP_SUBMODE0 (1)
+/* @brief Has stop submode 1(VLLS1). */
+#define FSL_FEATURE_SMC_HAS_STOP_SUBMODE1 (1)
+/* @brief Has stop submode 2(VLLS2). */
+#define FSL_FEATURE_SMC_HAS_STOP_SUBMODE2 (0)
+/* @brief Has SMC_PARAM. */
+#define FSL_FEATURE_SMC_HAS_PARAM (0)
+/* @brief Has SMC_VERID. */
+#define FSL_FEATURE_SMC_HAS_VERID (0)
+/* @brief Has stop abort flag (register bit PMCTRL[STOPA]). */
+#define FSL_FEATURE_SMC_HAS_PMCTRL_STOPA (1)
+/* @brief Has tamper reset (register bit SRS[TAMPER]). */
+#define FSL_FEATURE_SMC_HAS_SRS_TAMPER (0)
+/* @brief Has security violation reset (register bit SRS[SECVIO]). */
+#define FSL_FEATURE_SMC_HAS_SRS_SECVIO (0)
+/* @brief Width of SMC registers. */
+#define FSL_FEATURE_SMC_REG_WIDTH (8)
+
+/* DSPI module features */
+
+    /* @brief Receive/transmit FIFO size in number of items. */
+    #define FSL_FEATURE_DSPI_FIFO_SIZEn(x) (4)
+    /* @brief Maximum transfer data width in bits. */
+    #define FSL_FEATURE_DSPI_MAX_DATA_WIDTH (16)
+    /* @brief Maximum number of chip select pins. (Reflects the width of register bit field PUSHR[PCS].) */
+    #define FSL_FEATURE_DSPI_MAX_CHIP_SELECT_COUNT (5)
+    /* @brief Number of chip select pins. */
+    #define FSL_FEATURE_DSPI_CHIP_SELECT_COUNT (4)
+    /* @brief Number of CTAR registers. */
+    #define FSL_FEATURE_DSPI_CTAR_COUNT (2)
+    /* @brief Has chip select strobe capability on the PCS5 pin. */
+    #define FSL_FEATURE_DSPI_HAS_CHIP_SELECT_STROBE (0)
+    /* @brief Has separated TXDATA and CMD FIFOs (register SREX). */
+    #define FSL_FEATURE_DSPI_HAS_SEPARATE_TXDATA_CMD_FIFO (1)
+    /* @brief Has 16-bit data transfer support. */
+    #define FSL_FEATURE_DSPI_16BIT_TRANSFERS (1)
+    /* @brief Has separate DMA RX and TX requests. */
+    #define FSL_FEATURE_DSPI_HAS_SEPARATE_DMA_RX_TX_REQn(x) (1)
+
+/* SysTick module features */
+
+/* @brief Systick has external reference clock. */
+#define FSL_FEATURE_SYSTICK_HAS_EXT_REF (1)
+/* @brief Systick external reference clock is core clock divided by this value. */
+#define FSL_FEATURE_SYSTICK_EXT_REF_CORE_DIV (16)
+
+/* UART module features */
+
+/* @brief Has receive FIFO overflow detection (bit field CFIFO[RXOFE]). */
+#define FSL_FEATURE_UART_HAS_IRQ_EXTENDED_FUNCTIONS (1)
+/* @brief Has low power features (can be enabled in wait mode via register bit C1[DOZEEN] or CTRL[DOZEEN] if the registers are 32-bit wide). */
+#define FSL_FEATURE_UART_HAS_LOW_POWER_UART_SUPPORT (0)
+/* @brief Has extended data register ED (or extra flags in the DATA register if the registers are 32-bit wide). */
+#define FSL_FEATURE_UART_HAS_EXTENDED_DATA_REGISTER_FLAGS (1)
+/* @brief Capacity (number of entries) of the transmit/receive FIFO (or zero if no FIFO is available). */
+#define FSL_FEATURE_UART_HAS_FIFO (1)
+/* @brief Hardware flow control (RTS, CTS) is supported. */
+#define FSL_FEATURE_UART_HAS_MODEM_SUPPORT (1)
+/* @brief Infrared (modulation) is supported. */
+#define FSL_FEATURE_UART_HAS_IR_SUPPORT (0)
+/* @brief 2 bits long stop bit is available. */
+#define FSL_FEATURE_UART_HAS_STOP_BIT_CONFIG_SUPPORT (1)
+/* @brief If 10-bit mode is supported. */
+#define FSL_FEATURE_UART_HAS_10BIT_DATA_SUPPORT (1)
+/* @brief Baud rate fine adjustment is available. */
+#define FSL_FEATURE_UART_HAS_BAUD_RATE_FINE_ADJUST_SUPPORT (1)
+/* @brief Baud rate oversampling is available (has bit fields C4[OSR], C5[BOTHEDGE], C5[RESYNCDIS] or BAUD[OSR], BAUD[BOTHEDGE], BAUD[RESYNCDIS] if the registers are 32-bit wide). */
+#define FSL_FEATURE_UART_HAS_BAUD_RATE_OVER_SAMPLING_SUPPORT (0)
+/* @brief Baud rate oversampling is available. */
+#define FSL_FEATURE_UART_HAS_RX_RESYNC_SUPPORT (0)
+/* @brief Baud rate oversampling is available. */
+#define FSL_FEATURE_UART_HAS_BOTH_EDGE_SAMPLING_SUPPORT (0)
+/* @brief Peripheral type. */
+#define FSL_FEATURE_UART_IS_SCI (0)
+/* @brief Capacity (number of entries) of the transmit/receive FIFO (or zero if no FIFO is available). */
+#define FSL_FEATURE_UART_FIFO_SIZEn(x) \
+    (((x) == UART0) ? (8) : \
+    (((x) == UART1) ? (1) : (-1)))
+/* @brief Supports two match addresses to filter incoming frames. */
+#define FSL_FEATURE_UART_HAS_ADDRESS_MATCHING (1)
+/* @brief Has transmitter/receiver DMA enable bits C5[TDMAE]/C5[RDMAE] (or BAUD[TDMAE]/BAUD[RDMAE] if the registers are 32-bit wide). */
+#define FSL_FEATURE_UART_HAS_DMA_ENABLE (0)
+/* @brief Has transmitter/receiver DMA select bits C4[TDMAS]/C4[RDMAS], resp. C5[TDMAS]/C5[RDMAS] if IS_SCI = 0. */
+#define FSL_FEATURE_UART_HAS_DMA_SELECT (1)
+/* @brief Data character bit order selection is supported (bit field S2[MSBF] or STAT[MSBF] if the registers are 32-bit wide). */
+#define FSL_FEATURE_UART_HAS_BIT_ORDER_SELECT (1)
+/* @brief Has smart card (ISO7816 protocol) support and no improved smart card support. */
+#define FSL_FEATURE_UART_HAS_SMART_CARD_SUPPORT (0)
+/* @brief Has improved smart card (ISO7816 protocol) support. */
+#define FSL_FEATURE_UART_HAS_IMPROVED_SMART_CARD_SUPPORT (0)
+/* @brief Has local operation network (CEA709.1-B protocol) support. */
+#define FSL_FEATURE_UART_HAS_LOCAL_OPERATION_NETWORK_SUPPORT (0)
+/* @brief Has 32-bit registers (BAUD, STAT, CTRL, DATA, MATCH, MODIR) instead of 8-bit (BDH, BDL, C1, S1, D, etc.). */
+#define FSL_FEATURE_UART_HAS_32BIT_REGISTERS (0)
+/* @brief Lin break detect available (has bit BDH[LBKDIE]). */
+#define FSL_FEATURE_UART_HAS_LIN_BREAK_DETECT (1)
+/* @brief UART stops in Wait mode available (has bit C1[UARTSWAI]). */
+#define FSL_FEATURE_UART_HAS_WAIT_MODE_OPERATION (1)
+/* @brief Has separate DMA RX and TX requests. */
+#define FSL_FEATURE_UART_HAS_SEPARATE_DMA_RX_TX_REQn(x) (1)
+
+/* WDOG module features */
+
+/* @brief Watchdog is available. */
+#define FSL_FEATURE_WDOG_HAS_WATCHDOG (1)
+/* @brief Has Wait mode support. */
+#define FSL_FEATURE_WDOG_HAS_WAITEN (1)
+
+#endif /* _MKV10Z7_FEATURES_H_ */
+
+
+/* ---- end of MKV10Z7_features.h ---- */
+
+
+#endif /* __FSL_DEVICE_REGISTERS_H__ */
+
+/*******************************************************************************
+ * EOF
+ ******************************************************************************/
 

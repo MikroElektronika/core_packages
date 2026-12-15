@@ -1,7 +1,418 @@
 {
-    "config_registers": [],
+    "config_registers": [
+        {
+            "address": "4007B014",
+            "default": "03000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "06000000",
+                    "key": "SCS",
+                    "label": "System clock source",
+                    "mask": "0F000000",
+                    "settings": [
+                        {
+                            "label": "Slow IRC (SIRC, 8 MHz)",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "Fast IRC (FIRC)",
+                            "value": "03000000"
+                        },
+                        {
+                            "label": "System PLL (SPLL)",
+                            "value": "06000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DIVCORE",
+                    "label": "Core / system clock divider",
+                    "mask": "000F0000",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00010000"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00020000"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00030000"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00040000"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00050000"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00060000"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00070000"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "00090000"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "000A0000"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "000B0000"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "000C0000"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "000D0000"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "000E0000"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "000F0000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000003",
+                    "key": "DIVSLOW",
+                    "label": "Bus / flash clock divider (from the core clock)",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "0000000F"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCG_RCCR",
+            "label": "System clock control (RUN mode; HSRUN above 72 MHz)",
+            "unused": "F0F0FFF0"
+        },
+        {
+            "address": "4007B308",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "RANGE",
+                    "label": "Fast IRC frequency",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "48 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "52 MHz",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "56 MHz",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "60 MHz",
+                            "value": "00000003"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCG_FIRCCFG",
+            "label": "Fast IRC configuration",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "4007B608",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "SOURCE",
+                    "label": "SPLL reference",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Fast IRC (FIRC)",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000300",
+                    "key": "PREDIV",
+                    "label": "Reference divider PREDIV",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000700"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MULT",
+                    "label": "VCO multiplier MULT",
+                    "mask": "001F0000",
+                    "settings": [
+                        {
+                            "label": "x 16",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "x 17",
+                            "value": "00010000"
+                        },
+                        {
+                            "label": "x 18",
+                            "value": "00020000"
+                        },
+                        {
+                            "label": "x 19",
+                            "value": "00030000"
+                        },
+                        {
+                            "label": "x 20",
+                            "value": "00040000"
+                        },
+                        {
+                            "label": "x 21",
+                            "value": "00050000"
+                        },
+                        {
+                            "label": "x 22",
+                            "value": "00060000"
+                        },
+                        {
+                            "label": "x 23",
+                            "value": "00070000"
+                        },
+                        {
+                            "label": "x 24",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "x 25",
+                            "value": "00090000"
+                        },
+                        {
+                            "label": "x 26",
+                            "value": "000A0000"
+                        },
+                        {
+                            "label": "x 27",
+                            "value": "000B0000"
+                        },
+                        {
+                            "label": "x 28",
+                            "value": "000C0000"
+                        },
+                        {
+                            "label": "x 29",
+                            "value": "000D0000"
+                        },
+                        {
+                            "label": "x 30",
+                            "value": "000E0000"
+                        },
+                        {
+                            "label": "x 31",
+                            "value": "000F0000"
+                        },
+                        {
+                            "label": "x 32",
+                            "value": "00100000"
+                        },
+                        {
+                            "label": "x 33",
+                            "value": "00110000"
+                        },
+                        {
+                            "label": "x 34",
+                            "value": "00120000"
+                        },
+                        {
+                            "label": "x 35",
+                            "value": "00130000"
+                        },
+                        {
+                            "label": "x 36",
+                            "value": "00140000"
+                        },
+                        {
+                            "label": "x 37",
+                            "value": "00150000"
+                        },
+                        {
+                            "label": "x 38",
+                            "value": "00160000"
+                        },
+                        {
+                            "label": "x 39",
+                            "value": "00170000"
+                        },
+                        {
+                            "label": "x 40",
+                            "value": "00180000"
+                        },
+                        {
+                            "label": "x 41",
+                            "value": "00190000"
+                        },
+                        {
+                            "label": "x 42",
+                            "value": "001A0000"
+                        },
+                        {
+                            "label": "x 43",
+                            "value": "001B0000"
+                        },
+                        {
+                            "label": "x 44",
+                            "value": "001C0000"
+                        },
+                        {
+                            "label": "x 45",
+                            "value": "001D0000"
+                        },
+                        {
+                            "label": "x 46",
+                            "value": "001E0000"
+                        },
+                        {
+                            "label": "x 47",
+                            "value": "001F0000"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCG_SPLLCFG",
+            "label": "System PLL configuration (VCO = FIRC / PREDIV x MULT, 180-360 MHz; SPLL = VCO / 2)",
+            "unused": "FFE0F8FE"
+        }
+    ],
     "core": "M0+",
     "delay_src_path": "delays/m0+/__lib_delays.c",
     "mcu": "MKL28Z512VLL7",
-    "clock": "1"
+    "clock": 96
 }

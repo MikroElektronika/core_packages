@@ -1,7 +1,123 @@
 {
-    "config_registers": [],
-    "core": "M0",
-    "delay_src_path": "delays/m0/__lib_delays.c",
+    "config_registers": [
+        {
+            "address": "40064000",
+            "default": "00000004",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CLKS",
+                    "label": "ICS output clock (ICSOUTCLK) source",
+                    "mask": "000000C0",
+                    "settings": [
+                        {
+                            "label": "FLL (FEI, IRC x 1024)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Internal reference clock (FBI)",
+                            "value": "00000040"
+                        }
+                    ]
+                },
+                {
+                    "hidden": true,
+                    "init": "00000004",
+                    "key": "IREFS",
+                    "label": "FLL reference",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Internal reference clock",
+                            "value": "00000004"
+                        }
+                    ]
+                }
+            ],
+            "key": "ICS_C1",
+            "label": "ICS control 1 (internal reference, FEI / FBI)",
+            "unused": "FFFFFF3B"
+        },
+        {
+            "address": "40064001",
+            "default": "00000020",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "BDIV",
+                    "label": "ICS output divider (BDIV)",
+                    "mask": "000000E0",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "/ 32",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "/ 64",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "/ 128",
+                            "value": "000000E0"
+                        }
+                    ]
+                }
+            ],
+            "key": "ICS_C2",
+            "label": "ICS control 2",
+            "unused": "FFFFFF1F"
+        },
+        {
+            "address": "40048018",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "BUSDIV",
+                    "label": "Bus clock divider",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SIM_BUSDIV",
+            "label": "Bus clock divider (bus / flash = core / BUSDIV, at most 20 MHz)",
+            "unused": "FFFFFFFE"
+        }
+    ],
+    "core": "M0+",
+    "delay_src_path": "delays/m0+/__lib_delays.c",
     "mcu": "MKE02Z32VQH4",
-    "clock": "1"
+    "clock": 32.768
 }

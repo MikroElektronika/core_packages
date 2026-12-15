@@ -46,44 +46,35 @@
 
 // Interrupt table
 static const int INTERRUPTS_NMI = 2;
-static const int INTERRUPTS_HARD_FAULT = 3;
+static const int INTERRUPTS_HARDFAULT = 3;
 static const int INTERRUPTS_SVCALL = 11;
-static const int INTERRUPTS_PENDABLESRVREQ = 14;
+static const int INTERRUPTS_PENDSV = 14;
 static const int INTERRUPTS_SYSTICK = 15;
 static const int INTERRUPTS_DMA0 = 16;
 static const int INTERRUPTS_DMA1 = 17;
 static const int INTERRUPTS_DMA2 = 18;
 static const int INTERRUPTS_DMA3 = 19;
-static const int INTERRUPTS_RESERVED = 20;
-static const int INTERRUPTS_COMMAND_COMPLETE_AND_READ_COLLISION = 21;
+static const int INTERRUPTS_FTFA = 21;
 static const int INTERRUPTS_PMC = 22;
 static const int INTERRUPTS_LLWU = 23;
 static const int INTERRUPTS_I2C0 = 24;
 static const int INTERRUPTS_I2C1 = 25;
 static const int INTERRUPTS_SPI0 = 26;
 static const int INTERRUPTS_SPI1 = 27;
-static const int INTERRUPTS_STATUS_AND_ERROR = 28;
-static const int INTERRUPTS_STATUS_AND_ERROR_1 = 29;
-static const int INTERRUPTS_STATUS_AND_ERROR_2 = 30;
+static const int INTERRUPTS_LPUART0 = 28;
+static const int INTERRUPTS_LPUART1 = 29;
+static const int INTERRUPTS_UART2_FLEXIO = 30;
 static const int INTERRUPTS_ADC0 = 31;
 static const int INTERRUPTS_CMP0 = 32;
-static const int INTERRUPTS_OVERFLOW_OR_CHANNEL_INTERRUPT = 33;
-static const int INTERRUPTS_OVERFLOW_OR_CHANNEL_INTERRUPT_1 = 34;
-static const int INTERRUPTS_OVERFLOW_OR_CHANNEL_INTERRUPT_2 = 35;
-static const int INTERRUPTS_ALARM_INTERRUPT = 36;
-static const int INTERRUPTS_SECONDS_INTERRUPT = 37;
-static const int INTERRUPTS_SVIC = 38;
-static const int INTERRUPTS_RESERVED_1 = 39;
-static const int INTERRUPTS_USB = 40;
-static const int INTERRUPTS_RESERVED_2 = 41;
-static const int INTERRUPTS_RESERVED_3 = 42;
-static const int INTERRUPTS_RESERVED_4 = 43;
+static const int INTERRUPTS_TPM0 = 33;
+static const int INTERRUPTS_TPM1 = 34;
+static const int INTERRUPTS_TPM2 = 35;
+static const int INTERRUPTS_RTC = 36;
+static const int INTERRUPTS_RTC_Seconds = 37;
+static const int INTERRUPTS_PIT = 38;
 static const int INTERRUPTS_LPTMR0 = 44;
-static const int INTERRUPTS_RESERVED_5 = 45;
 static const int INTERRUPTS_PORTA = 46;
-static const int INTERRUPTS_PORTB = 47;
-
-
+static const int INTERRUPTS_PORTB_PORTC_PORTD_PORTE = 47;
 // EOF Interrupt table
 
 // Interrupt addresses

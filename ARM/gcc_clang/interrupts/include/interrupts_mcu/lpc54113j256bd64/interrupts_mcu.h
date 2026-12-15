@@ -45,6 +45,15 @@
 #define _INTERRUPTS_MCU_H_
 
 // Interrupt table
+static const int INTERRUPTS_NMI = 2;
+static const int INTERRUPTS_HARDFAULT = 3;
+static const int INTERRUPTS_MEMMANAGE = 4;
+static const int INTERRUPTS_BUSFAULT = 5;
+static const int INTERRUPTS_USAGEFAULT = 6;
+static const int INTERRUPTS_SVCALL = 11;
+static const int INTERRUPTS_DEBUGMON = 12;
+static const int INTERRUPTS_PENDSV = 14;
+static const int INTERRUPTS_SYSTICK = 15;
 static const int INTERRUPTS_WDT_BOD = 16;
 static const int INTERRUPTS_DMA0 = 17;
 static const int INTERRUPTS_GINT0 = 18;
@@ -83,7 +92,6 @@ static const int INTERRUPTS_PIN_INT6 = 50;
 static const int INTERRUPTS_PIN_INT7 = 51;
 static const int INTERRUPTS_CTIMER2 = 52;
 static const int INTERRUPTS_CTIMER4 = 53;
-static const int INTERRUPTS_Reserved54 = 54;
 static const int INTERRUPTS_SPIFI0 = 55;
 // EOF Interrupt table
 

@@ -1,134 +1,360 @@
 {
     "config_registers": [
         {
-            "address": "40064000",
-            "default": "00000000",
+            "address": "40048044",
+            "default": "00010000",
             "fields": [
                 {
-                    "hidded": false,
+                    "hidden": false,
                     "init": "00000000",
-                    "key": "CLKS",
-                    "label": "Clock Source Select",
-                    "mask": "000000C0",
+                    "key": "OUTDIV1",
+                    "label": "Core / system clock divider (from MCGOUTCLK)",
+                    "mask": "F0000000",
                     "settings": [
                         {
-                            "label": "Output of FLL or PLL is selected (depends on PLLS control bit)",
+                            "label": "/ 1",
                             "value": "00000000"
                         },
                         {
-                            "label": "Internal reference clock is selected",
-                            "value": "00000040"
+                            "label": "/ 2",
+                            "value": "10000000"
                         },
                         {
-                            "label": "External reference clock is selected",
-                            "value": "00000080"
+                            "label": "/ 3",
+                            "value": "20000000"
                         },
                         {
-                            "label": "Reserved, defaults to 00",
-                            "value": "000000C0"
+                            "label": "/ 4",
+                            "value": "30000000"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "40000000"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "50000000"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "60000000"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "70000000"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "80000000"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "90000000"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "A0000000"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "B0000000"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "C0000000"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "D0000000"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "E0000000"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "F0000000"
                         }
                     ]
                 },
                 {
-                    "hidded": false,
-                    "init": "00000000",
-                    "key": "FRDIV",
-                    "label": "FLL External Reference Divider",
-                    "mask": "00000038",
+                    "hidden": false,
+                    "init": "01000000",
+                    "key": "OUTDIV2",
+                    "label": "Bus clock divider (from MCGOUTCLK, at most 50 MHz)",
+                    "mask": "0F000000",
                     "settings": [
                         {
-                            "label": "If RANGE = 0 , Divide Factor is 1; for all other RANGE values, Divide Factor is 32",
+                            "label": "/ 1",
                             "value": "00000000"
                         },
                         {
-                            "label": "If RANGE = 0 , Divide Factor is 2; for all other RANGE values, Divide Factor is 64",
-                            "value": "00000008"
+                            "label": "/ 2",
+                            "value": "01000000"
                         },
                         {
-                            "label": "If RANGE = 0 , Divide Factor is 4; for all other RANGE values, Divide Factor is 128",
-                            "value": "00000010"
+                            "label": "/ 3",
+                            "value": "02000000"
                         },
                         {
-                            "label": "If RANGE = 0 , Divide Factor is 8; for all other RANGE values, Divide Factor is 256",
-                            "value": "00000018"
+                            "label": "/ 4",
+                            "value": "03000000"
                         },
                         {
-                            "label": "If RANGE = 0 , Divide Factor is 16; for all other RANGE values, Divide Factor is 512",
-                            "value": "00000020"
+                            "label": "/ 5",
+                            "value": "04000000"
                         },
                         {
-                            "label": "If RANGE = 0 , Divide Factor is 32; for all other RANGE values, Divide Factor is 1024",
-                            "value": "00000028"
+                            "label": "/ 6",
+                            "value": "05000000"
                         },
                         {
-                            "label": "If RANGE = 0 , Divide Factor is 64; for all other RANGE values, Divide Factor is Reserved",
-                            "value": "00000030"
+                            "label": "/ 7",
+                            "value": "06000000"
                         },
                         {
-                            "label": "If RANGE = 0 , Divide Factor is 128; for all other RANGE values, Divide Factor is Reserved",
-                            "value": "00000038"
+                            "label": "/ 8",
+                            "value": "07000000"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "08000000"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "09000000"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "0A000000"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "0B000000"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "0C000000"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "0D000000"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "0E000000"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "0F000000"
                         }
                     ]
                 },
                 {
-                    "hidded": false,
-                    "init": "00000000",
-                    "key": "IREFS",
-                    "label": "Internal Reference Select",
-                    "mask": "00000004",
+                    "hidden": false,
+                    "init": "00100000",
+                    "key": "OUTDIV3",
+                    "label": "FlexBus clock divider (from MCGOUTCLK, at most 50 MHz)",
+                    "mask": "00F00000",
                     "settings": [
                         {
-                            "label": "External reference clock is selected",
+                            "label": "/ 1",
                             "value": "00000000"
                         },
                         {
-                            "label": "The slow internal reference clock is selected",
-                            "value": "00000004"
+                            "label": "/ 2",
+                            "value": "00100000"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00200000"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00300000"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00400000"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00500000"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00600000"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00700000"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00800000"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "00900000"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "00A00000"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "00B00000"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "00C00000"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "00D00000"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "00E00000"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "00F00000"
                         }
                     ]
                 },
                 {
-                    "hidded": false,
-                    "init": "00000000",
-                    "key": "IRCLKEN",
-                    "label": "Internal Reference Clock Enable",
-                    "mask": "00000002",
+                    "hidden": false,
+                    "init": "00030000",
+                    "key": "OUTDIV4",
+                    "label": "Flash clock divider (from MCGOUTCLK, at most 25 MHz)",
+                    "mask": "000F0000",
                     "settings": [
                         {
-                            "label": "MCGIRCLK inactive",
+                            "label": "/ 1",
                             "value": "00000000"
                         },
                         {
-                            "label": "MCGIRCLK active",
-                            "value": "00000002"
-                        }
-                    ]
-                },
-                {
-                    "hidded": false,
-                    "init": "00000000",
-                    "key": "IREFSTEN",
-                    "label": "Internal Reference Stop Enable",
-                    "mask": "00000001",
-                    "settings": [
-                        {
-                            "label": "Internal reference clock is disabled in Stop mode",
-                            "value": "00000000"
+                            "label": "/ 2",
+                            "value": "00010000"
                         },
                         {
-                            "label": "Internal reference clock is enabled in Stop mode if IRCLKEN is set or if MCG is in FEI, FBI, or BLPI modes before entering Stop mode",
-                            "value": "00000001"
+                            "label": "/ 3",
+                            "value": "00020000"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00030000"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00040000"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00050000"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00060000"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00070000"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "00090000"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "000A0000"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "000B0000"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "000C0000"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "000D0000"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "000E0000"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "000F0000"
                         }
                     ]
                 }
             ],
-            "key": "MCG_C1",
-            "unused": "FFFFFF00",
-            "label": "Mcg control 1 register"
+            "key": "SIM_CLKDIV1",
+            "label": "System clock dividers",
+            "unused": "0000FFFF"
+        },
+        {
+            "address": "40064003",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000060",
+                    "key": "DRST_DRS",
+                    "label": "FLL range (DRS)",
+                    "mask": "00000060",
+                    "settings": [
+                        {
+                            "label": "Low (x 640 / x 732)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Mid (x 1280 / x 1464)",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "Mid-high (x 1920 / x 2197)",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "High (x 2560 / x 2929)",
+                            "value": "00000060"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000080",
+                    "key": "DMX32",
+                    "label": "FLL factor for a 32.768 kHz reference (DMX32)",
+                    "mask": "00000080",
+                    "settings": [
+                        {
+                            "label": "Default range (x 640 / 1280 / 1920 / 2560)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Fine-tuned for 32.768 kHz (x 732 / 1464 / 2197 / 2929)",
+                            "value": "00000080"
+                        }
+                    ]
+                }
+            ],
+            "key": "MCG_C4",
+            "label": "MCG control 4 (FLL range; the trim bits are kept)",
+            "unused": "FFFFFF1F"
         }
     ],
     "core": "M4",
     "delay_src_path": "delays/m4/__lib_delays.c",
     "mcu": "MK40DX128ZVLQ10",
-    "clock": "1"
+    "clock": 95.977
 }

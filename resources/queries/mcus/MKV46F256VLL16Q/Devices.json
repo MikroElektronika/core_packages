@@ -6,7 +6,7 @@
     "max_speed": "168.000",
     "name": "MKV46F256VLL16Q",
     "ram": "32768",
-    "sdk_config": "{\"MCU_NAME\":\"MKV46F256VLL16Q\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "sdk_config": "{\"MCU_NAME\":\"MKV46F256VLL16Q\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "MKV46F256VLL16Q",
     "vendor": "NXP",

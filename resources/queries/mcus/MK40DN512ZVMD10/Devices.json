@@ -5,7 +5,7 @@
     "icon": "images/mcu/nxp.png",
     "max_speed": "100.000",
     "name": "MK40DN512ZVMD10",
-    "ram": "128",
+    "ram": "131072",
     "sdk_config": "{\"MCU_NAME\":\"MK40DN512ZVMD10\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "MK40DN512ZVMD10",

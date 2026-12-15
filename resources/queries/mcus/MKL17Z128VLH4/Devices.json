@@ -6,7 +6,7 @@
     "max_speed": "48.000",
     "name": "MKL17Z128VLH4",
     "ram": "32768",
-    "sdk_config": "{\"MCU_NAME\":\"MKL17Z128VLH4\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "sdk_config": "{\"MCU_NAME\":\"MKL17Z128VLH4\",\"CORE_NAME\":\"M0+\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "MKL17Z128VLH4",
     "vendor": "NXP",

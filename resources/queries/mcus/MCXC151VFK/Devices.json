@@ -1,0 +1,18 @@
+{
+    "def_file": "MCXC151VFK.json",
+    "family_uid": "KINETIS_C_SERIES",
+    "flash": "32768",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "48.000",
+    "name": "MCXC151VFK",
+    "ram": "6144",
+    "sdk_config": "{\"MCU_NAME\":\"MCXC151VFK\",\"CORE_NAME\":\"M23\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "MCXC151VFK",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_mcxc15\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_mcxc15\"}"
+}

@@ -1,0 +1,150 @@
+{
+    "core": "M33EF",
+    "delay_src_path": "delays/m33ef/__lib_delays.c",
+    "mcu": "MCXA287VPN",
+    "clock": 192,
+    "config_registers": [
+        {
+            "address": "400CA308",
+            "default": "00000003",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "0000000E",
+                    "key": "FREQ_SEL",
+                    "label": "FRO_HF frequency",
+                    "mask": "0000000E",
+                    "settings": [
+                        {
+                            "label": "48 MHz",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "64 MHz",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "96 MHz",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "192 MHz",
+                            "value": "0000000E"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCG_FIRCCFG",
+            "label": "FRO_HF (FIRC) configuration",
+            "unused": "FFFFFFF1"
+        },
+        {
+            "address": "400CA014",
+            "default": "03000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "03000000",
+                    "key": "SCS",
+                    "label": "Main clock source",
+                    "mask": "07000000",
+                    "settings": [
+                        {
+                            "label": "FRO12M (SIRC 12 MHz)",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "FRO_HF (FIRC)",
+                            "value": "03000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCG_RCCR",
+            "label": "Run clock control (main clock source)",
+            "unused": "F8FFFFFF"
+        },
+        {
+            "address": "40091080",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DIV",
+                    "label": "Core / system clock divider (from main clock)",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "0000000F"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_AHBCLKDIV",
+            "label": "System (AHB / core) clock divider",
+            "unused": "FFFFFF00"
+        }
+    ]
+}
