@@ -3,10 +3,6 @@ name: Release MCUs from Branch to Test
 on:
   workflow_dispatch:
     inputs:
-      release_branch:
-        type: string
-        description: Which Branch to release MCUs from? (change last number to desired number)
-        default: "new-feature/mcus/1"
       release_version:
         type: string
         description: Tag to use for script run (i.e. v1.0.7)
@@ -35,30 +31,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.inputs.release_branch }}  # Dynamically using the branch input
+          ref: ${{ github.ref_name }}  # Branch selected in "Use workflow from"
           token: ${{ steps.app-token.outputs.token }}
 
       - name: Add GitHub Actions credentials
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-
-      - name: Fetch Main Branch
-        run: git fetch origin main
-
-      - name: Merge Main into ${{ github.event.inputs.release_branch }}
-        run: |
-          git merge origin/main --allow-unrelated-histories
-          # Check if there are changes to commit after the merge
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "Merging main into ${{ github.event.inputs.release_branch }} branch created changes, committing them."
-            git add .
-            git commit -m "Merge main into ${{ github.event.inputs.release_branch }}"
-            git push
-          else
-            echo "No changes to commit after merging main."
-          fi
-        continue-on-error: false # Ensure the workflow stops if there's a conflict
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -156,7 +135,7 @@ jobs:
             -f event_type=database-update \
             -f 'client_payload[request_id]=core-${{ github.run_id }}' \
             -f 'client_payload[source_repo]=${{ github.repository }}' \
-            -f 'client_payload[source_ref]=${{ github.event.inputs.release_branch }}' \
+            -f 'client_payload[source_ref]=${{ github.ref_name }}' \
             -f 'client_payload[channel]=development' \
             -f 'client_payload[operation]=refresh' \
             -f 'client_payload[core_release]=latest' \
