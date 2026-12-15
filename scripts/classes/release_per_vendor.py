@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import os, re, time, json, requests
+import calendar, os, re, time, json, requests
 from collections import deque
 from dataclasses import dataclass
 from typing import Any, Deque, Dict, Optional, Tuple
@@ -14,6 +14,78 @@ SPECIAL_RELEASE_FILENAMES = {
     "metadata.json",
     "schemas.json",
 }
+
+class GitHubAppTokenProvider:
+    """
+    Mints GitHub App installation tokens and renews them before they expire.
+
+    An installation token lives one hour, so a token made by
+    actions/create-github-app-token at the start of a job stops working
+    in the middle of an upload that runs longer than that. Given the app's
+    id and private key, this class makes a new token whenever the current
+    one has less than refresh_margin_s left.
+    """
+
+    def __init__(self, app_id: str, private_key: str, repo: str, *, api_base: str = "https://api.github.com",
+                 refresh_margin_s: float = 600.0) -> None:
+        self.app_id = str(app_id).strip()
+        self.private_key = private_key
+        self.repo = repo
+        self.api_base = api_base.rstrip("/")
+        self.refresh_margin_s = refresh_margin_s
+        self._token: Optional[str] = None
+        self._expires_at = 0.0  # time.time() at which the current token expires
+        self._installation_id: Optional[int] = None
+
+    @classmethod
+    def from_env(cls, repo: str, **kwargs) -> Optional["GitHubAppTokenProvider"]:
+        """Returns a provider if GH_APP_ID and GH_APP_PRIVATE_KEY are set, else None."""
+        app_id = os.environ.get("GH_APP_ID")
+        private_key = os.environ.get("GH_APP_PRIVATE_KEY")
+        if not app_id or not private_key:
+            return None
+        return cls(app_id, private_key, repo, **kwargs)
+
+    def _jwt(self) -> str:
+        import jwt  # PyJWT[crypto]
+        now = int(time.time())
+        # iat 60 s in the past allows for clock drift; GitHub accepts at most 10 minutes of lifetime
+        payload = {"iat": now - 60, "exp": now + 540, "iss": self.app_id}
+        return jwt.encode(payload, self.private_key, algorithm="RS256")
+
+    def _app_headers(self) -> Dict[str, str]:
+        return {
+            "Authorization": f"Bearer {self._jwt()}",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "release-uploader/1.1",
+        }
+
+    def _mint(self) -> None:
+        if self._installation_id is None:
+            resp = requests.get(f"{self.api_base}/repos/{self.repo}/installation", headers=self._app_headers(), timeout=30)
+            resp.raise_for_status()
+            self._installation_id = int(resp.json()["id"])
+
+        resp = requests.post(
+            f"{self.api_base}/app/installations/{self._installation_id}/access_tokens",
+            headers=self._app_headers(),
+            json={"repositories": [self.repo.split("/")[-1]]},
+            timeout=30,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        self._token = data["token"]
+        # expires_at looks like 2026-12-15T13:39:00Z
+        expires = time.strptime(data["expires_at"], "%Y-%m-%dT%H:%M:%SZ")
+        self._expires_at = float(calendar.timegm(expires))
+        print(f"\033[36mGitHub App token renewed, valid until {data['expires_at']}\033[0m")
+
+    def token(self, force: bool = False) -> str:
+        if force or self._token is None or time.time() >= self._expires_at - self.refresh_margin_s:
+            self._mint()
+        assert self._token is not None
+        return self._token
+
 
 def increase_version(version, part="patch"):
     # Split the version string into major, minor, and patch
@@ -112,6 +184,11 @@ class GitHubReleaseUploader:
         self._write_times: Deque[float] = deque()
         self.dry_run = dry_run
         self.tag_name = tag_name
+
+        # With GH_APP_ID / GH_APP_PRIVATE_KEY set, tokens are renewed before their one-hour expiry
+        self._token_provider = GitHubAppTokenProvider.from_env(repo, api_base=self.api_base)
+        if self._token_provider is not None:
+            token = self._token_provider.token()
 
         self.session = requests.Session()
         self.session.headers.update(
@@ -649,6 +726,12 @@ class GitHubReleaseUploader:
         # Plain 403: permissions problem, not a rate limit
         return None
 
+    def _refresh_token(self, force: bool = False) -> None:
+        """Puts a valid GitHub App token in the session headers, renewing it when due."""
+        if self._token_provider is None:
+            return
+        self.session.headers["Authorization"] = f"token {self._token_provider.token(force=force)}"
+
     def _request(self, method: str, url: str, **kwargs) -> requests.Response:
         """
         Sends a request with retries. Transient errors (5xx, timeouts, dropped
@@ -667,6 +750,7 @@ class GitHubReleaseUploader:
         last_exc: Optional[Exception] = None
         attempt = 0
         rate_limit_waits = 0
+        token_renewed = False
 
         while attempt < self.max_retries:
             attempt += 1
@@ -674,6 +758,7 @@ class GitHubReleaseUploader:
                 body.seek(body_start)
             if method in self._WRITE_METHODS:
                 self._throttle_write()
+            self._refresh_token()
 
             try:
                 resp = self.session.request(method, url, timeout=self.timeout_s, **kwargs)
@@ -694,6 +779,14 @@ class GitHubReleaseUploader:
                 return resp
 
             detail = resp.text[:300].replace("\n", " ")
+            if resp.status_code == 401 and self._token_provider is not None and not token_renewed:
+                # Token expired or was revoked: make a new one and try again once
+                token_renewed = True
+                attempt -= 1
+                print(f"\033[33m{method} {url}: got 401, renewing the GitHub App token: {detail}\033[0m")
+                self._refresh_token(force=True)
+                continue
+
             wait = self._rate_limit_wait(resp)
             if wait is not None and rate_limit_waits < self.max_rate_limit_waits:
                 rate_limit_waits += 1

@@ -1,2 +1,3 @@
 chardet
 alive-progress
+PyJWT[crypto]

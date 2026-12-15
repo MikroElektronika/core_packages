@@ -91,7 +91,22 @@ jobs:
           ES_PASSWORD: ${{ secrets.ES_PASSWORD }}
           ES_INDEX: ${{ secrets.ES_INDEX_LIVE }}
           ES_INDEX_LIVE: ${{ secrets.ES_INDEX_LIVE }}
+          # The app token from the first step expires after one hour; the uploader renews it with these
+          GH_APP_ID: ${{ vars.MIKROE_ACTIONS }}
+          GH_APP_PRIVATE_KEY: ${{ secrets.MIKROE_ACTIONS_KEY_AUTHORIZE }}
         run: python -u scripts/release_mcus.py ${{ steps.app-token.outputs.token }} ${{ github.repository }} ${{ github.event.inputs.release_version }}
+
+      # The upload can outlast the first app token (one hour), so index with a new one
+      - name: Renew Mikroe Actions App token
+        uses: actions/create-github-app-token@v2
+        id: app-token-index
+        with:
+          app-id: ${{ vars.MIKROE_ACTIONS }}
+          private-key: ${{ secrets.MIKROE_ACTIONS_KEY_AUTHORIZE }}
+          owner: MikroElektronika
+          repositories: |
+            core_packages
+            general_packages
 
       - name: Run Index Script
         env:
@@ -103,7 +118,7 @@ jobs:
           ES_INDEX_LIVE: ${{ secrets.ES_INDEX_LIVE }}
         run: |
             echo "Indexing to Test and Experimental."
-            python -u scripts/index.py ${{ github.repository }} ${{ steps.app-token.outputs.token }} "${{ secrets.ES_INDEX_TEST }}|${{ secrets.ES_INDEX_EXPERIMENTAL }}" "False" ${{ github.event.inputs.release_version }} "False"
+            python -u scripts/index.py ${{ github.repository }} ${{ steps.app-token-index.outputs.token }} "${{ secrets.ES_INDEX_TEST }}|${{ secrets.ES_INDEX_EXPERIMENTAL }}" "False" ${{ github.event.inputs.release_version }} "False"
 
       - name: Notify Mattermost (core packages info)
         env:
