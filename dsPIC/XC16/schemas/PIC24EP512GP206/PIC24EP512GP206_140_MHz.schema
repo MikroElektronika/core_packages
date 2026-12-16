@@ -22,11 +22,11 @@
             },
             {
                 "key": "ALTI2C1",
-                "value": "OFF"
+                "value": "ON"
             },
             {
                 "key": "ALTI2C2",
-                "value": "OFF"
+                "value": "ON"
             },
             {
                 "key": "WDTWIN",

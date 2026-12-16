@@ -25,7 +25,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "OFF",
+            "init": "ON",
             "key": "ALTI2C",
             "label": "Alternate I2C pins",
             "settings": [

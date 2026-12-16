@@ -398,7 +398,7 @@
             "fields": [
                 {
                     "hidden": false,
-                    "init": "00000010",
+                    "init": "00000000",
                     "key": "ALTI2C1",
                     "label": "Alternate I2C1 pins",
                     "mask": "00000010",
@@ -415,7 +415,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000020",
+                    "init": "00000000",
                     "key": "ALTI2C2",
                     "label": "Alternate I2C2 pins",
                     "mask": "00000020",

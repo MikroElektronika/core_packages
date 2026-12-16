@@ -49,11 +49,11 @@
                 "fields": [
                     {
                         "key": "ALTI2C1",
-                        "value": "00000010"
+                        "value": "00000000"
                     },
                     {
                         "key": "ALTI2C2",
-                        "value": "00000020"
+                        "value": "00000000"
                     },
                     {
                         "key": "WDTWIN",
