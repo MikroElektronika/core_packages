@@ -381,7 +381,7 @@
             "label_group": "FPOR"
         },
         {
-            "init": "OFF",
+            "init": "ON",
             "key": "ALTI2C",
             "label": "Alternate I2C  pins",
             "settings": [

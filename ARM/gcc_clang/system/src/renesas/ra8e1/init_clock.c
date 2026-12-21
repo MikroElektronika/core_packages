@@ -45,6 +45,7 @@
 #include "core_header.h"
 
 extern void * __Vectors[];
+extern uint8_t g_main_stack[];
 
 typedef struct
 {
@@ -97,14 +98,13 @@ static uint8_t SCI_SPI_CLK_PrescTable[] = {1, 2, 4, 6, 8, 3, 5};
 #define BSP_PRV_PRCR_KEY                              (0xA500U)
 #define BSP_PRV_PRCR_PRC1_UNLOCK                      ((BSP_PRV_PRCR_KEY) | 0x2U)
 #define BSP_PRV_PRCR_LOCK                             ((BSP_PRV_PRCR_KEY) | 0x0U)
-#define BSP_PRV_STACK_LIMIT                           ((uint32_t) __Vectors[0] - BSP_CFG_STACK_MAIN_BYTES)
+#define BSP_PRV_STACK_LIMIT                           ((uint32_t) g_main_stack)
 #define BSP_PRV_STACK_TOP                             ((uint32_t) __Vectors[0])
 
 #define BSP_PRV_PRCR_UNLOCK                     ((BSP_PRV_PRCR_KEY) | 0x3U)
 #define BSP_PRV_PRCR_LOCK                       ((BSP_PRV_PRCR_KEY) | 0x0U)
 
 #define BSP_STACK_POINTER_MONITOR_NMI_ON_DETECTION    (0xA500U)
-#define BSP_CFG_STACK_MAIN_BYTES                      (0x400)
 #define CCR_CACHE_ENABLE                              (0x000E0201)
 
 extern uint32_t __ram_from_flash$$Load;
