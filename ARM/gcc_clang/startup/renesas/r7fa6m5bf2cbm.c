@@ -39,7 +39,10 @@ extern void SystemInit(void);
 #define BSP_WEAK_REFERENCE              __attribute__((weak))
 #define BSP_STACK_ALIGNMENT             (8)
 #define BSP_CORTEX_VECTOR_TABLE_ENTRIES (16U)
-#define BSP_CFG_STACK_MAIN_BYTES        (0x400)
+/* Allow debug builds of the network stack to use nested protocol callbacks. */
+#ifndef BSP_CFG_STACK_MAIN_BYTES
+#define BSP_CFG_STACK_MAIN_BYTES        (0x1000)
+#endif
 
 /***********************************************************************************************************************
  * Macro definitions
