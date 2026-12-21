@@ -1236,7 +1236,6 @@ typedef struct
   __IO uint32_t SUSP7R;      /*!< AES Suspend register 7,                      Address offset: 0x6C */
 } AES_TypeDef;
 
-#if  STM32L4Q5xx
 /**
   * @brief HASH
   */
@@ -1262,7 +1261,6 @@ typedef struct
   __IO uint32_t HR[8];     /*!< HASH digest registers,          Address offset: 0x310-0x32C */
 } HASH_DIGEST_TypeDef;
 
-#endif /* STM32L4A6xx || STM32L4P5xx || STM32L4Q5xx || STM32L4S5xx || STM32L4S7xx || STM32L4S9xx */
 /**
   * @brief RNG
   */
@@ -1641,9 +1639,7 @@ typedef struct
 #define RTC                 ((RTC_TypeDef *) RTC_BASE)
 #define WWDG                ((WWDG_TypeDef *) WWDG_BASE)
 #define IWDG                ((IWDG_TypeDef *) IWDG_BASE)
-#if  STM32L4Q5xx
 #define TAMP                ((TAMP_TypeDef *) TAMP_BASE)
-#endif /* STM32L412xx || STM32L422xx || STM32L4P5xx || STM32L4Q5xx */
 #define SPI2                ((SPI_TypeDef *) SPI2_BASE)
 #define SPI3                ((SPI_TypeDef *) SPI3_BASE)
 #define USART2              ((USART_TypeDef *) USART2_BASE)
