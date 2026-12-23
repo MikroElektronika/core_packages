@@ -3,7 +3,7 @@
     "family_uid": "BGM13",
     "flash": "524288",
     "icon": "images/mcu/silabs.png",
-    "max_speed": "38.400",
+    "max_speed": "40.000",
     "name": "BGM13P32F512GE",
     "ram": "65536",
     "sdk_config": "{\"MCU_NAME\":\"BGM13P32F512GE\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

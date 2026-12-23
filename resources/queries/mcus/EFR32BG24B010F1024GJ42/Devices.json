@@ -3,7 +3,7 @@
     "family_uid": "EFR32BG24",
     "flash": "1048576",
     "icon": "images/mcu/silabs.png",
-    "max_speed": "40.000",
+    "max_speed": "78.000",
     "name": "EFR32BG24B010F1024GJ42",
     "ram": "131072",
     "sdk_config": "{\"MCU_NAME\":\"EFR32BG24B010F1024GJ42\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

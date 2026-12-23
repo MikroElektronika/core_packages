@@ -3,7 +3,7 @@
     "family_uid": "MGM13",
     "flash": "524288",
     "icon": "images/mcu/silabs.png",
-    "max_speed": "38.400",
+    "max_speed": "40.000",
     "name": "MGM13P12F512GE",
     "ram": "65536",
     "sdk_config": "{\"MCU_NAME\":\"MGM13P12F512GE\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

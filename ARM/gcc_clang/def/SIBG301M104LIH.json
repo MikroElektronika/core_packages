@@ -1,0 +1,174 @@
+{
+    "core": "M33EF",
+    "delay_src_path": "delays/m33ef/__lib_delays.c",
+    "mcu": "SIBG301M104LIH",
+    "clock": 150,
+    "config_registers": [
+        {
+            "address": "40810008",
+            "default": "A60307DB",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "HFRCO_BAND",
+                    "label": "HFRCODPLL frequency (as SYSCLK)",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "38 MHz (default calibration)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "100 MHz (speed calibration)",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "HFRCO0_CAL",
+            "label": "HFRCODPLL calibration register",
+            "unused": "FFFFFFFE"
+        },
+        {
+            "address": "40104020",
+            "default": "18000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HFXO_MODE",
+                    "label": "HFXO mode",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External sine wave",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "HFXO0_CFG",
+            "label": "HFXO configuration register",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "40800004",
+            "default": "92761604",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "02BD1514",
+                    "key": "SOCPLL_OUT",
+                    "label": "SOCPLL output",
+                    "mask": "03FF1F34",
+                    "settings": [
+                        {
+                            "label": "145 MHz from HFRCODPLL (38 MHz)",
+                            "value": "03941414"
+                        },
+                        {
+                            "label": "150 MHz from HFRCODPLL (38 MHz)",
+                            "value": "02BD1514"
+                        },
+                        {
+                            "label": "145 MHz from HFXO (38.4 MHz)",
+                            "value": "02A01404"
+                        },
+                        {
+                            "label": "150 MHz from HFXO (38.4 MHz)",
+                            "value": "01C01504"
+                        }
+                    ]
+                }
+            ],
+            "key": "SOCPLL0_CTRL",
+            "label": "SOCPLL control register",
+            "unused": "FC00E0CB"
+        },
+        {
+            "address": "40804070",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000005",
+                    "key": "SYSCLKSEL",
+                    "label": "SYSCLK source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "FSRCO (20 MHz)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HFRCODPLL",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HFXO",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "SOCPLL",
+                            "value": "00000005"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLKPRESC",
+                    "label": "HCLK prescaler (core)",
+                    "mask": "0000F000",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00007000"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "0000F000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000400",
+                    "key": "PCLKPRESC",
+                    "label": "PCLK prescaler (peripheral bus)",
+                    "mask": "00000400",
+                    "settings": [
+                        {
+                            "label": "HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK / 2",
+                            "value": "00000400"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_SYSCLKCTRL",
+            "label": "System clock control register",
+            "unused": "FFFF0BF8"
+        }
+    ]
+}
