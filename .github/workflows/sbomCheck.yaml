@@ -1,0 +1,65 @@
+name: SBOM Inventory Check
+
+## Runs on every PR: vendor code can be added anywhere
+## Weekly run: new vulnerabilities are published for components that did not change
+on:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sbom-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r scripts/requirements/shared.txt
+          pip install -r scripts/requirements/release.txt
+          pip install -r scripts/sbom/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+
+      - name: Check SBOM inventory against repository
+        run: python -u scripts/sbom/generate_sbom.py --check
+
+      - name: Pack sample packages and validate their SBOMs
+        run: python -u scripts/sbom/sample_packages.py --out-dir sbom_out
+
+      - name: Install Grype
+        id: grype
+        uses: anchore/scan-action/download-grype@v7
+
+      ## Report only: known vulnerabilities never fail the check
+      - name: Vulnerability report
+        run: |
+          {
+            echo "### Known vulnerabilities in the sample packages"
+            for sbom in sbom_out/*.cdx.json; do
+              echo ""
+              echo "**$(basename "$sbom" .cdx.json)**"
+              echo '```'
+              "${{ steps.grype.outputs.cmd }}" "sbom:$sbom" --by-cve -q || echo "Scan failed."
+              echo '```'
+            done
+            echo ""
+            echo "> Only components with a CPE known to NVD are matched. Vendor device files have none: check vendor advisories."
+          } | tee sbom_out/vulnerabilities.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload SBOM preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom-preview
+          path: sbom_out/

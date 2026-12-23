@@ -10,6 +10,8 @@ tmp
 scripts/databases
 scripts/*.db
 .venv
+# SBOM preview (scripts/sbom/sample_packages.py)
+sbom_out/
 # cppcheck temp files left by an interrupted MISRA scan (scripts/misra)
 *.dump
 *.ctu-info

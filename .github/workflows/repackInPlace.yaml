@@ -1,0 +1,128 @@
+name: Repack packages in place
+
+## Adds an SBOM to packages that are already published. Version, content hash and dates do not change.
+## Select a branch that has scripts/sbom in "Use workflow from".
+on:
+  workflow_dispatch:
+    inputs:
+      release_names:
+        type: string
+        description: Release name(s) without version, divided by | ("all" for every release)
+        default: "NORDIC MCU Support packages for GCC & Clang"
+      package_names:
+        type: string
+        description: Or only these package(s), divided by | (i.e. arm_gcc_clang_nrf51). Release names are ignored then
+        default: ""
+      limit:
+        type: number
+        description: Repack at most this many packages (0 - no limit)
+        default: 0
+      dry_run:
+        type: boolean
+        description: Only pack. The packages can be downloaded from the run, nothing is replaced
+        default: true
+
+concurrency:
+  group: repack-in-place
+  cancel-in-progress: false
+
+jobs:
+  repack-in-place:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      id-token: write      # package attestation (Sigstore)
+      attestations: write  # package attestation
+    steps:
+      ## The app token allows more API requests an hour than GITHUB_TOKEN (1000)
+      - name: Authorize Mikroe Actions App
+        uses: actions/create-github-app-token@v2
+        id: app-token
+        with:
+          app-id: ${{ vars.MIKROE_ACTIONS }}
+          private-key: ${{ secrets.MIKROE_ACTIONS_KEY_AUTHORIZE }}
+          owner: MikroElektronika
+          repositories: |
+            core_packages
+
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          # The packages come from the releases, the sources are not needed
+          sparse-checkout: |
+            .github
+            sbom
+            scripts
+
+      - name: Check that this branch can make SBOMs
+        run: |
+          if [[ ! -f scripts/sbom/generate_sbom.py ]]; then
+            echo "::error::No scripts/sbom in ${{ github.ref_name }}, select another branch in \"Use workflow from\""
+            exit 1
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r scripts/requirements/shared.txt
+          pip install -r scripts/requirements/release.txt
+          pip install -r scripts/requirements/support.txt
+          pip install -r scripts/sbom/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+
+      - name: Pack
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          RELEASE_NAMES: ${{ inputs.package_names == '' && inputs.release_names || '' }}
+          PACKAGE_NAMES: ${{ inputs.package_names }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          python -u scripts/repack_in_place.py pack "$GH_TOKEN" "$GITHUB_REPOSITORY" \
+            --releases "$RELEASE_NAMES" --packages "$PACKAGE_NAMES" --limit "$LIMIT"
+
+      - name: Keep the repacked packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: repacked-packages
+          path: |
+            output/*/*/*.7z
+            repack_plan.json
+          compression-level: 0
+          retention-days: 14
+
+      - name: Keep the published packages
+        if: ${{ !inputs.dry_run }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: original-packages
+          path: repack_originals/
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 30
+
+      - name: Attest repacked packages
+        if: ${{ !inputs.dry_run }}
+        uses: ./.github/actions/attest-packages
+
+      - name: Replace the published packages
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          ES_HOST: ${{ secrets.ES_HOST }}
+          ES_USER: ${{ secrets.ES_USER }}
+          ES_PASSWORD: ${{ secrets.ES_PASSWORD }}
+          ES_INDEX_TEST: ${{ secrets.ES_INDEX_TEST }}
+          ES_INDEX_EXPERIMENTAL: ${{ secrets.ES_INDEX_EXPERIMENTAL }}
+          ES_INDEX_LIVE: ${{ secrets.ES_INDEX_LIVE }}
+          # The app token from the first step expires after one hour; the uploader renews it with these
+          GH_APP_ID: ${{ vars.MIKROE_ACTIONS }}
+          GH_APP_PRIVATE_KEY: ${{ secrets.MIKROE_ACTIONS_KEY_AUTHORIZE }}
+        run: python -u scripts/repack_in_place.py upload "$GH_TOKEN" "$GITHUB_REPOSITORY"
