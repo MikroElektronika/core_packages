@@ -1,30 +1,37 @@
 '''
-Add an SBOM to MCU packages that are already published, without a new version or a new hash.
+Bring MCU packages that are already published up to date in the release they are in, without a new version.
 
-The published archive is downloaded, checked against its content hash in metadata.json, and gets the
-sbom/ folder added. It is not built from the sources again: these may have changed since, and any change
-in a shared file would give a new hash. The archive then replaces the old one in the same release.
-metadata.json is not touched. Packages that already have an SBOM are skipped, so a run that stopped
-half way is continued by starting it again.
+    Sources changed   (their content hash is not the one in metadata.json) the package is built from the
+                      sources of this checkout, with its SBOM. The new hash is written to metadata.json
+                      and to the indexes.
+    Sources the same  the published archive only gets the sbom/ folder added. Its hash does not change.
+                      Skipped if it has an SBOM already.
+
+In the indexes only the hash and the API link are changed (a replaced asset has a new API link, the old
+one stops working). Version, dates and all other fields stay as they are.
+Packages that are not published yet are left for the next release.
+
+metadata.json is updated last and only for the packages that were replaced and indexed, so a run that
+stopped half way is continued by starting it again.
 
 Two steps, so that the packages can be checked (and attested) before anything is replaced:
-    pack    select packages, write the new archives to output/<arch>/<compiler>/ and repack_plan.json.
+    pack    select and build packages, write the new archives to output/<arch>/<compiler>/ and repack_plan.json.
             Read-only on GitHub.
-    upload  replace the assets listed in repack_plan.json and point the indexes to the new assets.
+    upload  replace the assets listed in repack_plan.json, update the indexes and metadata.json.
 
 GitHub API requests: about 5 to select packages, however many there are (archives are downloaded from
 their public links, which do not count), then 2 for each package (delete and upload). The uploader keeps
 these under 60 a minute and waits when GitHub asks it to.
 
-Usage (from the repository root):
+Usage (from the repository root, with necto_db.db in it):
     python -u scripts/repack_in_place.py pack <token> <repo> --releases "NORDIC MCU Support packages for GCC & Clang"
     python -u scripts/repack_in_place.py pack <token> <repo> --packages "arm_gcc_clang_nrf51|arm_gcc_clang_nrf91"
     python -u scripts/repack_in_place.py upload <token> <repo>
 '''
 
-import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, asyncio, json, os, re, shutil, subprocess, sys, tempfile, time
 from collections import Counter
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import requests
 
@@ -35,7 +42,7 @@ import classes.release_per_vendor as gh_uploader
 PLAN_FILE = 'repack_plan.json'
 ORIGINALS_DIR = 'repack_originals'  # published archives as they were, to restore one if needed
 MAX_FAILURES_IN_A_ROW = 3
-HAS_SBOM, PACKED = 'has an SBOM already', 'packed'
+HAS_SBOM, PACKED, REBUILT = 'has an SBOM already', 'SBOM added', 'changed, built from the sources'
 INDEX_VARIABLES = ('ES_INDEX_LIVE', 'ES_INDEX_TEST', 'ES_INDEX_EXPERIMENTAL')
 
 
@@ -102,6 +109,37 @@ def package_folder(item):
     parts = item['install_location'].replace('\\', '/').split('/')
     return parts[-3], parts[-2]
 
+class PublishedRelease:
+    ''' Stands in for the uploader in package_asset: a package stays in the release it is published in '''
+    def __init__(self, items):
+        self.items = items
+
+    def resolve_target_release(self, vendor, compiler_folder, filename, releases_to_update=''):
+        tag = self.items[filename]['release_tag']
+        return release_version(tag), tag
+
+def build_changed(items, published, limit):
+    '''
+    Builds the packages whose sources do not have the published hash, as a release does.
+    Returns ({name: new metadata entry}, [packages in the sources that are not published]).
+    '''
+    items = {item['name']: item for item in items}
+    packages, not_published = [], []
+
+    def is_selected(name):
+        if name not in published:
+            not_published.append(name)
+        return name in items and not (limit and sum(not entry.get('unchanged') for entry in packages) >= limit)
+
+    for arch, compiler in sorted({package_folder(item) for item in items.values()}):
+        source = f'./{arch}/{compiler}'
+        if not os.path.isdir(source):
+            sys.exit(f'ERROR: no {source} folder, the sources are needed to see what changed.')
+        print(f'\033[34mComparing {source} with the published packages\033[0m')
+        asyncio.run(package.package_asset(PublishedRelease(items), source, f'./output/{arch}/{compiler}', arch, compiler, '',
+                                          packages, list(items.values()), is_selected=is_selected))
+    return {entry['name']: entry for entry in packages if not entry.get('unchanged')}, sorted(not_published)
+
 def add_sbom(item, asset):
     ''' (result, path of the new archive or None) of one package; runs in a worker process '''
     import sbom.generate_sbom as sbom_generator
@@ -156,18 +194,40 @@ def pack(args):
     if args.limit:
         print(f'\033[94mStopping after {args.limit} packed packages.\033[0m')
     os.makedirs(ORIGINALS_DIR, exist_ok=True)
-    results, plan, packed = {}, [], 0
+    results, plan = {}, []
+
+    assets = {item['name']: find_asset(releases, item) for item in selected}
+    for name, asset in assets.items():
+        if not asset:
+            results[name] = 'FAILED: missing from its release'
+    changed, not_published = build_changed([item for item in selected if assets[item['name']]], published, args.limit)
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        list(executor.map(download_original, [assets[name] for name in changed]))
+    new_mcus = []
+    for item in selected:
+        name = item['name']
+        if name not in changed:
+            continue
+        arch, compiler = package_folder(item)
+        path = os.path.join('output', arch, compiler, f'{name}.7z')
+        if not has_sbom(path):
+            sys.exit(f'ERROR: no SBOM in {path}.')
+        results[name] = REBUILT
+        plan.append({'name': name, 'release_tag': item['release_tag'], 'replace': True, 'path': path, 'hash': item['hash'],
+                     'new_hash': changed[name]['hash'], 'mcus': changed[name]['mcus'], 'asset_id': assets[name]['id']})
+        if set(changed[name]['mcus']) != set(item.get('mcus') or []):
+            new_mcus.append(name)
+
+    # The others have the published content, the SBOM is added to the published archive
+    unchanged = [item for item in selected if item['name'] not in results]
+    packed = len(changed)
     batch_size = min(args.limit or 100, 100)
     with ProcessPoolExecutor(max_workers=min(os.cpu_count() or 1, 8)) as executor:
-        for first in range(0, len(selected), batch_size):
+        for first in range(0, len(unchanged), batch_size):
             if args.limit and packed >= args.limit:
                 break
-            batch = [(item, find_asset(releases, item)) for item in selected[first:first + batch_size]]
-            for item, asset in batch:
-                if not asset:
-                    results[item['name']] = 'FAILED: missing from its release'
-            batch = [(item, asset) for item, asset in batch if asset]
-            for (item, asset), (result, path) in zip(batch, executor.map(try_add_sbom, *zip(*batch)) if batch else []):
+            batch = [(item, assets[item['name']]) for item in unchanged[first:first + batch_size]]
+            for (item, asset), (result, path) in zip(batch, executor.map(try_add_sbom, *zip(*batch))):
                 if path and args.limit and packed >= args.limit:
                     os.remove(path)
                     continue
@@ -185,8 +245,12 @@ def pack(args):
     with open(PLAN_FILE, 'w') as file:
         json.dump(plan, file, indent=4)
     lines = [f'- {count} {result}' for result, count in Counter(results.values()).most_common()]
-    lines += ['', f'{(time.time() - start) / 60:.1f} minutes. Nothing is uploaded by this step.', '',
-              '| Package | Release | Result |', '|---|---|---|']
+    lines += ['', f'{(time.time() - start) / 60:.1f} minutes. Nothing is uploaded by this step.', '']
+    if not_published:
+        lines += [f"Not published yet, left for the next release: {', '.join(not_published)}", '']
+    if new_mcus:
+        lines += [f"MCU list changed, but the indexes keep the old one (only the hash is updated): {', '.join(new_mcus)}", '']
+    lines += ['| Package | Release | Result |', '|---|---|---|']
     lines += [f"| {item['name']} | {item['release_tag']} | {results[item['name']]} |" for item in selected]
     write_summary(f'Repack in place: {len(selected)} packages selected', lines)
     if any(result.startswith('FAILED') for result in results.values()):
@@ -194,7 +258,7 @@ def pack(args):
 
 
 class Indexes:
-    ''' A replaced asset has a new API link; hash, version and dates in the indexes stay as they are '''
+    ''' Only the API link (a replaced asset has a new one) and the hash of rebuilt packages are changed '''
     def __init__(self):
         import classes.class_es as es
         self.indexes = []
@@ -205,14 +269,15 @@ class Indexes:
         if not self.indexes:
             sys.exit(f"ERROR: none of {', '.join(INDEX_VARIABLES)} is set.")
 
-    def update_link(self, name, asset):
+    def update(self, name, asset, new_hash=None):
         for index, items in self.indexes:
             item = items.get(name)
             # An index may still have the package from an older release: that asset was not replaced
             if not item or item['source'].get('download_link') != asset['browser_download_url']:
                 continue
-            if item['source'].get('download_link_api') != asset['url']:
-                item['source']['download_link_api'] = asset['url']
+            changes = {'download_link_api': asset['url'], **({'hash': new_hash} if new_hash else {})}
+            if any(item['source'].get(field) != value for field, value in changes.items()):
+                item['source'].update(changes)
                 index.update(None, item['doc']['id'], item['source'])
 
 def replace_asset(uploader, releases, published, entry):
@@ -229,6 +294,24 @@ def replace_asset(uploader, releases, published, entry):
     upload_url = releases[entry['release_tag']]['upload_url'].split('{')[0]
     return uploader._upload_asset(upload_url=upload_url, asset_name=f"{entry['name']}.7z", file_path=entry['path']), 'replaced'
 
+def update_metadata(uploader, args, replaced):
+    ''' Writes the new hashes to the published metadata.json; replaced: plan entries of rebuilt packages '''
+    # Read again: a release may have been published while the packages were replaced
+    # (args.token is valid for an hour only, the uploader renews its own)
+    token = uploader._token_provider.token() if uploader._token_provider else args.token
+    release, metadata = package_state.fetch_published_metadata_release(args.repo, token)
+    if not metadata:
+        raise RuntimeError('published metadata.json not found')
+    entries = {(item['name'], item.get('release_tag'), item['hash']): item for item in metadata}
+    for entry in replaced:
+        item = entries.get((entry['name'], entry['release_tag'], entry['hash']))
+        if item:
+            item.update({'hash': entry['new_hash'], 'mcus': entry['mcus']})
+    with open('metadata.json', 'w') as file:
+        json.dump(metadata, file, indent=4)
+    uploader._delete_asset(next(asset for asset in release['assets'] if asset['name'] == 'metadata.json'))
+    uploader._upload_asset(upload_url=release['upload_url'].split('{')[0], asset_name='metadata.json', file_path='metadata.json')
+
 def upload(args):
     with open(PLAN_FILE) as file:
         plan = json.load(file)
@@ -241,13 +324,15 @@ def upload(args):
     published, releases = fetch_published(uploader, args.repo, args.token)
 
     start = time.time()
-    results, failures, failures_in_a_row = Counter(), [], 0
+    results, failures, failures_in_a_row, replaced = Counter(), [], 0, []
     for entry in plan:
         try:
             asset, result = replace_asset(uploader, releases, published, entry)
             results[result] += 1
             if asset:
-                indexes.update_link(entry['name'], asset)
+                indexes.update(entry['name'], asset, entry.get('new_hash'))
+                if entry.get('new_hash'):
+                    replaced.append(entry)
             failures_in_a_row = 0
         except Exception as error:
             print(f"\033[31m{entry['name']}: {error!r}\033[0m")
@@ -256,6 +341,15 @@ def upload(args):
             if failures_in_a_row == MAX_FAILURES_IN_A_ROW:
                 failures.append(f'- Stopped after {MAX_FAILURES_IN_A_ROW} failures in a row, the rest was not touched.')
                 break
+
+    if replaced:
+        try:
+            update_metadata(uploader, args, replaced)
+            results['new hashes in metadata.json'] = len(replaced)
+        except Exception as error:
+            print(f'\033[31mmetadata.json: {error!r}\033[0m')
+            failures.append(f'- metadata.json: {type(error).__name__}. If it is missing from the latest release, upload it '
+                            'from the metadata artifact before anything else is released')
 
     lines = [f'- {count} {result}' for result, count in results.most_common()]
     lines += ['', f'{(time.time() - start) / 60:.1f} minutes.']
@@ -267,7 +361,7 @@ def upload(args):
         sys.exit(1)
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Repack published MCU packages in place, to add an SBOM.')
+    parser = argparse.ArgumentParser(description='Repack published MCU packages in place: changed sources and SBOM.')
     commands = parser.add_subparsers(dest='command', required=True)
     for name, function in (('pack', pack), ('upload', upload)):
         command = commands.add_parser(name)

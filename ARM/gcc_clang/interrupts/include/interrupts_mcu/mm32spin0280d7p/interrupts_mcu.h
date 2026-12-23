@@ -45,10 +45,9 @@
 #define _INTERRUPTS_MCU_H_
 
 // Interrupt table
-static const int INTERRUPTS_WWDG_IWDG = 16;
 static const int INTERRUPTS_WWDG = 16;
 static const int INTERRUPTS_PVD = 17;
-static const int INTERRUPTS_BKP = 18;
+static const int INTERRUPTS_PWM = 18;
 static const int INTERRUPTS_FLASH = 19;
 static const int INTERRUPTS_RCC = 20;
 static const int INTERRUPTS_EXTI0_1 = 21;
@@ -58,23 +57,27 @@ static const int INTERRUPTS_HWDIV = 24;
 static const int INTERRUPTS_DMA1_Channel1 = 25;
 static const int INTERRUPTS_DMA1_Channel2_3 = 26;
 static const int INTERRUPTS_DMA1_Channel4_5 = 27;
-static const int INTERRUPTS_ADC_COMP = 28;
-static const int INTERRUPTS_COMP = 28;
-static const int INTERRUPTS_ADC = 28;
 static const int INTERRUPTS_ADC1 = 28;
+static const int INTERRUPTS_ADC = 28;
 static const int INTERRUPTS_TIM1_BRK_UP_TRG_COM = 29;
 static const int INTERRUPTS_TIM1_CC = 30;
 static const int INTERRUPTS_TIM2 = 31;
 static const int INTERRUPTS_TIM3 = 32;
+static const int INTERRUPTS_TIM8_BRK_UP_TRG_COM = 33;
+static const int INTERRUPTS_TIM8_CC = 34;
 static const int INTERRUPTS_TIM14 = 35;
+static const int INTERRUPTS_ADC2 = 36;
 static const int INTERRUPTS_TIM16 = 37;
 static const int INTERRUPTS_TIM17 = 38;
 static const int INTERRUPTS_I2C1 = 39;
+static const int INTERRUPTS_COMP1_2_3_4_5 = 40;
+static const int INTERRUPTS_COMP = 40;
 static const int INTERRUPTS_SPI1 = 41;
 static const int INTERRUPTS_SPI2 = 42;
 static const int INTERRUPTS_UART1 = 43;
 static const int INTERRUPTS_UART2 = 44;
-static const int INTERRUPTS_CAN = 46;
+static const int INTERRUPTS_CSM = 45;
+static const int INTERRUPTS_UART3 = 46;
 // EOF Interrupt table
 
 // Interrupt addresses

@@ -33,7 +33,7 @@
  * @brief Configuration of the Cortex-M3 Processor and Core Peripherals
  */
 #define __MPU_PRESENT             0 /*!< MM32P0 does not provide a MPU present or not  */
-//#define __NVIC_PRIO_BITS          4 /*!< MM32P0 uses 4 Bits for the Priority Levels    */
+#define __NVIC_PRIO_BITS          4 /*!< MM32P0 uses 4 Bits for the Priority Levels    */
 #define __Vendor_SysTickConfig    0 /*!< Set to 1 if different SysTick Config is used */
 
 /*!< Interrupt Number Definition */

@@ -47,11 +47,9 @@
 // Interrupt table
 static const int INTERRUPTS_WWDG_IWDG = 16;
 static const int INTERRUPTS_WWDG = 16;
+static const int INTERRUPTS_PVD_VDT = 17;
 static const int INTERRUPTS_PVD = 17;
-static const int INTERRUPTS_BKP = 18;
-static const int INTERRUPTS_RTC = 18;
 static const int INTERRUPTS_FLASH = 19;
-static const int INTERRUPTS_RCC_CRS = 20;
 static const int INTERRUPTS_RCC = 20;
 static const int INTERRUPTS_EXTI0_1 = 21;
 static const int INTERRUPTS_EXTI2_3 = 22;
@@ -76,8 +74,9 @@ static const int INTERRUPTS_SPI1 = 41;
 static const int INTERRUPTS_SPI2 = 42;
 static const int INTERRUPTS_UART1 = 43;
 static const int INTERRUPTS_UART2 = 44;
+static const int INTERRUPTS_UART3 = 45;
+static const int INTERRUPTS_FLEX_CAN = 46;
 static const int INTERRUPTS_CAN = 46;
-static const int INTERRUPTS_USB = 47;
 // EOF Interrupt table
 
 // Interrupt addresses

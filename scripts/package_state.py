@@ -44,10 +44,16 @@ def _download_json(asset, token):
 
 
 def fetch_published_metadata(repo, token):
+    ''' metadata.json content only, see fetch_published_metadata_release '''
+    return fetch_published_metadata_release(repo, token)[1]
+
+
+def fetch_published_metadata_release(repo, token):
     '''
+    (release, content) of the published
     metadata.json of the newest release that has one: the "latest" release first, then the others
     newest first (a release just created for a new tag has no metadata.json yet).
-    Returns [] when nothing is published.
+    Returns (None, []) when nothing is published.
     '''
     releases = _all_releases(repo, token)
     try:
@@ -68,9 +74,9 @@ def fetch_published_metadata(repo, token):
             continue
         if isinstance(metadata, list):
             print(f'\033[94mPublished metadata.json: {release.get("name")} ({release.get("tag_name")})\033[0m')
-            return metadata
+            return release, metadata
     print('\033[93mNo published metadata.json found. Every package will be packed.\033[0m')
-    return []
+    return None, []
 
 
 def find_published(metadata, name):

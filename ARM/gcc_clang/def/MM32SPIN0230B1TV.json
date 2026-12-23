@@ -1,0 +1,108 @@
+{
+    "core": "M0",
+    "delay_src_path": "delays/m0/__lib_delays.c",
+    "mcu": "MM32SPIN0230B1TV",
+    "clock": 60,
+    "config_registers": [
+        {
+            "address": "40021004",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SW",
+                    "label": "System clock source (SYSCLK)",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "HSI (60 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSI (40 kHz)",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HPRE",
+                    "label": "AHB prescaler (HCLK = core clock)",
+                    "mask": "000000F0",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "SYSCLK / 64",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "SYSCLK / 128",
+                            "value": "000000D0"
+                        },
+                        {
+                            "label": "SYSCLK / 256",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "SYSCLK / 512",
+                            "value": "000000F0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PPRE1",
+                    "label": "APB prescaler (PCLK)",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK / 2",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "HCLK / 4",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "HCLK / 8",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "HCLK / 16",
+                            "value": "00000700"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CFGR",
+            "label": "Clock configuration register (system clock, prescalers)",
+            "unused": "FFFFF80C"
+        }
+    ]
+}
