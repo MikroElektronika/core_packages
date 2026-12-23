@@ -35,6 +35,11 @@ OF SUCH DAMAGE.
 #ifndef GD32C2X1_H
 #define GD32C2X1_H
 
+/* Note: Added for MikroE implementation: device macro for this MCU (GigaDevice projects pass it to the compiler) */
+#ifndef GD32C2x1
+#define GD32C2x1
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif

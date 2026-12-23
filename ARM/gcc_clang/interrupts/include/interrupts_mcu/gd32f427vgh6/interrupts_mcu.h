@@ -126,14 +126,6 @@ static const int INTERRUPTS_USBHS = 93;
 static const int INTERRUPTS_DCI = 94;
 static const int INTERRUPTS_TRNG = 96;
 static const int INTERRUPTS_FPU = 97;
-static const int INTERRUPTS_UART6 = 98;
-static const int INTERRUPTS_UART7 = 99;
-static const int INTERRUPTS_SPI3 = 100;
-static const int INTERRUPTS_SPI4 = 101;
-static const int INTERRUPTS_SPI5 = 102;
-static const int INTERRUPTS_TLI = 104;
-static const int INTERRUPTS_TLI_ER = 105;
-static const int INTERRUPTS_IPA = 106;
 // EOF Interrupt table
 
 // Interrupt addresses

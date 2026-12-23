@@ -1,0 +1,3 @@
+if(${MCU_NAME} MATCHES "^GD32M531CBT7$|^GD32M531CCT7$|^GD32M531CZT7$|^GD32M531RBT7$|^GD32M531RCT7$|^GD32M531RCT7T$|^GD32M531RZT7$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/4)")
+endif()

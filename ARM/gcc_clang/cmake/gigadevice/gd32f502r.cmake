@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^GD32F502RBT6$|^GD32F502RCL6$|^GD32F502RCO6$|^GD32F502RCT6$|^GD32F502REL6$|^GD32F502REO6$|^GD32F502RET6$|^GD32F502RGL6$|^GD32F502RGO6$|^GD32F502RGT6$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/gd32f50x/init_clock.c)
+endif()

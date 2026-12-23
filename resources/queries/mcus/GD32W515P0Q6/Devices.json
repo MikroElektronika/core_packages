@@ -1,7 +1,7 @@
 {
     "def_file": "GD32W515P0Q6.json",
     "family_uid": "GD32W515",
-    "flash": "0",
+    "flash": "2097152",
     "icon": "images/mcu/gigadevice.png",
     "max_speed": "180.000",
     "name": "GD32W515P0Q6",
