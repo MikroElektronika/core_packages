@@ -15,43 +15,43 @@
                 },
                 {
                     "label": "INTRC, clockout on OSC2",
-                    "value": "INTRCCLK,_INTRC_OSC_CLKOUT"
+                    "value": "INTRCCLK"
                 },
                 {
                     "label": "INTRC, OSC2 is I/O",
-                    "value": "INTRCIO,_INTRC_OSC_NOCLKOUT"
+                    "value": "INTRCIO"
                 },
                 {
                     "label": "EC I/O",
-                    "value": "EXTCLK,_EXTCLK_OSC"
+                    "value": "EXTCLK"
                 },
                 {
                     "label": "HS oscillator",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 },
                 {
                     "label": "XT oscillator",
-                    "value": "XT,_XT_OSC"
+                    "value": "XT"
                 },
                 {
                     "label": "LP oscillator",
-                    "value": "LP,_LP_OSC"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON,_WDT_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled",
-                    "value": "OFF,_WDT_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG1"
@@ -89,17 +89,17 @@
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON,_BODEN_ON",
+            "init": "ON",
             "key": "BOREN",
             "label": "Brown-out Reset Enable bit",
             "settings": [
                 {
                     "label": "BOR enabled",
-                    "value": "ON,_BODEN_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "BOR disabled",
-                    "value": "OFF,_BODEN_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG1"
@@ -121,25 +121,25 @@
             "label_group": "CONFIG1"
         },
         {
-            "init": "25,_VBOR_25",
+            "init": "25",
             "key": "BODENV",
             "label": "Brown Out Voltage",
             "settings": [
                 {
                     "label": "VBOR set to 2.5V",
-                    "value": "25,_VBOR_25"
+                    "value": "25"
                 },
                 {
                     "label": "VBOR set to 2.7V",
-                    "value": "27,_VBOR_27"
+                    "value": "27"
                 },
                 {
                     "label": "VBOR set to 4.2V",
-                    "value": "42,_VBOR_42"
+                    "value": "42"
                 },
                 {
                     "label": "VBOR set to 4.5V",
-                    "value": "45,_VBOR_45"
+                    "value": "45"
                 }
             ],
             "label_group": "CONFIG1"

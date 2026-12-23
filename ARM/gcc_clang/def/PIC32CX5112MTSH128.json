@@ -306,7 +306,7 @@
             "unused": "FFFF0000"
         },
         {
-            "address": "4680000C",
+            "address": "4681000C",
             "default": "00000000",
             "fields": [
                 {
@@ -397,7 +397,7 @@
             "unused": "47FFFF00"
         },
         {
-            "address": "46800010",
+            "address": "46810010",
             "default": "00000000",
             "fields": [
                 {
@@ -420,7 +420,7 @@
             "unused": "FFFF0000"
         },
         {
-            "address": "4680000C",
+            "address": "4682000C",
             "default": "00000000",
             "fields": [
                 {
@@ -511,7 +511,7 @@
             "unused": "47FFFF00"
         },
         {
-            "address": "46800010",
+            "address": "46820010",
             "default": "00000000",
             "fields": [
                 {

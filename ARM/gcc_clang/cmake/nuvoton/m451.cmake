@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^M451LC3AE$|^M451LD3AE$|^M451LE6AE$|^M451LG6AE$|^M451MLC3AE$|^M451MLD3AE$|^M451MLE6AE$|^M451MLG6AE$|^M451MRC3AE$|^M451MRD3AE$|^M451MRE6AE$|^M451MRG6AE$|^M451MSC3AE$|^M451MSD3AE$|^M451RC3AE$|^M451RD3AE$|^M451RE6AE$|^M451RG6AE$|^M451SC3AE$|^M451SD3AE$|^M451VC3AE$|^M451VD3AE$|^M451VE6AE$|^M451VG6AE$|^M451YC3AE$|^M451YD3AE$|^M4LEDLE6AE$|^M4LEDLG6AE$|^M4LEDRE6AE$|^M4LEDRG6AE$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/m451/init_clock.c)
     set(${thirdpartyInstall} m451/thirdparty/m451 PARENT_SCOPE)
 endif()

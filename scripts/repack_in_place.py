@@ -53,9 +53,13 @@ def release_version(tag):
 def base_release_name(release):
     return re.sub(r' v\d+\.\d+\.\d+$', '', release['name'] or '')
 
+def valid_token(uploader, token):
+    ''' The token from the command line expires after an hour, the uploader renews its own '''
+    return uploader._token_provider.token() if uploader._token_provider else token
+
 def fetch_published(uploader, repo, token):
     ''' ({package name: metadata entry}, {tag: release}); the release listing has all assets in it '''
-    published = {item['name']: item for item in package_state.fetch_published_metadata(repo, token) if item.get('release_tag')}
+    published = {item['name']: item for item in package_state.fetch_published_metadata(repo, valid_token(uploader, token)) if item.get('release_tag')}
     if not published:
         sys.exit('ERROR: no published metadata.json found.')
     releases = {release['tag_name']: release for release in uploader._all_releases_by_name().values()}
@@ -297,9 +301,7 @@ def replace_asset(uploader, releases, published, entry):
 def update_metadata(uploader, args, replaced):
     ''' Writes the new hashes to the published metadata.json; replaced: plan entries of rebuilt packages '''
     # Read again: a release may have been published while the packages were replaced
-    # (args.token is valid for an hour only, the uploader renews its own)
-    token = uploader._token_provider.token() if uploader._token_provider else args.token
-    release, metadata = package_state.fetch_published_metadata_release(args.repo, token)
+    release, metadata = package_state.fetch_published_metadata_release(args.repo, valid_token(uploader, args.token))
     if not metadata:
         raise RuntimeError('published metadata.json not found')
     entries = {(item['name'], item.get('release_tag'), item['hash']): item for item in metadata}

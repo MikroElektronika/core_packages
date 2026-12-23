@@ -1,41 +1,41 @@
 {
     "config_words": [
         {
-            "init": "RC,_RC_OSC",
+            "init": "RC",
             "key": "FOSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "RC oscillator",
-                    "value": "RC,_RC_OSC"
+                    "value": "RC"
                 },
                 {
                     "label": "HS oscillator",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 },
                 {
                     "label": "XT oscillator",
-                    "value": "XT,_XT_OSC"
+                    "value": "XT"
                 },
                 {
                     "label": "LP oscillator",
-                    "value": "LP,_LP_OSC"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_WDT_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled and can be enabled by SWDTEN bit of the WDTCON register",
-                    "value": "OFF,_WDT_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"
@@ -73,17 +73,17 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "40,_VBOR_40",
+            "init": "40",
             "key": "BODENV",
             "label": "Brown-out Reset Voltage bit",
             "settings": [
                 {
                     "label": "VBOR set to 4.0V",
-                    "value": "40,_VBOR_40"
+                    "value": "40"
                 },
                 {
                     "label": "VBOR set to 2.5V",
-                    "value": "25,_VBOR_25"
+                    "value": "25"
                 }
             ],
             "label_group": "CONFIG"
@@ -99,7 +99,7 @@
                 },
                 {
                     "label": "Program memory code protection is enabled",
-                    "value": "ON,_CP_ALL"
+                    "value": "ON"
                 }
             ],
             "label_group": "CONFIG"

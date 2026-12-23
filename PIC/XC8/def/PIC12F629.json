@@ -1,57 +1,57 @@
 {
     "config_words": [
         {
-            "init": "EXTRCCLK,_EXTRC_OSC_CLKOUT",
+            "init": "EXTRCCLK",
             "key": "FOSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "RC oscillator: CLKOUT function on GP4/OSC2/CLKOUT pin, RC on GP5/OSC1/CLKIN",
-                    "value": "EXTRCCLK,_EXTRC_OSC_CLKOUT"
+                    "value": "EXTRCCLK"
                 },
                 {
                     "label": "RC oscillator: I/O function on GP4/OSC2/CLKOUT pin, RC on GP5/OSC1/CLKIN",
-                    "value": "EXTRCIO,_EXTRC_OSC_NOCLKOUT"
+                    "value": "EXTRCIO"
                 },
                 {
                     "label": "INTOSC oscillator: CLKOUT function on GP4/OSC2/CLKOUT pin, I/O function on GP5/OSC1/CLKIN",
-                    "value": "INTRCCLK,_INTRC_OSC_CLKOUT"
+                    "value": "INTRCCLK"
                 },
                 {
                     "label": "INTOSC oscillator: I/O function on GP4/OSC2/CLKOUT pin, I/O function on GP5/OSC1/CLKIN",
-                    "value": "INTRCIO,_INTRC_OSC_NOCLKOUT"
+                    "value": "INTRCIO"
                 },
                 {
                     "label": "EC: I/O function on GP4/OSC2/CLKOUT pin, CLKIN on GP5/OSC1/CLKIN",
-                    "value": "EC,_EC_OSC"
+                    "value": "EC"
                 },
                 {
                     "label": "HS oscillator: High speed crystal/resonator on GP4/OSC2/CLKOUT and GP5/OSC1/CLKIN",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 },
                 {
                     "label": "XT oscillator: Crystal/resonator on GP4/OSC2/CLKOUT and GP5/OSC1/CLKIN",
-                    "value": "XT,_XT_OSC"
+                    "value": "XT"
                 },
                 {
                     "label": "LP oscillator: Low power crystal on GP4/OSC2/CLKOUT and GP5/OSC1/CLKIN",
-                    "value": "LP,_LP_OSC"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_WDT_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled",
-                    "value": "OFF,_WDT_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"
@@ -89,17 +89,17 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_BODEN_ON",
+            "init": "ON",
             "key": "BOREN",
             "label": "Brown-out Detect Enable bit",
             "settings": [
                 {
                     "label": "BOD enabled",
-                    "value": "ON,_BODEN_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "BOD disabled",
-                    "value": "OFF,_BODEN_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"

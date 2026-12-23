@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^M0519LD3AE$|^M0519LE3AE$|^M0519SD3AE$|^M0519SE3AE$|^M0519VE3AE$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/m0519/init_clock.c)
     set(${thirdpartyInstall} m0519/thirdparty/m0519 PARENT_SCOPE)
 endif()

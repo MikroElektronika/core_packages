@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^M481LE8AE$|^M481LG8AE$|^M481LGAAE$|^M481LGCAE$|^M481LIDAE$|^M481SE8AE$|^M481SG8AE$|^M481SG8AE2A$|^M481SGAAE$|^M481SGCAE$|^M481SGCAE2A$|^M481SIDAE$|^M481ZE8AE$|^M481ZG8AE$|^M481ZGAAE$|^M481ZGCAE$|^M481ZGDAE$|^M481ZIDAE$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/m481/init_clock.c)
     set(${thirdpartyInstall} m481/thirdparty/m481 PARENT_SCOPE)
 endif()

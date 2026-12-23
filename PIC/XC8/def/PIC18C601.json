@@ -1,25 +1,25 @@
 {
     "config_words": [
         {
-            "init": "RC,_RC_OSC_1H",
+            "init": "RC",
             "key": "OSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "RC Oscillator",
-                    "value": "RC,_RC_OSC_1H"
+                    "value": "RC"
                 },
                 {
                     "label": "HS Oscillator",
-                    "value": "HS,_HS_OSC_1H"
+                    "value": "HS"
                 },
                 {
                     "label": "EC Oscillator",
-                    "value": "EC,_EC_OSC_1H"
+                    "value": "EC"
                 },
                 {
                     "label": "LP Oscillator",
-                    "value": "LP,_LP_OSC_1H"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG1H"
@@ -41,17 +41,17 @@
             "label_group": "CONFIG2L"
         },
         {
-            "init": "16,_BW_16_BIT_2L",
+            "init": "16",
             "key": "BW",
             "label": "External Bus Data Width bit",
             "settings": [
                 {
                     "label": "16-bit External Bus mode",
-                    "value": "16,_BW_16_BIT_2L"
+                    "value": "16"
                 },
                 {
                     "label": "8-bit External Bus mode",
-                    "value": "8,_BW_8_BIT_2L"
+                    "value": "8"
                 }
             ],
             "label_group": "CONFIG2L"

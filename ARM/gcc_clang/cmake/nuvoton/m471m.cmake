@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^M471MD6AE$|^M471R1D6AE$|^M471R1E6AE$|^M471SD6AE$|^M471SE6AE$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/m471m/init_clock.c)
     set(${thirdpartyInstall} m471/thirdparty/m471 PARENT_SCOPE)
 endif()

@@ -165,7 +165,7 @@ SECTIONS
     {
         PROVIDE(__heap_end__ = .);
         PROVIDE(_heap_end = .);
-        . = __stack_size;
+        . += __stack_size;
         PROVIDE(_sp = .);
         PROVIDE(_stack = .);
     } > DLM

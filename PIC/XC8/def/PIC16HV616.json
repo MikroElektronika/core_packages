@@ -23,35 +23,35 @@
                 },
                 {
                     "label": "EC: I/O function on RA4/OSC2/CLKOUT pin, CLKIN on RA5/OSC1/CLKIN",
-                    "value": "EC,_EC_OSC"
+                    "value": "EC"
                 },
                 {
                     "label": "HS oscillator: High-speed crystal/resonator on RA4/OSC2/CLKOUT and RA5/OSC1/CLKIN",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 },
                 {
                     "label": "XT oscillator: Crystal/resonator on RA4/OSC2/CLKOUT and RA5/OSC1/CLKIN",
-                    "value": "XT,_XT_OSC"
+                    "value": "XT"
                 },
                 {
                     "label": "LP oscillator: Low-power crystal on RA4/OSC2/CLKOUT and RA5/OSC1/CLKIN",
-                    "value": "LP,_LP_OSC"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_WDT_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled and can be enabled by SWDTEN bit of the WDTCON register",
-                    "value": "OFF,_WDT_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"
@@ -105,17 +105,17 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "8MHZ,_IOSCFS8",
+            "init": "8MHZ",
             "key": "IOSCFS",
             "label": "Internal Oscillator Frequency Select bit",
             "settings": [
                 {
                     "label": "8 MHz",
-                    "value": "8MHZ,_IOSCFS8"
+                    "value": "8MHZ"
                 },
                 {
                     "label": "4 MHz",
-                    "value": "4MHZ,_IOSCFS4"
+                    "value": "4MHZ"
                 }
             ],
             "label_group": "CONFIG"

@@ -1,7 +1,7 @@
 {
     "core": "M0+",
     "delay_src_path": "delays/M0+/__lib_delays.c",
-    "mcu": "BAT32G157-S",
+    "mcu": "BAT32G157_S",
     "clock": 64,
     "config_registers": [
         {

@@ -1,57 +1,57 @@
 {
     "config_words": [
         {
-            "init": "EXTRCCLK,_EXTRC_CLKOUT",
+            "init": "EXTRCCLK",
             "key": "FOSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "EXTRC oscillator; CLKO function on RA6/OSC2/CLKO pin",
-                    "value": "EXTRCCLK,_EXTRC_CLKOUT"
+                    "value": "EXTRCCLK"
                 },
                 {
                     "label": "EXTRC oscillator; port I/O function on RA6/OSC2/CLKO pin",
-                    "value": "EXTRCIO,_EXTRC_IO"
+                    "value": "EXTRCIO"
                 },
                 {
                     "label": "INTRC oscillator; CLKO function on RA6/OSC2/CLKO pin and port I/O function on RA7/OSC1/CLKI pin",
-                    "value": "INTOSCCLK,_INTRC_CLKOUT"
+                    "value": "INTOSCCLK"
                 },
                 {
                     "label": "INTRC oscillator; port I/O function on both RA6/OSC2/CLKO pin and RA7/OSC1/CLKI pin",
-                    "value": "INTOSCIO,_INTRC_IO"
+                    "value": "INTOSCIO"
                 },
                 {
                     "label": "EXTCLK; port I/O function on RA6/OSC2/CLKO pin",
-                    "value": "EC,_EXTCLK"
+                    "value": "EC"
                 },
                 {
                     "label": "HS oscillator",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 },
                 {
                     "label": "XT oscillator",
-                    "value": "XT,_XT_OSC"
+                    "value": "XT"
                 },
                 {
                     "label": "LP oscillator",
-                    "value": "LP,_LP_OSC"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_WDT_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled",
-                    "value": "OFF,_WDT_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"
@@ -73,33 +73,33 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_MCLR_ON",
+            "init": "ON",
             "key": "MCLRE",
             "label": "RA5/MCLR/VPP Pin Function Select bit",
             "settings": [
                 {
                     "label": "RA5/MCLR/VPP pin function is MCLR",
-                    "value": "ON,_MCLR_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "RA5/MCLR/VPP pin function is digital I/O, MCLR internally tied to VDD",
-                    "value": "OFF,_MCLR_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_BODEN_ON",
+            "init": "ON",
             "key": "BOREN",
             "label": "Brown-out Reset Enable bit",
             "settings": [
                 {
                     "label": "BOR enabled",
-                    "value": "ON,_BODEN_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "BOR disabled",
-                    "value": "OFF,_BODEN_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"
@@ -137,25 +137,25 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "OFF,_WRT_ENABLE_OFF",
+            "init": "OFF",
             "key": "WRT",
             "label": "Flash Program Memory Write Enable bits",
             "settings": [
                 {
                     "label": "Write protection off",
-                    "value": "OFF,_WRT_ENABLE_OFF"
+                    "value": "OFF"
                 },
                 {
                     "label": "0000h to 01FFh write-protected, 0200h to 07FFh may be modified by EECON control",
-                    "value": "512,_WRT_ENABLE_512"
+                    "value": "512"
                 },
                 {
                     "label": "0000h to 03FFh write-protected, 0400h to 07FFh may be modified by EECON control",
-                    "value": "1024,_WRT_ENABLE_1024"
+                    "value": "1024"
                 },
                 {
                     "label": "0000h to 05FFh write-protected, 0600h to 07FFh may be modified by EECON control",
-                    "value": "1536,_WRT_ENABLE_1536"
+                    "value": "1536"
                 }
             ],
             "label_group": "CONFIG"
@@ -177,17 +177,17 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "RB2,_CCP1_RB2",
+            "init": "RB2",
             "key": "CCPMX",
             "label": "CCP1 Pin Selection bit",
             "settings": [
                 {
                     "label": "CCP1 function on RB2",
-                    "value": "RB2,_CCP1_RB2"
+                    "value": "RB2"
                 },
                 {
                     "label": "CCP1 function on RB3",
-                    "value": "RB3,_CCP1_RB3"
+                    "value": "RB3"
                 }
             ],
             "label_group": "CONFIG"
@@ -203,7 +203,7 @@
                 },
                 {
                     "label": "All memory locations code-protected",
-                    "value": "ON,_CP_ALL"
+                    "value": "ON"
                 }
             ],
             "label_group": "CONFIG"

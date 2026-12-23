@@ -359,6 +359,37 @@ SECTIONS
   *(.bss*)
       __ram_zero$$Limit = . ;
   }  > RAM
+    /* Note: Moved for clang-llvm. ld.lld requires the RELRO sections (preinit/init/fini
+     * arrays, .got, .tdata, .tbss) to be adjacent; these stay in FLASH. The arrays are
+     * named .preinit_array/.init_array/.fini_array so ld.lld treats them as RELRO even
+     * when empty (an empty array would otherwise split the RELRO group). */
+  .preinit_array  :
+  {
+       __preinit_array_start = . ;
+  KEEP(*(.preinit_array))
+       __preinit_array_end = . ;
+  }  > FLASH
+  __flash_.got$$  :
+  {
+
+  *(.got.plt)
+  *(.got)
+
+  }  > FLASH
+  .init_array  :
+  {
+       __init_array_start = . ;
+  KEEP(*(SORT(.init_array.*)))
+  KEEP(*(.init_array))
+       __init_array_end = . ;
+  }  > FLASH
+  .fini_array  :
+  {
+       __fini_array_start = . ;
+  KEEP(*(SORT(.fini_array.*)))
+  KEEP(*(.fini_array))
+       __fini_array_end = . ;
+  }  > FLASH
   /* Initialized thread local storage */
   __ram_tdata$$  :
   {
@@ -423,33 +454,6 @@ SECTIONS
   *(SORT(.dtors.*))
   *(.dtors)
 
-  }  > FLASH
-  __flash_preinit_array$$  :
-  {
-       __preinit_array_start = . ;
-  KEEP(*(.preinit_array))
-       __preinit_array_end = . ;
-  }  > FLASH
-  __flash_.got$$  :
-  {
-
-  *(.got.plt)
-  *(.got)
-
-  }  > FLASH
-  __flash_init_array$$  :
-  {
-       __init_array_start = . ;
-  KEEP(*(SORT(.init_array.*)))
-  KEEP(*(.init_array))
-       __init_array_end = . ;
-  }  > FLASH
-  __flash_fini_array$$  :
-  {
-       __fini_array_start = . ;
-  KEEP(*(SORT(.fini_array.*)))
-  KEEP(*(.fini_array))
-       __fini_array_end = . ;
   }  > FLASH
   /* Discard exception tables */
   /DISCARD/  :

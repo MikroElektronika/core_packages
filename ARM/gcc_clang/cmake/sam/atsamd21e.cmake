@@ -1,4 +1,4 @@
-if(${MCU_NAME} MATCHES "^ATSAMD21E15BU$|^ATSAMD21E15CU$|^ATSAMD21E16BU$|^ATSAMD21E16CU$|^ATSAMD21E17DU$")
+if(${MCU_NAME} MATCHES "^ATSAMD21E15BU$|^ATSAMD21E15C$|^ATSAMD21E15CU$|^ATSAMD21E16BU$|^ATSAMD21E16C$|^ATSAMD21E16CU$|^ATSAMD21E17DU$")
     set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
     set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
     list(APPEND local_list_include system/src/sam/atsamd21e/init_clock.c)

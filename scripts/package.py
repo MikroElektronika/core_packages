@@ -166,6 +166,17 @@ def copy_interrupt_files(source_dir, output_dir):
     os.makedirs(dest_dir_c, exist_ok=True)
     shutil.copy(source_file_c, dest_dir_c)
 
+def find_mcu_query(mcu_name):
+    """
+    Return the path to Devices.json of an MCU, or None. The definition file of an MCU with "-" in its name
+    can have "_" instead (e.g. AT32F423K8U7_4.json for AT32F423K8U7-4).
+    """
+    for name in (mcu_name, mcu_name.replace('_', '-')):
+        path = os.path.join('resources/queries/mcus', name, 'Devices.json')
+        if os.path.exists(path):
+            return path
+    return None
+
 def extract_mcu_names(file_name, source_dir, regex):
     """
     Copy files from a specific subdirectory in source_dir that match a regex to a corresponding subdirectory in output_dir,
@@ -185,7 +196,7 @@ def extract_mcu_names(file_name, source_dir, regex):
                     if regex_pattern.match(mcu_name):
                         mcus[file_name]['mcu_names'].add(mcu_name)
                         if 'gcc' in source_dir or 'XC32' in source_dir or 'LLVM' in source_dir:
-                            isPresent, readData = read_data_from_db('necto_db.db', f'SELECT sdk_config, core_info FROM Devices WHERE name IS "{mcu_name}"')
+                            isPresent, readData = read_data_from_db('necto_db.db', f'SELECT sdk_config, core_info FROM Devices WHERE name IS "{mcu_name}" OR def_file IS "{mcu_name}.json"')
                             # If MCU entry is found in the database
                             if isPresent:
                                 if readData[0][1] == None:
@@ -197,8 +208,8 @@ def extract_mcu_names(file_name, source_dir, regex):
                                     for core in core_info:
                                         mcus[file_name]['cores'].add(core['core_name_define'])
                             # If this is the new MCU to be released - read data from json queries
-                            elif os.path.exists(os.path.join('resources/queries/mcus', mcu_name, 'Devices.json')):
-                                with open(os.path.join('resources/queries/mcus', mcu_name, 'Devices.json'), 'r') as source_json:
+                            elif find_mcu_query(mcu_name):
+                                with open(find_mcu_query(mcu_name), 'r') as source_json:
                                     readData = json.load(source_json)
                                 if 'CORE_NAME' in readData['sdk_config']:
                                     mcus[file_name]['cores'].add(json.loads(readData['sdk_config'])['CORE_NAME'])

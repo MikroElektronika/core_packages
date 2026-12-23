@@ -73,7 +73,7 @@
             "label_group": "CONFIG1L"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "XINST",
             "label": "Extended Instruction Set",
             "settings": [

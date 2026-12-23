@@ -1,57 +1,57 @@
 {
     "config_words": [
         {
-            "init": "ERCLK,_ER_OSC_CLKOUT",
+            "init": "ERCLK",
             "key": "FOSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "ER oscillator: CLKOUT function on RA6/OSC2/CLKOUT pin, Resistor on RA7/OSC1/CLKIN",
-                    "value": "ERCLK,_ER_OSC_CLKOUT"
+                    "value": "ERCLK"
                 },
                 {
                     "label": "ER oscillator: I/O function on RA6/OSC2/CLKOUT pin, Resistor on RA7/OSC1/CLKIN",
-                    "value": "ERIO,_ER_OSC_NOCLKOUT"
+                    "value": "ERIO"
                 },
                 {
                     "label": "INTRC oscillator: CLKOUT function on RA6/OSC2/CLKOUT pin, I/O function on RA7/OSC1/CLKIN",
-                    "value": "INTOSCCLK,_INTRC_OSC_CLKOUT"
+                    "value": "INTOSCCLK"
                 },
                 {
                     "label": "INTRC oscillator: I/O function on RA6/OSC2/CLKOUT pin, I/O function on RA7/OSC1/CLKIN",
-                    "value": "INTOSCIO,_INTRC_OSC_NOCLKOUT"
+                    "value": "INTOSCIO"
                 },
                 {
                     "label": "EC: I/O function on RA6/OSC2/CLKOUT pin, CLKIN on RA7/OSC1/CLKIN",
-                    "value": "ECIO,_EXTCLK_OSC"
+                    "value": "ECIO"
                 },
                 {
                     "label": "HS oscillator: High-speed crystal/resonator on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 },
                 {
                     "label": "XT oscillator: Crystal/resonator on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN",
-                    "value": "XT,_XT_OSC"
+                    "value": "XT"
                 },
                 {
                     "label": "LP oscillator: Low-power crystal on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN",
-                    "value": "LP,_LP_OSC"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_WDT_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled",
-                    "value": "OFF,_WDT_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"
@@ -89,17 +89,17 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_BODEN_ON",
+            "init": "ON",
             "key": "BOREN",
             "label": "Brown-out Reset Enable bit",
             "settings": [
                 {
                     "label": "BOD Reset enabled",
-                    "value": "ON,_BODEN_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "BOD Reset disabled",
-                    "value": "OFF,_BODEN_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"

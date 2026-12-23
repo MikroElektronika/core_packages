@@ -1,41 +1,41 @@
 {
     "config_words": [
         {
-            "init": "RC,_RC_OSC",
+            "init": "RC",
             "key": "FOSC",
             "label": "Oscillator selection bits",
             "settings": [
                 {
                     "label": "RC oscillator",
-                    "value": "RC,_RC_OSC"
+                    "value": "RC"
                 },
                 {
                     "label": "LP oscillator",
-                    "value": "LP,_LP_OSC"
+                    "value": "LP"
                 },
                 {
                     "label": "XT oscillator",
-                    "value": "XT,_XT_OSC"
+                    "value": "XT"
                 },
                 {
                     "label": "HS oscillator",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 }
             ],
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON,_WDT_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled",
-                    "value": "OFF,_WDT_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG1"
