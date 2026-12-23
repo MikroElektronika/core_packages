@@ -1,17 +1,17 @@
 {
     "config_words": [
         {
-            "init": "ER_CLKOUT,_ER_OSC_CLKOUT",
+            "init": "ER_CLKOUT",
             "key": "FOSC",
             "label": "Oscillator selection bits",
             "settings": [
                 {
                     "label": "RC CLKOUT",
-                    "value": "ER_CLKOUT,_ER_OSC_CLKOUT"
+                    "value": "ER_CLKOUT"
                 },
                 {
                     "label": "RC I/O",
-                    "value": "ER_NOCLKOUT,_ER_OSC_NOCLKOUT"
+                    "value": "ER_NOCLKOUT"
                 },
                 {
                     "label": "INTRC, clockout on OSC2",

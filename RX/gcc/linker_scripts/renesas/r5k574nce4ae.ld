@@ -1,5 +1,7 @@
 /* R5K574NCE4AE: RX package layout with RX74 MRAM/SRAM geometry. Flat image, secure register aliases. */
 ENTRY(_PowerON_Reset_PC)
+/* Take vectors.c (fixed exception table) out of the core library archive. */
+EXTERN(_ExVectors)
 MEMORY
 {
 	RAM : ORIGIN = 0x82000000, LENGTH = 0x180000

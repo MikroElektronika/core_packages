@@ -103,8 +103,9 @@ Reset_Handler:
 #ifndef __NO_SYSTEM_INIT
 	bl	SystemInit
 #endif
+/* main() directly: _start of newlib needs more than the 128 bytes of RAM */
 #ifndef __START
-#define __START _start
+#define __START main
 #endif
 	bl	__START
 	.pool

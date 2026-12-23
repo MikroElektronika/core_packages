@@ -1,25 +1,25 @@
 {
     "config_words": [
         {
-            "init": "EXTRCCLK,_EXTRC_OSC_CLKOUT,_EXTRC",
+            "init": "EXTRCCLK",
             "key": "FOSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "RC oscillator: CLKOUT function on GP4/OSC2/CLKOUT pin, RC on GP5/OSC1/CLKIN",
-                    "value": "EXTRCCLK,_EXTRC_OSC_CLKOUT,_EXTRC"
+                    "value": "EXTRCCLK"
                 },
                 {
                     "label": "RCIO oscillator: I/O function on GP4/OSC2/CLKOUT pin, RC on GP5/OSC1/CLKIN",
-                    "value": "EXTRCIO,_EXTRC_OSC_NOCLKOUT,_EXTRCIO"
+                    "value": "EXTRCIO"
                 },
                 {
                     "label": "INTOSC oscillator: CLKOUT function on GP4/OSC2/CLKOUT pin, I/O function on GP5/OSC1/CLKIN",
-                    "value": "INTOSCCLK,_INTRC_OSC_CLKOUT,_INTOSC"
+                    "value": "INTOSCCLK"
                 },
                 {
                     "label": "INTOSCIO oscillator: I/O function on GP4/OSC2/CLKOUT pin, I/O function on GP5/OSC1/CLKIN",
-                    "value": "INTOSCIO,_INTRC_OSC_NOCLKOUT,_INTOSCIO"
+                    "value": "INTOSCIO"
                 },
                 {
                     "label": "EC: I/O function on GP4/OSC2/CLKOUT pin, CLKIN on GP5/OSC1/CLKIN",

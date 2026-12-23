@@ -213,6 +213,8 @@ SECTIONS
         KEEP(*(.mcuboot_sce9_key*))
 
         *(.text*)
+        /* Delay_Cyc: in flash, as with GCC. ld.lld would place it in the option-setting memory */
+        *(.RamFunc*)
 
         KEEP(*(.version))
         KEEP(*(.init))

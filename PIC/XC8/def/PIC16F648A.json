@@ -1,25 +1,25 @@
 {
     "config_words": [
         {
-            "init": "EXTRCCLK,_RC_OSC_CLKOUT,_ER_OSC_CLKOUT",
+            "init": "EXTRCCLK",
             "key": "FOSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "RC oscillator: CLKOUT function on RA6/OSC2/CLKOUT pin, Resistor and Capacitor on RA7/OSC1/CLKIN",
-                    "value": "EXTRCCLK,_RC_OSC_CLKOUT,_ER_OSC_CLKOUT"
+                    "value": "EXTRCCLK"
                 },
                 {
                     "label": "RC oscillator: I/O function on RA6/OSC2/CLKOUT pin, Resistor and Capacitor on RA7/OSC1/CLKIN",
-                    "value": "EXTRCIO,_RC_OSC_NOCLKOUT,_ER_OSC_NOCLKOUT"
+                    "value": "EXTRCIO"
                 },
                 {
                     "label": "INTOSC oscillator: CLKOUT function on RA6/OSC2/CLKOUT pin, I/O function on RA7/OSC1/CLKIN",
-                    "value": "INTOSCCLK,_INTOSC_OSC_CLKOUT,_INTRC_OSC_CLKOUT"
+                    "value": "INTOSCCLK"
                 },
                 {
                     "label": "INTOSC oscillator: I/O function on RA6/OSC2/CLKOUT pin, I/O function on RA7/OSC1/CLKIN",
-                    "value": "INTOSCIO,_INTOSC_OSC_NOCLKOUT,_INTRC_OSC_NOCLKOUT"
+                    "value": "INTOSCIO"
                 },
                 {
                     "label": "EC: I/O function on RA6/OSC2/CLKOUT pin, CLKIN on RA7/OSC1/CLKIN",
@@ -89,17 +89,17 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_BODEN_ON,_BOREN_ON",
+            "init": "ON",
             "key": "BOREN",
             "label": "Brown-out Detect Enable bit",
             "settings": [
                 {
                     "label": "BOD enabled",
-                    "value": "ON,_BODEN_ON,_BOREN_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "BOD disabled",
-                    "value": "OFF,_BODEN_OFF,_BOREN_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"

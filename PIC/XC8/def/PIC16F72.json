@@ -25,33 +25,33 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_WDT_ON,_WDTEN_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON,_WDTEN_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled",
-                    "value": "OFF,_WDT_OFF,_WDTEN_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"
         },
         {
-            "init": "OFF,_PWRTE_OFF,_PWRTEN_OFF",
+            "init": "OFF",
             "key": "PWRTE",
             "label": "Power-up Timer Enable bit",
             "settings": [
                 {
                     "label": "PWRT disabled",
-                    "value": "OFF,_PWRTE_OFF,_PWRTEN_OFF"
+                    "value": "OFF"
                 },
                 {
                     "label": "PWRT enabled",
-                    "value": "ON,_PWRTE_ON,_PWRTEN_ON"
+                    "value": "ON"
                 }
             ],
             "label_group": "CONFIG"
@@ -73,17 +73,17 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_BOREN_ON,_BODEN_ON",
+            "init": "ON",
             "key": "BOREN",
             "label": "Brown-out Reset Enable bit",
             "settings": [
                 {
                     "label": "BOR enabled",
-                    "value": "ON,_BOREN_ON,_BODEN_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "BOR disabled",
-                    "value": "OFF,_BOREN_OFF,_BODEN_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"

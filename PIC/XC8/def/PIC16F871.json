@@ -67,7 +67,7 @@
                 },
                 {
                     "label": "All memory code protected",
-                    "value": "ON,_CP_All"
+                    "value": "ON"
                 }
             ],
             "label_group": "CONFIG"

@@ -23,19 +23,19 @@
                 },
                 {
                     "label": "EC oscillator: I/O function on RA6/OSC2/CLKOUT pin, CLKIN on RA7/OSC1/CLKIN",
-                    "value": "EC_OSC,_EC_OSC"
+                    "value": "EC_OSC"
                 },
                 {
                     "label": "HS oscillator: High Speed crystal/resonator on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN",
-                    "value": "HS_OSC,_HS_OSC"
+                    "value": "HS_OSC"
                 },
                 {
                     "label": "XT oscillator: Crystal/resonator on RA6/OSC2/CLKIN and RA7/OSC1/CLKIN",
-                    "value": "XT_OSC,_XT_OSC"
+                    "value": "XT_OSC"
                 },
                 {
                     "label": "LP oscillator: Low-power crystal on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN",
-                    "value": "LP_OSC,_LP_OSC"
+                    "value": "LP_OSC"
                 }
             ],
             "label_group": "CONFIG"

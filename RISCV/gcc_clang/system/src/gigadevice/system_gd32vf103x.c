@@ -250,12 +250,14 @@ void system_init( void )
         *dst++ = 0U;
     }
 
+#ifndef NO_FORCED_CSTDIO
     /**
      * Call printf in system_init so gcc linker does not optimize whole cstdio module.
      * Fix for gdb throwing errors when variables from cstdio are not present.
      */
     if ( printf_me( "" ) ) {
     }
+#endif
 }
 
 void system_rcu_get_clocks( rcu_clocks_t * rcu_clocks )

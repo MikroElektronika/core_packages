@@ -57,17 +57,17 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_BOREN_ON,_BODEN_ON",
+            "init": "ON",
             "key": "BOREN",
             "label": "Brown-out Reset Enable bit",
             "settings": [
                 {
                     "label": "BOR enabled",
-                    "value": "ON,_BOREN_ON,_BODEN_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "BOR disabled",
-                    "value": "OFF,_BOREN_OFF,_BODEN_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"

@@ -1,25 +1,25 @@
 {
     "config_words": [
         {
-            "init": "EXTRCCLK,_EXTRC,_EXTRC_OSC_CLKOUT",
+            "init": "EXTRCCLK",
             "key": "FOSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "EXTRC oscillator: External RC on RA5/OSC1/CLKIN, CLKOUT function on RA4/OSC2/CLKOUT pin",
-                    "value": "EXTRCCLK,_EXTRC,_EXTRC_OSC_CLKOUT"
+                    "value": "EXTRCCLK"
                 },
                 {
                     "label": "EXTRCIO oscillator: External RC on RA5/OSC1/CLKIN, I/O function on RA4/OSC2/CLKOUT pin",
-                    "value": "EXTRCIO,_EXTRCIO,_EXTRC_OSC_NOCLKOUT"
+                    "value": "EXTRCIO"
                 },
                 {
                     "label": "INTOSC oscillator: CLKOUT function on RA4/OSC2/CLKOUT pin, I/O function on RA5/OSC1/CLKIN",
-                    "value": "INTOSCCLK,_INTOSC,_INTRC_OSC_CLKOUT"
+                    "value": "INTOSCCLK"
                 },
                 {
                     "label": "INTOSCIO oscillator: I/O function on RA4/OSC2/CLKOUT pin, I/O function on RA5/OSC1/CLKIN",
-                    "value": "INTOSCIO,_INTOSCIO,_INTRC_OSC_NOCLKOUT"
+                    "value": "INTOSCIO"
                 },
                 {
                     "label": "EC: I/O function on RA4/OSC2/CLKOUT pin, CLKIN on RA5/OSC1/CLKIN",
