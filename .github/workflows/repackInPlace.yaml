@@ -1,7 +1,8 @@
 name: Repack packages in place
 
-## Adds an SBOM to packages that are already published. Version, content hash and dates do not change.
-## Select a branch that has scripts/sbom in "Use workflow from".
+## Updates published packages in the release they are in: packages with changed sources are built again,
+## the others only get an SBOM. In the indexes only the hash and the API link change, not versions or dates.
+## New packages are left for the next release. Only main can replace packages, other branches can do a dry run.
 on:
   workflow_dispatch:
     inputs:
@@ -45,16 +46,19 @@ jobs:
           owner: MikroElektronika
           repositories: |
             core_packages
+            general_packages
+
+      ## Another branch may be behind main, its older sources would replace newer packages
+      - name: Check the branch
+        if: ${{ !inputs.dry_run && github.ref_name != 'main' }}
+        run: |
+          echo "::error::Packages can only be replaced from main, use dry_run on ${{ github.ref_name }}"
+          exit 1
 
       - name: Checkout code
         uses: actions/checkout@v6
         with:
           token: ${{ steps.app-token.outputs.token }}
-          # The packages come from the releases, the sources are not needed
-          sparse-checkout: |
-            .github
-            sbom
-            scripts
 
       - name: Check that this branch can make SBOMs
         run: |
@@ -68,6 +72,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Clean the image
+        uses: ./.github/actions/aggressive-cleanup
+
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
@@ -77,6 +84,19 @@ jobs:
           pip install -r scripts/sbom/requirements.txt
           sudo apt-get update
           sudo apt-get install -y p7zip-full
+
+      - name: Check SBOM inventory
+        run: python -u scripts/sbom/generate_sbom.py --check
+
+      - name: Download database from general_packages for packaging
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p .central-db
+          gh release download --repo MikroElektronika/general_packages --pattern 'database_live.7z' --dir .central-db
+          7z x -y -o.central-db/content .central-db/database_live.7z >/dev/null
+          cp .central-db/content/necto_db.db necto_db.db
 
       - name: Pack
         env:
@@ -126,3 +146,12 @@ jobs:
           GH_APP_ID: ${{ vars.MIKROE_ACTIONS }}
           GH_APP_PRIVATE_KEY: ${{ secrets.MIKROE_ACTIONS_KEY_AUTHORIZE }}
         run: python -u scripts/repack_in_place.py upload "$GH_TOKEN" "$GITHUB_REPOSITORY"
+
+      - name: Keep the updated metadata
+        if: ${{ always() && !inputs.dry_run }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: metadata
+          path: metadata.json
+          if-no-files-found: ignore
+          retention-days: 30

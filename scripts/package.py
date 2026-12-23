@@ -504,8 +504,11 @@ def read_data_from_db(db, sql_query):
     ## Return query results
     return len(results), results
 
-async def package_asset(uploader, source_dir, output_dir, arch, entry_name, tag_name, packages, current_metadata, releases_to_update=''):
-    """ Package and upload an asset as a release to GitHub """
+async def package_asset(uploader, source_dir, output_dir, arch, entry_name, tag_name, packages, current_metadata, releases_to_update='', is_selected=None):
+    """
+    Package and upload an asset as a release to GitHub.
+    is_selected(package name), if given, limits the run to the packages it returns True for.
+    """
     forced_releases = package_state.split_release_names(releases_to_update)
     cmake_files = find_cmake_files(os.path.join(source_dir, "cmake"))
     file_paths = parse_files_for_paths(cmake_files, source_dir, True)
@@ -516,6 +519,8 @@ async def package_asset(uploader, source_dir, output_dir, arch, entry_name, tag_
     for cmake_file, data in file_paths.items():
         base_output_dir = os.path.join(output_dir, f"{arch.lower()}_{entry_name.lower()}_{cmake_file}") # Subdirectory for this .cmake file
         name_without_extension = os.path.basename(base_output_dir)
+        if is_selected and not is_selected(name_without_extension):
+            continue
         vendor = gh_uploader.resolve_mcu_vendor(data['cmake_file_path'])
         mcuNames = extract_mcu_names(cmake_file, source_dir, data['regex'])
         mcu_full_list = sorted({mcu for item in mcuNames.values() for mcu in item["mcu_names"]})
