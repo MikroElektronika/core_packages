@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^ZGM230SA27HGN$|^ZGM230SA27HNN$|^ZGM230SB27HGN$|^ZGM230SB27HNN$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/efr32xg23/init_clock.c)
+endif()

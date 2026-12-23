@@ -38,6 +38,11 @@
 #ifndef GD32F30X_H
 #define GD32F30X_H
 
+/* Note: Added for MikroE implementation: device macro for this MCU (GigaDevice projects pass it to the compiler) */
+#ifndef GD32F30X_CL
+#define GD32F30X_CL
+#endif
+
 #ifdef __cplusplus
  extern "C" {
 #endif

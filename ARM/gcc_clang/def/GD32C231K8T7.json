@@ -1,0 +1,192 @@
+{
+    "core": "M23",
+    "delay_src_path": "delays/m23/__lib_delays.c",
+    "mcu": "GD32C231K8T7",
+    "clock": 48,
+    "config_registers": [
+        {
+            "address": "40021000",
+            "default": "00000003",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HXTALEN",
+                    "label": "HXTAL (external crystal) enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HXTALBPS",
+                    "label": "HXTAL bypass (external clock on OSCIN)",
+                    "mask": "00040000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00040000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "IRC48MDIV_SYS",
+                    "label": "IRC48M divider (system clock)",
+                    "mask": "E0000000",
+                    "settings": [
+                        {
+                            "label": "IRC48M / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "IRC48M / 2",
+                            "value": "20000000"
+                        },
+                        {
+                            "label": "IRC48M / 4",
+                            "value": "40000000"
+                        },
+                        {
+                            "label": "IRC48M / 8",
+                            "value": "60000000"
+                        },
+                        {
+                            "label": "IRC48M / 16",
+                            "value": "80000000"
+                        },
+                        {
+                            "label": "IRC48M / 32",
+                            "value": "A0000000"
+                        },
+                        {
+                            "label": "IRC48M / 64",
+                            "value": "C0000000"
+                        },
+                        {
+                            "label": "IRC48M / 128",
+                            "value": "E0000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCU_CTL0",
+            "label": "Clock control register 0 (HXTAL, IRC48M divider)",
+            "unused": "1FFAFFFF"
+        },
+        {
+            "address": "40021008",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SCS",
+                    "label": "System clock source (CK_SYS)",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "IRC48M / IRC48MDIV_SYS",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HXTAL",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "AHBPSC",
+                    "label": "AHB prescaler (CK_AHB, core clock)",
+                    "mask": "000000F0",
+                    "settings": [
+                        {
+                            "label": "CK_SYS / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "CK_SYS / 2",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "CK_SYS / 4",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "CK_SYS / 8",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "CK_SYS / 16",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "CK_SYS / 64",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "CK_SYS / 128",
+                            "value": "000000D0"
+                        },
+                        {
+                            "label": "CK_SYS / 256",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "CK_SYS / 512",
+                            "value": "000000F0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "APBPSC",
+                    "label": "APB prescaler (CK_APB)",
+                    "mask": "00003800",
+                    "settings": [
+                        {
+                            "label": "CK_AHB / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "CK_AHB / 2",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "CK_AHB / 4",
+                            "value": "00002800"
+                        },
+                        {
+                            "label": "CK_AHB / 8",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "CK_AHB / 16",
+                            "value": "00003800"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCU_CFG0",
+            "label": "Clock configuration register 0 (system clock, prescalers)",
+            "unused": "FFFFC70C"
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^GD32F5HCPIQ6$|^GD32F5HCPIQ7$|^GD32F5HCRIL6$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/gd32f5hc/init_clock.c)
+endif()

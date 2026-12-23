@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^GD32F370C8T6$|^GD32F370CBT6$|^GD32F370F8P6TR$|^GD32F370G8U6TR$|^GD32F370K8U6$|^GD32F370R8T6$|^GD32F370RBT6$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/gd32f35x/init_clock.c)
+endif()

@@ -2,5 +2,311 @@
     "core": "M4EF",
     "delay_src_path": "delays/m4ef/__lib_delays.c",
     "mcu": "EFR32BG13P632F512IM48",
-    "clock": "1"
+    "clock": 38,
+    "config_registers": [
+        {
+            "address": "400E4010",
+            "default": "B1481F7F",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "000C0000",
+                    "key": "HFRCO_BAND",
+                    "label": "HFRCO band",
+                    "mask": "061F0000",
+                    "settings": [
+                        {
+                            "label": "1 MHz",
+                            "value": "04000000"
+                        },
+                        {
+                            "label": "2 MHz",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "4 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "7 MHz",
+                            "value": "00030000"
+                        },
+                        {
+                            "label": "13 MHz",
+                            "value": "00060000"
+                        },
+                        {
+                            "label": "16 MHz",
+                            "value": "00070000"
+                        },
+                        {
+                            "label": "19 MHz",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "26 MHz",
+                            "value": "000A0000"
+                        },
+                        {
+                            "label": "32 MHz",
+                            "value": "000B0000"
+                        },
+                        {
+                            "label": "38 MHz",
+                            "value": "000C0000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_HFRCOCTRL",
+            "label": "HFRCO control register",
+            "unused": "F9E0FFFF"
+        },
+        {
+            "address": "400E4024",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HFXO_MODE",
+                    "label": "HFXO mode",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External digital clock",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_HFXOCTRL",
+            "label": "HFXO control register",
+            "unused": "FFFFFFFE"
+        },
+        {
+            "address": "400E4074",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "HFCLKSEL",
+                    "label": "HFCLK source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "HFRCO",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HFXO",
+                            "value": "00000002"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_HFCLKSEL",
+            "label": "High frequency clock select command register",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "400E4100",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HFPRESC",
+                    "label": "HFCLK prescaler",
+                    "mask": "00001F00",
+                    "settings": [
+                        {
+                            "label": "HFCLK source / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HFCLK source / 2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "HFCLK source / 3",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "HFCLK source / 4",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "HFCLK source / 5",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "HFCLK source / 6",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "HFCLK source / 8",
+                            "value": "00000700"
+                        },
+                        {
+                            "label": "HFCLK source / 16",
+                            "value": "00000F00"
+                        },
+                        {
+                            "label": "HFCLK source / 32",
+                            "value": "00001F00"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_HFPRESC",
+            "label": "High frequency clock prescaler register",
+            "unused": "FFFFE0FF"
+        },
+        {
+            "address": "400E4108",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HFCOREPRESC",
+                    "label": "HFCORECLK prescaler (core)",
+                    "mask": "0001FF00",
+                    "settings": [
+                        {
+                            "label": "HFCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HFCLK / 2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "HFCLK / 3",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "HFCLK / 4",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "HFCLK / 5",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "HFCLK / 6",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "HFCLK / 8",
+                            "value": "00000700"
+                        },
+                        {
+                            "label": "HFCLK / 16",
+                            "value": "00000F00"
+                        },
+                        {
+                            "label": "HFCLK / 32",
+                            "value": "00001F00"
+                        },
+                        {
+                            "label": "HFCLK / 64",
+                            "value": "00003F00"
+                        },
+                        {
+                            "label": "HFCLK / 128",
+                            "value": "00007F00"
+                        },
+                        {
+                            "label": "HFCLK / 256",
+                            "value": "0000FF00"
+                        },
+                        {
+                            "label": "HFCLK / 512",
+                            "value": "0001FF00"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_HFCOREPRESC",
+            "label": "High frequency core clock prescaler register",
+            "unused": "FFFE00FF"
+        },
+        {
+            "address": "400E410C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HFPERPRESC",
+                    "label": "HFPERCLK prescaler (peripherals)",
+                    "mask": "0001FF00",
+                    "settings": [
+                        {
+                            "label": "HFCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HFCLK / 2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "HFCLK / 3",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "HFCLK / 4",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "HFCLK / 5",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "HFCLK / 6",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "HFCLK / 8",
+                            "value": "00000700"
+                        },
+                        {
+                            "label": "HFCLK / 16",
+                            "value": "00000F00"
+                        },
+                        {
+                            "label": "HFCLK / 32",
+                            "value": "00001F00"
+                        },
+                        {
+                            "label": "HFCLK / 64",
+                            "value": "00003F00"
+                        },
+                        {
+                            "label": "HFCLK / 128",
+                            "value": "00007F00"
+                        },
+                        {
+                            "label": "HFCLK / 256",
+                            "value": "0000FF00"
+                        },
+                        {
+                            "label": "HFCLK / 512",
+                            "value": "0001FF00"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_HFPERPRESC",
+            "label": "High frequency peripheral clock prescaler register",
+            "unused": "FFFE00FF"
+        }
+    ]
 }

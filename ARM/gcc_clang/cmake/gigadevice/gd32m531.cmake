@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^GD32M531CBT7$|^GD32M531CCT7$|^GD32M531CZT7$|^GD32M531RBT7$|^GD32M531RCT7$|^GD32M531RCT7T$|^GD32M531RZT7$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/gd32m53x/init_clock.c)
+endif()

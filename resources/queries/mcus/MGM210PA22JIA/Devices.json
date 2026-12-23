@@ -3,7 +3,7 @@
     "family_uid": "MGM21",
     "flash": "1048576",
     "icon": "images/mcu/silabs.png",
-    "max_speed": "38.400",
+    "max_speed": "80.000",
     "name": "MGM210PA22JIA",
     "ram": "98304",
     "sdk_config": "{\"MCU_NAME\":\"MGM210PA22JIA\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

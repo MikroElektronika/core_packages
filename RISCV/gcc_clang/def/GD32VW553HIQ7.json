@@ -2,5 +2,574 @@
     "core": "RISCV",
     "delay_src_path": "delays/riscv/__lib_delays.c",
     "mcu": "GD32VW553HIQ7",
-    "clock": "1"
+    "clock": 160,
+    "config_registers": [
+        {
+            "address": "40023800",
+            "default": "00000083",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HXTALEN",
+                    "label": "External high-speed oscillator (HXTAL) enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HXTALBPS",
+                    "label": "HXTAL bypass (external clock on OSCIN)",
+                    "mask": "00040000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00040000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCU_CTL",
+            "label": "Clock control register (HXTAL)",
+            "unused": "FFFAFFFF"
+        },
+        {
+            "address": "40023804",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLDIGSEL",
+                    "label": "PLLDIG clock source",
+                    "mask": "00008000",
+                    "settings": [
+                        {
+                            "label": "IRC16M",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HXTAL",
+                            "value": "00008000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCU_PLL",
+            "label": "PLL register (PLLDIG source)",
+            "unused": "FFFF7FFF"
+        },
+        {
+            "address": "40023808",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "SCS",
+                    "label": "System clock source",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "IRC16M",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HXTAL",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "PLLDIG",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "AHBPSC",
+                    "label": "AHB prescaler",
+                    "mask": "000000F0",
+                    "settings": [
+                        {
+                            "label": "CK_SYS / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "CK_SYS / 2",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "CK_SYS / 4",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "CK_SYS / 8",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "CK_SYS / 16",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "CK_SYS / 64",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "CK_SYS / 128",
+                            "value": "000000D0"
+                        },
+                        {
+                            "label": "CK_SYS / 256",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "CK_SYS / 512",
+                            "value": "000000F0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00001000",
+                    "key": "APB1PSC",
+                    "label": "APB1 prescaler (CK_APB1 up to 80 MHz)",
+                    "mask": "00001C00",
+                    "settings": [
+                        {
+                            "label": "CK_AHB / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "CK_AHB / 2",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "CK_AHB / 4",
+                            "value": "00001400"
+                        },
+                        {
+                            "label": "CK_AHB / 8",
+                            "value": "00001800"
+                        },
+                        {
+                            "label": "CK_AHB / 16",
+                            "value": "00001C00"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "APB2PSC",
+                    "label": "APB2 prescaler (CK_APB2 up to 160 MHz)",
+                    "mask": "0000E000",
+                    "settings": [
+                        {
+                            "label": "CK_AHB / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "CK_AHB / 2",
+                            "value": "00008000"
+                        },
+                        {
+                            "label": "CK_AHB / 4",
+                            "value": "0000A000"
+                        },
+                        {
+                            "label": "CK_AHB / 8",
+                            "value": "0000C000"
+                        },
+                        {
+                            "label": "CK_AHB / 16",
+                            "value": "0000E000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCU_CFG0",
+            "label": "Clock configuration register 0",
+            "unused": "FFFF030C"
+        },
+        {
+            "address": "40023884",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "03000000",
+                    "key": "PLLDIGOSEL",
+                    "label": "PLLDIG output clock",
+                    "mask": "03000000",
+                    "settings": [
+                        {
+                            "label": "192 MHz (VCO / 5)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "240 MHz (VCO / 4)",
+                            "value": "01000000"
+                        },
+                        {
+                            "label": "320 MHz (VCO / 3)",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "480 MHz (VCO / 2)",
+                            "value": "03000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "08000000",
+                    "key": "PLLDIGDIV_SYS",
+                    "label": "PLLDIG divider for the system clock",
+                    "mask": "FC000000",
+                    "settings": [
+                        {
+                            "label": "PLLDIG / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLLDIG / 2",
+                            "value": "04000000"
+                        },
+                        {
+                            "label": "PLLDIG / 3",
+                            "value": "08000000"
+                        },
+                        {
+                            "label": "PLLDIG / 4",
+                            "value": "0C000000"
+                        },
+                        {
+                            "label": "PLLDIG / 5",
+                            "value": "10000000"
+                        },
+                        {
+                            "label": "PLLDIG / 6",
+                            "value": "14000000"
+                        },
+                        {
+                            "label": "PLLDIG / 7",
+                            "value": "18000000"
+                        },
+                        {
+                            "label": "PLLDIG / 8",
+                            "value": "1C000000"
+                        },
+                        {
+                            "label": "PLLDIG / 9",
+                            "value": "20000000"
+                        },
+                        {
+                            "label": "PLLDIG / 10",
+                            "value": "24000000"
+                        },
+                        {
+                            "label": "PLLDIG / 11",
+                            "value": "28000000"
+                        },
+                        {
+                            "label": "PLLDIG / 12",
+                            "value": "2C000000"
+                        },
+                        {
+                            "label": "PLLDIG / 13",
+                            "value": "30000000"
+                        },
+                        {
+                            "label": "PLLDIG / 14",
+                            "value": "34000000"
+                        },
+                        {
+                            "label": "PLLDIG / 15",
+                            "value": "38000000"
+                        },
+                        {
+                            "label": "PLLDIG / 16",
+                            "value": "3C000000"
+                        },
+                        {
+                            "label": "PLLDIG / 17",
+                            "value": "40000000"
+                        },
+                        {
+                            "label": "PLLDIG / 18",
+                            "value": "44000000"
+                        },
+                        {
+                            "label": "PLLDIG / 19",
+                            "value": "48000000"
+                        },
+                        {
+                            "label": "PLLDIG / 20",
+                            "value": "4C000000"
+                        },
+                        {
+                            "label": "PLLDIG / 21",
+                            "value": "50000000"
+                        },
+                        {
+                            "label": "PLLDIG / 22",
+                            "value": "54000000"
+                        },
+                        {
+                            "label": "PLLDIG / 23",
+                            "value": "58000000"
+                        },
+                        {
+                            "label": "PLLDIG / 24",
+                            "value": "5C000000"
+                        },
+                        {
+                            "label": "PLLDIG / 25",
+                            "value": "60000000"
+                        },
+                        {
+                            "label": "PLLDIG / 26",
+                            "value": "64000000"
+                        },
+                        {
+                            "label": "PLLDIG / 27",
+                            "value": "68000000"
+                        },
+                        {
+                            "label": "PLLDIG / 28",
+                            "value": "6C000000"
+                        },
+                        {
+                            "label": "PLLDIG / 29",
+                            "value": "70000000"
+                        },
+                        {
+                            "label": "PLLDIG / 30",
+                            "value": "74000000"
+                        },
+                        {
+                            "label": "PLLDIG / 31",
+                            "value": "78000000"
+                        },
+                        {
+                            "label": "PLLDIG / 32",
+                            "value": "7C000000"
+                        },
+                        {
+                            "label": "PLLDIG / 33",
+                            "value": "80000000"
+                        },
+                        {
+                            "label": "PLLDIG / 34",
+                            "value": "84000000"
+                        },
+                        {
+                            "label": "PLLDIG / 35",
+                            "value": "88000000"
+                        },
+                        {
+                            "label": "PLLDIG / 36",
+                            "value": "8C000000"
+                        },
+                        {
+                            "label": "PLLDIG / 37",
+                            "value": "90000000"
+                        },
+                        {
+                            "label": "PLLDIG / 38",
+                            "value": "94000000"
+                        },
+                        {
+                            "label": "PLLDIG / 39",
+                            "value": "98000000"
+                        },
+                        {
+                            "label": "PLLDIG / 40",
+                            "value": "9C000000"
+                        },
+                        {
+                            "label": "PLLDIG / 41",
+                            "value": "A0000000"
+                        },
+                        {
+                            "label": "PLLDIG / 42",
+                            "value": "A4000000"
+                        },
+                        {
+                            "label": "PLLDIG / 43",
+                            "value": "A8000000"
+                        },
+                        {
+                            "label": "PLLDIG / 44",
+                            "value": "AC000000"
+                        },
+                        {
+                            "label": "PLLDIG / 45",
+                            "value": "B0000000"
+                        },
+                        {
+                            "label": "PLLDIG / 46",
+                            "value": "B4000000"
+                        },
+                        {
+                            "label": "PLLDIG / 47",
+                            "value": "B8000000"
+                        },
+                        {
+                            "label": "PLLDIG / 48",
+                            "value": "BC000000"
+                        },
+                        {
+                            "label": "PLLDIG / 49",
+                            "value": "C0000000"
+                        },
+                        {
+                            "label": "PLLDIG / 50",
+                            "value": "C4000000"
+                        },
+                        {
+                            "label": "PLLDIG / 51",
+                            "value": "C8000000"
+                        },
+                        {
+                            "label": "PLLDIG / 52",
+                            "value": "CC000000"
+                        },
+                        {
+                            "label": "PLLDIG / 53",
+                            "value": "D0000000"
+                        },
+                        {
+                            "label": "PLLDIG / 54",
+                            "value": "D4000000"
+                        },
+                        {
+                            "label": "PLLDIG / 55",
+                            "value": "D8000000"
+                        },
+                        {
+                            "label": "PLLDIG / 56",
+                            "value": "DC000000"
+                        },
+                        {
+                            "label": "PLLDIG / 57",
+                            "value": "E0000000"
+                        },
+                        {
+                            "label": "PLLDIG / 58",
+                            "value": "E4000000"
+                        },
+                        {
+                            "label": "PLLDIG / 59",
+                            "value": "E8000000"
+                        },
+                        {
+                            "label": "PLLDIG / 60",
+                            "value": "EC000000"
+                        },
+                        {
+                            "label": "PLLDIG / 61",
+                            "value": "F0000000"
+                        },
+                        {
+                            "label": "PLLDIG / 62",
+                            "value": "F4000000"
+                        },
+                        {
+                            "label": "PLLDIG / 63",
+                            "value": "F8000000"
+                        },
+                        {
+                            "label": "PLLDIG / 64",
+                            "value": "FC000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCU_PLLDIGCFG0",
+            "label": "PLLDIG clock configuration register 0",
+            "unused": "00FFFFFF"
+        },
+        {
+            "address": "40023894",
+            "default": "07800000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "07800000",
+                    "key": "PLLDIGN",
+                    "label": "PLLDIG multiplier (VCO = reference x n = 960 MHz)",
+                    "mask": "7FFFFFFF",
+                    "settings": [
+                        {
+                            "label": "x 60 (16 MHz reference)",
+                            "value": "07800000"
+                        },
+                        {
+                            "label": "x 50 (19.2 MHz reference)",
+                            "value": "06400000"
+                        },
+                        {
+                            "label": "x 48 (20 MHz reference)",
+                            "value": "06000000"
+                        },
+                        {
+                            "label": "x 40 (24 MHz reference)",
+                            "value": "05000000"
+                        },
+                        {
+                            "label": "x 38.4 (25 MHz reference)",
+                            "value": "04CCCCCD"
+                        },
+                        {
+                            "label": "x 36.92 (26 MHz reference)",
+                            "value": "049D89D9"
+                        },
+                        {
+                            "label": "x 32 (30 MHz reference)",
+                            "value": "04000000"
+                        },
+                        {
+                            "label": "x 30 (32 MHz reference)",
+                            "value": "03C00000"
+                        },
+                        {
+                            "label": "x 25 (38.4 MHz reference)",
+                            "value": "03200000"
+                        },
+                        {
+                            "label": "x 24 (40 MHz reference)",
+                            "value": "03000000"
+                        },
+                        {
+                            "label": "x 20 (48 MHz reference)",
+                            "value": "02800000"
+                        },
+                        {
+                            "label": "x 18.46 (52 MHz reference)",
+                            "value": "024EC4EC"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCU_PLLDIGCFG1",
+            "label": "PLLDIG configuration register 1",
+            "unused": "80000000"
+        }
+    ]
 }

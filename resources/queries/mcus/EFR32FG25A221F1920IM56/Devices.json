@@ -3,7 +3,7 @@
     "family_uid": "EFR32FG25",
     "flash": "1966080",
     "icon": "images/mcu/silabs.png",
-    "max_speed": "40.000",
+    "max_speed": "97.500",
     "name": "EFR32FG25A221F1920IM56",
     "ram": "524288",
     "sdk_config": "{\"MCU_NAME\":\"EFR32FG25A221F1920IM56\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

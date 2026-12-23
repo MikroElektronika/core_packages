@@ -168,7 +168,7 @@ void interrupt_disable( int interrupt )
 #define SET_ECLIC_CLICINT_IE(IRQn,val)   (*(volatile unsigned char*)(ECLIC_ADDR_BASE+ECLIC_INT_IE_OFFSET+IRQn*4)=val)
 
 #define SET_ECLIC_CLICINT_ATTR(IRQn,val) (*(volatile unsigned char*)(ECLIC_ADDR_BASE+ECLIC_INT_ATTR_OFFSET+IRQn*4)=val)
-#define GET_ECLIC_CLICINT_ATTR(IRQn)     (*(volatile unsigned char*)ECLIC_ADDR_BASE+ECLIC_INT_ATTR_OFFSET+IRQn*4)
+#define GET_ECLIC_CLICINT_ATTR(IRQn)     (*(volatile unsigned char*)(ECLIC_ADDR_BASE+ECLIC_INT_ATTR_OFFSET+IRQn*4))
 
 #define MSTATUS_MIE (0x00000008UL)
 #define ECLIC_ADDR_BASE (0xD2000000UL)

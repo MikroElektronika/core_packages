@@ -3,7 +3,7 @@
     "family_uid": "BGM22",
     "flash": "360448",
     "icon": "images/mcu/silabs.png",
-    "max_speed": "38.400",
+    "max_speed": "76.800",
     "name": "BGM220SC12WGA",
     "ram": "32768",
     "sdk_config": "{\"MCU_NAME\":\"BGM220SC12WGA\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

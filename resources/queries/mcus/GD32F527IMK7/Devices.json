@@ -1,7 +1,7 @@
 {
     "def_file": "GD32F527IMK7.json",
     "family_uid": "GD32F527",
-    "flash": "4718592",
+    "flash": "4194304",
     "icon": "images/mcu/gigadevice.png",
     "max_speed": "200.000",
     "name": "GD32F527IMK7",

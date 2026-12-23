@@ -1,5 +1,5 @@
 if(${MCU_NAME} MATCHES "^EFR32BG29B140F1024IM40$|^EFR32BG29B220F1024CJ45$|^EFR32BG29B221F1024CJ45$|^EFR32BG29B230F1024CM40$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
-    list(APPEND local_list_include system/src/${vendor}/efr32bg29/init_clock.c)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/efr32xg29/init_clock.c)
 endif()

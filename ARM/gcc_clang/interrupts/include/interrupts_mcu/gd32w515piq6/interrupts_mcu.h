@@ -107,9 +107,12 @@ static const int INTERRUPTS_DMA1_Channel7 = 79;
 static const int INTERRUPTS_WIFI11N_WKUP = 82;
 static const int INTERRUPTS_USBFS = 83;
 static const int INTERRUPTS_USBFS_WKUP = 92;
+static const int INTERRUPTS_DCI = 94;
 static const int INTERRUPTS_CAU = 95;
 static const int INTERRUPTS_HAU_TRNG = 96;
 static const int INTERRUPTS_FPU = 97;
+static const int INTERRUPTS_HPDF_INT0 = 105;
+static const int INTERRUPTS_HPDF_INT1 = 106;
 static const int INTERRUPTS_WIFI11N_INT0 = 107;
 static const int INTERRUPTS_WIFI11N_INT1 = 108;
 static const int INTERRUPTS_WIFI11N_INT2 = 109;
@@ -121,9 +124,6 @@ static const int INTERRUPTS_ICACHE = 114;
 static const int INTERRUPTS_TZIAC_S = 115;
 static const int INTERRUPTS_FMC_S = 116;
 static const int INTERRUPTS_QSPI_S = 117;
-static const int INTERRUPTS_DCI = 94;
-static const int INTERRUPTS_HPDF_INT0 = 105;
-static const int INTERRUPTS_HPDF_INT1 = 106;
 // EOF Interrupt table
 
 // Interrupt addresses

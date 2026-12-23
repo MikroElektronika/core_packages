@@ -1,11 +1,11 @@
 {
     "def_file": "GD32G553QCT7.json",
     "family_uid": "GD32G553",
-    "flash": "524288",
+    "flash": "262144",
     "icon": "images/mcu/gigadevice.png",
     "max_speed": "216.000",
     "name": "GD32G553QCT7",
-    "ram": "131072",
+    "ram": "65536",
     "sdk_config": "{\"MCU_NAME\":\"GD32G553QCT7\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "GD32G553QCT7",

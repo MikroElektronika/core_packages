@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^GD32A508VET7$|^GD32A508ZET7$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/gd32e50x_cl/init_clock.c)
+endif()

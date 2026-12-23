@@ -1,7 +1,7 @@
 {
     "def_file": "GD32G553MCY7TR.json",
     "family_uid": "GD32G553",
-    "flash": "524288",
+    "flash": "262144",
     "icon": "images/mcu/gigadevice.png",
     "max_speed": "216.000",
     "name": "GD32G553MCY7TR",

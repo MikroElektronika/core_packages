@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^SIMG301M103LIH$|^SIMG301M103WIH$|^SIMG301M104LGH$|^SIMG301M104LGL$|^SIMG301M104LIH$|^SIMG301M104LIL$|^SIMG301M113WIH$|^SIMG301M114KGH$|^SIMG301M114KIH$|^SIMG301M114LGH$|^SIMG301M114LIH$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/sixg301/init_clock.c)
+endif()
