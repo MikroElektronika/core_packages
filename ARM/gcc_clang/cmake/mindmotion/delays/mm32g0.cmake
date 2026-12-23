@@ -1,0 +1,6 @@
+if(${MCU_NAME} MATCHES "^MM32G0001A1N$|^MM32G0001A1T$|^MM32G0001A6T$|^MM32G0001A6T1$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/4)")
+endif()
+if(${MCU_NAME} MATCHES "^MM32G0020B1N$|^MM32G0020B1T$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/4)")
+endif()

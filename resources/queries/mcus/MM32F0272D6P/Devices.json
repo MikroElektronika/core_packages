@@ -3,7 +3,7 @@
     "family_uid": "MM32F0272D",
     "flash": "131072",
     "icon": "images/mcu/mindmotion.png",
-    "max_speed": "72.000",
+    "max_speed": "96.000",
     "name": "MM32F0272D6P",
     "ram": "16384",
     "sdk_config": "{\"MCU_NAME\":\"MM32F0272D6P\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
