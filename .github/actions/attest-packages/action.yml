@@ -1,0 +1,42 @@
+name: Attest packages
+description: Signed build provenance for every package packed in this job (output/<arch>/<compiler>/*.7z)
+
+runs:
+  using: composite
+  steps:
+    ## One attestation covers at most 1024 files, and a full release has about 1600 packages
+    - name: Collect packages
+      id: collect
+      shell: bash
+      run: |
+        set -euo pipefail
+        dir="$RUNNER_TEMP/attest-packages"
+        rm -rf "$dir" && mkdir -p "$dir"
+        find output -mindepth 3 -maxdepth 3 -name '*.7z' -print0 | sort -z | xargs -0 -r sha256sum | sed -E 's#  .*/#  #' > "$dir/all"
+        echo "$(wc -l < "$dir/all") packages to attest"
+        split -l 1000 -d -a 1 "$dir/all" "$dir/batch"
+        if [[ -e "$dir/batch3" ]]; then
+          echo "::error::More than 3000 packages, add another batch to this action"
+          exit 1
+        fi
+        for i in 0 1 2; do
+          if [[ -s "$dir/batch$i" ]]; then echo "batch$i=$dir/batch$i" >> "$GITHUB_OUTPUT"; fi
+        done
+
+    - name: Attest packages (1-1000)
+      if: ${{ steps.collect.outputs.batch0 != '' }}
+      uses: actions/attest-build-provenance@v4
+      with:
+        subject-checksums: ${{ steps.collect.outputs.batch0 }}
+
+    - name: Attest packages (1001-2000)
+      if: ${{ steps.collect.outputs.batch1 != '' }}
+      uses: actions/attest-build-provenance@v4
+      with:
+        subject-checksums: ${{ steps.collect.outputs.batch1 }}
+
+    - name: Attest packages (2001-3000)
+      if: ${{ steps.collect.outputs.batch2 != '' }}
+      uses: actions/attest-build-provenance@v4
+      with:
+        subject-checksums: ${{ steps.collect.outputs.batch2 }}

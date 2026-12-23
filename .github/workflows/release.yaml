@@ -8,6 +8,10 @@ on:
 jobs:
   upload-release-asset:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write      # package attestation (Sigstore)
+      attestations: write  # package attestation
     steps:
       - name: Authorize Mikroe Actions App
         uses: actions/create-github-app-token@v2
@@ -38,9 +42,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r scripts/requirements/shared.txt
           pip install -r scripts/requirements/release.txt
+          pip install -r scripts/sbom/requirements.txt
           sudo apt-get update
           sudo apt-get install -y p7zip-full
 
+
+      ## Before anything is packed or uploaded: code that sbom/components.yaml does not know stops the release here
+      - name: Check SBOM inventory
+        run: python -u scripts/sbom/generate_sbom.py --check
 
       - name: Download database from general_packages for packaging
         env:
@@ -107,3 +116,7 @@ jobs:
             -f 'client_payload[core_version]=${{ github.ref_name }}' \
             -f 'client_payload[sdk_version]=latest' \
             -F 'client_payload[mcus_only]=true'
+
+      ## The SBOM is inside each package (sbom/ folder), so this covers it as well
+      - name: Attest uploaded packages
+        uses: ./.github/actions/attest-packages

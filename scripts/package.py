@@ -11,6 +11,7 @@ from elasticsearch import Elasticsearch
 
 import support as support
 import package_state
+import sbom.generate_sbom as sbom_generator
 import classes.release_per_vendor as gh_uploader
 
 from pathlib import Path
@@ -503,7 +504,7 @@ def read_data_from_db(db, sql_query):
     ## Return query results
     return len(results), results
 
-async def package_asset(source_dir, output_dir, arch, entry_name, tag_name, packages, current_metadata, releases_to_update=''):
+async def package_asset(uploader, source_dir, output_dir, arch, entry_name, tag_name, packages, current_metadata, releases_to_update=''):
     """ Package and upload an asset as a release to GitHub """
     forced_releases = package_state.split_release_names(releases_to_update)
     cmake_files = find_cmake_files(os.path.join(source_dir, "cmake"))
@@ -577,8 +578,6 @@ async def package_asset(source_dir, output_dir, arch, entry_name, tag_name, pack
             assemble()
             archiveHash = hash_directory_contents(base_output_dir)
             print(f"\033[93m{'Re-release requested' if forced else 'Changed'}, packing: {name_without_extension}\033[0m")
-            # Create archive
-            archive_path = compress_directory_7z(base_output_dir, entry_name, arch)
             compiler = "mikroC"
             compilers = ['mikroC AI']
             if entry_name == "gcc_clang":
@@ -592,6 +591,16 @@ async def package_asset(source_dir, output_dir, arch, entry_name, tag_name, pack
                 compiler = "Renesas RX GCC"
 
             displayName = f"{cmake_file.upper()} MCU Support package for {compiler}"
+
+            # Add the SBOM. After the hash is taken: it has a timestamp, so it must not make a package look changed
+            release_version, release_tag = uploader.resolve_target_release(vendor, entry_name, name_without_extension, releases_to_update)
+            sbom_generator.write_package_sbom(
+                base_output_dir, f"{arch}/{entry_name}", name_without_extension, displayName,
+                release_version, release_tag, mcuNames[cmake_file]['mcu_names']
+            )
+
+            # Create archive
+            archive_path = compress_directory_7z(base_output_dir, entry_name, arch)
             archiveName = os.path.basename(archive_path)
 
             shutil.rmtree(base_output_dir)
@@ -601,7 +610,7 @@ async def package_asset(source_dir, output_dir, arch, entry_name, tag_name, pack
             # Add to packages list
             install_location = os.path.join("%APPLICATION_DATA_DIR%/packages", "core", arch, entry_name, name_without_extension)
 
-            packages.append({"name": name_without_extension, "display_name": displayName, 'compilers': compilers, "version": version, "hash": archiveHash, "vendor": vendor, "type": "mcu", "category": "MCU Package", "hidden": False, 'install_location': install_location, "mcus": mcu_full_list})
+            packages.append({"name": name_without_extension, "display_name": displayName, 'compilers': compilers, "version": version, "hash": archiveHash, "vendor": vendor, "type": "mcu", "category": "MCU Package", "hidden": False, 'install_location': install_location, "mcus": mcu_full_list, "sbom_version": release_version})
 
         mcu_check = None
         mcu_full_list = []
@@ -821,7 +830,7 @@ async def main(token, repo, tag_name, releases_to_update):
 
                         print(f"\033[34mProcessing {source_directory} to {output_directory}\033[0m")
                         await package_asset(
-                            source_directory, output_directory, arch, entry.name,
+                            uploader, source_directory, output_directory, arch, entry.name,
                             tag_name, packages, current_metadata, releases_to_update
                         )
         with open('mcu_packages.json', 'w') as file:

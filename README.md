@@ -14,5 +14,7 @@
 
 > Note that this repository will be updated regularly, so make sure to check frequently.
 > If you wish to submit a request, please create an issue. 
+>
+> Each package has a software bill of materials (CycloneDX and SPDX) in its `sbom` folder, see [sbom/README.md](sbom/README.md).
 
 ---
