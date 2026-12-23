@@ -203,6 +203,8 @@ class GitHubReleaseUploader:
         self._release_cache: Dict[str, Tuple[int, str, Optional[Dict[str, Any]]]] = {}
         # All releases of the repo by name, listed once per run (see _all_releases_by_name)
         self._releases_by_name: Optional[Dict[str, Dict[str, Any]]] = None
+        # Release name -> latest version, for resolve_target_release
+        self._resolved_release_names: Dict[str, str] = {}
 
     # ---------------------------
     # Public API
@@ -274,14 +276,9 @@ class GitHubReleaseUploader:
         log_array = []
         for spec in specs:
             version = str(payload.get("version") or "").strip()
-            release_name, version = self._select_release_name(version=version, spec=spec, processed_release_names=processed_release_names)
-            if release_name.startswith(spec.vendor):
-                tag = f'{spec.vendor}_{spec.compiler}_{version}'
-            elif release_name.startswith('Release'):
+            release_name, version, tag = self._target_release(version=version, spec=spec, processed_release_names=processed_release_names, releases_to_update=releases_to_update)
+            if spec.filename in SPECIAL_RELEASE_FILENAMES:
                 general_release_name = release_name
-                tag = version
-            else:
-                tag = f'{spec.compiler}_{version}'
 
             # Group assets by releases
             if release_name not in releases_info:
@@ -298,44 +295,16 @@ class GitHubReleaseUploader:
                     'path': spec.path
                 })
 
+        # The SBOM inside each package names the release: stop before anything is created or uploaded if it is another one
+        self._check_sbom_versions(releases_info, metadata)
+
         # Create releases if they are not already present
-        for original_release_name in list(releases_info.keys()):
-            release_name = original_release_name
-            version = releases_info[release_name]['release_version']
-            base_release_name = release_name.replace(f' v{version}', '')
-
-            if base_release_name in releases_to_update:
-                print(f'Creating new Release for {base_release_name}...')
-
-                current_version = version
-
-                while True:
-                    new_version = increase_version(current_version.replace('v', ''), part='patch')
-                    new_release_name = release_name.replace(current_version, new_version)
-
-                    releases_info[new_release_name] = releases_info[release_name].copy()
-                    del releases_info[release_name]
-
-                    release_name = new_release_name
-                    releases_info[release_name]['tag'] = releases_info[release_name]['tag'].replace(current_version, new_version)
-                    current_version = new_version
-                    releases_info[release_name]['release_version'] = new_version.replace('v', '')
-
-                    rel_id, upload_url, existing = self._ensure_release_cached(
-                        name=release_name,
-                        tag=releases_info[release_name]['tag']
-                    )
-
-                    if existing is None:
-                        break
-
-            else:
-                print(f'Fetching existing Release information for {release_name}...')
-
-                rel_id, upload_url, existing = self._ensure_release_cached(
-                    name=release_name,
-                    tag=releases_info[release_name]['tag']
-                )
+        for release_name in releases_info:
+            print(f'Preparing Release {release_name}...')
+            rel_id, upload_url, existing = self._ensure_release_cached(
+                name=release_name,
+                tag=releases_info[release_name]['tag']
+            )
 
             releases_info[release_name]['upload_url'] = upload_url
             releases_info[release_name]['release_id'] = rel_id
@@ -399,9 +368,49 @@ class GitHubReleaseUploader:
             with open('dry_run_log.txt', 'w') as file:
                 file.write("\n".join(log_array))
 
+    def resolve_target_release(self, vendor: str, compiler_folder: str, filename: str, releases_to_update: str = "") -> Tuple[str, str]:
+        """
+        (version without "v", tag) of the release a package will be uploaded to. Nothing is created, so
+        this can be asked before packing; upload_from_json uses the same rules.
+        """
+        spec = FileSpec(filename=filename, vendor=vendor, path="", compiler=compiler_label_from_folder(compiler_folder))
+        _, version, tag = self._target_release(version=self.tag_name, spec=spec, processed_release_names=self._resolved_release_names, releases_to_update=releases_to_update)
+        return version.replace('v', ''), tag
+
     # ---------------------------
     # JSON parsing / rules
     # ---------------------------
+    def _target_release(self, *, version: str, spec: FileSpec, processed_release_names: dict, releases_to_update: str) -> Tuple[str, str, str]:
+        """ (release name, version, tag) for a file; a release requested for update gets the next free version """
+        release_name, version = self._select_release_name(version=version, spec=spec, processed_release_names=processed_release_names)
+        if spec.filename in SPECIAL_RELEASE_FILENAMES:
+            return release_name, version, version
+
+        base_release_name = release_name.replace(f' {version}', '')
+        if base_release_name in (releases_to_update or ""):
+            while True:
+                version = 'v' + increase_version(version.replace('v', ''), part='patch')
+                release_name = f'{base_release_name} {version}'
+                if self._find_release_by_name(release_name) is None:
+                    break
+
+        if release_name.startswith(spec.vendor):
+            return release_name, version, f'{spec.vendor}_{spec.compiler}_{version}'
+        return release_name, version, f'{spec.compiler}_{version}'
+
+    @staticmethod
+    def _check_sbom_versions(releases_info, metadata) -> None:
+        """ "sbom_version" is only passed from packing to upload, it is not published in metadata.json """
+        sbom_versions = {item['name']: item.pop('sbom_version') for item in metadata if 'sbom_version' in item}
+        mismatched = [
+            f"{asset['asset_name']}: SBOM {sbom_versions[name]}, release {info['release_version']}"
+            for info in releases_info.values() for asset in info['assets']
+            if (name := asset['asset_name'].replace('.7z', '')) in sbom_versions and sbom_versions[name] != info['release_version']
+        ]
+        if mismatched:
+            raise ValueError('Packages were packed for another release version, delete mcu_packages.json and pack them again:\n  '
+                             + '\n  '.join(mismatched))
+
     def _parse_files(self, files_obj: Dict[str, Any]) -> list[FileSpec]:
         out: list[FileSpec] = []
         for filename, meta in files_obj.items():

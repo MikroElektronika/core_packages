@@ -16,6 +16,8 @@ jobs:
       contents: write
       packages: write
       actions: read
+      id-token: write      # package attestation (Sigstore)
+      attestations: write  # package attestation
     steps:
       - name: Authorize Mikroe Actions App
         uses: actions/create-github-app-token@v2
@@ -60,7 +62,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r scripts/requirements/shared.txt
           pip install -r scripts/requirements/support.txt
+          pip install -r scripts/sbom/requirements.txt
           sudo apt-get install p7zip-full
+
+      ## Before anything is packed or uploaded: code that sbom/components.yaml does not know stops the release here
+      - name: Check SBOM inventory
+        run: python -u scripts/sbom/generate_sbom.py --check
+
       - name: Download database_dev from general_packages for packaging
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
@@ -124,6 +132,11 @@ jobs:
         env:
           MATTERMOST_WEBHOOK_URL: ${{ secrets.MATTERMOST_CORE_PACKAGES_INFO }}
         run: python -u scripts/post_mattermost_message.py message.md
+
+      ## The SBOM is inside each package (sbom/ folder), so this covers it as well
+      - name: Attest uploaded packages
+        uses: ./.github/actions/attest-packages
+        continue-on-error: true  # packages are published and indexed by now, the database update must still run
 
 
   trigger_general_database_update:
