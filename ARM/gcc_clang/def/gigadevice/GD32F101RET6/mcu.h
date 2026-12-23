@@ -38,6 +38,11 @@
 #ifndef GD32F10X_H
 #define GD32F10X_H
 
+/* Note: Added for MikroE implementation: device macro for this MCU (GigaDevice projects pass it to the compiler) */
+#ifndef GD32F10X_HD
+#define GD32F10X_HD
+#endif
+
 #ifdef cplusplus
  extern "C" {
 #endif 
@@ -311,7 +316,9 @@ typedef enum IRQn
 
 /* enum definitions */
 typedef enum {DISABLE = 0, ENABLE = !DISABLE} EventStatus, ControlStatus;
-typedef enum {FALSE = 0, TRUE = !FALSE} bool;
+// Note: Changed for MikroE implementation.
+#include <stdbool.h>
+enum {FALSE = 0, TRUE = !FALSE};
 typedef enum {RESET = 0, SET = !RESET} FlagStatus;
 typedef enum {ERROR = 0, SUCCESS = !ERROR} ErrStatus;
 

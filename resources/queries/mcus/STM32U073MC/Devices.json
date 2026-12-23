@@ -1,7 +1,7 @@
 {
     "def_file":"STM32U073MC.json",
     "family_uid":"STM32",
-    "flash":"256",
+    "flash":"262144",
     "icon":"images/mcu/stm32.png",
     "max_speed":"56.000",
     "name":"STM32U073MC",

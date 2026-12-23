@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^STM32WL54CC$|^STM32WL54JC$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/doc_ds_192/init_clock.c)
+endif()

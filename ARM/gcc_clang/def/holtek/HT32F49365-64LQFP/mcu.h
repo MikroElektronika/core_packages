@@ -26,6 +26,8 @@
   ************************************************************************************************************
   */
 
+// Note: Added for MikroE implementation. Device selection (USE_HT32F49365_64LQFP, Holtek pdsc / ht32_config.h)
+#define USE_HT32F49365_64LQFP
 #ifndef __HT32F493x5_H
 #define __HT32F493x5_H
 

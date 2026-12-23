@@ -1271,16 +1271,16 @@
                     "hidden": false,
                     "init": "3C000000",
                     "key": "PLL0SELCORR",
-                    "label": "PLL correction value (Fosc / 450000)",
+                    "label": "PLL correction value (Fosc / 333 kHz, Toshiba TXZ+4E DFP constants)",
                     "mask": "FE000000",
                     "settings": [
                         {
                             "label": "Fosc = 6 MHz",
-                            "value": "1C000000"
+                            "value": "24000000"
                         },
                         {
                             "label": "Fosc = 8 MHz",
-                            "value": "24000000"
+                            "value": "30000000"
                         },
                         {
                             "label": "Fosc = 10 MHz",
@@ -1288,7 +1288,7 @@
                         },
                         {
                             "label": "Fosc = 12 MHz",
-                            "value": "4C000000"
+                            "value": "48000000"
                         }
                     ]
                 }

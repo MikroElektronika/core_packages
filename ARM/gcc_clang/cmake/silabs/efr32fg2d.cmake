@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^EFR32FG2DA010F256IM40$|^EFR32FG2DA010F256IM48$|^EFR32FG2DA020F256IM48$|^EFR32FG2DB010F512IM40$|^EFR32FG2DB010F512IM48$|^EFR32FG2DB020F512IM48$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/efr32xg2d/init_clock.c)
+endif()

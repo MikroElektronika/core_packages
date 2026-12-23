@@ -1,7 +1,7 @@
 {
     "def_file": "EFR32MR21A020F512IM32.json",
     "family_uid": "EFR32MR21",
-    "flash": "8388608",
+    "flash": "524288",
     "icon": "images/mcu/silabs.png",
     "max_speed": "80.000",
     "name": "EFR32MR21A020F512IM32",

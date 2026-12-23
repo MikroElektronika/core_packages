@@ -1,7 +1,7 @@
 {
     "def_file":"STM32U5F9BJ.json",
     "family_uid":"STM32",
-    "flash":"4096",
+    "flash":"4194304",
     "icon":"images/mcu/stm32.png",
     "max_speed":"160.000",
     "name":"STM32U5F9BJ",

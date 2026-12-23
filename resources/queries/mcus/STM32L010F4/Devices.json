@@ -1,7 +1,7 @@
 {
     "def_file":"STM32L010F4.json",
     "family_uid":"STM32",
-    "flash":"16",
+    "flash":"16384",
     "icon":"images/mcu/stm32.png",
     "max_speed":"32.000",
     "name":"STM32L010F4",

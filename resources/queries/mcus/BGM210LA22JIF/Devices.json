@@ -3,7 +3,7 @@
     "family_uid": "BGM21",
     "flash": "1048576",
     "icon": "images/mcu/silabs.png",
-    "max_speed": "38.400",
+    "max_speed": "80.000",
     "name": "BGM210LA22JIF",
     "ram": "98304",
     "sdk_config": "{\"MCU_NAME\":\"BGM210LA22JIF\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

@@ -39,10 +39,125 @@
  * @brief Mikroe clock initialization API.
  */
 
+#include <stdint.h>
 #include "core_header.h"
-#include "mcu.h"
+
+/*
+ * Holtek HT32L52231, HT32L52241, HT32L52343, HT32L52353, HT32L57231, HT32L57241 and 7 more clock initialization (generated for MikroE implementation, gen_holtek).
+ *
+ * Reference: Holtek HT32_DFP 1.0.81 system_ht32l5xxxx_01.c.
+ * CK_SYS = PLL, HSE (crystal 4-16 MHz), HSI (8 MHz) or LSI (32 kHz) (CKCU_GCCR.SW)
+ * PLL    = (HSE or HSI (CKCU_GCFGR.PLLSRC) / REFDIV (1 or 2)) x NF2 / NO2 (CKCU_PLLCFGR); PLL input 4-16 MHz, VCO 24-48 MHz,
+ *          PLL output 4-48 MHz.
+ * CK_AHB (HCLK, core clock) = CK_SYS / AHBPRE (CKCU_AHBCFGR).
+ * Flash wait states: one per 16 MHz of CK_AHB, at most 2 (FLASH_WSCR, value = wait states + 1).
+ * Sequence as the Holtek system file: watchdog reset (WDT stopped), run from HSI, start HSE if used (stay
+ * on HSI if it does not start), program and lock the PLL, flash wait states, prescaler, switch CK_SYS.
+ * The values come from the MCU settings (VALUE_ macros, core_header.h); CK_AHB is the "clock" value.
+ */
+
+#define CKCU_GCFGR             (*(volatile uint32_t *)0x40088000UL)
+#define CKCU_GCCR              (*(volatile uint32_t *)0x40088004UL)
+#define CKCU_GCSR              (*(volatile uint32_t *)0x40088008UL)
+#define CKCU_PLLCFGR           (*(volatile uint32_t *)0x40088018UL)
+#define CKCU_AHBCFGR           (*(volatile uint32_t *)0x40088020UL)
+#define CKCU_APBCCR1           (*(volatile uint32_t *)0x40088030UL)
+#define CKCU_CKST              (*(volatile uint32_t *)0x40088034UL)
+#define RSTCU_APBPRST1         (*(volatile uint32_t *)0x4008810CUL)
+#define FLASH_CFCR             (*(volatile uint32_t *)0x40080200UL)   /* FLASH_WSCR on these parts */
+
+#define GCCR_PLLEN             (1UL << 9)
+#define GCCR_HSEEN             (1UL << 10)
+#define GCCR_HSIEN             (1UL << 11)
+#define GCSR_PLLRDY            (1UL << 1)
+#define GCSR_HSERDY            (1UL << 2)
+#define GCSR_HSIRDY            (1UL << 3)
+#define GCSR_LSIRDY            (1UL << 5)
+#define GCCR_SW_Msk            (0x7UL)
+#define SW_NOW()               (CKCU_CKST & 0x7UL)
+#define SW_PLL                 (1UL)
+#define SW_HSE                 (2UL)
+#define SW_HSI                 (3UL)
+#define SW_LSI                 (7UL)
+#define CFCR_WS_Msk            (0xFUL)
+#define CFCR_PFBE              (1UL << 4)
+#define APBCCR1_WDTEN          (1UL << 4)
+#define APBCCR1_BKPREN         (1UL << 6)
+#define APBPRST1_WDTRST        (1UL << 4)
+
+/* Settings */
+#define CFG_SW                 (VALUE_CKCU_GCCR & GCCR_SW_Msk)
+#define CFG_PLL_HSE            ((VALUE_CKCU_GCFGR & (1UL << 8)) == 0UL)
+#define CFG_HSE_NEEDED         ((CFG_SW == SW_HSE) || ((CFG_SW == SW_PLL) && CFG_PLL_HSE))
+/* Flash wait states: 0 up to 16 MHz, one more per 16 MHz, at most 2 */
+#define CFG_WS_CALC            ((FOSC_KHZ_VALUE - 1UL) / 16000UL)
+#define CFG_WS                 ((CFG_WS_CALC > 2UL) ? 2UL : CFG_WS_CALC)
+
+/* Oscillator / PLL ready timeout (loop count) */
+#define READY_TIMEOUT          (0x80000UL)
+#define HSI_VALUE              (8000000UL)
+
+/** System clock frequency, generated from the top-level "clock" value (MHz). */
+#define __SYSTEM_CLOCK         ((uint32_t)(FOSC_KHZ_VALUE * 1000UL))
+
+uint32_t SystemCoreClock = __SYSTEM_CLOCK;  /*!< System Clock Frequency (Core Clock) */
+
+static int _wait_set(volatile uint32_t *reg, uint32_t mask)
+{
+    uint32_t timeout = READY_TIMEOUT;
+
+    while (((*reg & mask) == 0UL) && (timeout != 0UL)) {
+        timeout--;
+    }
+    return ((*reg & mask) != 0UL);
+}
 
 void SystemInit(void)
 {
+    /* Watchdog: reset the WDT (Holtek system file, WDT not configured). */
+    RSTCU_APBPRST1 = APBPRST1_WDTRST;
 
+    /* Run from HSI and reset the clock configuration. */
+    CKCU_GCCR |= GCCR_HSIEN;
+    while ((CKCU_GCSR & GCSR_HSIRDY) == 0UL) {
+    }
+    CKCU_GCCR = (CKCU_GCCR & ~GCCR_SW_Msk) | SW_HSI;
+    while (SW_NOW() != SW_HSI) {
+    }
+    CKCU_GCCR &= ~GCCR_PLLEN;
+
+    /* Flash wait states for the target clock (kept while running slower from HSI). */
+    FLASH_CFCR = (FLASH_CFCR & ~CFCR_WS_Msk) | (CFG_WS + 1UL);
+
+    /* HSE */
+    if (CFG_HSE_NEEDED) {
+        CKCU_GCCR |= GCCR_HSEEN;
+        if (!_wait_set(&CKCU_GCSR, GCSR_HSERDY)) {
+            CKCU_GCCR &= ~GCCR_HSEEN;
+            CKCU_AHBCFGR = VALUE_CKCU_AHBCFGR;
+            SystemCoreClock = HSI_VALUE >> VALUE_CKCU_AHBCFGR;
+            return;   /* no crystal: stay on HSI */
+        }
+    }
+
+    /* LSI */
+    if (CFG_SW == SW_LSI) {
+        while ((CKCU_GCSR & GCSR_LSIRDY) == 0UL) {
+        }
+    }
+
+    /* PLL */
+    if (CFG_SW == SW_PLL) {
+        CKCU_GCFGR = (CKCU_GCFGR & ~(1UL << 8)) | (VALUE_CKCU_GCFGR & (1UL << 8));
+        CKCU_PLLCFGR = VALUE_CKCU_PLLCFGR;
+        CKCU_GCCR |= GCCR_PLLEN;
+        while ((CKCU_GCSR & GCSR_PLLRDY) == 0UL) {
+        }
+    }
+
+    /* Prescaler and system clock switch */
+    CKCU_AHBCFGR = VALUE_CKCU_AHBCFGR;
+    CKCU_GCCR = (CKCU_GCCR & ~GCCR_SW_Msk) | CFG_SW;
+    while (SW_NOW() != CFG_SW) {
+    }
 }

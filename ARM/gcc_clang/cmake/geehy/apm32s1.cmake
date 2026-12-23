@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^APM32S103C8$|^APM32S103CB$|^APM32S103RB$|^APM32S103TB$|^APM32S103VB$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/apm32f1/init_clock.c)
+endif()

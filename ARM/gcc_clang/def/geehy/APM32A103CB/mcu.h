@@ -39,7 +39,7 @@ extern "C" {
  *  APM32A10X_HD: APM32 High   density devices, the Flash memory density ranges between 256 and 512 Kbytes.
  */
 // Note: Added for MikroE implementation.
-#define APM32A10X_LD
+#define APM32A10X_MD
 #if !defined (APM32A10X_LD)  && !defined (APM32A10X_MD) && !defined (APM32A10X_HD)
 #error "Please select a the target APM32A10x device used in your application (in apm32a10x.h file)"
 #endif

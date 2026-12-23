@@ -2,5 +2,221 @@
     "core": "M3",
     "delay_src_path": "delays/m3/__lib_delays.c",
     "mcu": "EFM32G222F128",
-    "clock": "1"
+    "clock": 28,
+    "config_registers": [
+        {
+            "address": "400C8000",
+            "default": "000C262C",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HFXOMODE",
+                    "label": "HFXO mode",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External sine wave (AC coupled)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "External digital clock",
+                            "value": "00000002"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_CTRL",
+            "label": "CMU control register (HFXO)",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "400C8004",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HFCORECLKDIV",
+                    "label": "HFCORECLK divider (core)",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "HFCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HFCLK / 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HFCLK / 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HFCLK / 8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "HFCLK / 16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "HFCLK / 32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "HFCLK / 64",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "HFCLK / 128",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "HFCLK / 256",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "HFCLK / 512",
+                            "value": "00000009"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_HFCORECLKDIV",
+            "label": "High frequency core clock division register",
+            "unused": "FFFFFFF0"
+        },
+        {
+            "address": "400C8008",
+            "default": "00000100",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HFPERCLKDIV",
+                    "label": "HFPERCLK divider (peripherals)",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "HFCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HFCLK / 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HFCLK / 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HFCLK / 8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "HFCLK / 16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "HFCLK / 32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "HFCLK / 64",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "HFCLK / 128",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "HFCLK / 256",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "HFCLK / 512",
+                            "value": "00000009"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_HFPERCLKDIV",
+            "label": "High frequency peripheral clock division register",
+            "unused": "FFFFFFF0"
+        },
+        {
+            "address": "400C800C",
+            "default": "00000380",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000500",
+                    "key": "HFRCO_BAND",
+                    "label": "HFRCO band",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "1 MHz (1.2 MHz on chips with production revision 19 or later)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "7 MHz (6.6 MHz on chips with production revision 19 or later)",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "11 MHz",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "14 MHz",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "21 MHz",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "28 MHz",
+                            "value": "00000500"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_HFRCOCTRL",
+            "label": "HFRCO control register",
+            "unused": "FFFFF8FF"
+        },
+        {
+            "address": "400C8024",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "HFCLKSEL",
+                    "label": "HFCLK source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "HFRCO",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HFXO",
+                            "value": "00000002"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_CMD",
+            "label": "Command register (HFCLK selection)",
+            "unused": "FFFFFFF8"
+        }
+    ]
 }

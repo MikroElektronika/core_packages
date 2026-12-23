@@ -64,6 +64,8 @@
   */
 
 
+// Note: Added for MikroE implementation. Device selection (USE_KW32F55 -> USE_HT32F52234_44, Holtek pdsc / ht32_config.h)
+#define USE_HT32F52234_44
 #ifndef __HT32F5XXXX_01_H__
 #define __HT32F5XXXX_01_H__
 

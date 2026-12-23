@@ -1,7 +1,7 @@
 {
     "def_file":"STM32WLE4C8.json",
     "family_uid":"STM32",
-    "flash":"64",
+    "flash":"65536",
     "icon":"images/mcu/stm32.png",
     "max_speed":"48.000",
     "name":"STM32WLE4C8",

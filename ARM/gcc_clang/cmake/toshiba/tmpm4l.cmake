@@ -3,3 +3,8 @@ if(${MCU_NAME} MATCHES "^TMPM4L1FWAUG$|^TMPM4L1FYAUG$|^TMPM4L2FWAQG$|^TMPM4L2FYA
     set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/tmpm4l/init_clock.c)
 endif()
+if(${MCU_NAME} MATCHES "^TMPM4L1FWUG$|^TMPM4L2FWDUG$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/tmpm4l1_2/init_clock.c)
+endif()

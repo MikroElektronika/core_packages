@@ -1,0 +1,153 @@
+{
+    "core": "M0",
+    "delay_src_path": "delays/m0/__lib_delays.c",
+    "mcu": "TMPM066FWUG",
+    "clock": 24,
+    "config_registers": [
+        {
+            "address": "400F3004",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "EOSCEN",
+                    "label": "External high-speed oscillator operation",
+                    "mask": "00000006",
+                    "settings": [
+                        {
+                            "label": "External high-speed oscillator is not used",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "EHOSC is used as external high-speed oscillator (crystal on X1/X2)",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000100",
+                    "key": "OSCSEL",
+                    "label": "High-speed oscillation (fosc) source",
+                    "mask": "00000100",
+                    "settings": [
+                        {
+                            "label": "Internal high-speed oscillator (IHOSC, 10 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External high-speed oscillator (EHOSC)",
+                            "value": "00000100"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_CGOSCCR",
+            "label": "Oscillation control register",
+            "unused": "FFFFFEF9"
+        },
+        {
+            "address": "400F3020",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "PLL0ON",
+                    "label": "PLL operation",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "PLL stopped",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLL oscillation enabled",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "PLL0SEL",
+                    "label": "fc source (PLL0SEL)",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "fc = fosc (PLL not used)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "fc = fPLL / 4",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "C6050000",
+                    "key": "PLL0SET",
+                    "label": "PLL multiplication setting (PLL0SET, Toshiba system_TMPM066.c constants)",
+                    "mask": "FFFFFF00",
+                    "settings": [
+                        {
+                            "label": "fosc 16 MHz: fPLL = fosc x 6, fc = fPLL / 4",
+                            "value": "C6050000"
+                        },
+                        {
+                            "label": "fosc 10 / 12 MHz: fPLL = fosc x 8, fc = fPLL / 4",
+                            "value": "C6070000"
+                        },
+                        {
+                            "label": "fosc 8 MHz: fPLL = fosc x 12, fc = fPLL / 4",
+                            "value": "C60B0000"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_CGPLL0SEL",
+            "label": "PLL selection register",
+            "unused": "000000FC"
+        },
+        {
+            "address": "400F3008",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "GEAR",
+                    "label": "High-speed clock gear (fsys)",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "fsys = fc",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "fsys = fc / 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "fsys = fc / 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "fsys = fc / 8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "fsys = fc / 16",
+                            "value": "00000004"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_CGSYSCR",
+            "label": "System control register",
+            "unused": "FFFFFFF8"
+        }
+    ]
+}

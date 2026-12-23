@@ -1,0 +1,18 @@
+{
+    "def_file": "TMPM462F15FG.json",
+    "family_uid": "TX04",
+    "flash": "1572864",
+    "icon": "images/mcu/toshiba.png",
+    "max_speed": "120.000",
+    "name": "TMPM462F15FG",
+    "ram": "197632",
+    "sdk_config": "{\"MCU_NAME\":\"TMPM462F15FG\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "TMPM462F15FG",
+    "vendor": "Toshiba",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_tmpm46x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_tmpm46x\"}"
+}

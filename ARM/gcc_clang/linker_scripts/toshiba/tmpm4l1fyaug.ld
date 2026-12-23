@@ -1,18 +1,18 @@
 /*
 ******************************************************************************
 **
-** @file        : tmpm4l1fwug.ld
+** @file        : tmpm4l1fyaug.ld
 ** @author      : Ivan Ruzavin (MikroE)
-** @brief       : Linker script for tmpm4l1fwug Device
-**                128Kbytes FLASH
-**                6Kbytes RAM
+** @brief       : Linker script for tmpm4l1fyaug Device
+**                256Kbytes FLASH
+**                32Kbytes RAM
 *
 **                Set heap size, stack size and stack location according
 **                to application requirements.
 **
 **                Set memory bank area and size if external memory is used
 **
-**  Target      : TOSHIBA TMPM4L1FWUG
+**  Target      : TOSHIBA TMPM4L1FYAUG
 **
 **  Distribution: The file is distributed as is, without any warranty
 **                of any kind.

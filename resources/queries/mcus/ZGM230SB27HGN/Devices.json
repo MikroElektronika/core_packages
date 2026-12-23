@@ -1,0 +1,18 @@
+{
+    "def_file": "ZGM230SB27HGN.json",
+    "family_uid": "ZGM23",
+    "flash": "524288",
+    "icon": "images/mcu/silabs.png",
+    "max_speed": "78.000",
+    "name": "ZGM230SB27HGN",
+    "ram": "65536",
+    "sdk_config": "{\"MCU_NAME\":\"ZGM230SB27HGN\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "ZGM230SB27HGN",
+    "vendor": "Silicon Labs",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_zgm23\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_zgm23\"}"
+}

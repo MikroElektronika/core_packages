@@ -1,170 +1,136 @@
+/*
+ * GD32VW553HIQ7 linker script: 2048K flash, 288K SRAM.
+ *
+ * Section layout follows the GigaDevice GD32VW55x firmware library
+ * (Firmware/RISCV/env_Eclipse/GD32VW553xI.lds; Copyright (c) 2019 Nuclei Limited,
+ * Copyright (c) 2026, GigaDevice Semiconductor Inc.; SPDX-License-Identifier: Apache-2.0).
+ * The last 32K of the 320K SRAM are shared with the Wi-Fi / BLE subsystem and are not used here.
+ *
+ * Note: Changed for MikroE implementation.
+ */
+
 OUTPUT_ARCH( "riscv" )
 
 ENTRY( _start )
 
 MEMORY
 {
-    /* Run in FLASH */
-    flash (rx)  : ORIGIN = 0x08000000, LENGTH = 34173266
-    ram   (rwx) : ORIGIN = 0x20000000, LENGTH = 3307136
+    FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 2048K
+    RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 288K
 }
 
+__stack_size = DEFINED(__stack_size) ? __stack_size : 8K;
 
 SECTIONS
 {
-  __stack_size = DEFINED(__stack_size) ? __stack_size : 2K;
+    .init :
+    {
+        KEEP(*(SORT_NONE(.init)))
+        . = ALIGN(4);
+    } > FLASH
 
+    .text :
+    {
+        *(.text.unlikely .text.unlikely.*)
+        *(.text.startup .text.startup.*)
+        *(.text .text.*)
+        *(.gnu.linkonce.t.*)
+        *(.rodata .rodata.*)
+        *(.srodata.cst16) *(.srodata.cst8) *(.srodata.cst4) *(.srodata.cst2)
+        *(.srodata .srodata.*)
+        *(.gnu.linkonce.r.*)
+        KEEP(*(SORT_NONE(.fini)))
 
-  .init           :
-  {
-    KEEP (*(SORT_NONE(.init)))
-  } >flash AT>flash
+        . = ALIGN(4);
+        PROVIDE_HIDDEN(__preinit_array_start = .);
+        KEEP(*(.preinit_array))
+        PROVIDE_HIDDEN(__preinit_array_end = .);
 
-  .ilalign         :
-  {
-    . = ALIGN(4);
-    PROVIDE( _ilm_lma = . );
-  } >flash AT>flash
+        PROVIDE_HIDDEN(__init_array_start = .);
+        KEEP(*(SORT_BY_INIT_PRIORITY(.init_array.*) SORT_BY_INIT_PRIORITY(.ctors.*)))
+        KEEP(*(.init_array EXCLUDE_FILE(*crtbegin.o *crtbegin?.o *crtend.o *crtend?.o) .ctors))
+        PROVIDE_HIDDEN(__init_array_end = .);
 
-  .ialign         :
-  {
-    PROVIDE( _ilm = . );
-  } >flash AT>flash
+        PROVIDE_HIDDEN(__fini_array_start = .);
+        KEEP(*(SORT_BY_INIT_PRIORITY(.fini_array.*) SORT_BY_INIT_PRIORITY(.dtors.*)))
+        KEEP(*(.fini_array EXCLUDE_FILE(*crtbegin.o *crtbegin?.o *crtend.o *crtend?.o) .dtors))
+        PROVIDE_HIDDEN(__fini_array_end = .);
 
-  .text           :
-  {
-    *(.rodata .rodata.*)
-    *(.text.unlikely .text.unlikely.*)
-    *(.text.startup .text.startup.*)
-    *(.text .text.*)
-    *(.gnu.linkonce.t.*)
-  } >flash AT>flash
+        KEEP(*crtbegin.o(.ctors))
+        KEEP(*crtbegin?.o(.ctors))
+        KEEP(*(EXCLUDE_FILE(*crtend.o *crtend?.o) .ctors))
+        KEEP(*(SORT(.ctors.*)))
+        KEEP(*(.ctors))
+        KEEP(*crtbegin.o(.dtors))
+        KEEP(*crtbegin?.o(.dtors))
+        KEEP(*(EXCLUDE_FILE(*crtend.o *crtend?.o) .dtors))
+        KEEP(*(SORT(.dtors.*)))
+        KEEP(*(.dtors))
+        . = ALIGN(8);
+    } > FLASH
 
-  .fini           :
-  {
-    KEEP (*(SORT_NONE(.fini)))
-  } >flash AT>flash
+    .eh_frame :
+    {
+        KEEP(*(.eh_frame))
+        . = ALIGN(8);
+    } > FLASH
 
-  . = ALIGN(4);
+    PROVIDE(__etext = .);
+    PROVIDE(_etext = .);
+    PROVIDE(etext = .);
 
-  PROVIDE (__etext = .);
-  PROVIDE (_etext = .);/*0x80022c8*/
-  PROVIDE (etext = .);/*0x80022c8*/
-  PROVIDE( _eilm = . );
+    /* Initialized data, copied from flash by the startup code */
+    .data : ALIGN(8)
+    {
+        _data = .;
+        *(.rdata)
+        *(.data .data.*)
+        *(.gnu.linkonce.d.*)
+        KEEP(*(.got*))
+        KEEP(*(.gcc_except_table .gcc_except_table.*))
+        . = ALIGN(8);
+        PROVIDE(__global_pointer$ = . + 0x800);
+        *(.sdata .sdata.*)
+        *(.gnu.linkonce.s.*)
+        *(.tdata .tdata.*)
+        . = ALIGN(8);
+        _edata = .;
+        PROVIDE(edata = .);
+    } > RAM AT > FLASH
+    _data_lma = LOADADDR(.data);
 
-  .preinit_array  :
-  {
-    PROVIDE_HIDDEN (__preinit_array_start = .);
-    KEEP (*(.preinit_array))
-    PROVIDE_HIDDEN (__preinit_array_end = .);
-  } >flash AT>flash
+    .bss (NOLOAD) : ALIGN(8)
+    {
+        __bss_start = .;
+        *(.sbss .sbss.*)
+        *(.gnu.linkonce.sb.*)
+        *(.bss .bss.*)
+        *(.gnu.linkonce.b.*)
+        *(.tbss .tbss.*)
+        *(.scommon)
+        *(COMMON)
+        . = ALIGN(8);
+        _end = .;
+        PROVIDE(end = .);
+    } > RAM
 
-  .init_array     :
-  {
-    PROVIDE_HIDDEN (__init_array_start = .);
-    KEEP (*(SORT_BY_INIT_PRIORITY(.init_array.*) SORT_BY_INIT_PRIORITY(.ctors.*)))
-    KEEP (*(.init_array EXCLUDE_FILE (*crtbegin.o *crtbegin?.o *crtend.o *crtend?.o ) .ctors))
-    PROVIDE_HIDDEN (__init_array_end = .);
-  } >flash AT>flash
+    /* Heap: from the end of .bss up to the stack */
+    PROVIDE(__heap_start__ = _end);
 
-  .fini_array     :
-  {
-    PROVIDE_HIDDEN (__fini_array_start = .);
-    KEEP (*(SORT_BY_INIT_PRIORITY(.fini_array.*) SORT_BY_INIT_PRIORITY(.dtors.*)))
-    KEEP (*(.fini_array EXCLUDE_FILE (*crtbegin.o *crtbegin?.o *crtend.o *crtend?.o ) .dtors))
-    PROVIDE_HIDDEN (__fini_array_end = .);
-  } >flash AT>flash
+    .stack ORIGIN(RAM) + LENGTH(RAM) - __stack_size (NOLOAD) :
+    {
+        PROVIDE(__heap_end__ = .);
+        PROVIDE(_heap_end = .);
+        . = . + __stack_size;
+        PROVIDE(_sp = .);
+        PROVIDE(_stack = .);
+    } > RAM
 
-  .ctors          :
-  {
-    /* gcc uses crtbegin.o to find the start of
-       the constructors, so we make sure it is
-       first.  Because this is a wildcard, it
-       doesn't matter if the user does not
-       actually link against crtbegin.o; the
-       linker won't look for a file to match a
-       wildcard.  The wildcard also means that it
-       doesn't matter which directory crtbegin.o
-       is in.  */
-    KEEP (*crtbegin.o(.ctors))
-    KEEP (*crtbegin?.o(.ctors))
-    /* We don't want to include the .ctor section from
-       the crtend.o file until after the sorted ctors.
-       The .ctor section from the crtend file contains the
-       end of ctors marker and it must be last */
-    KEEP (*(EXCLUDE_FILE (*crtend.o *crtend?.o ) .ctors))
-    KEEP (*(SORT(.ctors.*)))
-    KEEP (*(.ctors))
-  } >flash AT>flash
+    /* Names used by the NECTO pre-init routine */
+    _sdata = _data;
+    _data_load = _data_lma;
+    _sbss = __bss_start;
+    _ebss = _end;
 
-  .dtors          :
-  {
-    KEEP (*crtbegin.o(.dtors))
-    KEEP (*crtbegin?.o(.dtors))
-    KEEP (*(EXCLUDE_FILE (*crtend.o *crtend?.o ) .dtors))
-    KEEP (*(SORT(.dtors.*)))
-    KEEP (*(.dtors))
-  } >flash AT>flash
-
-    . = ALIGN(4);
-    PROVIDE( _eilm = . );
-
-  .lalign         :
-  {
-    . = ALIGN(4);
-    PROVIDE( _data_lma = . );
-  } >flash AT>flash
-
-  .dalign         :
-  {
-    . = ALIGN(4);
-    PROVIDE( _data = . );
-  } >ram AT>flash
-
-
-  .data          :
-  {
-    *(.rdata)
-
-    *(.gnu.linkonce.r.*)
-    *(.data .data.*)
-    *(.gnu.linkonce.d.*)
-    . = ALIGN(8);
-    PROVIDE( __global_pointer$ = . + 0x800);
-    *(.sdata .sdata.*)
-    *(.gnu.linkonce.s.*)
-    . = ALIGN(8);
-    *(.srodata.cst16)
-    *(.srodata.cst8)
-    *(.srodata.cst4)
-    *(.srodata.cst2)
-    *(.srodata .srodata.*)
-  } >ram AT>flash
-
-  . = ALIGN(4);
-  PROVIDE( _edata = . );
-  PROVIDE( edata = . );
-
-  PROVIDE( _fbss = . ); /*0X200052A0  0X200002A0*/
-  PROVIDE( __bss_start = . );
-  .bss            :
-  {
-    *(.sbss*)
-    *(.gnu.linkonce.sb.*)
-    *(.bss .bss.*)
-    *(.gnu.linkonce.b.*)
-    *(COMMON)
-    . = ALIGN(4);
-  } >ram AT>ram
-
-  . = ALIGN(8);
-  PROVIDE( _end = . ); /*0X2000,0340*/
-  PROVIDE( end = . );
-
-  .stack ORIGIN(ram) + LENGTH(ram) - __stack_size :
-  {
-    PROVIDE( _heap_end = . );
-    . = __stack_size;
-    PROVIDE( _sp = . );
-  } >ram AT>ram
+    ASSERT(_end <= ORIGIN(RAM) + LENGTH(RAM) - __stack_size, "RAM overflow: data, bss and stack do not fit")
 }

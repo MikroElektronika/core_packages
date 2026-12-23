@@ -2,5 +2,297 @@
     "core": "M0+",
     "delay_src_path": "delays/M0+/__lib_delays.c",
     "mcu": "HT32F66256-40QFN",
-    "clock": "1"
+    "clock": 80,
+    "config_registers": [
+        {
+            "address": "40088000",
+            "default": "00000100",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000100",
+                    "key": "PLLSRC",
+                    "label": "PLL clock source",
+                    "mask": "00000100",
+                    "settings": [
+                        {
+                            "label": "HSE (external crystal 4-16 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSI (8 MHz)",
+                            "value": "00000100"
+                        }
+                    ]
+                }
+            ],
+            "key": "CKCU_GCFGR",
+            "label": "Global clock configuration register (PLL source)",
+            "unused": "FFFFFEFF"
+        },
+        {
+            "address": "40088004",
+            "default": "00000803",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "SW",
+                    "label": "System clock (CK_SYS) source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "PLL",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HSE (external crystal 4-16 MHz)",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HSI (8 MHz)",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "LSI (32 kHz)",
+                            "value": "00000007"
+                        }
+                    ]
+                }
+            ],
+            "key": "CKCU_GCCR",
+            "label": "Global clock control register (system clock source)",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "40088018",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "REFDIV",
+                    "label": "PLL input divider (PLL input = HSE or HSI / REFDIV)",
+                    "mask": "10000000",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "10000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "05000000",
+                    "key": "PFBD",
+                    "label": "PLL feedback divider NF2 (VCO = PLL input x NF2, 64-96 MHz)",
+                    "mask": "0F800000",
+                    "settings": [
+                        {
+                            "label": "x 1",
+                            "value": "00800000"
+                        },
+                        {
+                            "label": "x 2",
+                            "value": "01000000"
+                        },
+                        {
+                            "label": "x 3",
+                            "value": "01800000"
+                        },
+                        {
+                            "label": "x 4",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "x 5",
+                            "value": "02800000"
+                        },
+                        {
+                            "label": "x 6",
+                            "value": "03000000"
+                        },
+                        {
+                            "label": "x 7",
+                            "value": "03800000"
+                        },
+                        {
+                            "label": "x 8",
+                            "value": "04000000"
+                        },
+                        {
+                            "label": "x 9",
+                            "value": "04800000"
+                        },
+                        {
+                            "label": "x 10",
+                            "value": "05000000"
+                        },
+                        {
+                            "label": "x 11",
+                            "value": "05800000"
+                        },
+                        {
+                            "label": "x 12",
+                            "value": "06000000"
+                        },
+                        {
+                            "label": "x 13",
+                            "value": "06800000"
+                        },
+                        {
+                            "label": "x 14",
+                            "value": "07000000"
+                        },
+                        {
+                            "label": "x 15",
+                            "value": "07800000"
+                        },
+                        {
+                            "label": "x 16",
+                            "value": "08000000"
+                        },
+                        {
+                            "label": "x 17",
+                            "value": "08800000"
+                        },
+                        {
+                            "label": "x 18",
+                            "value": "09000000"
+                        },
+                        {
+                            "label": "x 19",
+                            "value": "09800000"
+                        },
+                        {
+                            "label": "x 20",
+                            "value": "0A000000"
+                        },
+                        {
+                            "label": "x 21",
+                            "value": "0A800000"
+                        },
+                        {
+                            "label": "x 22",
+                            "value": "0B000000"
+                        },
+                        {
+                            "label": "x 23",
+                            "value": "0B800000"
+                        },
+                        {
+                            "label": "x 24",
+                            "value": "0C000000"
+                        },
+                        {
+                            "label": "x 25",
+                            "value": "0C800000"
+                        },
+                        {
+                            "label": "x 26",
+                            "value": "0D000000"
+                        },
+                        {
+                            "label": "x 27",
+                            "value": "0D800000"
+                        },
+                        {
+                            "label": "x 28",
+                            "value": "0E000000"
+                        },
+                        {
+                            "label": "x 29",
+                            "value": "0E800000"
+                        },
+                        {
+                            "label": "x 30",
+                            "value": "0F000000"
+                        },
+                        {
+                            "label": "x 31",
+                            "value": "0F800000"
+                        },
+                        {
+                            "label": "x 32",
+                            "value": "00000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "POTD",
+                    "label": "PLL output divider NO2 (PLL = VCO / NO2)",
+                    "mask": "00600000",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00200000"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00400000"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00600000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CKCU_PLLCFGR",
+            "label": "PLL configuration register",
+            "unused": "E01FFFFF"
+        },
+        {
+            "address": "40088020",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "AHBPRE",
+                    "label": "CK_AHB (HCLK, core clock) = CK_SYS / AHBPRE (maximum 80 MHz)",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 32",
+                            "value": "00000005"
+                        }
+                    ]
+                }
+            ],
+            "key": "CKCU_AHBCFGR",
+            "label": "AHB configuration register (CK_AHB = HCLK prescaler)",
+            "unused": "FFFFFFF8"
+        }
+    ]
 }

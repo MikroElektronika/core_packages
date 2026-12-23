@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^WGM160P022KGA2$|^WGM160P022KGA3$|^WGM160P022KGN2$|^WGM160P022KGN3$|^WGM160PX22KGA2$|^WGM160PX22KGA3$|^WGM160PX22KGN2$|^WGM160PX22KGN3$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/wgm160/init_clock.c)
+endif()

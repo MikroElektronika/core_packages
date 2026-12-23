@@ -93,7 +93,6 @@ static const int INTERRUPTS_TIMER7_UP_TIMER12 = 60;
 static const int INTERRUPTS_TIMER7_TRG_CMT_TIMER13 = 61;
 static const int INTERRUPTS_TIMER7_Channel = 62;
 static const int INTERRUPTS_DMA0_Channel7 = 63;
-static const int INTERRUPTS_EXMC = 64;
 static const int INTERRUPTS_SDIO = 65;
 static const int INTERRUPTS_TIMER4 = 66;
 static const int INTERRUPTS_SPI2 = 67;
@@ -106,8 +105,6 @@ static const int INTERRUPTS_DMA1_Channel1 = 73;
 static const int INTERRUPTS_DMA1_Channel2 = 74;
 static const int INTERRUPTS_DMA1_Channel3 = 75;
 static const int INTERRUPTS_DMA1_Channel4 = 76;
-static const int INTERRUPTS_ENET = 77;
-static const int INTERRUPTS_ENET_WKUP = 78;
 static const int INTERRUPTS_CAN1_TX = 79;
 static const int INTERRUPTS_CAN1_RX0 = 80;
 static const int INTERRUPTS_CAN1_RX1 = 81;
@@ -126,14 +123,6 @@ static const int INTERRUPTS_USBHS = 93;
 static const int INTERRUPTS_DCI = 94;
 static const int INTERRUPTS_TRNG = 96;
 static const int INTERRUPTS_FPU = 97;
-static const int INTERRUPTS_UART6 = 98;
-static const int INTERRUPTS_UART7 = 99;
-static const int INTERRUPTS_SPI3 = 100;
-static const int INTERRUPTS_SPI4 = 101;
-static const int INTERRUPTS_SPI5 = 102;
-static const int INTERRUPTS_TLI = 104;
-static const int INTERRUPTS_TLI_ER = 105;
-static const int INTERRUPTS_IPA = 106;
 // EOF Interrupt table
 
 // Interrupt addresses

@@ -38,7 +38,7 @@
 ****************************************************************************/
 /*!
 * @file  interrupts_mcu.h
-* @brief APM32F103VC MCU specific interrupt per module definitions.
+* @brief APM32F030C8 MCU specific interrupt per module definitions.
 */
 
 #ifndef _INTERRUPTS_MCU_H_
@@ -75,23 +75,19 @@ static const int INTERRUPTS_TMR1_TRG_COM = 42;
 static const int INTERRUPTS_TMR1_CC = 43;
 static const int INTERRUPTS_TMR2 = 44;
 static const int INTERRUPTS_TMR3 = 45;
+static const int INTERRUPTS_TMR4 = 46;
 static const int INTERRUPTS_I2C1_EV = 47;
 static const int INTERRUPTS_I2C1_ER = 48;
+static const int INTERRUPTS_I2C2_EV = 49;
+static const int INTERRUPTS_I2C2_ER = 50;
 static const int INTERRUPTS_SPI1 = 51;
+static const int INTERRUPTS_SPI2 = 52;
 static const int INTERRUPTS_USART1 = 53;
 static const int INTERRUPTS_USART2 = 54;
+static const int INTERRUPTS_USART3 = 55;
 static const int INTERRUPTS_EINT15_10 = 56;
 static const int INTERRUPTS_RTCAlarm = 57;
 static const int INTERRUPTS_USBDWakeUp = 58;
-static const int INTERRUPTS_FPU = 59;
-static const int INTERRUPTS_QSPI = 60;
-static const int INTERRUPTS_USBD2_HP = 61;
-static const int INTERRUPTS_USBD2_LP = 62;
-static const int INTERRUPTS_TMR4 = 46;
-static const int INTERRUPTS_I2C2_EV = 49;
-static const int INTERRUPTS_I2C2_ER = 50;
-static const int INTERRUPTS_SPI2 = 52;
-static const int INTERRUPTS_USART3 = 55;
 static const int INTERRUPTS_TMR8_BRK = 59;
 static const int INTERRUPTS_TMR8_UP = 60;
 static const int INTERRUPTS_TMR8_TRG_COM = 61;
@@ -113,16 +109,6 @@ static const int INTERRUPTS_USBD2_HP_CAN2_TX = 77;
 static const int INTERRUPTS_USBD2_LP_CAN2_RX0 = 78;
 static const int INTERRUPTS_CAN2_RX1 = 79;
 static const int INTERRUPTS_CAN2_SCE = 80;
-static const int INTERRUPTS_CAN1_TX = 35;
-static const int INTERRUPTS_CAN1_RX0 = 36;
-static const int INTERRUPTS_OTG_FS_WKUP = 58;
-static const int INTERRUPTS_DMA2_Channel4 = 75;
-static const int INTERRUPTS_DMA2_Channel5 = 76;
-static const int INTERRUPTS_ETH = 77;
-static const int INTERRUPTS_ETH_WKUP = 78;
-static const int INTERRUPTS_CAN2_TX = 79;
-static const int INTERRUPTS_CAN2_RX0 = 80;
-static const int INTERRUPTS_OTG_FS = 83;
 // EOF Interrupt table
 
 // Interrupt addresses

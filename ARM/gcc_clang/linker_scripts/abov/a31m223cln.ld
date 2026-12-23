@@ -94,6 +94,26 @@ SECTIONS
     . = ALIGN(4);
   } >FLASH
 
+  /* Tables used by the startup to initialize .data and .bss */
+  .copy.table :
+  {
+    . = ALIGN(4);
+    __copy_table_start__ = .;
+    LONG (LOADADDR(.data))
+    LONG (ADDR(.data))
+    LONG (SIZEOF(.data) / 4)
+    __copy_table_end__ = .;
+  } >FLASH
+
+  .zero.table :
+  {
+    . = ALIGN(4);
+    __zero_table_start__ = .;
+    LONG (ADDR(.bss))
+    LONG (SIZEOF(.bss) / 4)
+    __zero_table_end__ = .;
+  } >FLASH
+
   /* Used by the startup to initialize data */
   _sidata = LOADADDR(.data);
 

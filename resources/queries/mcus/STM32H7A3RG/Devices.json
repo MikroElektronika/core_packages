@@ -1,7 +1,7 @@
 {
     "def_file":"STM32H7A3RG.json",
     "family_uid":"STM32",
-    "flash":"1024",
+    "flash":"1048576",
     "icon":"images/mcu/stm32.png",
     "max_speed":"280.000",
     "name":"STM32H7A3RG",

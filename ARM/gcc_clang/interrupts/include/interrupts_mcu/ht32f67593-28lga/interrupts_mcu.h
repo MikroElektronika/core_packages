@@ -45,7 +45,38 @@
 #define _INTERRUPTS_MCU_H_
 
 // Interrupt table
-
+static const int INTERRUPTS_LLC_IRQ = 16;
+static const int INTERRUPTS_BEFORE_LLC_WAKEUP_IRQ = 17;
+static const int INTERRUPTS_CPTO_IRQ = 18;
+static const int INTERRUPTS_PMU_IRQ = 19;
+static const int INTERRUPTS_DMA_IRQ0 = 20;
+static const int INTERRUPTS_DMA_IRQ1 = 21;
+static const int INTERRUPTS_DMA_IRQ2 = 22;
+static const int INTERRUPTS_DMA_IRQ3 = 23;
+static const int INTERRUPTS_DMA_IRQ4 = 24;
+static const int INTERRUPTS_DMA_IRQ5 = 25;
+static const int INTERRUPTS_DMA_IRQ6 = 26;
+static const int INTERRUPTS_DMA_IRQ7 = 27;
+static const int INTERRUPTS_GPIO_IRQ0 = 28;
+static const int INTERRUPTS_GPIO_IRQ1 = 29;
+static const int INTERRUPTS_GPIO_IRQ2 = 30;
+static const int INTERRUPTS_GPADC_IRQ = 31;
+static const int INTERRUPTS_CIC_IRQ = 32;
+static const int INTERRUPTS_TRNG_RF_CAL_IRQ = 33;
+static const int INTERRUPTS_QSPI_IRQ = 34;
+static const int INTERRUPTS_SPI_IRQ = 35;
+static const int INTERRUPTS_UART0_IRQ = 36;
+static const int INTERRUPTS_UART1_IRQ = 37;
+static const int INTERRUPTS_I2C0_IRQ = 38;
+static const int INTERRUPTS_I2C1_IRQ = 39;
+static const int INTERRUPTS_I2S_IRQ = 40;
+static const int INTERRUPTS_QDEC_IRQ = 41;
+static const int INTERRUPTS_TIMER0_IRQ = 42;
+static const int INTERRUPTS_TIMER1_IRQ = 43;
+static const int INTERRUPTS_TIMER2_IRQ = 44;
+static const int INTERRUPTS_STIM_IRQ0 = 45;
+static const int INTERRUPTS_STIM_IRQ1 = 46;
+static const int INTERRUPTS_RTC_IRQ = 47;
 // EOF Interrupt table
 
 // Interrupt addresses

@@ -1,0 +1,3 @@
+if(${MCU_NAME} MATCHES "^STM32U3C5CI$|^STM32U3C5JI$|^STM32U3C5QI$|^STM32U3C5RI$|^STM32U3C5VI$|^STM32U3C5WI$|^STM32U3C5ZI$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000/17)")
+endif()

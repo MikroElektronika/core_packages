@@ -1106,7 +1106,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000010",
+                    "init": "00000000",
                     "key": "ALTI2C",
                     "label": "Alternate I2C  pins",
                     "mask": "00000010",

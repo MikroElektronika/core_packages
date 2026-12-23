@@ -1,0 +1,256 @@
+{
+    "core": "M33EF",
+    "delay_src_path": "delays/m33ef/__lib_delays.c",
+    "mcu": "ZGM230SB27HGN",
+    "clock": 64,
+    "config_registers": [
+        {
+            "address": "50010008",
+            "default": "A8689F7F",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "000F0000",
+                    "key": "HFRCO_BAND",
+                    "label": "HFRCODPLL band (without the DPLL)",
+                    "mask": "031F0000",
+                    "settings": [
+                        {
+                            "label": "1 MHz",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "2 MHz",
+                            "value": "01000000"
+                        },
+                        {
+                            "label": "4 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "7 MHz",
+                            "value": "00030000"
+                        },
+                        {
+                            "label": "13 MHz",
+                            "value": "00060000"
+                        },
+                        {
+                            "label": "16 MHz",
+                            "value": "00070000"
+                        },
+                        {
+                            "label": "19 MHz",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "26 MHz",
+                            "value": "000A0000"
+                        },
+                        {
+                            "label": "32 MHz",
+                            "value": "000B0000"
+                        },
+                        {
+                            "label": "38 MHz",
+                            "value": "000C0000"
+                        },
+                        {
+                            "label": "48 MHz",
+                            "value": "000D0000"
+                        },
+                        {
+                            "label": "56 MHz",
+                            "value": "000E0000"
+                        },
+                        {
+                            "label": "64 MHz",
+                            "value": "000F0000"
+                        }
+                    ]
+                }
+            ],
+            "key": "HFRCO0_CAL",
+            "label": "HFRCODPLL calibration register",
+            "unused": "FCE0FFFF"
+        },
+        {
+            "address": "5A004020",
+            "default": "10000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HFXO_MODE",
+                    "label": "HFXO mode",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External sine wave",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "HFXO0_CFG",
+            "label": "HFXO configuration register",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "5001C004",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DPLL_EN",
+                    "label": "DPLL (locks HFRCODPLL to HFXO)",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "DPLL0_EN",
+            "label": "DPLL enable register",
+            "unused": "FFFFFFFE"
+        },
+        {
+            "address": "5001C00C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "0EFF077F",
+                    "key": "DPLL_NM",
+                    "label": "DPLL output",
+                    "mask": "0FFF0FFF",
+                    "settings": [
+                        {
+                            "label": "HFXO x 1/2 (19.5 MHz from 39 MHz)",
+                            "value": "03BF077F"
+                        },
+                        {
+                            "label": "HFXO x 5/8 (24.375 MHz from 39 MHz)",
+                            "value": "04AF077F"
+                        },
+                        {
+                            "label": "HFXO x 3/4 (29.25 MHz from 39 MHz)",
+                            "value": "059F077F"
+                        },
+                        {
+                            "label": "HFXO x 1 (39 MHz from 39 MHz)",
+                            "value": "077F077F"
+                        },
+                        {
+                            "label": "HFXO x 5/4 (48.75 MHz from 39 MHz)",
+                            "value": "095F077F"
+                        },
+                        {
+                            "label": "HFXO x 3/2 (58.5 MHz from 39 MHz)",
+                            "value": "0B3F077F"
+                        },
+                        {
+                            "label": "HFXO x 5/3 (65 MHz from 39 MHz)",
+                            "value": "0C7F077F"
+                        },
+                        {
+                            "label": "HFXO x 2 (78 MHz from 39 MHz)",
+                            "value": "0EFF077F"
+                        }
+                    ]
+                }
+            ],
+            "key": "DPLL0_CFG1",
+            "label": "DPLL configuration register 1 (N, M)",
+            "unused": "F000F000"
+        },
+        {
+            "address": "50008070",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "SYSCLKSEL",
+                    "label": "SYSCLK source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "FSRCO (20 MHz)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HFRCODPLL",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HFXO",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLKPRESC",
+                    "label": "HCLK prescaler (core)",
+                    "mask": "0000F000",
+                    "settings": [
+                        {
+                            "label": "SYSCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSCLK / 2",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "SYSCLK / 4",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "SYSCLK / 8",
+                            "value": "00007000"
+                        },
+                        {
+                            "label": "SYSCLK / 16",
+                            "value": "0000F000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000400",
+                    "key": "PCLKPRESC",
+                    "label": "PCLK prescaler (peripheral bus)",
+                    "mask": "00000400",
+                    "settings": [
+                        {
+                            "label": "HCLK / 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HCLK / 2",
+                            "value": "00000400"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_SYSCLKCTRL",
+            "label": "System clock control register",
+            "unused": "FFFF0BF8"
+        }
+    ]
+}

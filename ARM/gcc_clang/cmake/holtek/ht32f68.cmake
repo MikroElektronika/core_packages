@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^HT32F68040-44LQFP$|^HT32F68040-48LQFP$|^HT32F68040-64LQFP$|^HT32F68045-44LQFP$|^HT32F68045-48LQFP$|^HT32F68045-64LQFP$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/ht32f5_pll64/init_clock.c)
+endif()

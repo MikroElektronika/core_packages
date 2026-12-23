@@ -45,6 +45,15 @@
 #define _INTERRUPTS_MCU_H_
 
 // Interrupt table
+static const int INTERRUPTS_NMI = 2;
+static const int INTERRUPTS_HARDFAULT = 3;
+static const int INTERRUPTS_MEMMANAGE = 4;
+static const int INTERRUPTS_BUSFAULT = 5;
+static const int INTERRUPTS_USAGEFAULT = 6;
+static const int INTERRUPTS_SVCALL = 11;
+static const int INTERRUPTS_DEBUGMON = 12;
+static const int INTERRUPTS_PENDSV = 14;
+static const int INTERRUPTS_SYSTICK = 15;
 static const int INTERRUPTS_WDT = 16;
 static const int INTERRUPTS_TIMER0 = 17;
 static const int INTERRUPTS_TIMER1 = 18;
@@ -58,7 +67,7 @@ static const int INTERRUPTS_PWM1 = 25;
 static const int INTERRUPTS_I2C0 = 26;
 static const int INTERRUPTS_I2C1 = 27;
 static const int INTERRUPTS_I2C2 = 28;
-static const int INTERRUPTS_Reserved0 = 29;
+static const int INTERRUPTS_SPI = 29;
 static const int INTERRUPTS_SSP0 = 30;
 static const int INTERRUPTS_SSP1 = 31;
 static const int INTERRUPTS_PLL0 = 32;
@@ -74,18 +83,12 @@ static const int INTERRUPTS_CAN = 41;
 static const int INTERRUPTS_DMA = 42;
 static const int INTERRUPTS_I2S = 43;
 static const int INTERRUPTS_ENET = 44;
-static const int INTERRUPTS_MCI = 45;
+static const int INTERRUPTS_RIT = 45;
 static const int INTERRUPTS_MCPWM = 46;
 static const int INTERRUPTS_QEI = 47;
 static const int INTERRUPTS_PLL1 = 48;
 static const int INTERRUPTS_USBActivity = 49;
 static const int INTERRUPTS_CANActivity = 50;
-static const int INTERRUPTS_UART4 = 51;
-static const int INTERRUPTS_SSP2 = 52;
-static const int INTERRUPTS_LCD = 53;
-static const int INTERRUPTS_GPIO = 54;
-static const int INTERRUPTS_PWM0 = 55;
-static const int INTERRUPTS_EEPROM = 56;
 // EOF Interrupt table
 
 // Interrupt addresses

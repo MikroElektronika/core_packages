@@ -1,0 +1,8 @@
+if(${MCU_NAME} MATCHES "^STM32H742AG$|^STM32H742AI$|^STM32H742BG$|^STM32H742BI$|^STM32H742IG$|^STM32H742II$|^STM32H742VG$|^STM32H742VI$|^STM32H742XG$|^STM32H742XI$|^STM32H742ZG$|^STM32H742ZI$|^STM32H743AG$|^STM32H743BG$|^STM32H743IG$|^STM32H743VG$|^STM32H743XG$|^STM32H743ZG$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/doc_ds_98/init_clock.c)
+    list(APPEND local_list_include system/src/${vendor}/system_stm32h_7xx.c)
+    list(APPEND local_list_include system/inc/${vendor}/system_stm32h_7xx.h)
+    list(APPEND local_list_install system/inc/${vendor}/system_stm32h_7xx.h)
+endif()

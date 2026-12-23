@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^MCXA152VFM$|^MCXA152VFT$|^MCXA152VLF$|^MCXA152VLH$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/mcxa153/init_clock.c)
+endif()

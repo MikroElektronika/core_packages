@@ -66,8 +66,6 @@ static const int INTERRUPTS_DMA_Channel6 = 33;
 static const int INTERRUPTS_ADC = 34;
 static const int INTERRUPTS_USBD_HP_CAN_TX = 35;
 static const int INTERRUPTS_USBD_LP_CAN_RX0 = 36;
-static const int INTERRUPTS_USBD_HP = 35;
-static const int INTERRUPTS_USBD_LP = 36;
 static const int INTERRUPTS_TIMER1 = 37;
 static const int INTERRUPTS_TIMER2 = 38;
 static const int INTERRUPTS_TIMER8 = 39;
@@ -104,7 +102,6 @@ static const int INTERRUPTS_I2C0_WKUP = 74;
 static const int INTERRUPTS_I2C2_WKUP = 75;
 static const int INTERRUPTS_USART0_WKUP = 76;
 static const int INTERRUPTS_LPUART0 = 77;
-static const int INTERRUPTS_LPUART = 77;
 static const int INTERRUPTS_CAU = 78;
 static const int INTERRUPTS_TRNG = 79;
 static const int INTERRUPTS_SLCD = 80;
@@ -115,8 +112,6 @@ static const int INTERRUPTS_LPTIMER0 = 84;
 static const int INTERRUPTS_LPUART1_WKUP = 85;
 static const int INTERRUPTS_LPTIMER1 = 86;
 static const int INTERRUPTS_LPUART1 = 87;
-static const int INTERRUPTS_LPUART_WKUP = 83;
-static const int INTERRUPTS_LPTIMER = 84;
 // EOF Interrupt table
 
 // Interrupt addresses

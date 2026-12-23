@@ -1,3 +1,6 @@
 if(${MCU_NAME} MATCHES "^HT32F59041-48LQFP$|^HT32F59045-46QFN$|^HT32F59740-100LQFP$|^HT32F59740-80LQFP$|^HT32F59741-64LQFP$|^HT32F59746-80LQFP$|^HT32F59750-100LQFP$|^HT32F59750-80LQFP$")
     list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/4)")
 endif()
+if(${MCU_NAME} MATCHES "^HT32F59043-48LQFP$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/4)")
+endif()

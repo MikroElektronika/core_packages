@@ -2,5 +2,79 @@
     "core": "M0+",
     "delay_src_path": "delays/M0+/__lib_delays.c",
     "mcu": "HT32F50020-24QFN",
-    "clock": "1"
+    "clock": 16,
+    "config_registers": [
+        {
+            "address": "40088004",
+            "default": "00000803",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000003",
+                    "key": "SW",
+                    "label": "System clock (CK_SYS) source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "HSE (external crystal 4-16 MHz)",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "HSI (16 MHz)",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "LSI (32 kHz)",
+                            "value": "00000007"
+                        }
+                    ]
+                }
+            ],
+            "key": "CKCU_GCCR",
+            "label": "Global clock control register (system clock source)",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "40088020",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "AHBPRE",
+                    "label": "CK_AHB (HCLK, core clock) = CK_SYS / AHBPRE (maximum 16 MHz)",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 32",
+                            "value": "00000005"
+                        }
+                    ]
+                }
+            ],
+            "key": "CKCU_AHBCFGR",
+            "label": "AHB configuration register (CK_AHB = HCLK prescaler)",
+            "unused": "FFFFFFF8"
+        }
+    ]
 }

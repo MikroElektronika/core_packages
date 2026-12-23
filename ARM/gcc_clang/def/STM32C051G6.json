@@ -1,0 +1,327 @@
+{
+    "config_registers": [
+        {
+            "address": "40021000",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SYSDIV",
+                    "label": "System clock division factor",
+                    "mask": "0000001C",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00000014"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00000018"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "0000001C"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSIDIV",
+                    "label": "HSI48 division factor (HSISYS)",
+                    "mask": "00003800",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00001800"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00002800"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "00003800"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000100",
+                    "key": "HSION",
+                    "label": "HSI48 clock enable",
+                    "mask": "00000100",
+                    "settings": [
+                        {
+                            "label": "HSI48 off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSI48 on",
+                            "value": "00000100"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEON",
+                    "label": "HSE clock enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "HSE off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE on",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEBYP",
+                    "label": "HSE crystal oscillator bypass",
+                    "mask": "00040000",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External clock (bypass)",
+                            "value": "00040000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CR",
+            "unused": "FFFAC6E3",
+            "label": "Clock control register"
+        },
+        {
+            "address": "40021008",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SW",
+                    "label": "System clock switch",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "HSISYS (HSI48 / HSIDIV)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "LSI",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "LSE",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HPRE",
+                    "label": "AHB prescaler",
+                    "mask": "00000F00",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000900"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000B00"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "00000D00"
+                        },
+                        {
+                            "label": "/256",
+                            "value": "00000E00"
+                        },
+                        {
+                            "label": "/512",
+                            "value": "00000F00"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PPRE",
+                    "label": "APB prescaler",
+                    "mask": "00007000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00004000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00005000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00006000"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00007000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CFGR",
+            "unused": "FFFF80F8",
+            "label": "Clock configuration register"
+        },
+        {
+            "address": "4002105C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSEON",
+                    "label": "LSE oscillator enable",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "LSE off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSE on",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSEBYP",
+                    "label": "LSE oscillator bypass",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External clock (bypass)",
+                            "value": "00000004"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CSR1",
+            "unused": "FFFFFFFA",
+            "label": "Control/status register 1"
+        },
+        {
+            "address": "40021060",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSION",
+                    "label": "LSI oscillator enable",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "LSI off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSI on",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CSR2",
+            "unused": "FFFFFFFE",
+            "label": "Control/status register 2"
+        }
+    ],
+    "core": "M0",
+    "delay_src_path": "delays/m0/__lib_delays.c",
+    "mcu": "STM32C051G6",
+    "clock": "48"
+}

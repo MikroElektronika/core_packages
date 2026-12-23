@@ -2,5 +2,6 @@
     "core": "M0+",
     "delay_src_path": "delays/M0+/__lib_delays.c",
     "mcu": "HT32F67593-28LGA",
-    "clock": "1"
+    "clock": 64,
+    "config_registers": []
 }

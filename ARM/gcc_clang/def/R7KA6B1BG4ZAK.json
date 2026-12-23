@@ -1,0 +1,122 @@
+{
+    "config_registers": [
+        {
+            "address": "40100000",
+            "default": "00000802",
+            "key": "CRG_TOP_CLK_AMBA_REG",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "0",
+                    "key": "HCLK_DIV",
+                    "label": "AHB clock (HCLK, CPU) divider",
+                    "mask": "7",
+                    "settings": [
+                        {
+                            "label": "sys_clk/1",
+                            "value": "0"
+                        },
+                        {
+                            "label": "sys_clk/2",
+                            "value": "1"
+                        },
+                        {
+                            "label": "sys_clk/4",
+                            "value": "2"
+                        },
+                        {
+                            "label": "sys_clk/8",
+                            "value": "3"
+                        },
+                        {
+                            "label": "sys_clk/16",
+                            "value": "4"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "0",
+                    "key": "PCLK_DIV",
+                    "label": "APB clock (PCLK) divider",
+                    "mask": "30",
+                    "settings": [
+                        {
+                            "label": "sys_clk/1",
+                            "value": "0"
+                        },
+                        {
+                            "label": "sys_clk/2",
+                            "value": "10"
+                        },
+                        {
+                            "label": "sys_clk/4",
+                            "value": "20"
+                        },
+                        {
+                            "label": "sys_clk/8",
+                            "value": "30"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "address": "40100014",
+            "default": "00001000",
+            "key": "CRG_TOP_CLK_CTRL_REG",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "3",
+                    "key": "SYS_CLK_SEL",
+                    "label": "System clock (sys_clk) source",
+                    "mask": "7",
+                    "settings": [
+                        {
+                            "label": "RCHS 32 MHz (HOCO)",
+                            "value": "0"
+                        },
+                        {
+                            "label": "XTAL32M (MOSC)",
+                            "value": "1"
+                        },
+                        {
+                            "label": "XTAL64M (XTAL32M doubler)",
+                            "value": "2"
+                        },
+                        {
+                            "label": "PLL 128 MHz (XTAL32M x4)",
+                            "value": "3"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "0",
+                    "key": "LP_CLK_SEL",
+                    "label": "Low power clock (lp_clk) source",
+                    "mask": "18",
+                    "settings": [
+                        {
+                            "label": "RCLP (MOCO)",
+                            "value": "0"
+                        },
+                        {
+                            "label": "RCX (LOCO)",
+                            "value": "8"
+                        },
+                        {
+                            "label": "XTAL32K (SUBCLK)",
+                            "value": "10"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "core": "M33EF",
+    "delay_src_path": "delays/m33ef/__lib_delays.c",
+    "mcu": "R7KA6B1BG4ZAK",
+    "clock": "128"
+}

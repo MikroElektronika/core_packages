@@ -1,6 +1,518 @@
 {
     "core": "M3",
-    "delay_src_path": "delays/M3/__lib_delays.c",
+    "delay_src_path": "delays/m3/__lib_delays.c",
     "mcu": "LPC1548JBD64",
-    "clock": "1"
+    "clock": 72,
+    "config_registers": [
+        {
+            "address": "40074188",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "BYPASS",
+                    "label": "Oscillator mode",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Crystal oscillator",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Bypass (external clock on XTALIN)",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "FREQRANGE",
+                    "label": "Crystal frequency range",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "1 - 20 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "15 - 25 MHz",
+                            "value": "00000002"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_SYSOSCCTRL",
+            "label": "System oscillator control (crystal on XTALIN / XTALOUT)",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "400740A0",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SEL",
+                    "label": "System PLL input",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "IRC oscillator (12 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "System oscillator (crystal)",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_SYSPLLCLKSEL",
+            "label": "System PLL clock source select",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "40074198",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000005",
+                    "key": "MSEL",
+                    "label": "Feedback divider M",
+                    "mask": "0000003F",
+                    "settings": [
+                        {
+                            "label": "x 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "x 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "x 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "x 4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "x 5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "x 6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "x 7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "x 8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "x 9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "x 10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "x 11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "x 12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "x 13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "x 14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "x 15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "x 16",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "x 17",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "x 18",
+                            "value": "00000011"
+                        },
+                        {
+                            "label": "x 19",
+                            "value": "00000012"
+                        },
+                        {
+                            "label": "x 20",
+                            "value": "00000013"
+                        },
+                        {
+                            "label": "x 21",
+                            "value": "00000014"
+                        },
+                        {
+                            "label": "x 22",
+                            "value": "00000015"
+                        },
+                        {
+                            "label": "x 23",
+                            "value": "00000016"
+                        },
+                        {
+                            "label": "x 24",
+                            "value": "00000017"
+                        },
+                        {
+                            "label": "x 25",
+                            "value": "00000018"
+                        },
+                        {
+                            "label": "x 26",
+                            "value": "00000019"
+                        },
+                        {
+                            "label": "x 27",
+                            "value": "0000001A"
+                        },
+                        {
+                            "label": "x 28",
+                            "value": "0000001B"
+                        },
+                        {
+                            "label": "x 29",
+                            "value": "0000001C"
+                        },
+                        {
+                            "label": "x 30",
+                            "value": "0000001D"
+                        },
+                        {
+                            "label": "x 31",
+                            "value": "0000001E"
+                        },
+                        {
+                            "label": "x 32",
+                            "value": "0000001F"
+                        },
+                        {
+                            "label": "x 33",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "x 34",
+                            "value": "00000021"
+                        },
+                        {
+                            "label": "x 35",
+                            "value": "00000022"
+                        },
+                        {
+                            "label": "x 36",
+                            "value": "00000023"
+                        },
+                        {
+                            "label": "x 37",
+                            "value": "00000024"
+                        },
+                        {
+                            "label": "x 38",
+                            "value": "00000025"
+                        },
+                        {
+                            "label": "x 39",
+                            "value": "00000026"
+                        },
+                        {
+                            "label": "x 40",
+                            "value": "00000027"
+                        },
+                        {
+                            "label": "x 41",
+                            "value": "00000028"
+                        },
+                        {
+                            "label": "x 42",
+                            "value": "00000029"
+                        },
+                        {
+                            "label": "x 43",
+                            "value": "0000002A"
+                        },
+                        {
+                            "label": "x 44",
+                            "value": "0000002B"
+                        },
+                        {
+                            "label": "x 45",
+                            "value": "0000002C"
+                        },
+                        {
+                            "label": "x 46",
+                            "value": "0000002D"
+                        },
+                        {
+                            "label": "x 47",
+                            "value": "0000002E"
+                        },
+                        {
+                            "label": "x 48",
+                            "value": "0000002F"
+                        },
+                        {
+                            "label": "x 49",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "x 50",
+                            "value": "00000031"
+                        },
+                        {
+                            "label": "x 51",
+                            "value": "00000032"
+                        },
+                        {
+                            "label": "x 52",
+                            "value": "00000033"
+                        },
+                        {
+                            "label": "x 53",
+                            "value": "00000034"
+                        },
+                        {
+                            "label": "x 54",
+                            "value": "00000035"
+                        },
+                        {
+                            "label": "x 55",
+                            "value": "00000036"
+                        },
+                        {
+                            "label": "x 56",
+                            "value": "00000037"
+                        },
+                        {
+                            "label": "x 57",
+                            "value": "00000038"
+                        },
+                        {
+                            "label": "x 58",
+                            "value": "00000039"
+                        },
+                        {
+                            "label": "x 59",
+                            "value": "0000003A"
+                        },
+                        {
+                            "label": "x 60",
+                            "value": "0000003B"
+                        },
+                        {
+                            "label": "x 61",
+                            "value": "0000003C"
+                        },
+                        {
+                            "label": "x 62",
+                            "value": "0000003D"
+                        },
+                        {
+                            "label": "x 63",
+                            "value": "0000003E"
+                        },
+                        {
+                            "label": "x 64",
+                            "value": "0000003F"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000040",
+                    "key": "PSEL",
+                    "label": "Post divider P (FCCO = 2 x P x PLL output)",
+                    "mask": "000000C0",
+                    "settings": [
+                        {
+                            "label": "P = 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "P = 2",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "P = 4",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "P = 8",
+                            "value": "000000C0"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_SYSPLLCTRL",
+            "label": "System PLL control (PLL output = input x M, FCCO = 2 x P x output, 156-320 MHz)",
+            "unused": "FFFFFF00"
+        },
+        {
+            "address": "40074080",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SEL",
+                    "label": "Main clock A source",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "IRC oscillator (12 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "System oscillator (crystal)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "Watchdog oscillator (503 kHz)",
+                            "value": "00000002"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_MAINCLKSELA",
+            "label": "Main clock source select A",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "40074084",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "SEL",
+                    "label": "Main clock source",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "Main clock A",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "System PLL input",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "System PLL output",
+                            "value": "00000002"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_MAINCLKSELB",
+            "label": "Main clock source select B",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "400740C0",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "DIV",
+                    "label": "System (core) clock divider",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "00000010"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_SYSAHBCLKDIV",
+            "label": "System clock divider (system clock = main clock / DIV, maximum 72 MHz)",
+            "unused": "FFFFFF00"
+        }
+    ]
 }

@@ -40,7 +40,7 @@ extern "C" {
  *  APM32F10X_CL: APM32 Connectivity line devices, such as APM32F105xx and APM32F107xx serial devices.
  */
 // Note: Added for MikroE implementation.
-#define APM32F10X_LD
+#define APM32F10X_MD
 #if !defined (APM32F10X_LD)  && !defined (APM32F10X_MD) && !defined (APM32F10X_HD) && !defined (APM32F10X_CL)
 #error "Please select a the target APM32F10x device used in your application (in apm32f10x.h file)"
 #endif

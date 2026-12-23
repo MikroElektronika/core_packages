@@ -76,8 +76,8 @@ static const int INTERRUPTS_USART1 = 44;
 static const int INTERRUPTS_CEC = 46;
 static const int INTERRUPTS_I2C0_ER = 48;
 static const int INTERRUPTS_I2C1_ER = 50;
-static const int INTERRUPTS_DMA_Channel5_6 = 64;
 static const int INTERRUPTS_USBFS_WKUP = 58;
+static const int INTERRUPTS_DMA_Channel5_6 = 64;
 static const int INTERRUPTS_USBFS = 83;
 // EOF Interrupt table
 

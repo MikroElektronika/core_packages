@@ -5,7 +5,7 @@
     "icon": "images/mcu/nxp.png",
     "max_speed": "75.000",
     "name": "MKM34Z256VLQ7",
-    "ram": "16384",
+    "ram": "32768",
     "sdk_config": "{\"MCU_NAME\":\"MKM34Z256VLQ7\",\"CORE_NAME\":\"M0+\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "MKM34Z256VLQ7",

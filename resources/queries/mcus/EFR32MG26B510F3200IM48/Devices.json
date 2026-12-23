@@ -3,7 +3,7 @@
     "family_uid": "EFR32MG26",
     "flash": "3276800",
     "icon": "images/mcu/silabs.png",
-    "max_speed": "76.800",
+    "max_speed": "78.000",
     "name": "EFR32MG26B510F3200IM48",
     "ram": "524288",
     "sdk_config": "{\"MCU_NAME\":\"EFR32MG26B510F3200IM48\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

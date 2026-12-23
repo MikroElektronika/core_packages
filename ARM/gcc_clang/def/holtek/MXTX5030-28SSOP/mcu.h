@@ -64,6 +64,8 @@
   */
 
 
+// Note: Added for MikroE implementation. Device selection (USE_MXTX5030 -> USE_HT32F50020_30, Holtek pdsc / ht32_config.h)
+#define USE_HT32F50020_30
 #ifndef __HT32F5XXXX_01_H__
 #define __HT32F5XXXX_01_H__
 

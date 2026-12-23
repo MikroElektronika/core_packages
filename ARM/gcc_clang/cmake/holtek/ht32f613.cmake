@@ -1,5 +1,5 @@
 if(${MCU_NAME} MATCHES "^HT32F61352-48LQFN$|^HT32F61352-64LQFP$|^HT32F61355-48LQFP$|^HT32F61355-64LQFP$|^HT32F61356-48LQFP$|^HT32F61356-64LQFP$|^HT32F61357-48LQFP$|^HT32F61357-64LQFP$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
-    list(APPEND local_list_include system/src/${vendor}/ht32f613/init_clock.c)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/ht32f5_pll48/init_clock.c)
 endif()

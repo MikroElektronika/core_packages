@@ -145,7 +145,7 @@ static const int INTERRUPTS_I2C5_ER = 113;
 static const int INTERRUPTS_I2C3_WKUP = 114;
 static const int INTERRUPTS_I2C4_WKUP = 115;
 static const int INTERRUPTS_I2C5_WKUP = 116;
-static const int INTERRUPTS_SYSCFG_SRAM_ECC_ER = 117;
+static const int INTERRUPTS_SYSCFG_SINGLE_BIT_ECC_ER = 117;
 static const int INTERRUPTS_HAU = 118;
 static const int INTERRUPTS_CAU = 119;
 // EOF Interrupt table

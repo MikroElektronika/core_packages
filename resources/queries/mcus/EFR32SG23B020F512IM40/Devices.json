@@ -1,7 +1,7 @@
 {
     "def_file": "EFR32SG23B020F512IM40.json",
     "family_uid": "EFR32SG23",
-    "flash": "8388608",
+    "flash": "524288",
     "icon": "images/mcu/silabs.png",
     "max_speed": "78.000",
     "name": "EFR32SG23B020F512IM40",

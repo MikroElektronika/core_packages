@@ -3,7 +3,7 @@
     "family_uid": "MGM26",
     "flash": "3276800",
     "icon": "images/mcu/silabs.png",
-    "max_speed": "80.000",
+    "max_speed": "78.000",
     "name": "MGM260PD32VNA",
     "ram": "524288",
     "sdk_config": "{\"MCU_NAME\":\"MGM260PD32VNA\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

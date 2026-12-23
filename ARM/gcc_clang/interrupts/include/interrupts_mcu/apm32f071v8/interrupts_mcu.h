@@ -38,7 +38,7 @@
 ****************************************************************************/
 /*!
 * @file  interrupts_mcu.h
-* @brief APM32F071V8 MCU specific interrupt per module definitions.
+* @brief APM32F030C8 MCU specific interrupt per module definitions.
 */
 
 #ifndef _INTERRUPTS_MCU_H_
@@ -75,8 +75,7 @@ static const int INTERRUPTS_SPI2 = 42;
 static const int INTERRUPTS_USART1 = 43;
 static const int INTERRUPTS_USART2 = 44;
 static const int INTERRUPTS_USART3_4 = 45;
-static const int INTERRUPTS_CEC_CAN = 46;
-static const int INTERRUPTS_USBD = 47;
+static const int INTERRUPTS_CEC = 46;
 // EOF Interrupt table
 
 // Interrupt addresses

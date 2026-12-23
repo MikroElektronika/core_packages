@@ -91,7 +91,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000000",
+                    "init": "01000000",
                     "key": "PLLON",
                     "label": "PLL Power Down",
                     "mask": "01000000",
@@ -108,7 +108,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000000",
+                    "init": "60000000",
                     "key": "RTCPRE",
                     "label": "RTC/LCD prescaler",
                     "mask": "60000000",
@@ -142,7 +142,7 @@
             "fields": [
                 {
                     "hidden": false,
-                    "init": "00000001",
+                    "init": "00000003",
                     "key": "SW",
                     "label": "System clock switch",
                     "mask": "00000003",
@@ -287,7 +287,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000000",
+                    "init": "00040000",
                     "key": "PLLMUL",
                     "label": "PLL multiplication factor",
                     "mask": "003C0000",
@@ -357,7 +357,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "02000000",
+                    "init": "00000000",
                     "key": "MCOSEL",
                     "label": "Microcontroller clock output",
                     "mask": "07000000",
@@ -398,7 +398,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000000",
+                    "init": "40000000",
                     "key": "MCOPRE",
                     "label": "Microcontroller clock output prescaler",
                     "mask": "70000000",
@@ -1179,5 +1179,5 @@
             "min_address": "0xE0042000"
         }
     ],
-    "clock": "16"
+    "clock": "32"
 }

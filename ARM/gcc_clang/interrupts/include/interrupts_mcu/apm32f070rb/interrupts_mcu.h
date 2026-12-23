@@ -38,7 +38,7 @@
 ****************************************************************************/
 /*!
 * @file  interrupts_mcu.h
-* @brief APM32F070RB MCU specific interrupt per module definitions.
+* @brief APM32F030C8 MCU specific interrupt per module definitions.
 */
 
 #ifndef _INTERRUPTS_MCU_H_
@@ -46,23 +46,20 @@
 
 // Interrupt table
 static const int INTERRUPTS_WWDT = 16;
-static const int INTERRUPTS_PVD_VDDIO2 = 17;
 static const int INTERRUPTS_RTC = 18;
 static const int INTERRUPTS_FLASH = 19;
-static const int INTERRUPTS_RCM_CRS = 20;
+static const int INTERRUPTS_RCM = 20;
 static const int INTERRUPTS_EINT0_1 = 21;
 static const int INTERRUPTS_EINT2_3 = 22;
 static const int INTERRUPTS_EINT4_15 = 23;
-static const int INTERRUPTS_TSC = 24;
 static const int INTERRUPTS_DMA1_CH1 = 25;
 static const int INTERRUPTS_DMA1_CH2_3 = 26;
-static const int INTERRUPTS_DMA1_CH4_5_6_7 = 27;
-static const int INTERRUPTS_ADC1_COMP = 28;
+static const int INTERRUPTS_DMA1_CH4_5 = 27;
+static const int INTERRUPTS_ADC1 = 28;
 static const int INTERRUPTS_TMR1_BRK_UP_TRG_COM = 29;
 static const int INTERRUPTS_TMR1_CC = 30;
-static const int INTERRUPTS_TMR2 = 31;
 static const int INTERRUPTS_TMR3 = 32;
-static const int INTERRUPTS_TMR6_DAC = 33;
+static const int INTERRUPTS_TMR6 = 33;
 static const int INTERRUPTS_TMR7 = 34;
 static const int INTERRUPTS_TMR14 = 35;
 static const int INTERRUPTS_TMR15 = 36;
@@ -75,7 +72,6 @@ static const int INTERRUPTS_SPI2 = 42;
 static const int INTERRUPTS_USART1 = 43;
 static const int INTERRUPTS_USART2 = 44;
 static const int INTERRUPTS_USART3_4 = 45;
-static const int INTERRUPTS_CEC_CAN = 46;
 static const int INTERRUPTS_USBD = 47;
 // EOF Interrupt table
 

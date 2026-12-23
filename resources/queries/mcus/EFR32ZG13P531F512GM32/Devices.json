@@ -3,7 +3,7 @@
     "family_uid": "EFR32ZG13P",
     "flash": "524288",
     "icon": "images/mcu/silabs.png",
-    "max_speed": "78.000",
+    "max_speed": "40.000",
     "name": "EFR32ZG13P531F512GM32",
     "ram": "65536",
     "sdk_config": "{\"MCU_NAME\":\"EFR32ZG13P531F512GM32\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",

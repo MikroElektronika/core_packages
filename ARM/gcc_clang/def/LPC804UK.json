@@ -1,6 +1,116 @@
 {
     "core": "M0+",
-    "delay_src_path": "delays/M0+/__lib_delays.c",
+    "delay_src_path": "delays/m0+/__lib_delays.c",
     "mcu": "LPC804UK",
-    "clock": "1"
+    "clock": 15,
+    "config_registers": [
+        {
+            "address": "40048050",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SEL",
+                    "label": "Main clock source",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "FRO (15 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "FRO_DIV (7.5 MHz)",
+                            "value": "00000003"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_MAINCLKSEL",
+            "label": "Main clock source select (FRO oscillator set to 30 MHz, FRO = 15 MHz)",
+            "unused": "FFFFFFFC"
+        },
+        {
+            "address": "40048058",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "DIV",
+                    "label": "System (core) clock divider",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "00000010"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_SYSAHBCLKDIV",
+            "label": "System clock divider (system clock = main clock / DIV, maximum 15 MHz)",
+            "unused": "FFFFFF00"
+        }
+    ]
 }

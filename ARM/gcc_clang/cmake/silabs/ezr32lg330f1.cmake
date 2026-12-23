@@ -1,5 +1,5 @@
 if(${MCU_NAME} MATCHES "^EZR32LG330F128R55$|^EZR32LG330F128R60$|^EZR32LG330F128R61$|^EZR32LG330F128R63$|^EZR32LG330F128R67$|^EZR32LG330F128R68$|^EZR32LG330F128R69$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
-    list(APPEND local_list_include system/src/${vendor}/ezr32lg330f1/init_clock.c)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/ezr32lg/init_clock.c)
 endif()

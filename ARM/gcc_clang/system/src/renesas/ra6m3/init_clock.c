@@ -69,7 +69,7 @@ static uint8_t ClockPrescTable[ 7 ] = { 1, 2, 4, 8, 16, 32, 64 };
 #define BSP_PRV_PRCR_LOCK                       ((BSP_PRV_PRCR_KEY) | 0x0U)
 
 #define BSP_STACK_POINTER_MONITOR_NMI_ON_DETECTION    (0xA500U)
-#define BSP_CFG_STACK_MAIN_BYTES (0x400)
+#define BSP_CFG_STACK_MAIN_BYTES (0x1000)   /* as the RA6M3 startup files */
 
 extern uint32_t __etext;
 extern uint32_t __data_start__;

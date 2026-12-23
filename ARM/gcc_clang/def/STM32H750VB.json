@@ -936,6 +936,10 @@
                             "value": "00000000"
                         },
                         {
+                            "label": "division by 1",
+                            "value": "00000010"
+                        },
+                        {
                             "label": "division by 2",
                             "value": "00000020"
                         },
@@ -1197,6 +1201,10 @@
                             "value": "00000000"
                         },
                         {
+                            "label": "division by 1",
+                            "value": "00001000"
+                        },
+                        {
                             "label": "division by 2",
                             "value": "00002000"
                         },
@@ -1456,6 +1464,10 @@
                         {
                             "label": "no clock",
                             "value": "00000000"
+                        },
+                        {
+                            "label": "division by 1",
+                            "value": "00100000"
                         },
                         {
                             "label": "division by 2",
