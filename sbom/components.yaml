@@ -1,0 +1,577 @@
+# Core packages Software Bill of Materials - component inventory.
+#
+# Single source of truth for scripts/sbom/generate_sbom.py, shared by all core packages.
+# See sbom/README.md for how to add a vendor or a component.
+#
+# Every file of a package belongs to the FIRST component below that it matches (`components` in order,
+# then `vendors`). Files that match none are MikroE's own. A component is listed in the SBOM of a package
+# only when at least one file of that package belongs to it.
+#
+# Component fields:
+#   name          - component name (required, unique); named groups of `paths` can be used, e.g. {family}
+#   supplier      - {name, url} of the upstream author/organization (required)
+#   paths         - regexes on the path inside the package; every matching file belongs to the component
+#   marked_paths  - same, but only files that carry a copyright of somebody other than MikroE
+#   toolchains    - limit to these source folders, e.g. [PIC/XC8]
+#   holder / text - only files whose copyright holder / header text matches this regex
+#   version_from  - list of {file, patterns, int}: regex on the path of the file that states the version,
+#                   and one regex per version part. With `int: true` parts are C integer literals.
+#                   A version is left out when the files do not state one.
+#   split_versions    - true: one component per version, when every file states its version
+#   default_license   - license of files that state none (only with evidence, e.g. a license file)
+#   license_overrides - {stated: actual}, when a file only points to the component's license file
+#   notes         - remark for the SBOM (CycloneDX pedigree notes / SPDX comment)
+#   purl / cpe / website / vcs - identifiers; "{version}" and named groups ({x}, {x_lower}) are substituted,
+#                   and an identifier with "{version}" is left out when the version is not known
+#
+# Licenses are not listed here: they are read from the files (SPDX tags first, then `license_notices`).
+# Files that state none are reported by --check and are NOASSERTION in the SBOM when nothing else is stated.
+
+package:
+  supplier:
+    name: MikroElektronika d.o.o.
+    url: https://www.mikroe.com
+  # LICENSE of this repository. Terms stated in MikroE's own files are added to it.
+  license: MIT
+  # MikroE startup files refer to "the LICENSE file" with the wording ST uses
+  license_map:
+    LicenseRef-ST-LICENSE-File: MIT
+  copyright: Copyright (C) MikroElektronika d.o.o.
+  website: https://www.mikroe.com/necto
+  vcs: https://github.com/MikroElektronika/core_packages
+
+# Phrases that identify a license in a file header. The first match wins, so specific ones come first.
+# Matched without case, on the header with comment markers and line breaks removed.
+license_notices:
+  - {license: LGPL-3.0-only OR LicenseRef-MikroE-Commercial, pattern: 'valid commercial NECTO compilers AI licenses.*GNU Lesser General Public License'}
+  - {license: GPL-2.0-only WITH freertos-exception-2.0, pattern: 'GNU General Public License \(version 2\).*FreeRTOS exception'}
+  - {license: LicenseRef-Atmel-ASF, pattern: 'only be redistributed and used in connection with an Atmel'}
+  - {license: LicenseRef-Atmel-SAM, pattern: "Redistribution and use in source and binary forms.*Atmel's name may not be used to endorse"}
+  - {license: LicenseRef-Microchip-Device-Header, pattern: "Redistribution and use in source and binary forms.*Microchip's name may not be used to endorse"}
+  - {license: LicenseRef-Maxim, pattern: 'Permission is hereby granted, free of charge.*Maxim Integrated Products, Inc\. retains all ownership'}
+  - {license: BSL-1.0, pattern: 'Boost Software License - Version 1\.0'}
+  - {license: MIT, pattern: 'Permission is hereby granted, free of charge, to any person obtaining a copy'}
+  - {license: BSD-3-Clause, pattern: 'Redistribution and use in source and binary forms.*endorse or promote'}
+  - {license: BSD-3-Clause, pattern: 'BSD[ -]3-Clause license|Revised BSD License'}
+  - {license: Apache-2.0, pattern: 'Licensed under the Apache License,? Version 2\.0|Apache License Version 2\.0, January 2004|terms of the Apache-2\.0 license shall apply'}
+  - {license: LicenseRef-Microchip-Products-Only, pattern: 'Subject to your compliance with these terms, you may use Microchip software'}
+  - {license: LicenseRef-Artery-BSP, pattern: 'Artery authorizes customers to use, copy, and distribute'}
+  - {license: LicenseRef-Geehy-SPL, pattern: 'GEEHY SOFTWARE PACKAGE LICENSE'}
+  - {license: LicenseRef-HDSC, pattern: 'licensed by HDSC to be adapted only'}
+  - {license: LicenseRef-CMSemicon, pattern: 'licensed by CMS\w* to be adapted only'}
+  - {license: LicenseRef-Spansion, pattern: 'licensed by Spansion to be adapted only'}
+  - {license: LicenseRef-Cypress-EULA, pattern: 'license agreement accompanying the software package from which you obtained this Software'}
+  - {license: LicenseRef-Cypress-EULA-Notice, pattern: 'end user license agreement accompanying the software package with which this file was provided'}
+  - {license: LicenseRef-Luminary-Micro, pattern: "exclusively on LMI's microcontroller products"}
+  - {license: LicenseRef-Holtek-Confidential, pattern: 'proprietary and confidential intellectual property of HOLTEK'}
+  - {license: LicenseRef-Holtek, pattern: 'Holtek supplies this software'}
+  - {license: LicenseRef-Toshiba-SLA, pattern: 'DO NOT USE THIS SOFTWARE WITHOUT THE SOFTWARE LI[CS]EN[CS]E AGREEMENT'}
+  - {license: LicenseRef-Renesas-Products-Only, pattern: 'only intended for use with Renesas products'}
+  - {license: LicenseRef-Renesas-Confidential, pattern: 'Confidential, Proprietary Information of Renesas'}
+  - {license: LicenseRef-Arm-CMSIS-Legacy, pattern: 'ARM Limited \(ARM\) is supplying this software for use with Cortex'}
+  - {license: LicenseRef-NXP-LPC, pattern: 'provided that it is used in conjunction with NXP Semiconductors microcontrollers'}
+  - {license: LicenseRef-Fujitsu-FSEU, pattern: 'used for reference and in an evaluation laboratory environment'}
+  - {license: LicenseRef-ST-LICENSE-File, pattern: 'terms that can be found in the LICENSE file'}
+
+# Custom (non SPDX-listed) licenses used above. Texts are copied from the file headers.
+# `review` marks terms that somebody should look at; --check lists them.
+license_refs:
+  LicenseRef-MikroE-Commercial:
+    name: MikroElektronika Commercial License
+    text: >-
+      Licensees holding valid commercial NECTO compilers AI licenses may use this file in accordance with
+      the commercial license agreement provided with the Software or, alternatively, in accordance with the
+      terms contained in a written agreement between you and The MikroElektronika Company. For licensing
+      terms and conditions see https://www.mikroe.com/legal/software-license-agreement.
+    url: https://www.mikroe.com/legal/software-license-agreement
+  LicenseRef-Artery-BSP:
+    name: Artery BSP copyright notice
+    text: >-
+      The software Board Support Package (BSP) that is made available to download from Artery official
+      website is the copyrighted work of Artery. Artery authorizes customers to use, copy, and distribute
+      the BSP software and its related documentation for the purpose of design and development in
+      conjunction with Artery microcontrollers. Use of the software is governed by this copyright notice
+      and the following disclaimer. THIS SOFTWARE IS PROVIDED ON "AS IS" BASIS WITHOUT WARRANTIES,
+      GUARANTEES OR REPRESENTATIONS OF ANY KIND. ARTERY EXPRESSLY DISCLAIMS, TO THE FULLEST EXTENT
+      PERMITTED BY LAW, ALL EXPRESS, IMPLIED OR STATUTORY OR OTHER WARRANTIES, GUARANTEES OR
+      REPRESENTATIONS, INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR
+      A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+  LicenseRef-Atmel-ASF:
+    name: Atmel Software Framework License
+    text: >-
+      Redistribution and use in source and binary forms, with or without modification, are permitted
+      provided that the following conditions are met: 1. Redistributions of source code must retain the
+      above copyright notice, this list of conditions and the following disclaimer. 2. Redistributions in
+      binary form must reproduce the above copyright notice, this list of conditions and the following
+      disclaimer in the documentation and/or other materials provided with the distribution. 3. The name of
+      Atmel may not be used to endorse or promote products derived from this software without specific
+      prior written permission. 4. This software may only be redistributed and used in connection with an
+      Atmel microcontroller product. THIS SOFTWARE IS PROVIDED BY ATMEL "AS IS" AND ANY EXPRESS OR IMPLIED
+      WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+      PARTICULAR PURPOSE AND NON-INFRINGEMENT ARE EXPRESSLY AND SPECIFICALLY DISCLAIMED. IN NO EVENT SHALL
+      ATMEL BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+      (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+      PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+      CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE
+      USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  LicenseRef-Atmel-SAM:
+    name: Atmel SAM Software Package License
+    text: >-
+      Redistribution and use in source and binary forms, with or without modification, are permitted
+      provided that the following condition is met: - Redistributions of source code must retain the above
+      copyright notice, this list of conditions and the disclaimer below. Atmel's name may not be used to
+      endorse or promote products derived from this software without specific prior written permission.
+      DISCLAIMER: THIS SOFTWARE IS PROVIDED BY ATMEL "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+      INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+      PURPOSE AND NON-INFRINGEMENT ARE DISCLAIMED. IN NO EVENT SHALL ATMEL BE LIABLE FOR ANY DIRECT,
+      INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+      PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+      HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+      (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+      ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  LicenseRef-Arm-CMSIS-Legacy:
+    name: Arm CMSIS device header notice (before Apache-2.0)
+    text: >-
+      ARM Limited (ARM) is supplying this software for use with Cortex-M processor based microcontroller,
+      but can be equally used for other suitable processor architectures. This file can be freely
+      distributed. Modifications to this file shall be clearly marked. THIS SOFTWARE IS PROVIDED "AS IS".
+      NO WARRANTIES, WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING, BUT NOT LIMITED TO, IMPLIED
+      WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE APPLY TO THIS SOFTWARE. ARM SHALL
+      NOT, IN ANY CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, FOR ANY
+      REASON WHATSOEVER.
+  LicenseRef-CMSemicon:
+    name: CMSemicon software license
+    text: >-
+      This software is owned and published by: CMS LLC, No 2609-10, Taurus Plaza, TaoyuanRoad,
+      NanshanDistrict, Shenzhen, China. BY DOWNLOADING, INSTALLING OR USING THIS SOFTWARE, YOU AGREE TO BE
+      BOUND BY ALL THE TERMS AND CONDITIONS OF THIS AGREEMENT. This software contains source code for use
+      with CMS components. This software is licensed by CMS to be adapted only for use in systems utilizing
+      CMS components. CMS shall not be responsible for misuse or illegal use of this software for devices
+      not supported herein. CMS is providing this software "AS IS" and will not be responsible for issues
+      arising from incorrect user implementation of the software. This software may be replicated in part
+      or whole for the licensed use, with the restriction that this Disclaimer and Copyright notice must be
+      included with each copy of this software, whether used in part or whole, at all times.
+  LicenseRef-Cypress-EULA:
+    name: Cypress EULA notice
+    text: >-
+      This software, including source code, documentation and related materials ("Software"), is owned by
+      Cypress Semiconductor Corporation or one of its subsidiaries ("Cypress") and is protected by and
+      subject to worldwide patent protection (United States and foreign), United States copyright laws and
+      international treaty provisions. Therefore, you may use this Software only as provided in the license
+      agreement accompanying the software package from which you obtained this Software ("EULA"). If no
+      EULA applies, Cypress hereby grants you a personal, non-exclusive, non-transferable license to copy,
+      modify, and compile the Software source code solely for use in connection with Cypress's integrated
+      circuit products. Any reproduction, modification, translation, compilation, or representation of this
+      Software except as specified above is prohibited without the express written permission of Cypress.
+      Disclaimer: THIS SOFTWARE IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+      INCLUDING, BUT NOT LIMITED TO, NONINFRINGEMENT, IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+      A PARTICULAR PURPOSE. Cypress reserves the right to make changes to the Software without notice.
+      Cypress does not assume any liability arising out of the application or use of the Software or any
+      product or circuit described in the Software. Cypress does not authorize its products for use in any
+      products where a malfunction or failure of the Cypress product may reasonably be expected to result
+      in significant property damage, injury or death ("High Risk Product"). By including Cypress's product
+      in a High Risk Product, the manufacturer of such system or application assumes all risk of such use
+      and in doing so agrees to indemnify Cypress against all liability.
+    review: refers to an EULA that is not in the package
+  LicenseRef-Cypress-EULA-Notice:
+    name: Cypress EULA notice (short)
+    text: >-
+      You may use this file only in accordance with the license, terms, conditions, disclaimers, and
+      limitations in the end user license agreement accompanying the software package with which this file
+      was provided. CYPRESS PROVIDES THIS SOFTWARE "AS IS" AND MAKES NO WARRANTY OF ANY KIND, EXPRESS OR
+      IMPLIED, WITH REGARD TO THIS SOFTWARE, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+      MERCHANTABILITY, NON-INFRINGEMENT AND FITNESS FOR A PARTICULAR PURPOSE.
+    review: refers to an EULA that is not in the package
+  LicenseRef-Fujitsu-FSEU:
+    name: Fujitsu Semiconductor Europe disclaimer
+    text: >-
+      The following software deliverable is intended for and must only be used for reference and in an
+      evaluation laboratory environment. It is provided on an as-is basis without charge and is subject to
+      alterations. It is the user's obligation to fully test the software in its environment and to ensure
+      proper functionality, qualification and compliance with component specifications. In the event the
+      software deliverable includes the use of open source components, the provisions of the governing open
+      source license agreement shall apply with respect to such software deliverable. FSEU does not warrant
+      that the deliverables do not infringe any third party intellectual property right (IPR). In the event
+      that the deliverables infringe a third party IPR it is the sole responsibility of the customer to
+      obtain necessary licenses to continue the usage of the deliverable. To the maximum extent permitted
+      by applicable law FSEU disclaims all warranties, whether express or implied, in particular, but not
+      limited to, warranties of merchantability and fitness for a particular purpose for which the
+      deliverable is not designated. To the maximum extent permitted by applicable law, FSEU's liability is
+      restricted to intentional misconduct and gross negligence. FSEU is not liable for consequential
+      damages.
+    review: use is allowed only for reference and evaluation
+  LicenseRef-NXP-LPC:
+    name: NXP LPC software notice
+    text: >-
+      Software that is described herein is for illustrative purposes only which provides customers with
+      programming information regarding the products. This software is supplied "AS IS" without any
+      warranties. NXP Semiconductors assumes no responsibility or liability for the use of the software,
+      conveys no license or title under any patent, copyright, or mask work right to the product. NXP
+      Semiconductors reserves the right to make changes in the software without notification. NXP
+      Semiconductors also make no representation or warranty that such application will be suitable for the
+      specified use without further testing or modification. Permission to use, copy, modify, and
+      distribute this software and its documentation is hereby granted, under NXP Semiconductors' relevant
+      copyright in the software, without fee, provided that it is used in conjunction with NXP
+      Semiconductors microcontrollers. This copyright, permission, and disclaimer notice must appear in all
+      copies of this code.
+  LicenseRef-Geehy-SPL:
+    name: Geehy Software Package License notice
+    text: >-
+      You may not use this file except in compliance with the GEEHY COPYRIGHT NOTICE (GEEHY SOFTWARE
+      PACKAGE LICENSE). The program is only for reference, which is distributed in the hope that it will be
+      useful and instructional for customers to develop their software. Unless required by applicable law
+      or agreed to in writing, the program is distributed on an "AS IS" BASIS, WITHOUT ANY WARRANTY OR
+      CONDITIONS OF ANY KIND, either express or implied. See the GEEHY SOFTWARE PACKAGE LICENSE for the
+      governing permissions and limitations under the License.
+    review: refers to a license text that is not in the package
+  LicenseRef-HDSC:
+    name: HDSC software license
+    text: >-
+      This software is owned and published by: Huada Semiconductor Co.,Ltd ("HDSC"). BY DOWNLOADING,
+      INSTALLING OR USING THIS SOFTWARE, YOU AGREE TO BE BOUND BY ALL THE TERMS AND CONDITIONS OF THIS
+      AGREEMENT. This software contains source code for use with HDSC components. This software is licensed
+      by HDSC to be adapted only for use in systems utilizing HDSC components. HDSC shall not be
+      responsible for misuse or illegal use of this software for devices not supported herein. HDSC is
+      providing this software "AS IS" and will not be responsible for issues arising from incorrect user
+      implementation of the software. Disclaimer: HDSC MAKES NO WARRANTY, EXPRESS OR IMPLIED, ARISING BY
+      LAW OR OTHERWISE, REGARDING THE SOFTWARE (INCLUDING ANY ACOOMPANYING WRITTEN MATERIALS), ITS
+      PERFORMANCE OR SUITABILITY FOR YOUR INTENDED USE, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTY
+      OF MERCHANTABILITY, THE IMPLIED WARRANTY OF FITNESS FOR A PARTICULAR PURPOSE OR USE, AND THE IMPLIED
+      WARRANTY OF NONINFRINGEMENT. HDSC SHALL HAVE NO LIABILITY (WHETHER IN CONTRACT, WARRANTY, TORT,
+      NEGLIGENCE OR OTHERWISE) FOR ANY DAMAGES WHATSOEVER (INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOSS
+      OF BUSINESS PROFITS, BUSINESS INTERRUPTION, LOSS OF BUSINESS INFORMATION, OR OTHER PECUNIARY LOSS)
+      ARISING FROM USE OR INABILITY TO USE THE SOFTWARE, INCLUDING, WITHOUT LIMITATION, ANY DIRECT,
+      INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES OR LOSS OF DATA, SAVINGS OR PROFITS, EVEN IF
+      Disclaimer HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. YOU ASSUME ALL RESPONSIBILITIES FOR
+      SELECTION OF THE SOFTWARE TO ACHIEVE YOUR INTENDED RESULTS, AND FOR THE INSTALLATION OF, USE OF, AND
+      RESULTS OBTAINED FROM, THE SOFTWARE. This software may be replicated in part or whole for the
+      licensed use, with the restriction that this Disclaimer and Copyright notice must be included with
+      each copy of this software, whether used in part or whole, at all times.
+  LicenseRef-Holtek:
+    name: Holtek CMSIS device header notice
+    text: >-
+      Holtek supplies this software for Cortex-M processor-based microcontrollers. This file can be freely
+      distributed within development tools that are supporting such ARM-based processors. @par THIS
+      SOFTWARE IS PROVIDED "AS IS". NO WARRANTIES, WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING, BUT
+      NOT LIMITED TO, IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE APPLY TO
+      THIS SOFTWARE. ARM SHALL NOT, IN ANY CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL, OR
+      CONSEQUENTIAL DAMAGES, FOR ANY REASON WHATSOEVER.
+  LicenseRef-Holtek-Confidential:
+    name: Holtek firmware disclaimer
+    text: >-
+      Firmware Disclaimer Information 1. The customer hereby acknowledges and agrees that the program
+      technical documentation, including the code, which is supplied by Holtek Semiconductor Inc.,
+      (hereinafter referred to as "HOLTEK") is the proprietary and confidential intellectual property of
+      HOLTEK, and is protected by copyright law and other intellectual property laws. 2. The customer
+      hereby acknowledges and agrees that the program technical documentation, including the code, is
+      confidential information belonging to HOLTEK, and must not be disclosed to any third parties other
+      than HOLTEK and the customer. 3. The program technical documentation, including the code, is provided
+      "as is" and for customer reference only. After delivery by HOLTEK, the customer shall use the program
+      technical documentation, including the code, at their own risk. HOLTEK disclaims any expressed,
+      implied or statutory warranties, including the warranties of merchantability, satisfactory quality
+      and fitness for a particular purpose.
+    review: header declares the code confidential
+  LicenseRef-Luminary-Micro:
+    name: Luminary Micro Software License Agreement
+    text: >-
+      Luminary Micro, Inc. (LMI) is supplying this software for use solely and exclusively on LMI's
+      microcontroller products. The software is owned by LMI and/or its suppliers, and is protected under
+      applicable copyright laws. All rights are reserved. You may not combine this software with "viral"
+      open-source software in order to form a larger program. Any use in violation of the foregoing
+      restrictions may subject the user to criminal sanctions under applicable laws, as well as to civil
+      liability for the breach of the terms and conditions of this license. THIS SOFTWARE IS PROVIDED "AS
+      IS". NO WARRANTIES, WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING, BUT NOT LIMITED TO, IMPLIED
+      WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE APPLY TO THIS SOFTWARE. LMI SHALL
+      NOT, IN ANY CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, FOR ANY
+      REASON WHATSOEVER.
+    review: use is allowed only on Luminary Micro (now TI) microcontrollers
+  LicenseRef-Maxim:
+    name: Maxim Integrated License
+    text: >-
+      Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+      associated documentation files (the "Software"), to deal in the Software without restriction,
+      including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+      and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+      subject to the following conditions: The above copyright notice and this permission notice shall be
+      included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS",
+      WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+      MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL MAXIM
+      INTEGRATED BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+      TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+      DEALINGS IN THE SOFTWARE. Except as contained in this notice, the name of Maxim Integrated Products,
+      Inc. shall not be used except as stated in the Maxim Integrated Products, Inc. Branding Policy. The
+      mere transfer of this software does not imply any licenses of trade secrets, proprietary technology,
+      copyrights, patents, trademarks, maskwork rights, or any other form of intellectual property
+      whatsoever. Maxim Integrated Products, Inc. retains all ownership rights.
+  LicenseRef-Microchip-Device-Header:
+    name: Microchip device header license
+    text: >-
+      Redistribution and use in source and binary forms, with or without modification, are permitted
+      provided that the following conditions are met: 1. Redistributions of source code must retain the
+      above copyright notice, this list of conditions and the following disclaimer. 2. Redistributions in
+      binary form must reproduce the above copyright notice, this list of conditions and the following
+      disclaimer in the documentation and/or other materials provided with the distribution. Publication is
+      not required when this file is used in an embedded application. 3. Microchip's name may not be used
+      to endorse or promote products derived from this software without specific prior written permission.
+      THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT
+      NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR PURPOSE ARE DISCLAIMED. IN
+      NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+      CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS
+      OF USE, DATA OR PROFITS; OR BUSINESS INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+      WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+      OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  LicenseRef-Microchip-Products-Only:
+    name: Microchip software license terms
+    text: >-
+      Subject to your compliance with these terms, you may use Microchip software and any derivatives
+      exclusively with Microchip products. It is your responsibility to comply with third party license
+      terms applicable to your use of third party software (including open source software) that may
+      accompany Microchip software. THIS SOFTWARE IS SUPPLIED BY MICROCHIP "AS IS". NO WARRANTIES, WHETHER
+      EXPRESS, IMPLIED OR STATUTORY, APPLY TO THIS SOFTWARE, INCLUDING ANY IMPLIED WARRANTIES OF
+      NON-INFRINGEMENT, MERCHANTABILITY, AND FITNESS FOR A PARTICULAR PURPOSE. IN NO EVENT WILL MICROCHIP
+      BE LIABLE FOR ANY INDIRECT, SPECIAL, PUNITIVE, INCIDENTAL OR CONSEQUENTIAL LOSS, DAMAGE, COST OR
+      EXPENSE OF ANY KIND WHATSOEVER RELATED TO THE SOFTWARE, HOWEVER CAUSED, EVEN IF MICROCHIP HAS BEEN
+      ADVISED OF THE POSSIBILITY OR THE DAMAGES ARE FORESEEABLE. TO THE FULLEST EXTENT ALLOWED BY LAW,
+      MICROCHIP'S TOTAL LIABILITY ON ALL CLAIMS IN ANY WAY RELATED TO THIS SOFTWARE WILL NOT EXCEED THE
+      AMOUNT OF FEES, IF ANY, THAT YOU HAVE PAID DIRECTLY TO MICROCHIP FOR THIS SOFTWARE.
+  LicenseRef-Renesas-Products-Only:
+    name: Renesas software disclaimer
+    text: >-
+      This software is supplied by Renesas Electronics Corporation and is only intended for use with
+      Renesas products. No other uses are authorized. This software is owned by Renesas Electronics
+      Corporation and is protected under all applicable laws, including copyright laws. THIS SOFTWARE IS
+      PROVIDED "AS IS" AND RENESAS MAKES NO WARRANTIES REGARDING THIS SOFTWARE, WHETHER EXPRESS, IMPLIED OR
+      STATUTORY, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+      PURPOSE AND NON-INFRINGEMENT. ALL SUCH WARRANTIES ARE EXPRESSLY DISCLAIMED. TO THE MAXIMUM EXTENT
+      PERMITTED NOT PROHIBITED BY LAW, NEITHER RENESAS ELECTRONICS CORPORATION NOR ANY OF ITS AFFILIATED
+      COMPANIES SHALL BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES FOR
+      ANY REASON RELATED TO THIS SOFTWARE, EVEN IF RENESAS OR ITS AFFILIATES HAVE BEEN ADVISED OF THE
+      POSSIBILITY OF SUCH DAMAGES. Renesas reserves the right, without notice, to make changes to this
+      software and to discontinue the availability of this software. By using this software, you agree to
+      the additional terms and conditions found by accessing the following link:
+      http://www.renesas.com/disclaimer
+    url: http://www.renesas.com/disclaimer
+  LicenseRef-Renesas-Confidential:
+    name: Renesas confidentiality notice
+    text: >-
+      This computer program includes Confidential, Proprietary Information of Renesas Electronics
+      Corporation. All Rights Reserved.
+    review: header declares the code confidential
+  LicenseRef-ST-LICENSE-File:
+    name: STMicroelectronics license file notice
+    text: >-
+      This software is licensed under terms that can be found in the LICENSE file in the root directory of
+      this software component. If no LICENSE file comes with this software, it is provided AS-IS.
+    review: refers to a LICENSE file that is not in the package
+  LicenseRef-Spansion:
+    name: Spansion software license
+    text: >-
+      This software is owned and published by: Spansion LLC, 915 DeGuigne Dr. Sunnyvale, CA 94088-3453
+      ("Spansion"). BY DOWNLOADING, INSTALLING OR USING THIS SOFTWARE, YOU AGREE TO BE BOUND BY ALL THE
+      TERMS AND CONDITIONS OF THIS AGREEMENT. This software contains source code for use with Spansion
+      components. This software is licensed by Spansion to be adapted only for use in systems utilizing
+      Spansion components. Spansion shall not be responsible for misuse or illegal use of this software for
+      devices not supported herein. Spansion is providing this software "AS IS" and will not be responsible
+      for issues arising from incorrect user implementation of the software. SPANSION MAKES NO WARRANTY,
+      EXPRESS OR IMPLIED, ARISING BY LAW OR OTHERWISE, REGARDING THE SOFTWARE (INCLUDING ANY ACOOMPANYING
+      WRITTEN MATERIALS), ITS PERFORMANCE OR SUITABILITY FOR YOUR INTENDED USE, INCLUDING, WITHOUT
+      LIMITATION, THE IMPLIED WARRANTY OF MERCHANTABILITY, THE IMPLIED WARRANTY OF FITNESS FOR A PARTICULAR
+      PURPOSE OR USE, AND THE IMPLIED WARRANTY OF NONINFRINGEMENT. SPANSION SHALL HAVE NO LIABILITY
+      (WHETHER IN CONTRACT, WARRANTY, TORT, NEGLIGENCE OR OTHERWISE) FOR ANY DAMAGES WHATSOEVER (INCLUDING,
+      WITHOUT LIMITATION, DAMAGES FOR LOSS OF BUSINESS PROFITS, BUSINESS INTERRUPTION, LOSS OF BUSINESS
+      INFORMATION, OR OTHER PECUNIARY LOSS) ARISING FROM USE OR INABILITY TO USE THE SOFTWARE, INCLUDING,
+      WITHOUT LIMITATION, ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES OR LOSS OF
+      DATA, SAVINGS OR PROFITS, EVEN IF SPANSION HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. YOU
+      ASSUME ALL RESPONSIBILITIES FOR SELECTION OF THE SOFTWARE TO ACHIEVE YOUR INTENDED RESULTS, AND FOR
+      THE INSTALLATION OF, USE OF, AND RESULTS OBTAINED FROM, THE SOFTWARE. This software may be replicated
+      in part or whole for the licensed use, with the restriction that this Disclaimer and Copyright notice
+      must be included with each copy of this software, whether used in part or whole, at all times.
+  LicenseRef-Toshiba-SLA:
+    name: Toshiba software license agreement notice
+    text: >-
+      DO NOT USE THIS SOFTWARE WITHOUT THE SOFTWARE LISENCE AGREEMENT.
+    review: header forbids use without a separate license agreement
+
+components:
+  # ---- Parts of STM32Cube packages ----
+  - name: STM32{family} CMSIS device files
+    supplier: {name: STMicroelectronics, url: https://www.st.com}
+    paths: ['^system/src/stm/[^/]+/thirdparty/Drivers/CMSIS/Device/ST/STM32(?P<family>[A-Z0-9]+)xx/']
+    version_from:
+      - file: '/Include/stm32[a-z0-9]+xx\.h$'
+        int: true
+        patterns: &st_cmsis
+          - 'define\s+__STM32\w+_CMSIS_VERSION_MAIN\s+\(\s*(\w+)\s*\)'
+          - 'define\s+__STM32\w+_CMSIS_VERSION_SUB1\s+\(\s*(\w+)\s*\)'
+          - 'define\s+__STM32\w+_CMSIS_VERSION_SUB2\s+\(\s*(\w+)\s*\)'
+    # LICENSE.txt of the component: Apache-2.0 when received without a package license
+    default_license: Apache-2.0
+    license_overrides: {LicenseRef-ST-LICENSE-File: Apache-2.0}
+    purl: pkg:github/STMicroelectronics/cmsis_device_{family_lower}@v{version}
+    vcs: https://github.com/STMicroelectronics/cmsis_device_{family_lower}
+  - name: STM32{family} HAL driver
+    supplier: {name: STMicroelectronics, url: https://www.st.com}
+    paths: ['^system/src/stm/[^/]+/thirdparty/Drivers/STM32(?P<family>[A-Z0-9]+)xx_HAL_Driver/']
+    version_from:
+      - file: '/(Src|Inc)/stm32[a-z0-9]+xx_hal\.[ch]$'
+        int: true
+        patterns:
+          - 'define\s+__STM32\w+_HAL_VERSION_MAIN\s+\(\s*(\w+)\s*\)'
+          - 'define\s+__STM32\w+_HAL_VERSION_SUB1\s+\(\s*(\w+)\s*\)'
+          - 'define\s+__STM32\w+_HAL_VERSION_SUB2\s+\(\s*(\w+)\s*\)'
+    # LICENSE.txt of the component: BSD-3-Clause when received without a package license
+    default_license: BSD-3-Clause
+    license_overrides: {LicenseRef-ST-LICENSE-File: BSD-3-Clause}
+    purl: pkg:github/STMicroelectronics/stm32{family_lower}xx_hal_driver@v{version}
+    vcs: https://github.com/STMicroelectronics/stm32{family_lower}xx_hal_driver
+  - name: Arm Compute Library (part of CMSIS-DSP)
+    supplier: &arm {name: Arm Limited, url: https://www.arm.com}
+    paths: ['/thirdparty/Drivers/CMSIS/DSP/ComputeLibrary/']
+    vcs: https://github.com/ARM-software/ComputeLibrary
+  - name: CMSIS-DSP
+    supplier: *arm
+    paths: ['/thirdparty/Drivers/CMSIS/DSP/']
+    default_license: Apache-2.0   # Drivers/CMSIS/LICENSE.txt
+    vcs: https://github.com/ARM-software/CMSIS-DSP
+  - name: CMSIS-NN
+    supplier: *arm
+    paths: ['/thirdparty/Drivers/CMSIS/NN/']
+    default_license: Apache-2.0   # Drivers/CMSIS/LICENSE.txt
+    vcs: https://github.com/ARM-software/CMSIS-NN
+  - name: CMSIS (STM32Cube copy)
+    supplier: *arm
+    paths: ['/thirdparty/Drivers/CMSIS/']
+    version_from: &cmsis_core
+      - file: '(^|/)cmsis_version\.h$'
+        int: true
+        patterns:
+          - 'define\s+__CM_CMSIS_VERSION_MAIN\s+\(\s*(\w+)\s*\)'
+          - 'define\s+__CM_CMSIS_VERSION_SUB\s+\(\s*(\w+)\s*\)'
+      - file: 'core_cm\w+\.h$'
+        int: true
+        patterns:
+          - 'define\s+__CM\w+_CMSIS_VERSION_MAIN\s+\(\s*(0x\w+)\s*\)'
+          - 'define\s+__CM\w+_CMSIS_VERSION_SUB\s+\(\s*(0x\w+)\s*\)'
+    default_license: Apache-2.0   # Drivers/CMSIS/LICENSE.txt
+    notes: Version is the CMSIS-Core(M) version.
+    vcs: https://github.com/ARM-software/CMSIS_5
+
+  # ---- CMSIS ----
+  - name: CMSIS-Core
+    supplier: *arm
+    toolchains: [ARM/gcc_clang]
+    paths: ['^common/cmsis/']
+    version_from: *cmsis_core
+    website: https://www.keil.arm.com/cmsis
+    vcs: https://github.com/ARM-software/CMSIS_5
+  - name: CMSIS-Core (vendor copy)
+    supplier: *arm
+    paths: ['^system/src/[^/]+/([^/]+/)?thirdparty/']
+    holder: '^arm( |$)'
+    version_from: *cmsis_core
+    website: https://www.keil.arm.com/cmsis
+    vcs: https://github.com/ARM-software/CMSIS_5
+  - name: NMSIS-Core
+    supplier: {name: Nuclei System Technology, url: https://www.nucleisys.com}
+    toolchains: [RISCV/gcc_clang]
+    paths: ['^system/src/[^/]+/([^/]+/)?thirdparty/']
+    holder: 'nuclei'
+    version_from:
+      - file: '(^|/)nmsis_version\.h$'
+        int: true
+        patterns:
+          - 'define\s+__NMSIS_VERSION_MAJOR\s+\(\s*(\w+)\s*\)'
+          - 'define\s+__NMSIS_VERSION_MINOR\s+\(\s*(\w+)\s*\)'
+          - 'define\s+__NMSIS_VERSION_PATCH\s+\(\s*(\w+)\s*\)'
+    vcs: https://github.com/Nuclei-Software/NMSIS
+
+  # ---- Libraries bundled in Nuvoton board support packages ----
+  - name: FreeRTOS
+    supplier: {name: Real Time Engineers Ltd., url: https://www.freertos.org}
+    paths: ['^system/src/nuvoton/']
+    holder: 'real time engineers'
+    version_from:
+      - {file: '\.h$', patterns: ['FreeRTOS V(\d+\.\d+\.\d+)']}
+    split_versions: true
+    cpe: cpe:2.3:o:amazon:freertos:{version}:*:*:*:*:*:*:*
+    vcs: https://github.com/FreeRTOS/FreeRTOS
+    notes: Header files only.
+  - name: lwIP
+    supplier: {name: Swedish Institute of Computer Science, url: https://savannah.nongnu.org/projects/lwip}
+    paths: ['^system/src/nuvoton/']
+    holder: 'swedish institute'
+    text: 'part of the lwIP'
+    notes: Header files only.
+  - name: uIP
+    supplier: {name: Swedish Institute of Computer Science, url: https://github.com/adamdunkels/uip}
+    paths: ['^system/src/nuvoton/']
+    holder: 'swedish institute|adam dunkels'
+    text: 'part of the uIP'
+    notes: Header files only.
+  - name: Contiki
+    supplier: {name: Swedish Institute of Computer Science, url: https://www.contiki-ng.org}
+    paths: ['^system/src/nuvoton/']
+    holder: 'swedish institute'
+    text: 'Contiki'
+    notes: Header files only.
+  - name: Stellaris Peripheral Driver Library
+    supplier: {name: 'Luminary Micro, Inc.', url: https://www.ti.com}
+    paths: ['^system/src/nuvoton/']
+    holder: 'luminary micro'
+    version_from:
+      - {file: '\.h$', patterns: ['revision (\d+) of the Stellaris Peripheral Driver Library']}
+    notes: Header files only.
+  - name: Semtech LoRa board files
+    supplier: {name: Semtech Corporation, url: https://www.semtech.com}
+    paths: ['^system/src/nuvoton/']
+    holder: 'semtech'
+    notes: Header files only.
+  - name: Atmel board files (Nuvoton copy)
+    supplier: {name: Atmel Corporation, url: https://www.microchip.com}
+    paths: ['^system/src/nuvoton/']
+    holder: 'atmel'
+
+  # ---- Shared files ----
+  - name: Atmel Software Framework syscalls
+    supplier: {name: Atmel Corporation, url: https://www.microchip.com}
+    toolchains: [ARM/gcc_clang]
+    paths: ['^common/syscalls\.c$']
+  - name: RISC-V bit and constant macros
+    supplier: {name: Emil Renner Berthing, url: https://github.com/esmil}
+    toolchains: [RISCV/gcc_clang]
+    paths: ['^common/']
+    holder: 'emil renner berthing'
+
+  # ---- Microchip device files of the XC compilers ----
+  - name: Microchip XC device files
+    supplier: {name: Microchip Technology Inc., url: https://www.microchip.com}
+    toolchains: [PIC/XC8, PIC32/XC32, dsPIC/XC16]
+    paths: ['^def/.*\.h$']
+    marked_paths: ['^linker_scripts/']
+
+# Silicon vendors. `folder` is the vendor folder below def/, startup/, linker_scripts/ and system/.
+# Everything in def/<folder>/ and thirdparty/ belongs to the vendor; elsewhere only files with a foreign copyright.
+vendors:
+  - {folder: abov, name: ABOV, supplier: {name: 'ABOV Semiconductor Co., Ltd.', url: https://www.abovsemi.com}}
+  - {folder: adi, name: Analog Devices, supplier: {name: 'Analog Devices, Inc.', url: https://www.analog.com}, notes: Includes Maxim Integrated.}
+  - {folder: arterytek, name: Artery, supplier: {name: Artery Technology, url: https://www.arterychip.com}}
+  - {folder: cmsemicon, name: CMSemicon, supplier: {name: China Micro Semicon Co. Limited, url: https://www.mcu.com.cn}}
+  - {folder: espressif, name: Espressif, supplier: {name: Espressif Systems (Shanghai) Co. Ltd., url: https://www.espressif.com}, vcs: https://github.com/espressif/esp-idf}
+  - {folder: geehy, name: Geehy, supplier: {name: Geehy Semiconductor, url: https://www.geehy.com}}
+  - {folder: gigadevice, name: GigaDevice, supplier: {name: GigaDevice Semiconductor Inc., url: https://www.gigadevice.com}}
+  - {folder: hdsc, name: HDSC / XHSC, supplier: {name: 'Xiaohua Semiconductor Co., Ltd.', url: https://www.xhsc.com.cn}, notes: Formerly Huada Semiconductor (HDSC).}
+  - {folder: holtek, name: Holtek, supplier: {name: Holtek Semiconductor Inc., url: https://www.holtek.com}}
+  - {folder: hpmicro, name: HPMicro, supplier: {name: HPMicro Semiconductor, url: https://www.hpmicro.com}}
+  - {folder: infineon, name: Infineon, supplier: {name: Infineon Technologies AG, url: https://www.infineon.com}, notes: Includes Cypress and Spansion.}
+  - {folder: mindmotion, name: MindMotion, supplier: {name: MindMotion Microelectronics, url: https://www.mindmotion.com.cn}}
+  - {folder: nordic, name: Nordic, supplier: {name: Nordic Semiconductor ASA, url: https://www.nordicsemi.com}}
+  - {folder: nuvoton, name: Nuvoton, supplier: {name: Nuvoton Technology Corp., url: https://www.nuvoton.com}}
+  - {folder: nxp, name: NXP, supplier: {name: NXP Semiconductors, url: https://www.nxp.com}, notes: Includes Freescale.}
+  - {folder: pic32, name: Microchip PIC32C, supplier: {name: Microchip Technology Inc., url: https://www.microchip.com}}
+  - {folder: renesas, name: Renesas, supplier: {name: Renesas Electronics Corporation, url: https://www.renesas.com}}
+  - {folder: sam, name: Microchip SAM, supplier: {name: Microchip Technology Inc., url: https://www.microchip.com}, notes: Includes Atmel.}
+  - {folder: silabs, name: Silicon Labs, supplier: {name: Silicon Laboratories Inc., url: https://www.silabs.com}}
+  - {folder: sonix, name: Sonix, supplier: {name: 'SONiX Technology Co., Ltd.', url: https://www.sonix.com.tw}}
+  - {folder: stm, name: STMicroelectronics, supplier: {name: STMicroelectronics, url: https://www.st.com}}
+  - {folder: ti, name: Texas Instruments, supplier: {name: Texas Instruments Incorporated, url: https://www.ti.com}}
+  - {folder: toshiba, name: Toshiba, supplier: {name: Toshiba Electronic Devices & Storage Corporation, url: https://toshiba.semicon-storage.com}}
