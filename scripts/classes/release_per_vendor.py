@@ -585,7 +585,8 @@ class GitHubReleaseUploader:
     # ---------------------------
     # Upload asset
     # ---------------------------
-    def _upload_asset(self, *, upload_url: str, asset_name: str, file_path: str) -> None:
+    def _upload_asset(self, *, upload_url: str, asset_name: str, file_path: str) -> Dict[str, Any]:
+        """ Uploads the file and returns the asset as GitHub describes it (id, url, ...). """
         size = os.path.getsize(file_path)
 
         params = {"name": asset_name}
@@ -594,13 +595,13 @@ class GitHubReleaseUploader:
         for replace_attempt in (1, 2):
             try:
                 with open(file_path, "rb") as f:
-                    self._request(
+                    asset = self._request(
                         "POST",
                         upload_url,
                         params=params,
                         headers=headers,
                         data=f,
-                    )
+                    ).json()
                 break
             except requests.HTTPError as e:
                 # 422 already_exists: an earlier attempt reached GitHub but its
@@ -613,10 +614,12 @@ class GitHubReleaseUploader:
                     raise
                 if int(existing.get("size") or -1) == size and existing.get("state") == "uploaded":
                     print(f"\033[33mAsset {asset_name} was already uploaded by an earlier attempt\033[0m")
+                    asset = existing
                     break
                 self._delete_asset(existing)
 
         print(f"\033[32mUploaded: {asset_name} ({size} bytes)\033[0m")
+        return asset
 
     def _find_asset_for_upload_url(self, upload_url: str, asset_name: str) -> Optional[Dict[str, Any]]:
         """Finds asset_name in the release that upload_url (.../releases/<id>/assets) belongs to."""
