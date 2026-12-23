@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^NANO120KC2BN$|^NANO120KD2BN$|^NANO120KD3BN$|^NANO120KE3BN$|^NANO120LC2BN$|^NANO120LD2BN$|^NANO120LD3BN$|^NANO120LE3BN$|^NANO120SC2BN$|^NANO120SD2BN$|^NANO120SD3BN$|^NANO120SE3BN$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/nano120/init_clock.c)
     set(${thirdpartyInstall} nano120/thirdparty/nano120 PARENT_SCOPE)
 endif()

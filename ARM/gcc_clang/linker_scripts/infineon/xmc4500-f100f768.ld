@@ -60,7 +60,7 @@ _estack = __StackTop;
 SECTIONS
 {
   /* Vector table must be the very first thing in FLASH */
-  .isr_vector ORIGIN(FLASH) : ALIGN_WITH_INPUT
+  .isr_vector ORIGIN(FLASH) :
   {
     . = ALIGN(4);
     KEEP(*(.vectors))
@@ -69,7 +69,7 @@ SECTIONS
   } > FLASH AT> FLASH_LOAD
 
   /* The program code and other data into "FLASH" Rom type memory */
-  .text : ALIGN_WITH_INPUT
+  .text :
   {
     . = ALIGN(4);
     *(.text)           /* .text sections (code) */
@@ -86,7 +86,7 @@ SECTIONS
   } > FLASH AT> FLASH_LOAD
 
   /* Constant data into "FLASH" Rom type memory */
-  .rodata : ALIGN_WITH_INPUT
+  .rodata :
   {
     . = ALIGN(4);
     *(.rodata)         /* .rodata sections (constants, strings, etc.) */
@@ -94,14 +94,14 @@ SECTIONS
     . = ALIGN(4);
   } > FLASH AT> FLASH_LOAD
 
-  .ARM.extab : ALIGN_WITH_INPUT
+  .ARM.extab :
   {
     . = ALIGN(4);
     *(.ARM.extab* .gnu.linkonce.armextab.*)
     . = ALIGN(4);
   } > FLASH AT> FLASH_LOAD
 
-  .ARM : ALIGN_WITH_INPUT
+  .ARM :
   {
     . = ALIGN(4);
     __exidx_start = .;
@@ -110,7 +110,7 @@ SECTIONS
     . = ALIGN(4);
   } > FLASH AT> FLASH_LOAD
 
-  .preinit_array : ALIGN_WITH_INPUT
+  .preinit_array :
   {
     . = ALIGN(4);
     PROVIDE_HIDDEN (__preinit_array_start = .);
@@ -119,7 +119,7 @@ SECTIONS
     . = ALIGN(4);
   } > FLASH AT> FLASH_LOAD
 
-  .init_array : ALIGN_WITH_INPUT
+  .init_array :
   {
     . = ALIGN(4);
     PROVIDE_HIDDEN (__init_array_start = .);
@@ -129,7 +129,7 @@ SECTIONS
     . = ALIGN(4);
   } > FLASH AT> FLASH_LOAD
 
-  .fini_array : ALIGN_WITH_INPUT
+  .fini_array :
   {
     . = ALIGN(4);
     PROVIDE_HIDDEN (__fini_array_start = .);
@@ -140,7 +140,7 @@ SECTIONS
   } > FLASH AT> FLASH_LOAD
 
   /* Copy table used by Reset_Handler to initialize RAM sections */
-  .copy.table : ALIGN_WITH_INPUT
+  .copy.table :
   {
     . = ALIGN(4);
     __copy_table_start__ = .;
@@ -154,7 +154,7 @@ SECTIONS
   } > FLASH AT> FLASH_LOAD
 
   /* Zero table used by Reset_Handler to initialize BSS sections */
-  .zero.table : ALIGN_WITH_INPUT
+  .zero.table :
   {
     . = ALIGN(4);
     __zero_table_start__ = .;

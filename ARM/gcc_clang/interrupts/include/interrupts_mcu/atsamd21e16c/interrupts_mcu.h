@@ -1,6 +1,6 @@
 /****************************************************************************
 **
-** Copyright (C) 2024 MikroElektronika d.o.o.
+** Copyright (C) 2025 MikroElektronika d.o.o.
 ** Contact: https://www.mikroe.com/contact
 **
 ** This file is part of the mikroSDK package
@@ -28,8 +28,8 @@
 ** included in all copies or substantial portions of the Software.
 **
 ** THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-** EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
-** OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+** OF MERCHANTABILITY, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+** TO THE WARRANTIES FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 ** IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
 ** DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
 ** OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
@@ -38,13 +38,14 @@
 ****************************************************************************/
 /*!
 * @file  interrupts_mcu.h
-* @brief ATSAMD21E16C MCU specific interrupt per module definitions.
+* @brief extracted_ATSAMD21E16C MCU specific interrupt per module definitions.
 */
 
 #ifndef _INTERRUPTS_MCU_H_
 #define _INTERRUPTS_MCU_H_
 
 // Interrupt table
+static const int INTERRUPTS_RESET = 1;
 static const int INTERRUPTS_NONMASKABLEINT = 2;
 static const int INTERRUPTS_HARDFAULT = 3;
 static const int INTERRUPTS_SVCALL = 11;
@@ -74,15 +75,15 @@ static const int INTERRUPTS_AC = 40;
 static const int INTERRUPTS_DAC = 41;
 static const int INTERRUPTS_PTC = 42;
 static const int INTERRUPTS_I2S = 43;
-static const int INTERRUPTS_PERIPH_COUNT = 45;
+static const int INTERRUPTS_PERIPH_MAX = 43;
 // EOF Interrupt table
 
 // Interrupt addresses
-// No interrupt registers for ATSAMD21E16C.
+// No interrupt registers for extracted_ATSAMD21E16C.
 // EOF Interrupt addresses
 
 // Interrupt register bit values
-// No interrupt bits for ATSAMD21E16C.
+// No interrupt bits for extracted_ATSAMD21E16C.
 // EOF Interrupt register bit values
 
 #endif // _INTERRUPTS_MCU_H_

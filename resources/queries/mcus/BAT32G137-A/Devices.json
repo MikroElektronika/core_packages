@@ -1,5 +1,5 @@
 {
-    "def_file": "BAT32G137-A.json",
+    "def_file": "BAT32G137_A.json",
     "family_uid": "BAT32G137-A",
     "flash": "131072",
     "icon": "images/mcu/cmsemicon.png",

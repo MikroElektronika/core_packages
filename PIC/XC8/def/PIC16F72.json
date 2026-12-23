@@ -1,25 +1,25 @@
 {
     "config_words": [
         {
-            "init": "RC,_RC_OSC",
+            "init": "RC",
             "key": "FOSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "RC oscillator",
-                    "value": "RC,_RC_OSC"
+                    "value": "RC"
                 },
                 {
                     "label": "HS oscillator",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 },
                 {
                     "label": "XT oscillator",
-                    "value": "XT,_XT_OSC"
+                    "value": "XT"
                 },
                 {
                     "label": "LP oscillator",
-                    "value": "LP,_LP_OSC"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG"
@@ -67,7 +67,7 @@
                 },
                 {
                     "label": "All Memory locations code protected",
-                    "value": "ON,_CP_ALL"
+                    "value": "ON"
                 }
             ],
             "label_group": "CONFIG"

@@ -257,17 +257,17 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "LO,_BORV_19",
+            "init": "LO",
             "key": "BORV",
             "label": "Brown-out Reset Voltage Selection",
             "settings": [
                 {
                     "label": "Brown-out Reset Voltage (Vbor), low trip point selected.",
-                    "value": "LO,_BORV_19"
+                    "value": "LO"
                 },
                 {
                     "label": "Brown-out Reset Voltage (Vbor), high trip point selected.",
-                    "value": "HI,_BORV_25"
+                    "value": "HI"
                 }
             ],
             "label_group": "CONFIG2"

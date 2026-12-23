@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^M254KE3AE$|^M254KG6AE$|^M254MD2AE$|^M254QE3AE$|^M254SD2AE$|^M254SE3AE$|^M254SG6AE$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/m254/init_clock.c)
     list(APPEND local_dir_install system/src/${vendor}/m254/thirdparty/m254)
     set(${thirdpartyInstall} m254/thirdparty/m254 PARENT_SCOPE)

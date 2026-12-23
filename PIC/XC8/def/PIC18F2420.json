@@ -235,7 +235,7 @@
                 },
                 {
                     "label": "CCP2 input/output is multiplexed with RB3",
-                    "value": "PORTB,_CCP2MX_PORTBE_3H"
+                    "value": "PORTB"
                 }
             ],
             "label_group": "CONFIG3H"

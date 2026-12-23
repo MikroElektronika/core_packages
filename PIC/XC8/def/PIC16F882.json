@@ -23,35 +23,35 @@
                 },
                 {
                     "label": "EC: I/O function on RA6/OSC2/CLKOUT pin, CLKIN on RA7/OSC1/CLKIN",
-                    "value": "EC,_EC_OSC"
+                    "value": "EC"
                 },
                 {
                     "label": "HS oscillator: High-speed crystal/resonator on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 },
                 {
                     "label": "XT oscillator: Crystal/resonator on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN",
-                    "value": "XT,_XT_OSC"
+                    "value": "XT"
                 },
                 {
                     "label": "LP oscillator: Low-power crystal on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN",
-                    "value": "LP,_LP_OSC"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON,_WDT_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled and can be enabled by SWDTEN bit of the WDTCON register",
-                    "value": "OFF,_WDT_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG1"
@@ -121,25 +121,25 @@
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON,_BOR_ON",
+            "init": "ON",
             "key": "BOREN",
             "label": "Brown Out Reset Selection bits",
             "settings": [
                 {
                     "label": "BOR enabled",
-                    "value": "ON,_BOR_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "BOR enabled during operation and disabled in Sleep",
-                    "value": "NSLEEP,_BOR_NSLEEP"
+                    "value": "NSLEEP"
                 },
                 {
                     "label": "BOR controlled by SBOREN bit of the PCON register",
-                    "value": "SBODEN,_BOR_SBODEN"
+                    "value": "SBODEN"
                 },
                 {
                     "label": "BOR disabled",
-                    "value": "OFF,_BOR_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG1"
@@ -209,17 +209,17 @@
             "label_group": "CONFIG1"
         },
         {
-            "init": "BOR40V,_BOR40V",
+            "init": "BOR40V",
             "key": "BOR4V",
             "label": "Brown-out Reset Selection bit",
             "settings": [
                 {
                     "label": "Brown-out Reset set to 2.1V",
-                    "value": "BOR21V,_BOR21V"
+                    "value": "BOR21V"
                 },
                 {
                     "label": "Brown-out Reset set to 4.0V",
-                    "value": "BOR40V,_BOR40V"
+                    "value": "BOR40V"
                 }
             ],
             "label_group": "CONFIG2"

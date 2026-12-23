@@ -46,7 +46,6 @@
 
 // Interrupt table
 static const int INTERRUPTS_RESET = 1;
-static const int INTERRUPTS_RESET = 1;
 static const int INTERRUPTS_NONMASKABLEINT = 2;
 static const int INTERRUPTS_HARDFAULT = 3;
 static const int INTERRUPTS_MEMORYMANAGEMENT = 4;

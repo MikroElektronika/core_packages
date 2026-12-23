@@ -1,41 +1,41 @@
 {
     "config_words": [
         {
-            "init": "ECCLK,_EC_OSC_CLKOUT",
+            "init": "ECCLK",
             "key": "FOSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "EC oscillator: CLKO function on RA4/CLKO pin, CLKI on RA5/CLKI",
-                    "value": "ECCLK,_EC_OSC_CLKOUT"
+                    "value": "ECCLK"
                 },
                 {
                     "label": "EC oscillator: I/O function on RA4/CLKO pin, CLKI on RA5/CLKI",
-                    "value": "ECIO,_EC_OSC_NOCLKOUT"
+                    "value": "ECIO"
                 },
                 {
                     "label": "INTOSC oscillator: CLKO function on RA4/CLKO pin, I/O function on RA5/CLKI",
-                    "value": "INTOSCCLK,_INTOSC_CLKOUT"
+                    "value": "INTOSCCLK"
                 },
                 {
                     "label": "INTOSCIO oscillator: I/O function on RA4/CLKO pin, I/O function on RA5/CLKI",
-                    "value": "INTOSCIO,_INTOSC_NOCLKOUT"
+                    "value": "INTOSCIO"
                 }
             ],
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON,_WDTEN_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT disabled",
-                    "value": "OFF,_WDTEN_OFF"
+                    "value": "OFF"
                 },
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDTEN_ON"
+                    "value": "ON"
                 }
             ],
             "label_group": "CONFIG1"

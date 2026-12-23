@@ -1,7 +1,7 @@
 {
     "core": "M0+",
     "delay_src_path": "delays/M0+/__lib_delays.c",
-    "mcu": "BAT32G137-AE",
+    "mcu": "BAT32G137_AE",
     "clock": 48,
     "config_registers": [
         {

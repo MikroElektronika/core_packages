@@ -1,5 +1,5 @@
 {
-    "def_file": "AT32L021K4U7-4.json",
+    "def_file": "AT32L021K4U7_4.json",
     "family_uid": "AT32L021",
     "flash": "16384",
     "icon": "images/mcu/arterytek.png",

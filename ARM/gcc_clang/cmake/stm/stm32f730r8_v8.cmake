@@ -1,5 +1,8 @@
 if(${MCU_NAME} MATCHES "^STM32F730R8$|^STM32F730V8$")
     set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
     set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/system_stm32f_7xx.c)
+    list(APPEND local_list_include system/inc/${vendor}/system_stm32f_7xx.h)
+    list(APPEND local_list_install system/inc/${vendor}/system_stm32f_7xx.h)
     list(APPEND local_list_include system/src/${vendor}/doc_ds_65/init_clock.c)
 endif()

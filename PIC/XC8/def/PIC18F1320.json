@@ -1,49 +1,49 @@
 {
     "config_words": [
         {
-            "init": "RC,_RC_OSC_1H",
+            "init": "RC",
             "key": "OSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "External RC oscillator, CLKO function on RA6",
-                    "value": "RC,_RC_OSC_1H"
+                    "value": "RC"
                 },
                 {
                     "label": "Internal RC oscillator, CLKO function on RA6 and port function on RA7",
-                    "value": "INTIO1,_INTIO1_OSC_1H"
+                    "value": "INTIO1"
                 },
                 {
                     "label": "Internal RC oscillator, port function on RA6 and port function on RA7",
-                    "value": "INTIO2,_INTIO2_OSC_1H"
+                    "value": "INTIO2"
                 },
                 {
                     "label": "External RC oscillator, port function on RA6",
-                    "value": "RCIO,_RCIO_OSC_1H"
+                    "value": "RCIO"
                 },
                 {
                     "label": "HS oscillator, PLL enabled (clock frequency = 4 x FOSC1)",
-                    "value": "HSPLL,_HSPLL_OSC_1H"
+                    "value": "HSPLL"
                 },
                 {
                     "label": "EC oscillator, port function on RA6",
-                    "value": "ECIO,_ECIOP_OSC_1H"
+                    "value": "ECIO"
                 },
                 {
                     "label": "EC oscillator, CLKO function on RA6",
-                    "value": "EC,_EC_OSC_1H"
+                    "value": "EC"
                 },
                 {
                     "label": "HS Oscillator",
-                    "value": "HS,_HS_OSC_1H"
+                    "value": "HS"
                 },
                 {
                     "label": "XT Oscillator",
-                    "value": "XT,_XT_OSC_1H"
+                    "value": "XT"
                 },
                 {
                     "label": "LP Oscillator",
-                    "value": "LP,_LP_OSC_1H"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG1H"
@@ -149,33 +149,33 @@
             "label_group": "CONFIG2H"
         },
         {
-            "init": "32768,_WDTPS_32K_2H",
+            "init": "32768",
             "key": "WDTPS",
             "label": "Watchdog Timer Postscale Select bits",
             "settings": [
                 {
                     "label": "1:32768",
-                    "value": "32768,_WDTPS_32K_2H"
+                    "value": "32768"
                 },
                 {
                     "label": "1:16384",
-                    "value": "16384,_WDTPS_16K_2H"
+                    "value": "16384"
                 },
                 {
                     "label": "1:8192",
-                    "value": "8192,_WDTPS_8K_2H"
+                    "value": "8192"
                 },
                 {
                     "label": "1:4096",
-                    "value": "4096,_WDTPS_4K_2H"
+                    "value": "4096"
                 },
                 {
                     "label": "1:2048",
-                    "value": "2048,_WDTPS_2K_2H"
+                    "value": "2048"
                 },
                 {
                     "label": "1:1024",
-                    "value": "1024,_WDTPS_1K_2H"
+                    "value": "1024"
                 },
                 {
                     "label": "1:512",

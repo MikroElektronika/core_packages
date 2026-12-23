@@ -6,7 +6,7 @@
     "max_speed": "48.000",
     "name": "STM32WL55CC",
     "ram": "65536",
-    "sdk_config": "{\"MCU_NAME\":\"STM32WL55CC\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "sdk_config": "{\"MCU_NAME\":\"STM32WL55CC\",\"CORE_NAME\":\"M4DSP\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "STM32WL55CC",
     "vendor": "STMicroelectronics",

@@ -39,7 +39,7 @@ SECTIONS
       __flash_gap$$Base = . ;
   KEEP(*(.flash_gap))
   BYTE(0xFF)
-  . = FLASH_GAP_LENGTH ;
+  . += FLASH_GAP_LENGTH - 1 ;
       __flash_gap$$Limit = ABSOLUTE(.) ;
   }  > FLASH_GAP =0xFFFFFFFF
 

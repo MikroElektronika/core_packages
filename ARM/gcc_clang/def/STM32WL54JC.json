@@ -1228,8 +1228,8 @@
             "label": "Power control register 1"
         }
     ],
-    "core": "M4",
-    "delay_src_path": "delays/m4/__lib_delays.c",
+    "core": "M4DSP",
+    "delay_src_path": "delays/m4dsp/__lib_delays.c",
     "mcu": "STM32WL54JC",
     "clock": "48"
 }

@@ -1,57 +1,57 @@
 {
     "config_words": [
         {
-            "init": "EXTRCCLK,_EXTRC_OSC_CLKOUT",
+            "init": "EXTRCCLK",
             "key": "FOSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "RC oscillator: CLKOUT function on RA4/T1G/OSC2/CLKOUT pin, RC on RA5/T1CKI/OSC1/CLKIN",
-                    "value": "EXTRCCLK,_EXTRC_OSC_CLKOUT"
+                    "value": "EXTRCCLK"
                 },
                 {
                     "label": "RCIO oscillator: I/O function on RA4/T1G/OSC2/CLKOUT pin, RC on RA5/T1CKI/OSC1/CLKIN",
-                    "value": "EXTRCIO,_EXTRC_OSC_NOCLKOUT"
+                    "value": "EXTRCIO"
                 },
                 {
                     "label": "INTOSC oscillator: CLKOUT function on RA4/T1G/OSC2/CLKOUT pin, I/O function on RA5/T1CKI/OSC1/CLKIN",
-                    "value": "INTOSCCLK,_INTRC_OSC_CLKOUT"
+                    "value": "INTOSCCLK"
                 },
                 {
                     "label": "INTOSCIO oscillator: I/O function on RA4/T1G/OSC2/CLKOUT pin, I/O function on RA5/T1CKI/OSC1/CLKIN",
-                    "value": "INTOSCIO,_INTRC_OSC_NOCLKOUT"
+                    "value": "INTOSCIO"
                 },
                 {
                     "label": "EC: I/O function on RA4/T1G/OSC2/CLKOUT, CLKIN on RA5/T1CKI/OSC1/CLKIN",
-                    "value": "EC,_EC_OSC"
+                    "value": "EC"
                 },
                 {
                     "label": "HS oscillator: High-speed crystal/resonator on RA5/T1CKI/OSC1/CLKIN and RA4/T1G/OSC2/CLKOUT",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 },
                 {
                     "label": "XT oscillator: Crystal/resonator on RA5/T1CKI/OSC1/CLKIN and RA4/T1G/OSC2/CLKOUT",
-                    "value": "XT,_XT_OSC"
+                    "value": "XT"
                 },
                 {
                     "label": "LP oscillator: Low-power crystal on RA5/T1CKI/OSC1/CLKIN and RA4/T1G/OSC2/CLKOUT",
-                    "value": "LP,_LP_OSC"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_WDT_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled and can be enabled by SWDTEN bit of the WDTCON register",
-                    "value": "OFF,_WDT_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"
@@ -121,25 +121,25 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_BOD_ON",
+            "init": "ON",
             "key": "BOREN",
             "label": "Brown-out Reset Selection bits",
             "settings": [
                 {
                     "label": "BOD enabled and SBOdEN bit disabled",
-                    "value": "ON,_BOD_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "BOD enabled while running and disabled in Sleep. SBODEN bit disabled.",
-                    "value": "NSLEEP,_BOD_NSLEEP"
+                    "value": "NSLEEP"
                 },
                 {
                     "label": "SBODEN controls BOD function",
-                    "value": "SBODEN,_BOD_SBODEN"
+                    "value": "SBODEN"
                 },
                 {
                     "label": "BOD and SBODEN disabled",
-                    "value": "OFF,_BOD_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"
@@ -177,17 +177,17 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "OFF,_WUREN_OFF",
+            "init": "OFF",
             "key": "WURE",
             "label": "Wake-Up Reset Enable bit",
             "settings": [
                 {
                     "label": "Standard wake-up and continue enabled",
-                    "value": "OFF,_WUREN_OFF"
+                    "value": "OFF"
                 },
                 {
                     "label": "Wake-up and Reset enabled",
-                    "value": "ON,_WUREN_ON"
+                    "value": "ON"
                 }
             ],
             "label_group": "CONFIG"

@@ -49,7 +49,7 @@ ENTRY(Reset_Handler)
 
 /* Note: Added for MikroE implementation. LPC boot ROM valid-image criterion: vector table
  * entry 7 = 2's complement of the sum of entries 0-6 (Thumb handler addresses have bit 0 set). */
-__valid_user_code_checksum = 0 - (__StackTop + (Reset_Handler + 1) + (NMI_Handler + 1) + (HardFault_Handler + 1) + (MemManage_Handler + 1) + (BusFault_Handler + 1) + (UsageFault_Handler + 1));
+__valid_user_code_checksum = 0 - (ABSOLUTE(__StackTop) + (ABSOLUTE(Reset_Handler) | 1) + (ABSOLUTE(NMI_Handler) | 1) + (ABSOLUTE(HardFault_Handler) | 1) + (ABSOLUTE(MemManage_Handler) | 1) + (ABSOLUTE(BusFault_Handler) | 1) + (ABSOLUTE(UsageFault_Handler) | 1));
 
 SECTIONS
 {

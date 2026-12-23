@@ -1,5 +1,5 @@
 if(${MCU_NAME} MATCHES "^NM1510LC1AE$|^NM1520LC2AE$|^NM1520LD2AE$|^NM1520RC2AE$|^NM1520RD2AE$|^NM1530LE3AE$|^NM1530VD3AE$|^NM1530VE3AE$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/nm1530/init_clock.c)
 endif()

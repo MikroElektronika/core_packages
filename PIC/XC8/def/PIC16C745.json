@@ -1,41 +1,41 @@
 {
     "config_words": [
         {
-            "init": "E4,_E4_OSC",
+            "init": "E4",
             "key": "FOSC",
             "label": "Oscillator selection bits",
             "settings": [
                 {
                     "label": "External clock with 4x PLL enabled. CLKOUT on OSC2 pin",
-                    "value": "E4,_E4_OSC"
+                    "value": "E4"
                 },
                 {
                     "label": "HS oscillator",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 },
                 {
                     "label": "External clock. CLKOUT on OSC2 pin",
-                    "value": "EC,_EC_OSC"
+                    "value": "EC"
                 },
                 {
                     "label": "HS osc with 4x PLL enabled",
-                    "value": "H4,_H4_OSC"
+                    "value": "H4"
                 }
             ],
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON,_WDT_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled",
-                    "value": "OFF,_WDT_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG1"

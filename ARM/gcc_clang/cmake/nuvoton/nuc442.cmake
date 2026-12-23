@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^NUC442JG8AE$|^NUC442JI8AE$|^NUC442KG8AE$|^NUC442KI8AE$|^NUC442RG8AE$|^NUC442RI8AE$|^NUC442VG8AE$|^NUC442VI8AE$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/nuc442/init_clock.c)
     set(${thirdpartyInstall} nuc442/thirdparty/nuc442 PARENT_SCOPE)
 endif()

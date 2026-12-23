@@ -6,7 +6,7 @@
     "max_speed":"48.000",
     "name":"STM32WLE5C8",
     "ram":"20480",
-    "sdk_config":"{\"MCU_NAME\":\"STM32WLE5C8\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "sdk_config":"{\"MCU_NAME\":\"STM32WLE5C8\",\"CORE_NAME\":\"M4DSP\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config":"",
     "uid":"STM32WLE5C8",
     "vendor":"STMicroelectronics",

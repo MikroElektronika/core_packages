@@ -23,67 +23,67 @@
                 },
                 {
                     "label": "EC: I/O function on RA6/OSC2/CLKOUT pin, CLKIN on RA7/OSC1/CLKIN",
-                    "value": "EC,_EC_OSC"
+                    "value": "EC"
                 },
                 {
                     "label": "HS oscillator: High-speed crystal/resonator on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN",
-                    "value": "HS,_HS_OSC"
+                    "value": "HS"
                 },
                 {
                     "label": "XT oscillator: Crystal/resonator on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN",
-                    "value": "XT,_XT_OSC"
+                    "value": "XT"
                 },
                 {
                     "label": "LP oscillator: Low-power crystal on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN",
-                    "value": "LP,_LP_OSC"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON,_WDT_ON",
+            "init": "ON",
             "key": "WDTE",
             "label": "Watchdog Timer Enable bit",
             "settings": [
                 {
                     "label": "WDT enabled",
-                    "value": "ON,_WDT_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "WDT disabled and can be enabled by SWDTEN bit of the WDTCON register",
-                    "value": "OFF,_WDT_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG1"
         },
         {
-            "init": "OFF,_PWRT_DIS",
+            "init": "OFF",
             "key": "PWRTE",
             "label": "Power-up Timer Enable bit",
             "settings": [
                 {
                     "label": "PWRT disabled",
-                    "value": "OFF,_PWRT_DIS"
+                    "value": "OFF"
                 },
                 {
                     "label": "PWRT enabled",
-                    "value": "ON,_PWRT_EN"
+                    "value": "ON"
                 }
             ],
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON,_MCLR_EN",
+            "init": "ON",
             "key": "MCLRE",
             "label": "RE3/MCLR Pin Function Select bit",
             "settings": [
                 {
                     "label": "RE3/MCLR pin function is digital input, MCLR internally tied to VDD",
-                    "value": "OFF,_MCLR_DIS"
+                    "value": "OFF"
                 },
                 {
                     "label": "RE3/MCLR pin function is MCLR",
-                    "value": "ON,_MCLR_EN"
+                    "value": "ON"
                 }
             ],
             "label_group": "CONFIG1"
@@ -105,53 +105,53 @@
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON,_BOR_ON",
+            "init": "ON",
             "key": "BOREN",
             "label": "Brown-out Reset Selection bits",
             "settings": [
                 {
                     "label": "BOR enabled",
-                    "value": "ON,_BOR_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "BOR enabled during operation and disabled in Sleep",
-                    "value": "NSLEEP,_BOR_NSLEEP"
+                    "value": "NSLEEP"
                 },
                 {
                     "label": "BOR disabled",
-                    "value": "OFF,_BOR_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG1"
         },
         {
-            "init": "19,_BORV_1_9",
+            "init": "19",
             "key": "BORV",
             "label": "Brown-out Reset Voltage selection bit",
             "settings": [
                 {
                     "label": "Brown-out Reset Voltage (VBOR) set to 1.9 V nominal",
-                    "value": "19,_BORV_1_9"
+                    "value": "19"
                 },
                 {
                     "label": "Brown-out Reset Voltage (VBOR) set to 2.5 V nominal",
-                    "value": "25,_BORV_2_5"
+                    "value": "25"
                 }
             ],
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON,_PLL_EN",
+            "init": "ON",
             "key": "PLLEN",
             "label": "INTOSC PLL Enable bit",
             "settings": [
                 {
                     "label": "INTOSC Frequency is 16MHz (32x)",
-                    "value": "ON,_PLL_EN"
+                    "value": "ON"
                 },
                 {
                     "label": "INTOSC Frequency is 500 kHz",
-                    "value": "OFF,_PLL_DIS"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG1"
@@ -173,25 +173,25 @@
             "label_group": "CONFIG1"
         },
         {
-            "init": "DIS,_VCAP_DIS",
+            "init": "DIS",
             "key": "VCAPEN",
             "label": "Voltage Regulator Capacitor Enable bits",
             "settings": [
                 {
                     "label": "All VCAP pin functions are disabled",
-                    "value": "DIS,_VCAP_DIS"
+                    "value": "DIS"
                 },
                 {
                     "label": "VCAP functionality is enabled on RA6",
-                    "value": "RA6,_VCAP_RA6"
+                    "value": "RA6"
                 },
                 {
                     "label": "VCAP functionality is enabled on RA5",
-                    "value": "RA5,_VCAP_RA5"
+                    "value": "RA5"
                 },
                 {
                     "label": "VCAP functionality is enabled on RA0",
-                    "value": "RA0,_VCAP_RA0"
+                    "value": "RA0"
                 }
             ],
             "label_group": "CONFIG2"

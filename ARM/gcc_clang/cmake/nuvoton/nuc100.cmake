@@ -1,6 +1,6 @@
 if(${MCU_NAME} MATCHES "^NUC100LC1BN$|^NUC100LC1DN$|^NUC100LD2BN$|^NUC100LD2DN$|^NUC100LE3DN$|^NUC100RC1BN$|^NUC100RC1DN$|^NUC100RD1BN$|^NUC100RD1DN$|^NUC100RD2BN$|^NUC100RD2DN$|^NUC100RE3DN$|^NUC100VE3DN$")
-    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
-    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/nuc100/init_clock.c)
     set(${thirdpartyInstall} nuc100/thirdparty/nuc100 PARENT_SCOPE)
 endif()

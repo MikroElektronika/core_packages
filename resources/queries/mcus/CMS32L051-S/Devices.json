@@ -1,5 +1,5 @@
 {
-    "def_file": "CMS32L051-S.json",
+    "def_file": "CMS32L051_S.json",
     "family_uid": "CMS32L051-S",
     "flash": "65536",
     "icon": "images/mcu/cmsemicon.png",
