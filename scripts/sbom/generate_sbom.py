@@ -460,7 +460,7 @@ _inventory = None
 
 def write_package_sbom(package_dir, toolchain, name, display_name, version, release_tag=None, mcus=None, validate=True):
     """
-    Write sbom/<name>.cdx.json and sbom/<name>.spdx.json into an assembled package.
+    Write sbom/SBOM_<name>_v<version>.cdx.json and .spdx.json into an assembled package.
 
     Call it after the content hash of the package is taken: the SBOM has a timestamp and a serial number,
     so it must never be part of the hash that decides whether a package changed.
@@ -476,7 +476,7 @@ def write_package_sbom(package_dir, toolchain, name, display_name, version, rele
     os.makedirs(out_dir, exist_ok=True)
     paths = []
     for extension, document in (('cdx', to_cyclonedx(root, timestamp)), ('spdx', to_spdx(root, _inventory, timestamp))):
-        paths.append(os.path.join(out_dir, f'{name}.{extension}.json'))
+        paths.append(os.path.join(out_dir, f'SBOM_{name}_v{root["version"]}.{extension}.json'))
         with open(paths[-1], 'w', encoding='utf-8') as f:
             json.dump(document, f, indent=2, ensure_ascii=False)
     if validate:
