@@ -121,17 +121,17 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "OFF,DATA_CP_OFF",
+            "init": "OFF",
             "key": "CPD",
             "label": "Data Code Protection bit",
             "settings": [
                 {
                     "label": "Data memory code protection off",
-                    "value": "OFF,DATA_CP_OFF"
+                    "value": "OFF"
                 },
                 {
                     "label": "Data memory code protected",
-                    "value": "ON,DATA_CP_ON"
+                    "value": "ON"
                 }
             ],
             "label_group": "CONFIG"

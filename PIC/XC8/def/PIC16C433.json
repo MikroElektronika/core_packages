@@ -11,7 +11,7 @@
                 },
                 {
                     "label": "EXTRC, OSC2 is I/O",
-                    "value": "EXTRCIO,_EXTRC_OSC_NOCLKOUT,_EXTRC_OSC"
+                    "value": "EXTRCIO"
                 },
                 {
                     "label": "INTRC, clockout on OSC2",
@@ -19,7 +19,7 @@
                 },
                 {
                     "label": "INTRC, OSC2 is I/O",
-                    "value": "INTRCIO,_INTRC_OSC_NOCLKOUT,_INTRC_OSC"
+                    "value": "INTRCIO"
                 },
                 {
                     "label": "EC I/O",

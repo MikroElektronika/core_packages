@@ -17,6 +17,8 @@
 #include "thirdparty/rtc_clk.c"
 #include "thirdparty/wdt_hal_iram.c"
 #include "thirdparty/regi2c_impl.c"
+#include "thirdparty/efuse_hal.c"
+#include "thirdparty/efuse_hal_chip.c"
 
 /* Failed ESP-IDF asserts stop here instead of printing through stdio. */
 __attribute__((weak)) void __assert_func( const char *file, int line, const char *func, const char *expr )

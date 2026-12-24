@@ -1,25 +1,25 @@
 {
     "config_words": [
         {
-            "init": "EXTRCCLK,_EXTRC_OSC_CLKOUT,_EXTRC",
+            "init": "EXTRCCLK",
             "key": "FOSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "RC oscillator: CLKOUT function on RA4/OSC2/CLKOUT pin, RC on RA5/OSC1/CLKIN",
-                    "value": "EXTRCCLK,_EXTRC_OSC_CLKOUT,_EXTRC"
+                    "value": "EXTRCCLK"
                 },
                 {
                     "label": "RCIO oscillator: I/O function on RA4/OSC2/CLKOUT pin, RC on RA5/OSC1/CLKIN",
-                    "value": "EXTRCIO,_EXTRC_OSC_NOCLKOUT,_EXTRCIO"
+                    "value": "EXTRCIO"
                 },
                 {
                     "label": "INTOSC oscillator: CLKOUT function on RA4/OSC2/CLKOUT pin, I/O function on RA5/OSC1/CLKIN",
-                    "value": "INTRCCLK,_INTRC_OSC_CLKOUT,_INTOSC"
+                    "value": "INTRCCLK"
                 },
                 {
                     "label": "INTOSCIO oscillator: I/O function on RA4/OSC2/CLKOUT pin, I/O function on RA5/OSC1/CLKIN",
-                    "value": "INTRCIO,_INTRC_OSC_NOCLKOUT,_INTOSCIO"
+                    "value": "INTRCIO"
                 },
                 {
                     "label": "EC: I/O function on RA4/OSC2/CLKOUT pin, CLKIN on RA5/OSC1/CLKIN",
@@ -121,25 +121,25 @@
             "label_group": "CONFIG"
         },
         {
-            "init": "ON,_BOD_ON,_BOR_ON",
+            "init": "ON",
             "key": "BOREN",
             "label": "Brown-out Reset Selection bits",
             "settings": [
                 {
                     "label": "BOR enabled",
-                    "value": "ON,_BOD_ON,_BOR_ON"
+                    "value": "ON"
                 },
                 {
                     "label": "BOR enabled during operation and disabled in Sleep",
-                    "value": "NSLEEP,_BOD_NSLEEP,_BOR_NSLEEP"
+                    "value": "NSLEEP"
                 },
                 {
                     "label": "BOR controlled by SBOREN bit of the PCON register",
-                    "value": "SBODEN,_BOD_SBODEN,_BOR_SBODEN"
+                    "value": "SBODEN"
                 },
                 {
                     "label": "BOR disabled",
-                    "value": "OFF,_BOD_OFF,_BOR_OFF"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG"

@@ -53,6 +53,19 @@ target_compile_definitions(lib_core
         __LANGUAGE_C__
 )
 
+# XC32 only has configuration data for these revision B parts: take the header, the start-up code and
+# the register addresses of the same silicon without the B.
+if (${MCU_NAME} MATCHES "^PIC32MX(270F256D|450F256H|470F512L)B$")
+    set(XC_BASE_PROCESSOR "")
+    string(REGEX REPLACE "^PIC(.+)B$" "\\1" XC_BASE_PROCESSOR ${MCU_NAME})
+    get_filename_component(XC_BIN_PATH ${CMAKE_C_COMPILER} DIRECTORY)
+    target_compile_definitions(lib_core PUBLIC __${XC_BASE_PROCESSOR}__)
+    target_link_options(lib_core PUBLIC
+        -D__${XC_BASE_PROCESSOR}__
+        -L${XC_BIN_PATH}/../pic32mx/lib/proc/${XC_BASE_PROCESSOR}
+    )
+endif()
+
 core_install(MikroC.Core)
 
 install(

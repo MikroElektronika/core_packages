@@ -1,41 +1,41 @@
 {
     "config_words": [
         {
-            "init": "RCIO,_RCIO_OSC,_RCIO_OSC_1H",
+            "init": "RCIO",
             "key": "OSC",
             "label": "Oscillator Selection bits",
             "settings": [
                 {
                     "label": "RC oscillator w/ OSC2 configured as RA6",
-                    "value": "RCIO,_RCIO_OSC,_RCIO_OSC_1H"
+                    "value": "RCIO"
                 },
                 {
                     "label": "HS oscillator with PLL enabled; clock frequency = (4 x FOSC)",
-                    "value": "HSPLL,_HSPLL_OSC,_HSPLL_OSC_1H"
+                    "value": "HSPLL"
                 },
                 {
                     "label": "EC oscillator w/ OSC2 configured as RA6",
-                    "value": "ECIO,_ECIO_OSC,_ECIO_OSC_1H"
+                    "value": "ECIO"
                 },
                 {
                     "label": "EC oscillator w/ OSC2 configured as divide-by-4 clock output",
-                    "value": "EC,_EC_OSC,_EC_OSC_1H"
+                    "value": "EC"
                 },
                 {
                     "label": "RC oscillator w/ OSC2 configured as divide-by-4 clock output",
-                    "value": "RC,_RC_OSC,_RC_OSC_1H"
+                    "value": "RC"
                 },
                 {
                     "label": "HS oscillator",
-                    "value": "HS,_HS_OSC,_HS_OSC_1H"
+                    "value": "HS"
                 },
                 {
                     "label": "XT oscillator",
-                    "value": "XT,_XT_OSC,_XT_OSC_1H"
+                    "value": "XT"
                 },
                 {
                     "label": "LP oscillator",
-                    "value": "LP,_LP_OSC,_LP_OSC_1H"
+                    "value": "LP"
                 }
             ],
             "label_group": "CONFIG1H"
@@ -89,13 +89,13 @@
             "label_group": "CONFIG2L"
         },
         {
-            "init": "25,_BORV_20,_BORV_20_2L",
+            "init": "25",
             "key": "BORV",
             "label": "Brown-out Reset Voltage bits",
             "settings": [
                 {
                     "label": "VBOR set to 2.5V",
-                    "value": "25,_BORV_20,_BORV_20_2L"
+                    "value": "25"
                 },
                 {
                     "label": "VBOR set to 2.7V",
@@ -169,25 +169,25 @@
             "label_group": "CONFIG2H"
         },
         {
-            "init": "MC,_MC_MODE,_MC_MODE_3L",
+            "init": "MC",
             "key": "MODE",
             "label": "Processor Mode Select bits",
             "settings": [
                 {
                     "label": "Microcontroller mode",
-                    "value": "MC,_MC_MODE,_MC_MODE_3L"
+                    "value": "MC"
                 },
                 {
                     "label": "Microprocessor mode",
-                    "value": "MP,_MP_MODE,_MP_MODE_3L"
+                    "value": "MP"
                 },
                 {
                     "label": "Microprocessor with Boot Block mode",
-                    "value": "MPB,_MPB_MODE,_MPB_MODE_3L"
+                    "value": "MPB"
                 },
                 {
                     "label": "Extended Microcontroller mode",
-                    "value": "EM,_XMC_MODE,_XMC_MODE_3L"
+                    "value": "EM"
                 }
             ],
             "label_group": "CONFIG3L"
@@ -209,17 +209,17 @@
             "label_group": "CONFIG3L"
         },
         {
-            "init": "ON,_CCP2MX_ON,_CCP2MX_ON_3H",
+            "init": "ON",
             "key": "CCP2MUX",
             "label": "CCP2 Mux bit",
             "settings": [
                 {
                     "label": "CCP2 input/output is multiplexed with RC1",
-                    "value": "ON,_CCP2MX_ON,_CCP2MX_ON_3H"
+                    "value": "ON"
                 },
                 {
                     "label": "CCP2 is multiplexed with RB3 in Extended Microcontroller, Microprocessor or Microprocessor with Boot Block mode. Or with RE7 in Microcontroller mode.",
-                    "value": "OFF,_CCP2MX_OFF,_CCP2MX_OFF_3H"
+                    "value": "OFF"
                 }
             ],
             "label_group": "CONFIG3H"
