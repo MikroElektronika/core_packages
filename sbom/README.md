@@ -10,8 +10,8 @@ In the `sbom/` folder of the installed package, or of the package `.7z` from the
 
 | File | Format | Use it for |
 |---|---|---|
-| `<package>.cdx.json` | CycloneDX 1.6 | Vulnerability scanning |
-| `<package>.spdx.json` | SPDX 2.3 | License compliance |
+| `SBOM_<package>_v<version>.cdx.json` | CycloneDX 1.6 | Vulnerability scanning |
+| `SBOM_<package>_v<version>.spdx.json` | SPDX 2.3 | License compliance |
 
 Both files describe the same content. Packages last released before SBOMs were introduced get one with their next
 update.
@@ -30,7 +30,7 @@ package. These are `NOASSERTION` or a `LicenseRef-...` with the text of the noti
 Scan a package with any SBOM-aware tool, for example [Grype](https://github.com/anchore/grype):
 
 ```sh
-grype sbom:<package>.cdx.json
+grype sbom:SBOM_<package>_v<version>.cdx.json
 ```
 
 Vulnerability databases know few of these components. For device support files, check the advisories of the vendor.
