@@ -1,0 +1,109 @@
+{
+    "config_registers": [
+        {
+            "address": "40020008",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SWSEL",
+                    "label": "System clock source",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "HSI",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSI 32.768 kHz",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSIDIV",
+                    "label": "HSI divider (HSI 48 MHz / HSIDIV)",
+                    "mask": "00003000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00003000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "AHBCLKDIV",
+                    "label": "AHB divider (HCLK)",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000030"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "APBCLKDIV",
+                    "label": "APB divider (PCLK)",
+                    "mask": "00000300",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000300"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCU_RCCFG",
+            "label": "Clock configuration register",
+            "unused": "FFFFCCCE"
+        }
+    ],
+    "core": "M0+",
+    "delay_src_path": "delays/m0+/__lib_delays.c",
+    "mcu": "G32F002W5",
+    "clock": "48"
+}

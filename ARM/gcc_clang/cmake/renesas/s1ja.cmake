@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^R7FS1JA782A01CBT$|^R7FS1JA783A01CFJ$|^R7FS1JA783A01CFM$|^R7FS1JA783A01CNE$|^R7FS1JA783A01CNF$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/renesas/s1ja/init_clock.c)
+endif()

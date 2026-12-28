@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^G32F401C8$|^G32F401K8$|^G32F401T8$|^G32M4115H8$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/g32f401/init_clock.c)
+endif()

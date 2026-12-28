@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^DA14585_00000AT2$|^DA14585_00000VV2$|^DA14586_00F02AT2$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/renesas/da1458x/init_clock.c)
+endif()

@@ -1,0 +1,3 @@
+if(${MCU_NAME} MATCHES "^HC32F4A2PIHB$|^HC32F4A2PITB$|^HC32F4A2RITB$|^HC32F4A2SIHB$|^HC32F4A2SITB$|^HC32F4A2TIHB$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/4)")
+endif()

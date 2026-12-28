@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^HC32F4A8PGHB$|^HC32F4A8PGTB$|^HC32F4A8PIHB$|^HC32F4A8PITB$|^HC32F4A8RGTB$|^HC32F4A8RITB$|^HC32F4A8SGHB$|^HC32F4A8SGTB$|^HC32F4A8SIHB$|^HC32F4A8SITB$|^HC32F4A8TIHB$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/hc32f4a/init_clock.c)
+endif()

@@ -1,0 +1,18 @@
+{
+    "def_file": "DA14592_01000O92.json",
+    "family_uid": "DA1459X",
+    "flash": "262144",
+    "icon": "images/mcu/renesas.png",
+    "max_speed": "64.000",
+    "name": "DA14592-01000O92",
+    "ram": "98304",
+    "sdk_config": "{\"MCU_NAME\": \"DA14592_01000O92\", \"CORE_NAME\": \"M33EF\", \"_MSDK_HAL_LOW_LEVEL_TARGET_\": \"mikroe\", \"_MSDK_ETH_PHY_CHIP_\": \"NULL\"}",
+    "necto_config": "",
+    "uid": "DA14592-01000O92",
+    "vendor": "Renesas",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_da1459x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_da1459x\"}"
+}

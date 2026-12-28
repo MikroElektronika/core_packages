@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^HC32A4A0PITI$|^HC32A4A0SITI$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/hc32f4a/init_clock.c)
+endif()

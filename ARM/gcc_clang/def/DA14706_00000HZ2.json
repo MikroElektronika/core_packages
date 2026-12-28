@@ -1,0 +1,173 @@
+{
+    "config_registers": [
+        {
+            "address": "50000000",
+            "default": "00000012",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLK_DIV",
+                    "label": "AHB and Cortex-M33 clock (HCLK) divider",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PCLK_DIV",
+                    "label": "Fast APB clock (PCLK) divider, from HCLK",
+                    "mask": "00000018",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000018"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "OQSPIF_DIV",
+                    "label": "Octa/Quad SPI flash controller clock divider",
+                    "mask": "00000C00",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000C00"
+                        }
+                    ]
+                }
+            ],
+            "key": "CRG_TOP_CLK_AMBA_REG",
+            "unused": "FFFFF3E0",
+            "label": "HCLK, PCLK, divider and clock gates"
+        },
+        {
+            "address": "50000014",
+            "default": "00002001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "SYS_CLK_SEL",
+                    "label": "System clock source",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "XTAL32M crystal oscillator 32 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "RCHS internal oscillator",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LP_CLK_SEL",
+                    "label": "Low power clock source",
+                    "mask": "0000000C",
+                    "settings": [
+                        {
+                            "label": "RCLP internal oscillator",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "RCX internal oscillator",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "XTAL32K crystal oscillator",
+                            "value": "00000008"
+                        }
+                    ]
+                }
+            ],
+            "key": "CRG_TOP_CLK_CTRL_REG",
+            "unused": "FFFFFFF0",
+            "label": "Clock control register"
+        },
+        {
+            "address": "50000044",
+            "default": "00180CBE",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00400000",
+                    "key": "RCHS_SPEED",
+                    "label": "High-speed internal oscillator (RCHS) frequency",
+                    "mask": "00C00000",
+                    "settings": [
+                        {
+                            "label": "32 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "96 MHz",
+                            "value": "00400000"
+                        },
+                        {
+                            "label": "64 MHz",
+                            "value": "00800000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CRG_TOP_CLK_RCHS_REG",
+            "unused": "FF3FFFFF",
+            "label": "High-speed RC oscillator register"
+        }
+    ],
+    "core": "M33EF",
+    "delay_src_path": "delays/m33ef/__lib_delays.c",
+    "mcu": "DA14706_00000HZ2",
+    "clock": "96"
+}

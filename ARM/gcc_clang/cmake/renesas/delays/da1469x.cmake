@@ -1,0 +1,3 @@
+if(${MCU_NAME} MATCHES "^DA14691_00000HQ2$|^DA14695_00000HQ2$|^DA14697_00000HR2$|^DA14697_10000HR2$|^DA14699_00000HR2$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/9)")
+endif()

@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^R7FS7G27G2A01CBD$|^R7FS7G27G2A01CBG$|^R7FS7G27G2A01CLK$|^R7FS7G27G3A01CFB$|^R7FS7G27G3A01CFC$|^R7FS7G27G3A01CFP$|^R7FS7G27H2A01CBD$|^R7FS7G27H2A01CBG$|^R7FS7G27H2A01CLK$|^R7FS7G27H3A01CFB$|^R7FS7G27H3A01CFC$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/renesas/s7g2/init_clock.c)
+endif()

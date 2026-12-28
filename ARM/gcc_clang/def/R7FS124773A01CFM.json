@@ -1,0 +1,561 @@
+{
+    "config_registers": [
+        {
+            "address": "00000404",
+            "default": "FFFFFFFF",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00002000",
+                    "key": "HOCOFRQ",
+                    "label": "High-speed on-chip oscillator (HOCO) frequency",
+                    "mask": "00007000",
+                    "settings": [
+                        {
+                            "label": "24 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "32 MHz",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "48 MHz",
+                            "value": "00004000"
+                        },
+                        {
+                            "label": "64 MHz",
+                            "value": "00005000"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_OFS1",
+            "unused": "FFFF8FFF",
+            "label": "Option function select register 1"
+        },
+        {
+            "address": "4001E020",
+            "default": "04000404",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "ICK",
+                    "label": "System clock (ICLK) divider",
+                    "mask": "07000000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "01000000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "03000000"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "04000000"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "05000000"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "06000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PCKB",
+                    "label": "Peripheral module clock B (PCLKB) divider",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000600"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PCKD",
+                    "label": "Peripheral module clock D (PCLKD) divider",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000006"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_SCKDIVCR",
+            "unused": "F8FFF8F8",
+            "label": "System clock division control register"
+        },
+        {
+            "address": "4001E026",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CKSEL",
+                    "label": "Clock source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "HOCO",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "MOCO",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "LOCO",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "Main clock oscillator",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "Sub-clock oscillator",
+                            "value": "00000004"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_SCKSCR",
+            "unused": "FFFFFFF8",
+            "label": "System clock source control register"
+        },
+        {
+            "address": "4001E032",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "MOSTP",
+                    "label": "Main clock oscillator",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Running",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Stopped",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_MOSCCR",
+            "unused": "FFFFFFFE",
+            "label": "Main clock oscillator control register"
+        },
+        {
+            "address": "4001E036",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCSTP",
+                    "label": "HOCO",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Running",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Stopped",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_HOCOCR",
+            "unused": "FFFFFFFE",
+            "label": "High-speed on-chip oscillator control register"
+        },
+        {
+            "address": "4001E038",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MCSTP",
+                    "label": "MOCO (8 MHz)",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Running",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Stopped",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_MOCOCR",
+            "unused": "FFFFFFFE",
+            "label": "Middle-speed on-chip oscillator control register"
+        },
+        {
+            "address": "4001E03E",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CKOSEL",
+                    "label": "Clock output (CLKOUT) source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "HOCO",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "MOCO",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "LOCO",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "Main clock oscillator",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "Sub-clock oscillator",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CKODIV",
+                    "label": "Clock output (CLKOUT) divider",
+                    "mask": "00000070",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "00000070"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CKOEN",
+                    "label": "Clock output (CLKOUT)",
+                    "mask": "00000080",
+                    "settings": [
+                        {
+                            "label": "Clock output off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Clock output on",
+                            "value": "00000080"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_CKOCR",
+            "unused": "FFFFFF08",
+            "label": "Clock out control register"
+        },
+        {
+            "address": "4001E0A2",
+            "default": "00000005",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000009",
+                    "key": "MSTS",
+                    "label": "Main clock oscillator stabilization wait",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "2 cycles of the 8 MHz MOCO",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "1024 cycles of the 8 MHz MOCO",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "2048 cycles of the 8 MHz MOCO",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "4096 cycles of the 8 MHz MOCO",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "8192 cycles of the 8 MHz MOCO",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "16384 cycles of the 8 MHz MOCO",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "32768 cycles of the 8 MHz MOCO",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "65536 cycles of the 8 MHz MOCO",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "131072 cycles of the 8 MHz MOCO",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "262144 cycles of the 8 MHz MOCO",
+                            "value": "00000009"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_MOSCWTCR",
+            "unused": "FFFFFFF0",
+            "label": "Main clock oscillator wait control register"
+        },
+        {
+            "address": "4001E413",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MODRV",
+                    "label": "Main clock oscillator drive capability",
+                    "mask": "00000008",
+                    "settings": [
+                        {
+                            "label": "10 MHz to 20 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "1 MHz to 10 MHz",
+                            "value": "00000008"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MOSEL",
+                    "label": "Main clock oscillator input",
+                    "mask": "00000040",
+                    "settings": [
+                        {
+                            "label": "Resonator",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External clock",
+                            "value": "00000040"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_MOMCR",
+            "unused": "FFFFFFB7",
+            "label": "Main clock oscillator mode control register"
+        },
+        {
+            "address": "4001E480",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "SOSTP",
+                    "label": "Sub-clock oscillator",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Running",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Stopped",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_SOSCCR",
+            "unused": "FFFFFFFE",
+            "label": "Sub-clock oscillator control register"
+        },
+        {
+            "address": "4001E481",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SODRV",
+                    "label": "Sub-clock oscillator drive capability",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "Normal mode",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Low power mode 1",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "Low power mode 2",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "Low power mode 3",
+                            "value": "00000003"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_SOMCR",
+            "unused": "FFFFFFFC",
+            "label": "Sub-clock oscillator mode control register"
+        },
+        {
+            "address": "4001E490",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LCSTP",
+                    "label": "LOCO (32.768 kHz)",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Running",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Stopped",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_LOCOCR",
+            "unused": "FFFFFFFE",
+            "label": "Low-speed on-chip oscillator control register"
+        }
+    ],
+    "core": "M0+",
+    "delay_src_path": "delays/m0+/__lib_delays.c",
+    "mcu": "R7FS124773A01CFM",
+    "clock": "32"
+}
