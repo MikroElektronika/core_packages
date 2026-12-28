@@ -53,6 +53,7 @@ jobs:
           ES_INDEX_TEST: ${{ secrets.ES_INDEX_TEST }}
           ES_INDEX_EXPERIMENTAL: ${{ secrets.ES_INDEX_EXPERIMENTAL }}
           ES_INDEX_LIVE: ${{ secrets.ES_INDEX_LIVE }}
+          RELEASES_SPREADSHEET: ${{ secrets.RELEASES_SPREADSHEET }}
         run: |
           if [[ ${{ github.event.inputs.select_index }} == "Live" ]]; then
             echo "Indexing to Live."

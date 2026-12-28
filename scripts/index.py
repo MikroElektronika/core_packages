@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import support as support
 import read_microchip_index as MCHP
 import mattermost_message
+from classes.release_plan import ReleasePlan
 
 from packaging.version import Version
 
@@ -223,7 +224,7 @@ def hash_directory_contents(directory):
 def fetch_current_indexed_packages(es : Elasticsearch, index_name):
     # Search query to use
     query_search = {
-        "size": 5000,
+        "size": 10000,
         "query": {
             "match_all": {}
         }
@@ -314,13 +315,14 @@ def file_doc(asset, name, display_name, doc_type):
         'gh_package_name': f"{name}.json"
     }
 
-def plan_release_indexing(index_name, indexed_items, metadata_content, releases_by_tag, release_tags, mcu_check_list, token, force, keep_previous_date, published_at):
+def plan_release_indexing(index_name, indexed_items, metadata_content, releases_by_tag, release_tags, mcu_check_list, token, force, keep_previous_date, published_at, release_plan=None):
     '''
     Documents of one index that need (re)indexing, plus how many indexable packages each release holds:
     ([(doc id, doc, "NEW"/"UPDATE", previous version, release tag)], {release tag: package count}).
     An MCU package is planned when it is not indexed yet, its hash differs from the indexed one or its
     version moved; clocks/schemas when the indexed document points to another upload of the file.
     Everything is planned with force; keep_previous_date re-plans indexed packages with their old dates.
+    release_plan (Live index only) sets the release date and hidden flag of the MCU packages.
     '''
     indexed_by_name = {item['name']: item for item in indexed_items}
     plan = []
@@ -395,9 +397,14 @@ def plan_release_indexing(index_name, indexed_items, metadata_content, releases_
             # If requested to keep previous date, only update the hash value (and align the version)
             if keep_previous_date and indexed:
                 doc = {**indexed, 'hash': current_hash, 'version': version}
+            elif release_plan:
+                release_plan.apply(doc, indexed)
             status = 'ALIGN' if align_only else ('UPDATE' if indexed else 'NEW')
             plan.append((name, doc, status, indexed.get('version') if indexed else None, release_tag))
     return plan, release_package_counts
+
+def is_live_index(index_name):
+    return bool(index_name) and index_name == os.environ.get('ES_INDEX_LIVE')
 
 def message_lines(plan, release_package_counts, keep_previous_date):
     '''
@@ -422,10 +429,11 @@ def message_lines(plan, release_package_counts, keep_previous_date):
     return lines
 
 # Function to index release details into Elasticsearch
-def index_release_to_elasticsearch(es : Elasticsearch, index_names, release_details, token, repo, force, keep_previous_date=False, dry_run=False):
+def index_release_to_elasticsearch(es : Elasticsearch, index_names, release_details, token, repo, force, keep_previous_date=False, dry_run=False, release_plan=None):
     '''
     Plans, for every index, the documents that changed and indexes only those. With dry_run nothing
     is indexed. Either way message.md (MATTERMOST_CORE_PACKAGES_INFO) lists the planned/indexed packages.
+    release_plan is applied to the Live index only, all packages are visible in Test and Experimental.
     '''
     # Metadata of the release (and of the previous one, when there is one)
     metadata_content = []
@@ -456,8 +464,9 @@ def index_release_to_elasticsearch(es : Elasticsearch, index_names, release_deta
 
     for index_name in index_names:
         indexed_items = fetch_current_indexed_packages(es, index_name)
+        index_release_plan = release_plan if is_live_index(index_name) else None
         plan, release_package_counts = plan_release_indexing(index_name, indexed_items, metadata_content, releases_by_tag, release_tags,
-                                     mcu_check_list, token, force, keep_previous_date, published_at)
+                                     mcu_check_list, token, force, keep_previous_date, published_at, index_release_plan)
         label = mattermost_message.index_label(index_name)
         print(f'\033[94m{label}: {len(plan)} package(s) to index\033[0m')
 
@@ -479,7 +488,17 @@ def index_release_to_elasticsearch(es : Elasticsearch, index_names, release_deta
             if previous_version != doc.get('version'):
                 print(f"\033[95mVersion for asset {doc_id} has been updated from {previous_version} to {doc.get('version')}\033[0m")
 
-        mattermost_message.add_section(label, message_lines(plan, release_package_counts, keep_previous_date),
+        lines = message_lines(plan, release_package_counts, keep_previous_date)
+        if index_release_plan:
+            for doc_id, doc, status, _, _ in plan:
+                if 'mcu' == doc['type']:
+                    print(f"{status} {doc_id}: {'hidden until' if doc['hidden'] else 'visible, released'} {doc['published_at'][:10]}")
+            for warning in index_release_plan.warnings:
+                print(f'{support.Colors.WARNING}{warning}{support.Colors.ENDC}')
+            hidden = sum(1 for _, doc, _, _, _ in plan if 'mcu' == doc['type'] and doc['hidden'])
+            if hidden:
+                lines.append(f'- {hidden} of these packages are not released yet, they stay hidden in NECTO until their planned date')
+        mattermost_message.add_section(label, lines,
                                        dry_run=dry_run, release_tag=release_details[0]['tag_name'])
 
 
@@ -626,6 +645,15 @@ if __name__ == '__main__':
         time.sleep(1)
 
     index_names = [name for name in args.select_index.split('|') if name]
+
+    # Read before anything is written: without it unreleased packages would become visible in Live
+    release_plan = None
+    if any(is_live_index(name) for name in index_names):
+        if os.environ.get('RELEASES_SPREADSHEET'):
+            release_plan = ReleasePlan.load(os.environ['RELEASES_SPREADSHEET'])
+        elif not args.dry_run:
+            raise ValueError('RELEASES_SPREADSHEET is not set - it is required for indexing to Live!')
+
     release_details = fetch_release_details(args.repo, args.token, args.release_version)
 
     microchip_packs = {}
@@ -642,7 +670,7 @@ if __name__ == '__main__':
         es, index_names,
         release_details,
         args.token, args.repo, args.force_index,
-        args.keep_previous_dates, args.dry_run
+        args.keep_previous_dates, args.dry_run, release_plan
     )
 
     # Microchip device family packs are reported only when there are already package changes to report
