@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CYPD6129-52LQXI$|^CYPD6129-52LQXIT$|^CYPD6139-52LQXIT$|^CYPD6229-52LQXI$|^CYPD6229-52LQXIT$|^CYPD6239-52LQXIT$|^CYPD8129-52LQXIT$|^CYPD8139-52LQXIT$|^CYPD8229-52LQXIT$|^CYPD8239-52LQXIT$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/ccg6df/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/ccg6df/thirdparty/ccg6df)
+    set(${thirdpartyInstall} ccg6df/thirdparty/ccg6df PARENT_SCOPE)
+endif()

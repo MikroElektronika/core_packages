@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CYPM1011-24LQXI$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/pmg1s0/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/pmg1s0/thirdparty/pmg1s0)
+    set(${thirdpartyInstall} pmg1s0/thirdparty/pmg1s0 PARENT_SCOPE)
+endif()

@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^LAN9255ZMX018$|^LAN9255ZMX019$|^LAN9255ZMX020$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/pic32/lan9255/init_clock.c)
+    list(APPEND local_dir_install system/src/pic32/lan9255/thirdparty/lan9255)
+    set(${thirdpartyInstall} lan9255/thirdparty/lan9255 PARENT_SCOPE)
+endif()

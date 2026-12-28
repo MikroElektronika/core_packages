@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^MEC1547K_D0_SZ$|^MEC1551K_B0_SZ$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/pic32/mec154x_155x/init_clock.c)
+    list(APPEND local_dir_install system/src/pic32/mec154x_155x/thirdparty/mec154x_155x)
+    set(${thirdpartyInstall} mec154x_155x/thirdparty/mec154x_155x PARENT_SCOPE)
+endif()

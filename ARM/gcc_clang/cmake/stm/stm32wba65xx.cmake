@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^STM32WBA65CG$|^STM32WBA65CI$|^STM32WBA65MG$|^STM32WBA65MI$|^STM32WBA65PG$|^STM32WBA65PI$|^STM32WBA65RG$|^STM32WBA65RI$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/stm32wbaxx/init_clock.c)
+endif()

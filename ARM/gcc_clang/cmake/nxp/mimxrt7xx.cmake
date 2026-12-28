@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^MIMXRT735SGAWBR$|^MIMXRT735SGFOB$|^MIMXRT735SVGAWBR$|^MIMXRT735SVGFOB$|^MIMXRT758SGAWBR$|^MIMXRT758SGFOB$|^MIMXRT758SVGAWBR$|^MIMXRT758SVGFOB$|^MIMXRT798SGAWBR$|^MIMXRT798SGFOB$|^MIMXRT798SGVKB$|^MIMXRT798SVGAWBR$|^MIMXRT798SVGFOB$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${CORE_DIR}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${CORE_DIR}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/imxrt7xx/init_clock.c)
+endif()

@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^S32K142WAT0MLF$|^S32K142WAT0MLH$|^S32K142WAT0WLF$|^S32K142WAT0WLH$|^S32K142WFT0MLF$|^S32K142WFT0MLH$|^S32K142WFT0WLF$|^S32K142WFT0WLH$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/s32k1xx/init_clock.c)
+endif()

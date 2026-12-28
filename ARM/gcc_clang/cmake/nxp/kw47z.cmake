@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^KW47Z42082AFTB$|^KW47Z42092AFTB$|^KW47Z420B2AFTB$|^KW47Z420B3AFTB$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/mcxw7x/init_clock.c)
+endif()

@@ -1,0 +1,18 @@
+{
+    "def_file": "WBZ451H.json",
+    "family_uid": "PIC32CX",
+    "flash": "1048576",
+    "icon": "images/mcu/microchip.png",
+    "max_speed": "64.000",
+    "name": "WBZ451H",
+    "ram": "131072",
+    "sdk_config": "{\"MCU_NAME\":\"WBZ451H\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "WBZ451H",
+    "vendor": "Microchip",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_wbz45\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_wbz45\"}"
+}

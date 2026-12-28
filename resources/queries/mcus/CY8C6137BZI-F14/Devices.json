@@ -1,0 +1,18 @@
+{
+    "def_file": "CY8C6137BZI-F14.json",
+    "family_uid": "PSoC 61",
+    "flash": "1048576",
+    "icon": "images/mcu/infineon.png",
+    "max_speed": "150.000",
+    "name": "CY8C6137BZI-F14",
+    "ram": "294912",
+    "sdk_config": "{\"MCU_NAME\":\"CY8C6137BZI-F14\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "CY8C6137BZI-F14",
+    "vendor": "Infineon",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_psoc61x6_x7\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_psoc61x6_x7\"}"
+}

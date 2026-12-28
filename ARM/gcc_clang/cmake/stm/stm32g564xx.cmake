@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^STM32G564CB$|^STM32G564CC$|^STM32G564CE$|^STM32G564HB$|^STM32G564HC$|^STM32G564HE$|^STM32G564MB$|^STM32G564MC$|^STM32G564ME$|^STM32G564PB$|^STM32G564PC$|^STM32G564PE$|^STM32G564QB$|^STM32G564QC$|^STM32G564QE$|^STM32G564RB$|^STM32G564RC$|^STM32G564RE$|^STM32G564VB$|^STM32G564VC$|^STM32G564VE$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/stm32g5xx/init_clock.c)
+endif()

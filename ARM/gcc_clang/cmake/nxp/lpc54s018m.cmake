@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^LPC54S018J2MET180$|^LPC54S018J4MET180$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/lpc540xx/init_clock.c)
+endif()

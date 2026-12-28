@@ -1,0 +1,277 @@
+{
+    "config_registers": [
+        {
+            "address": "400BFF2C",
+            "default": "00000019",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000035",
+                    "key": "FREQ",
+                    "label": "IMO frequency",
+                    "mask": "0000003F",
+                    "settings": [
+                        {
+                            "label": "3 MHz",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "4 MHz",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "5 MHz",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "6 MHz",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "7 MHz",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "8 MHz",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "9 MHz",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "10 MHz",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "11 MHz",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "12 MHz",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "13 MHz",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "14 MHz",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "15 MHz",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "16 MHz",
+                            "value": "00000011"
+                        },
+                        {
+                            "label": "17 MHz",
+                            "value": "00000012"
+                        },
+                        {
+                            "label": "18 MHz",
+                            "value": "00000013"
+                        },
+                        {
+                            "label": "19 MHz",
+                            "value": "00000014"
+                        },
+                        {
+                            "label": "20 MHz",
+                            "value": "00000015"
+                        },
+                        {
+                            "label": "21 MHz",
+                            "value": "00000016"
+                        },
+                        {
+                            "label": "22 MHz",
+                            "value": "00000017"
+                        },
+                        {
+                            "label": "23 MHz",
+                            "value": "00000018"
+                        },
+                        {
+                            "label": "24 MHz",
+                            "value": "00000019"
+                        },
+                        {
+                            "label": "25 MHz",
+                            "value": "0000001B"
+                        },
+                        {
+                            "label": "26 MHz",
+                            "value": "0000001C"
+                        },
+                        {
+                            "label": "27 MHz",
+                            "value": "0000001D"
+                        },
+                        {
+                            "label": "28 MHz",
+                            "value": "0000001E"
+                        },
+                        {
+                            "label": "29 MHz",
+                            "value": "0000001F"
+                        },
+                        {
+                            "label": "30 MHz",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "31 MHz",
+                            "value": "00000021"
+                        },
+                        {
+                            "label": "32 MHz",
+                            "value": "00000022"
+                        },
+                        {
+                            "label": "33 MHz",
+                            "value": "00000023"
+                        },
+                        {
+                            "label": "34 MHz",
+                            "value": "00000025"
+                        },
+                        {
+                            "label": "35 MHz",
+                            "value": "00000026"
+                        },
+                        {
+                            "label": "36 MHz",
+                            "value": "00000027"
+                        },
+                        {
+                            "label": "37 MHz",
+                            "value": "00000028"
+                        },
+                        {
+                            "label": "38 MHz",
+                            "value": "00000029"
+                        },
+                        {
+                            "label": "39 MHz",
+                            "value": "0000002A"
+                        },
+                        {
+                            "label": "40 MHz",
+                            "value": "0000002B"
+                        },
+                        {
+                            "label": "41 MHz",
+                            "value": "0000002E"
+                        },
+                        {
+                            "label": "42 MHz",
+                            "value": "0000002F"
+                        },
+                        {
+                            "label": "43 MHz",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "44 MHz",
+                            "value": "00000031"
+                        },
+                        {
+                            "label": "45 MHz",
+                            "value": "00000032"
+                        },
+                        {
+                            "label": "46 MHz",
+                            "value": "00000033"
+                        },
+                        {
+                            "label": "47 MHz",
+                            "value": "00000034"
+                        },
+                        {
+                            "label": "48 MHz",
+                            "value": "00000035"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_IMO_TRIM2",
+            "unused": "FFFFFFC0",
+            "label": "IMO frequency"
+        },
+        {
+            "address": "400B0100",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DIRECT_SEL",
+                    "label": "HFCLK source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "IMO (internal oscillator)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "EXTCLK (external clock on P0.6)",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SYSCLK_DIV",
+                    "label": "SYSCLK (CPU) divider",
+                    "mask": "00380000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00100000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00180000"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00200000"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00280000"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00300000"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "00380000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_SELECT",
+            "unused": "FFC7FFF8",
+            "label": "HFCLK / SYSCLK"
+        }
+    ],
+    "core": "M0",
+    "delay_src_path": "delays/m0/__lib_delays.c",
+    "mcu": "CY8C4244AXQ-443",
+    "clock": "48"
+}

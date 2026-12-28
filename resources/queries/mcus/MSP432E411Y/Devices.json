@@ -1,0 +1,18 @@
+{
+    "def_file": "MSP432E411Y.json",
+    "family_uid": "MSP432E411Y",
+    "flash": "1048576",
+    "icon": "images/mcu/ti.png",
+    "max_speed": "120.000",
+    "name": "MSP432E411Y",
+    "ram": "262144",
+    "sdk_config": "{\"MCU_NAME\":\"MSP432E411Y\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "MSP432E411Y",
+    "vendor": "Texas Instruments",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_msp432e4\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_msp432e4\"}"
+}

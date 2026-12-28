@@ -1,0 +1,101 @@
+{
+    "config_registers": [
+        {
+            "address": "40201534",
+            "default": "00020001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "0000007D",
+                    "key": "FLL_REF_DIV",
+                    "label": "FLL output (from the 48 MHz IHO)",
+                    "mask": "00001FFF",
+                    "settings": [
+                        {
+                            "label": "96 MHz",
+                            "value": "0000007D"
+                        },
+                        {
+                            "label": "80 MHz",
+                            "value": "00000096"
+                        },
+                        {
+                            "label": "75 MHz",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "72 MHz",
+                            "value": "000000A7"
+                        },
+                        {
+                            "label": "60 MHz",
+                            "value": "000000C8"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_FLL_CONFIG2",
+            "unused": "FFFFE000",
+            "label": "FLL Configuration Register 2"
+        },
+        {
+            "address": "40201240",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "ROOT_MUX",
+                    "label": "CLK_HF0 source",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "FLL",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "IHO (48 MHz)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "IMO (8 MHz)",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "ROOT_DIV",
+                    "label": "CLK_HF0 divider",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "Divided by 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Divided by 2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "Divided by 4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "Divided by 8",
+                            "value": "00000030"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_ROOT_SELECT0",
+            "unused": "FFFFFFC0",
+            "label": "Clock Root Select Register 0"
+        }
+    ],
+    "core": "M33",
+    "delay_src_path": "delays/m33/__lib_delays.c",
+    "mcu": "CYW20829B1000",
+    "clock": "96"
+}

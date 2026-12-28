@@ -1,0 +1,18 @@
+{
+    "def_file": "MEC1743Q_B0_SZ.json",
+    "family_uid": "MEC17",
+    "flash": "425984",
+    "icon": "images/mcu/microchip.png",
+    "max_speed": "96.000",
+    "name": "MEC1743Q-B0-SZ",
+    "ram": "61440",
+    "sdk_config": "{\"MCU_NAME\":\"MEC1743Q_B0_SZ\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "MEC1743Q-B0-SZ",
+    "vendor": "Microchip",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_mec174x_175x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_mec174x_175x\"}"
+}

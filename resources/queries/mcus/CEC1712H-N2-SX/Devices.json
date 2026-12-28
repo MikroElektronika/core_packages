@@ -1,0 +1,18 @@
+{
+    "def_file": "CEC1712H_N2_SX.json",
+    "family_uid": "CEC",
+    "flash": "229376",
+    "icon": "images/mcu/microchip.png",
+    "max_speed": "48.000",
+    "name": "CEC1712H-N2-SX",
+    "ram": "32768",
+    "sdk_config": "{\"MCU_NAME\":\"CEC1712H_N2_SX\",\"CORE_NAME\":\"M4DSP\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "CEC1712H-N2-SX",
+    "vendor": "Microchip",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_cec1712\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_cec1712\"}"
+}

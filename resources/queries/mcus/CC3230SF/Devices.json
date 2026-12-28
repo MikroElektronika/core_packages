@@ -1,0 +1,18 @@
+{
+    "def_file": "CC3230SF.json",
+    "family_uid": "CC3230SF",
+    "flash": "1046528",
+    "icon": "images/mcu/ti.png",
+    "max_speed": "80.000",
+    "name": "CC3230SF",
+    "ram": "262144",
+    "sdk_config": "{\"MCU_NAME\":\"CC3230SF\",\"CORE_NAME\":\"M4DSP\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "CC3230SF",
+    "vendor": "Texas Instruments",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_cc32xx\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_cc32xx\"}"
+}

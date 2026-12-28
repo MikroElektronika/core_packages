@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^ATSAM3U1CA$|^ATSAM3U1CB$|^ATSAM3U1EA$|^ATSAM3U1EB$|^ATSAM3U2CA$|^ATSAM3U2EA$|^ATSAM3U4CA$|^ATSAM3U4EA$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/sam/atsam3u/init_clock.c)
+    list(APPEND local_dir_install system/src/sam/atsam3u/thirdparty/atsam3u)
+    set(${thirdpartyInstall} atsam3u/thirdparty/atsam3u PARENT_SCOPE)
+endif()

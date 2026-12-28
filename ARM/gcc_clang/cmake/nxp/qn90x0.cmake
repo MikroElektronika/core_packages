@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^QN9030HN$|^QN9030THN$|^QN9090HN$|^QN9090THN$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/k32w0/init_clock.c)
+endif()

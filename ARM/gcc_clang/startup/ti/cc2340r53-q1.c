@@ -1,0 +1,186 @@
+/****************************************************************************
+**
+** Copyright (C) 2024 MikroElektronika d.o.o.
+** Contact: https://www.mikroe.com/contact
+**
+** This file is part of the mikroSDK package
+**
+** Commercial License Usage
+**
+** Licensees holding valid commercial NECTO compilers AI licenses may use this
+** file in accordance with the commercial license agreement provided with the
+** Software or, alternatively, in accordance with the terms contained in
+** a written agreement between you and The MikroElektronika Company.
+** For licensing terms and conditions see
+** https://www.mikroe.com/legal/software-license-agreement.
+** For further information use the contact form at
+** https://www.mikroe.com/contact.
+**
+**
+** GNU Lesser General Public License Usage
+**
+** Alternatively, this file may be used for
+** non-commercial projects under the terms of the GNU Lesser
+** General Public License version 3 as published by the Free Software
+** Foundation: https://www.gnu.org/licenses/lgpl-3.0.html.
+**
+** The above copyright notice and this permission notice shall be
+** included in all copies or substantial portions of the Software.
+**
+** THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+** EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+** OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+** IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+** DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+** OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
+** OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+**
+****************************************************************************/
+/*!
+ * @file  cc2340r53-q1.c
+ * @brief CC2340R53-Q1 startup code and vector table.
+ *        Vector table and boot order from the Texas Instruments SDK (startup_gcc.c).
+ */
+
+#include <stdint.h>
+
+typedef void ( *vector_t )( void );
+
+extern uint32_t __StackTop;
+extern uint32_t __etext, __data_start__, __data_end__;
+extern uint32_t __ramfunc_load__, __ramfunc_start__, __ramfunc_end__;
+extern uint32_t __bss_start__, __bss_end__;
+
+extern int main( void );
+extern void SystemInit( void );
+extern void __libc_init_array( void );
+
+void Reset_Handler( void );
+void Default_Handler( void );
+
+void ADC0IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void AESIntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void CPUIRQ0IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void CPUIRQ16IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void CPUIRQ1IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void CPUIRQ2IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void CPUIRQ3IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void CPUIRQ4IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void GPIOIntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void HardFault_Handler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void I2C0IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void LGPT0IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void LGPT1IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void LGPT2IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void LGPT3IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void LRF0IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void LRF1IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void NMI_Handler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void PendSV_Handler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void SPI0IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void SVC_Handler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void SysTick_Handler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void UART0IntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+void uDMAIntHandler( void ) __attribute__(( weak, alias( "Default_Handler" ) ));
+
+/* Factory trim of the device. */
+extern void SetupTrimDevice( void );
+
+__attribute__(( used, section( ".isr_vector" ) ))
+const vector_t __isr_vector[ 35 ] = {
+    ( vector_t )&__StackTop,
+    Reset_Handler,
+    NMI_Handler,
+    HardFault_Handler,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    SVC_Handler,
+    0,
+    0,
+    PendSV_Handler,
+    SysTick_Handler,
+    CPUIRQ0IntHandler,                          // IRQ 0
+    CPUIRQ1IntHandler,                          // IRQ 1
+    CPUIRQ2IntHandler,                          // IRQ 2
+    CPUIRQ3IntHandler,                          // IRQ 3
+    CPUIRQ4IntHandler,                          // IRQ 4
+    GPIOIntHandler,                             // IRQ 5
+    LRF0IntHandler,                             // IRQ 6
+    LRF1IntHandler,                             // IRQ 7
+    uDMAIntHandler,                             // IRQ 8
+    AESIntHandler,                              // IRQ 9
+    SPI0IntHandler,                             // IRQ 10
+    UART0IntHandler,                            // IRQ 11
+    I2C0IntHandler,                             // IRQ 12
+    LGPT0IntHandler,                            // IRQ 13
+    LGPT1IntHandler,                            // IRQ 14
+    ADC0IntHandler,                             // IRQ 15
+    CPUIRQ16IntHandler,                         // IRQ 16
+    LGPT2IntHandler,                            // IRQ 17
+    LGPT3IntHandler,                            // IRQ 18
+};
+
+/* Runs on the fresh stack, before .data and .bss are valid: no global variables until they are set up. */
+__attribute__(( used, noreturn, noinline )) static void reset_c( void )
+{
+    uint32_t *source;
+    uint32_t *destination;
+
+    // The factory trim has to run before anything else, as in the vendor start-up code.
+    SetupTrimDevice();
+
+    source = &__etext;
+    for ( destination = &__data_start__; destination < &__data_end__; ) {
+        *destination++ = *source++;
+    }
+
+    source = &__ramfunc_load__;
+    for ( destination = &__ramfunc_start__; destination < &__ramfunc_end__; ) {
+        *destination++ = *source++;
+    }
+
+    for ( destination = &__bss_start__; destination < &__bss_end__; ) {
+        *destination++ = 0;
+    }
+
+    SystemInit();
+    __libc_init_array();
+    main();
+
+    for ( ;; ) {
+    }
+}
+
+__attribute__(( naked, noreturn, used )) void Reset_Handler( void )
+{
+    __asm volatile (
+        ".syntax unified \n"
+        "cpsid i \n"
+        "ldr r0, =__StackTop \n"
+        "msr msp, r0 \n"
+        "cpsie i \n"
+        "bl reset_c \n"
+        ".ltorg \n"
+    );
+}
+
+void Default_Handler( void )
+{
+    for ( ;; ) {
+    }
+}
+
+void _init( void ) __attribute__(( weak ));
+void _init( void )
+{
+}
+
+void _fini( void ) __attribute__(( weak ));
+void _fini( void )
+{
+}

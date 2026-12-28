@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^WLR089U0$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/pic32/wlr089/init_clock.c)
+    list(APPEND local_dir_install system/src/pic32/wlr089/thirdparty/wlr089)
+    set(${thirdpartyInstall} wlr089/thirdparty/wlr089 PARENT_SCOPE)
+endif()

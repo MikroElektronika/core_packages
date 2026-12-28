@@ -1,0 +1,3 @@
+if(${MCU_NAME} MATCHES "^STM32G554CE$|^STM32G554HE$|^STM32G554ME$|^STM32G554PE$|^STM32G554QE$|^STM32G554RE$|^STM32G554VE$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000/17)")
+endif()

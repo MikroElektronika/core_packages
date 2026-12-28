@@ -1,0 +1,34 @@
+{
+    "config_registers": [
+        {
+            "address": "40000404",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "SYSTEM_SOURCE_SELECT",
+                    "label": "System clock source",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "48 MHz: internal relaxation oscillator (RO) / 2",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "96 MHz: internal relaxation oscillator (RO)",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLKMAN_CLK_CTRL",
+            "unused": "FFFFFFFC",
+            "label": "System Clock Control Register"
+        }
+    ],
+    "core": "M4EF",
+    "delay_src_path": "delays/m4ef/__lib_delays.c",
+    "mcu": "MAX32620",
+    "clock": "96"
+}

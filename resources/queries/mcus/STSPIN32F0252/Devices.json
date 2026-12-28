@@ -1,0 +1,18 @@
+{
+    "def_file": "STSPIN32F0252.json",
+    "family_uid": "STM32",
+    "flash": "32768",
+    "icon": "images/mcu/stm32.png",
+    "max_speed": "48.000",
+    "name": "STSPIN32F0252",
+    "ram": "4096",
+    "sdk_config": "{\"MCU_NAME\":\"STSPIN32F0252\",\"CORE_NAME\":\"M0\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "STSPIN32F0252",
+    "vendor": "STMicroelectronics",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_stspin32f0\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_stspin32f0\"}"
+}

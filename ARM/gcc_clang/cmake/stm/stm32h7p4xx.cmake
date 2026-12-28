@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^STM32H7P4IG$|^STM32H7P4II$|^STM32H7P4QG$|^STM32H7P4QI$|^STM32H7P4VG$|^STM32H7P4VI$|^STM32H7P4ZG$|^STM32H7P4ZI$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/stm32h7pxx/init_clock.c)
+endif()

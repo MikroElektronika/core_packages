@@ -1,0 +1,18 @@
+{
+    "def_file": "CC2538SF23.json",
+    "family_uid": "CC2538SF23",
+    "flash": "262100",
+    "icon": "images/mcu/ti.png",
+    "max_speed": "32.000",
+    "name": "CC2538SF23",
+    "ram": "32768",
+    "sdk_config": "{\"MCU_NAME\":\"CC2538SF23\",\"CORE_NAME\":\"M3\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "CC2538SF23",
+    "vendor": "Texas Instruments",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_cc2538\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_cc2538\"}"
+}

@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CY8C6116BZI-F54$|^CY8C6117BZI-F34$|^CY8C6117FDI-F02$|^CY8C6117WI-F34$|^CY8C6136BZI-F14$|^CY8C6136BZI-F34$|^CY8C6136FDI-F42$|^CY8C6136FTI-F42$|^CY8C6137BZI-F14$|^CY8C6137BZI-F34$|^CY8C6137BZI-F54$|^CY8C6137FDI-F02$|^CY8C6137WI-F54$|^CY8C6146BTI-F54$|^CY8C6147BTI-F54$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/psoc6_01/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/psoc6_01/thirdparty/psoc6_01)
+    set(${thirdpartyInstall} psoc6_01/thirdparty/psoc6_01 PARENT_SCOPE)
+endif()

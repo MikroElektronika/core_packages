@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^MK70FN1M0VMJ12$|^MK70FN1M0VMJ15$|^MK70FX512VMJ12$|^MK70FX512VMJ15$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/kinetis_k_fei/init_clock.c)
+endif()

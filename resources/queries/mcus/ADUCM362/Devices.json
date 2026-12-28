@@ -1,0 +1,18 @@
+{
+    "def_file": "ADUCM362.json",
+    "family_uid": "ADUCM362",
+    "flash": "262128",
+    "icon": "images/mcu/ad.png",
+    "max_speed": "16.000",
+    "name": "ADUCM362",
+    "ram": "24576",
+    "sdk_config": "{\"MCU_NAME\":\"ADUCM362\",\"CORE_NAME\":\"M3\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "ADUCM362",
+    "vendor": "Analog Devices",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_aducm36x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_aducm36x\"}"
+}

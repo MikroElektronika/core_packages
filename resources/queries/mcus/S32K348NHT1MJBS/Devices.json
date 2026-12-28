@@ -1,0 +1,18 @@
+{
+    "def_file": "S32K348NHT1MJBS.json",
+    "family_uid": "S32K_SERIES",
+    "flash": "8208384",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "240.000",
+    "name": "S32K348NHT1MJBS",
+    "ram": "1179648",
+    "sdk_config": "{\"MCU_NAME\":\"S32K348NHT1MJBS\",\"CORE_NAME\":\"M7\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "S32K348NHT1MJBS",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_s32k348\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_s32k348\"}"
+}

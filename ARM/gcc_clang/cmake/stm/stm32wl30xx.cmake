@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^STM32WL30K8$|^STM32WL30KB$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/stm32wl3xx/init_clock.c)
+endif()

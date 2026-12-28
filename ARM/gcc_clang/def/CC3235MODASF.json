@@ -1,0 +1,7 @@
+{
+    "config_registers": [],
+    "core": "M4DSP",
+    "delay_src_path": "delays/m4dsp/__lib_delays.c",
+    "mcu": "CC3235MODASF",
+    "clock": "80"
+}

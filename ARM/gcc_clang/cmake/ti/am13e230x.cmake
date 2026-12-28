@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^AM13E23017$|^AM13E23018$|^AM13E23019$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/am13e230x/init_clock.c)
+    list(APPEND local_dir_install system/src/${vendor}/am13e230x/thirdparty/hw/)
+    set(${thirdpartyInstall} am13e230x/thirdparty PARENT_SCOPE)
+endif()

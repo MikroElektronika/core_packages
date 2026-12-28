@@ -41,6 +41,7 @@
 
 #include <stdint.h>
 #include "core_header.h"
+#include "mcu.h"
 
 /*
  * NXP Kinetis KE04 / KE06 (MKE04Z8 - MKE04Z128, MKE06Z64 / MKE06Z128) clock initialization (generated for MikroE implementation, gen_syscon).
@@ -60,10 +61,7 @@
 #define ICS_C1                 (*(volatile uint8_t *)0x40064000UL)
 #define ICS_C2                 (*(volatile uint8_t *)0x40064001UL)
 #define ICS_S                  (*(volatile uint8_t *)0x40064004UL)
-#define SIM_CLKDIV             (*(volatile uint32_t *)0x40048024UL)
 
-#define WDOG_CS1_EN            (0x80U)
-#define WDOG_CS1_UPDATE        (0x20U)
 #define WDOG_UPDATE_KEY1       (0x20C5U)
 #define WDOG_UPDATE_KEY2       (0x28D9U)
 #define ICS_C1_CLKS_Msk        (0xC0U)
@@ -85,11 +83,12 @@ void SystemInit(void)
     WDOG_CNT = WDOG_UPDATE_KEY1;
     WDOG_CNT = WDOG_UPDATE_KEY2;
     WDOG_TOVAL = 0xFFFFU;
-    WDOG_CS1 = (uint8_t)((WDOG_CS1 & (uint8_t)~WDOG_CS1_EN) | WDOG_CS1_UPDATE);
+    WDOG_CS1 = (uint8_t)((WDOG_CS1 & (uint8_t)~WDOG_CS1_EN_MASK) | WDOG_CS1_UPDATE_MASK);
     WDOG_CS2 = WDOG_CS2;
 
-    /* bus (and core / timer) dividers first: the bus clock stays in range during the change */
-    SIM_CLKDIV = VALUE_SIM_CLKDIV;
+    /* bus (and core / timer) dividers first: the bus clock stays in range during the change
+       (SIM_CLKDIV is at 0x4004801C on MKE04Z8, at 0x40048024 on the others: address from mcu.h) */
+    SIM->CLKDIV = VALUE_SIM_CLKDIV;
 
     /* ICS output source (FLL or internal reference), FLL reference = internal reference */
     ICS_C1 = (uint8_t)VALUE_ICS_C1;

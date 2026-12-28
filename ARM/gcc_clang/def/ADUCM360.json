@@ -1,0 +1,541 @@
+{
+    "config_registers": [
+        {
+            "address": "40002000",
+            "default": "00000004",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CD",
+                    "label": "Core clock divider (UCLK / 2^CD)",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "00000007"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CLKMUX",
+                    "label": "System clock source",
+                    "mask": "00000018",
+                    "settings": [
+                        {
+                            "label": "HFOSC: internal 16 MHz oscillator",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LFXTAL: external 32.768 kHz crystal",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "LFOSC: internal 32.768 kHz oscillator",
+                            "value": "00000010"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLKCON0",
+            "unused": "FFFFFFE0",
+            "label": "System Clocks Control Register 0"
+        },
+        {
+            "address": "40002004",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SPI0CD",
+                    "label": "SPI0 clock divider",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "00000007"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SPI1CD",
+                    "label": "SPI1 clock divider",
+                    "mask": "00000038",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000018"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00000028"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "00000038"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "I2CCD",
+                    "label": "I2C clock divider",
+                    "mask": "000001C0",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00000140"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000180"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "000001C0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "UARTCD",
+                    "label": "UART clock divider",
+                    "mask": "00000E00",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "00000E00"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PWMCD",
+                    "label": "PWM clock divider",
+                    "mask": "00007000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00004000"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00005000"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00006000"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "00007000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLKCON1",
+            "unused": "FFFF8000",
+            "label": "System Clocks Control Register 1"
+        },
+        {
+            "address": "4000202C",
+            "default": "000001FF",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DISSPI0CLK",
+                    "label": "SPI0 clock",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DISSPI1CLK",
+                    "label": "SPI1 clock",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DISI2CCLK",
+                    "label": "I2C clock",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DISUARTCLK",
+                    "label": "UART clock",
+                    "mask": "00000008",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled",
+                            "value": "00000008"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DISPWMCLK",
+                    "label": "PWM clock",
+                    "mask": "00000010",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled",
+                            "value": "00000010"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DIST0CLK",
+                    "label": "Timer 0 clock",
+                    "mask": "00000020",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled",
+                            "value": "00000020"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DIST1CLK",
+                    "label": "Timer 1 clock",
+                    "mask": "00000040",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled",
+                            "value": "00000040"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DISDACCLK",
+                    "label": "DAC clock",
+                    "mask": "00000080",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled",
+                            "value": "00000080"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DISDMACLK",
+                    "label": "DMA clock",
+                    "mask": "00000100",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled",
+                            "value": "00000100"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DISADCCLK",
+                    "label": "ADC clock",
+                    "mask": "00000200",
+                    "settings": [
+                        {
+                            "label": "Enabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled",
+                            "value": "00000200"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLKDIS",
+            "unused": "FFFFFC00",
+            "label": "Peripheral Clock Disable Register"
+        },
+        {
+            "address": "40002410",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "ENABLE",
+                    "label": "External 32.768 kHz crystal oscillator",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DIV2",
+                    "label": "Crystal clock divide-by-2",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000004"
+                        }
+                    ]
+                }
+            ],
+            "key": "XOSCCON",
+            "unused": "FFFFFFFA",
+            "label": "Crystal Oscillator Control Register"
+        },
+        {
+            "address": "40002444",
+            "default": "00000001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DIV2EN",
+                    "label": "UCLK (from HFOSC)",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "16 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "8 MHz",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLKSYSDIV",
+            "unused": "FFFFFFFE",
+            "label": "Clocking Architecture Divide Register"
+        }
+    ],
+    "core": "M3",
+    "delay_src_path": "delays/m3/__lib_delays.c",
+    "mcu": "ADUCM360",
+    "clock": "16"
+}

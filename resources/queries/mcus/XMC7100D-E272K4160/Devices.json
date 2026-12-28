@@ -1,0 +1,19 @@
+{
+    "def_file": "XMC7100D-E272K4160.json",
+    "family_uid": "XMC7100",
+    "flash": "4259840",
+    "icon": "images/mcu/infineon.png",
+    "max_speed": "250.000",
+    "name": "XMC7100D-E272K4160",
+    "ram": "786432",
+    "sdk_config": "{\"MCU_NAME\":\"XMC7100D-E272K4160\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "XMC7100D-E272K4160",
+    "vendor": "Infineon",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_xmc7100\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_xmc7100\"}",
+    "core_info": "[{\"compiler_flags\":\"-mcpu=cortex-m7\",\"core_dir\":\"core_m7_0\",\"core_name_define\":\"M7\",\"mcu_header_core_define\":\"CORE_NAME_CM7_0\",\"primary_core\":true},{\"compiler_flags\":\"-mcpu=cortex-m0plus\",\"core_dir\":\"core_m0plus\",\"core_name_define\":\"M0+\",\"mcu_header_core_define\":\"CORE_CM0P\",\"primary_core\":false},{\"compiler_flags\":\"-mcpu=cortex-m7\",\"core_dir\":\"core_m7_1\",\"core_name_define\":\"M7\",\"mcu_header_core_define\":\"CORE_NAME_CM7_1\",\"primary_core\":false}]"
+}

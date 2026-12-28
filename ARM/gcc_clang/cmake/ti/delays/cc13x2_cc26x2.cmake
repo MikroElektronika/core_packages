@@ -1,0 +1,3 @@
+if(${MCU_NAME} MATCHES "^CC1312PSIP$|^CC1312R$|^CC1352P$|^CC1352R$|^CC2642R$|^CC2642R-Q1$|^CC2652P$|^CC2652PSIP$|^CC2652R$|^CC2652RB$|^CC2652RSIP$|^CC2662R-Q1$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/6)")
+endif()

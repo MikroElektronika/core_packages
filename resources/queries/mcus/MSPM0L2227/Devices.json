@@ -9,7 +9,7 @@
     "sdk_config": "{\"MCU_NAME\":\"MSPM0L2227\",\"CORE_NAME\":\"M0+\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "MSPM0L2227",
-    "vendor": "Microchip",
+    "vendor": "Texas Instruments",
     "compiler_flags": "",
     "linker_flags": "",
     "tft_socket": "1",

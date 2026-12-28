@@ -1,0 +1,34 @@
+{
+    "config_registers": [
+        {
+            "address": "40001084",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "EN",
+                    "label": "HFXT: external 48 MHz crystal as the reference of the HFOSC",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "CKMD_HFXTCTL",
+            "unused": "FFFFFFFE",
+            "label": "High-Frequency Crystal Oscillator Control"
+        }
+    ],
+    "core": "M33EF",
+    "delay_src_path": "delays/m33ef/__lib_delays.c",
+    "mcu": "CC2745P10-Q1",
+    "clock": "96"
+}

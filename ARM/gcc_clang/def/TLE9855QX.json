@@ -1,0 +1,30 @@
+{
+    "config_registers": [
+        {
+            "address": "50005070",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "000000C0",
+                    "key": "SYSCLKSEL",
+                    "label": "System clock source",
+                    "mask": "000000C0",
+                    "settings": [
+                        {
+                            "label": "Internal oscillator (40 MHz)",
+                            "value": "000000C0"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCU_SYSCON0",
+            "unused": "FFFFFF3F",
+            "label": "System clock"
+        }
+    ],
+    "core": "M0",
+    "delay_src_path": "delays/m0/__lib_delays.c",
+    "mcu": "TLE9855QX",
+    "clock": "40"
+}

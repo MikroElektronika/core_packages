@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^ATSAMW25H18$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/sam/atsamd21g/init_clock.c)
+    list(APPEND local_dir_install system/src/sam/atsamw25/thirdparty/atsamw25)
+    set(${thirdpartyInstall} atsamw25/thirdparty/atsamw25 PARENT_SCOPE)
+endif()

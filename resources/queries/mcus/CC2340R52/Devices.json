@@ -1,0 +1,18 @@
+{
+    "def_file": "CC2340R52.json",
+    "family_uid": "CC2340R52",
+    "flash": "524288",
+    "icon": "images/mcu/ti.png",
+    "max_speed": "48.000",
+    "name": "CC2340R52",
+    "ram": "36864",
+    "sdk_config": "{\"MCU_NAME\":\"CC2340R52\",\"CORE_NAME\":\"M0+\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "CC2340R52",
+    "vendor": "Texas Instruments",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_cc23x0r5\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_cc23x0r5\"}"
+}

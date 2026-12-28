@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^PSC3M6FDS2ACQ1$|^PSC3M6FDS2AFQ1$|^PSC3M6FDS2AHQ1$|^PSC3M6FDS2LHQ1$|^PSC3M6GES3ACQ1$|^PSC3M6GES3AFQ1$|^PSC3M6GES3AHQ1$|^PSC3M6GES3LHQ1$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/psc3m6/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/psc3m6/thirdparty/psc3m6)
+    set(${thirdpartyInstall} psc3m6/thirdparty/psc3m6 PARENT_SCOPE)
+endif()

@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CC2538NF11$|^CC2538NF23$|^CC2538NF53$|^CC2538SF23$|^CC2538SF53$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/cc2538/init_clock.c)
+    list(APPEND local_dir_install system/src/${vendor}/cc2538/thirdparty/inc/)
+    set(${thirdpartyInstall} cc2538/thirdparty PARENT_SCOPE)
+endif()

@@ -1,0 +1,1396 @@
+{
+    "config_registers": [
+        {
+            "address": "40044308",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "RANGE",
+                    "label": "FRO_HF frequency (48 MHz when PLL0 is used)",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "48 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "144 MHz",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCG_FIRCCFG",
+            "label": "FRO_HF (FIRC) configuration",
+            "unused": "FFFFFFFE"
+        },
+        {
+            "address": "40044014",
+            "default": "03000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "05000000",
+                    "key": "SCS",
+                    "label": "Main clock source",
+                    "mask": "0F000000",
+                    "settings": [
+                        {
+                            "label": "FRO12M (SIRC 12 MHz)",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "FRO_HF (FIRC)",
+                            "value": "03000000"
+                        },
+                        {
+                            "label": "PLL0",
+                            "value": "05000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCG_RCCR",
+            "label": "Run clock control (main clock source)",
+            "unused": "F0FFFFFF"
+        },
+        {
+            "address": "4004450C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000008",
+                    "key": "NDIV",
+                    "label": "PLL0 input divider N (from FIRC 48 MHz)",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "00000010"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCG_APLLNDIV",
+            "label": "PLL0 N divider",
+            "unused": "FFFFFF00"
+        },
+        {
+            "address": "40044510",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000032",
+                    "key": "MDIV",
+                    "label": "PLL0 feedback multiplier M",
+                    "mask": "0000FFFF",
+                    "settings": [
+                        {
+                            "label": "x 4",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "x 5",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "x 6",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "x 7",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "x 8",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "x 9",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "x 10",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "x 11",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "x 12",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "x 13",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "x 14",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "x 15",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "x 16",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "x 17",
+                            "value": "00000011"
+                        },
+                        {
+                            "label": "x 18",
+                            "value": "00000012"
+                        },
+                        {
+                            "label": "x 19",
+                            "value": "00000013"
+                        },
+                        {
+                            "label": "x 20",
+                            "value": "00000014"
+                        },
+                        {
+                            "label": "x 21",
+                            "value": "00000015"
+                        },
+                        {
+                            "label": "x 22",
+                            "value": "00000016"
+                        },
+                        {
+                            "label": "x 23",
+                            "value": "00000017"
+                        },
+                        {
+                            "label": "x 24",
+                            "value": "00000018"
+                        },
+                        {
+                            "label": "x 25",
+                            "value": "00000019"
+                        },
+                        {
+                            "label": "x 26",
+                            "value": "0000001A"
+                        },
+                        {
+                            "label": "x 27",
+                            "value": "0000001B"
+                        },
+                        {
+                            "label": "x 28",
+                            "value": "0000001C"
+                        },
+                        {
+                            "label": "x 29",
+                            "value": "0000001D"
+                        },
+                        {
+                            "label": "x 30",
+                            "value": "0000001E"
+                        },
+                        {
+                            "label": "x 31",
+                            "value": "0000001F"
+                        },
+                        {
+                            "label": "x 32",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "x 33",
+                            "value": "00000021"
+                        },
+                        {
+                            "label": "x 34",
+                            "value": "00000022"
+                        },
+                        {
+                            "label": "x 35",
+                            "value": "00000023"
+                        },
+                        {
+                            "label": "x 36",
+                            "value": "00000024"
+                        },
+                        {
+                            "label": "x 37",
+                            "value": "00000025"
+                        },
+                        {
+                            "label": "x 38",
+                            "value": "00000026"
+                        },
+                        {
+                            "label": "x 39",
+                            "value": "00000027"
+                        },
+                        {
+                            "label": "x 40",
+                            "value": "00000028"
+                        },
+                        {
+                            "label": "x 41",
+                            "value": "00000029"
+                        },
+                        {
+                            "label": "x 42",
+                            "value": "0000002A"
+                        },
+                        {
+                            "label": "x 43",
+                            "value": "0000002B"
+                        },
+                        {
+                            "label": "x 44",
+                            "value": "0000002C"
+                        },
+                        {
+                            "label": "x 45",
+                            "value": "0000002D"
+                        },
+                        {
+                            "label": "x 46",
+                            "value": "0000002E"
+                        },
+                        {
+                            "label": "x 47",
+                            "value": "0000002F"
+                        },
+                        {
+                            "label": "x 48",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "x 49",
+                            "value": "00000031"
+                        },
+                        {
+                            "label": "x 50",
+                            "value": "00000032"
+                        },
+                        {
+                            "label": "x 51",
+                            "value": "00000033"
+                        },
+                        {
+                            "label": "x 52",
+                            "value": "00000034"
+                        },
+                        {
+                            "label": "x 53",
+                            "value": "00000035"
+                        },
+                        {
+                            "label": "x 54",
+                            "value": "00000036"
+                        },
+                        {
+                            "label": "x 55",
+                            "value": "00000037"
+                        },
+                        {
+                            "label": "x 56",
+                            "value": "00000038"
+                        },
+                        {
+                            "label": "x 57",
+                            "value": "00000039"
+                        },
+                        {
+                            "label": "x 58",
+                            "value": "0000003A"
+                        },
+                        {
+                            "label": "x 59",
+                            "value": "0000003B"
+                        },
+                        {
+                            "label": "x 60",
+                            "value": "0000003C"
+                        },
+                        {
+                            "label": "x 61",
+                            "value": "0000003D"
+                        },
+                        {
+                            "label": "x 62",
+                            "value": "0000003E"
+                        },
+                        {
+                            "label": "x 63",
+                            "value": "0000003F"
+                        },
+                        {
+                            "label": "x 64",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "x 65",
+                            "value": "00000041"
+                        },
+                        {
+                            "label": "x 66",
+                            "value": "00000042"
+                        },
+                        {
+                            "label": "x 67",
+                            "value": "00000043"
+                        },
+                        {
+                            "label": "x 68",
+                            "value": "00000044"
+                        },
+                        {
+                            "label": "x 69",
+                            "value": "00000045"
+                        },
+                        {
+                            "label": "x 70",
+                            "value": "00000046"
+                        },
+                        {
+                            "label": "x 71",
+                            "value": "00000047"
+                        },
+                        {
+                            "label": "x 72",
+                            "value": "00000048"
+                        },
+                        {
+                            "label": "x 73",
+                            "value": "00000049"
+                        },
+                        {
+                            "label": "x 74",
+                            "value": "0000004A"
+                        },
+                        {
+                            "label": "x 75",
+                            "value": "0000004B"
+                        },
+                        {
+                            "label": "x 76",
+                            "value": "0000004C"
+                        },
+                        {
+                            "label": "x 77",
+                            "value": "0000004D"
+                        },
+                        {
+                            "label": "x 78",
+                            "value": "0000004E"
+                        },
+                        {
+                            "label": "x 79",
+                            "value": "0000004F"
+                        },
+                        {
+                            "label": "x 80",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "x 81",
+                            "value": "00000051"
+                        },
+                        {
+                            "label": "x 82",
+                            "value": "00000052"
+                        },
+                        {
+                            "label": "x 83",
+                            "value": "00000053"
+                        },
+                        {
+                            "label": "x 84",
+                            "value": "00000054"
+                        },
+                        {
+                            "label": "x 85",
+                            "value": "00000055"
+                        },
+                        {
+                            "label": "x 86",
+                            "value": "00000056"
+                        },
+                        {
+                            "label": "x 87",
+                            "value": "00000057"
+                        },
+                        {
+                            "label": "x 88",
+                            "value": "00000058"
+                        },
+                        {
+                            "label": "x 89",
+                            "value": "00000059"
+                        },
+                        {
+                            "label": "x 90",
+                            "value": "0000005A"
+                        },
+                        {
+                            "label": "x 91",
+                            "value": "0000005B"
+                        },
+                        {
+                            "label": "x 92",
+                            "value": "0000005C"
+                        },
+                        {
+                            "label": "x 93",
+                            "value": "0000005D"
+                        },
+                        {
+                            "label": "x 94",
+                            "value": "0000005E"
+                        },
+                        {
+                            "label": "x 95",
+                            "value": "0000005F"
+                        },
+                        {
+                            "label": "x 96",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "x 97",
+                            "value": "00000061"
+                        },
+                        {
+                            "label": "x 98",
+                            "value": "00000062"
+                        },
+                        {
+                            "label": "x 99",
+                            "value": "00000063"
+                        },
+                        {
+                            "label": "x 100",
+                            "value": "00000064"
+                        },
+                        {
+                            "label": "x 101",
+                            "value": "00000065"
+                        },
+                        {
+                            "label": "x 102",
+                            "value": "00000066"
+                        },
+                        {
+                            "label": "x 103",
+                            "value": "00000067"
+                        },
+                        {
+                            "label": "x 104",
+                            "value": "00000068"
+                        },
+                        {
+                            "label": "x 105",
+                            "value": "00000069"
+                        },
+                        {
+                            "label": "x 106",
+                            "value": "0000006A"
+                        },
+                        {
+                            "label": "x 107",
+                            "value": "0000006B"
+                        },
+                        {
+                            "label": "x 108",
+                            "value": "0000006C"
+                        },
+                        {
+                            "label": "x 109",
+                            "value": "0000006D"
+                        },
+                        {
+                            "label": "x 110",
+                            "value": "0000006E"
+                        },
+                        {
+                            "label": "x 111",
+                            "value": "0000006F"
+                        },
+                        {
+                            "label": "x 112",
+                            "value": "00000070"
+                        },
+                        {
+                            "label": "x 113",
+                            "value": "00000071"
+                        },
+                        {
+                            "label": "x 114",
+                            "value": "00000072"
+                        },
+                        {
+                            "label": "x 115",
+                            "value": "00000073"
+                        },
+                        {
+                            "label": "x 116",
+                            "value": "00000074"
+                        },
+                        {
+                            "label": "x 117",
+                            "value": "00000075"
+                        },
+                        {
+                            "label": "x 118",
+                            "value": "00000076"
+                        },
+                        {
+                            "label": "x 119",
+                            "value": "00000077"
+                        },
+                        {
+                            "label": "x 120",
+                            "value": "00000078"
+                        },
+                        {
+                            "label": "x 121",
+                            "value": "00000079"
+                        },
+                        {
+                            "label": "x 122",
+                            "value": "0000007A"
+                        },
+                        {
+                            "label": "x 123",
+                            "value": "0000007B"
+                        },
+                        {
+                            "label": "x 124",
+                            "value": "0000007C"
+                        },
+                        {
+                            "label": "x 125",
+                            "value": "0000007D"
+                        },
+                        {
+                            "label": "x 126",
+                            "value": "0000007E"
+                        },
+                        {
+                            "label": "x 127",
+                            "value": "0000007F"
+                        },
+                        {
+                            "label": "x 128",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "x 129",
+                            "value": "00000081"
+                        },
+                        {
+                            "label": "x 130",
+                            "value": "00000082"
+                        },
+                        {
+                            "label": "x 131",
+                            "value": "00000083"
+                        },
+                        {
+                            "label": "x 132",
+                            "value": "00000084"
+                        },
+                        {
+                            "label": "x 133",
+                            "value": "00000085"
+                        },
+                        {
+                            "label": "x 134",
+                            "value": "00000086"
+                        },
+                        {
+                            "label": "x 135",
+                            "value": "00000087"
+                        },
+                        {
+                            "label": "x 136",
+                            "value": "00000088"
+                        },
+                        {
+                            "label": "x 137",
+                            "value": "00000089"
+                        },
+                        {
+                            "label": "x 138",
+                            "value": "0000008A"
+                        },
+                        {
+                            "label": "x 139",
+                            "value": "0000008B"
+                        },
+                        {
+                            "label": "x 140",
+                            "value": "0000008C"
+                        },
+                        {
+                            "label": "x 141",
+                            "value": "0000008D"
+                        },
+                        {
+                            "label": "x 142",
+                            "value": "0000008E"
+                        },
+                        {
+                            "label": "x 143",
+                            "value": "0000008F"
+                        },
+                        {
+                            "label": "x 144",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "x 145",
+                            "value": "00000091"
+                        },
+                        {
+                            "label": "x 146",
+                            "value": "00000092"
+                        },
+                        {
+                            "label": "x 147",
+                            "value": "00000093"
+                        },
+                        {
+                            "label": "x 148",
+                            "value": "00000094"
+                        },
+                        {
+                            "label": "x 149",
+                            "value": "00000095"
+                        },
+                        {
+                            "label": "x 150",
+                            "value": "00000096"
+                        },
+                        {
+                            "label": "x 151",
+                            "value": "00000097"
+                        },
+                        {
+                            "label": "x 152",
+                            "value": "00000098"
+                        },
+                        {
+                            "label": "x 153",
+                            "value": "00000099"
+                        },
+                        {
+                            "label": "x 154",
+                            "value": "0000009A"
+                        },
+                        {
+                            "label": "x 155",
+                            "value": "0000009B"
+                        },
+                        {
+                            "label": "x 156",
+                            "value": "0000009C"
+                        },
+                        {
+                            "label": "x 157",
+                            "value": "0000009D"
+                        },
+                        {
+                            "label": "x 158",
+                            "value": "0000009E"
+                        },
+                        {
+                            "label": "x 159",
+                            "value": "0000009F"
+                        },
+                        {
+                            "label": "x 160",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "x 161",
+                            "value": "000000A1"
+                        },
+                        {
+                            "label": "x 162",
+                            "value": "000000A2"
+                        },
+                        {
+                            "label": "x 163",
+                            "value": "000000A3"
+                        },
+                        {
+                            "label": "x 164",
+                            "value": "000000A4"
+                        },
+                        {
+                            "label": "x 165",
+                            "value": "000000A5"
+                        },
+                        {
+                            "label": "x 166",
+                            "value": "000000A6"
+                        },
+                        {
+                            "label": "x 167",
+                            "value": "000000A7"
+                        },
+                        {
+                            "label": "x 168",
+                            "value": "000000A8"
+                        },
+                        {
+                            "label": "x 169",
+                            "value": "000000A9"
+                        },
+                        {
+                            "label": "x 170",
+                            "value": "000000AA"
+                        },
+                        {
+                            "label": "x 171",
+                            "value": "000000AB"
+                        },
+                        {
+                            "label": "x 172",
+                            "value": "000000AC"
+                        },
+                        {
+                            "label": "x 173",
+                            "value": "000000AD"
+                        },
+                        {
+                            "label": "x 174",
+                            "value": "000000AE"
+                        },
+                        {
+                            "label": "x 175",
+                            "value": "000000AF"
+                        },
+                        {
+                            "label": "x 176",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "x 177",
+                            "value": "000000B1"
+                        },
+                        {
+                            "label": "x 178",
+                            "value": "000000B2"
+                        },
+                        {
+                            "label": "x 179",
+                            "value": "000000B3"
+                        },
+                        {
+                            "label": "x 180",
+                            "value": "000000B4"
+                        },
+                        {
+                            "label": "x 181",
+                            "value": "000000B5"
+                        },
+                        {
+                            "label": "x 182",
+                            "value": "000000B6"
+                        },
+                        {
+                            "label": "x 183",
+                            "value": "000000B7"
+                        },
+                        {
+                            "label": "x 184",
+                            "value": "000000B8"
+                        },
+                        {
+                            "label": "x 185",
+                            "value": "000000B9"
+                        },
+                        {
+                            "label": "x 186",
+                            "value": "000000BA"
+                        },
+                        {
+                            "label": "x 187",
+                            "value": "000000BB"
+                        },
+                        {
+                            "label": "x 188",
+                            "value": "000000BC"
+                        },
+                        {
+                            "label": "x 189",
+                            "value": "000000BD"
+                        },
+                        {
+                            "label": "x 190",
+                            "value": "000000BE"
+                        },
+                        {
+                            "label": "x 191",
+                            "value": "000000BF"
+                        },
+                        {
+                            "label": "x 192",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "x 193",
+                            "value": "000000C1"
+                        },
+                        {
+                            "label": "x 194",
+                            "value": "000000C2"
+                        },
+                        {
+                            "label": "x 195",
+                            "value": "000000C3"
+                        },
+                        {
+                            "label": "x 196",
+                            "value": "000000C4"
+                        },
+                        {
+                            "label": "x 197",
+                            "value": "000000C5"
+                        },
+                        {
+                            "label": "x 198",
+                            "value": "000000C6"
+                        },
+                        {
+                            "label": "x 199",
+                            "value": "000000C7"
+                        },
+                        {
+                            "label": "x 200",
+                            "value": "000000C8"
+                        },
+                        {
+                            "label": "x 201",
+                            "value": "000000C9"
+                        },
+                        {
+                            "label": "x 202",
+                            "value": "000000CA"
+                        },
+                        {
+                            "label": "x 203",
+                            "value": "000000CB"
+                        },
+                        {
+                            "label": "x 204",
+                            "value": "000000CC"
+                        },
+                        {
+                            "label": "x 205",
+                            "value": "000000CD"
+                        },
+                        {
+                            "label": "x 206",
+                            "value": "000000CE"
+                        },
+                        {
+                            "label": "x 207",
+                            "value": "000000CF"
+                        },
+                        {
+                            "label": "x 208",
+                            "value": "000000D0"
+                        },
+                        {
+                            "label": "x 209",
+                            "value": "000000D1"
+                        },
+                        {
+                            "label": "x 210",
+                            "value": "000000D2"
+                        },
+                        {
+                            "label": "x 211",
+                            "value": "000000D3"
+                        },
+                        {
+                            "label": "x 212",
+                            "value": "000000D4"
+                        },
+                        {
+                            "label": "x 213",
+                            "value": "000000D5"
+                        },
+                        {
+                            "label": "x 214",
+                            "value": "000000D6"
+                        },
+                        {
+                            "label": "x 215",
+                            "value": "000000D7"
+                        },
+                        {
+                            "label": "x 216",
+                            "value": "000000D8"
+                        },
+                        {
+                            "label": "x 217",
+                            "value": "000000D9"
+                        },
+                        {
+                            "label": "x 218",
+                            "value": "000000DA"
+                        },
+                        {
+                            "label": "x 219",
+                            "value": "000000DB"
+                        },
+                        {
+                            "label": "x 220",
+                            "value": "000000DC"
+                        },
+                        {
+                            "label": "x 221",
+                            "value": "000000DD"
+                        },
+                        {
+                            "label": "x 222",
+                            "value": "000000DE"
+                        },
+                        {
+                            "label": "x 223",
+                            "value": "000000DF"
+                        },
+                        {
+                            "label": "x 224",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "x 225",
+                            "value": "000000E1"
+                        },
+                        {
+                            "label": "x 226",
+                            "value": "000000E2"
+                        },
+                        {
+                            "label": "x 227",
+                            "value": "000000E3"
+                        },
+                        {
+                            "label": "x 228",
+                            "value": "000000E4"
+                        },
+                        {
+                            "label": "x 229",
+                            "value": "000000E5"
+                        },
+                        {
+                            "label": "x 230",
+                            "value": "000000E6"
+                        },
+                        {
+                            "label": "x 231",
+                            "value": "000000E7"
+                        },
+                        {
+                            "label": "x 232",
+                            "value": "000000E8"
+                        },
+                        {
+                            "label": "x 233",
+                            "value": "000000E9"
+                        },
+                        {
+                            "label": "x 234",
+                            "value": "000000EA"
+                        },
+                        {
+                            "label": "x 235",
+                            "value": "000000EB"
+                        },
+                        {
+                            "label": "x 236",
+                            "value": "000000EC"
+                        },
+                        {
+                            "label": "x 237",
+                            "value": "000000ED"
+                        },
+                        {
+                            "label": "x 238",
+                            "value": "000000EE"
+                        },
+                        {
+                            "label": "x 239",
+                            "value": "000000EF"
+                        },
+                        {
+                            "label": "x 240",
+                            "value": "000000F0"
+                        },
+                        {
+                            "label": "x 241",
+                            "value": "000000F1"
+                        },
+                        {
+                            "label": "x 242",
+                            "value": "000000F2"
+                        },
+                        {
+                            "label": "x 243",
+                            "value": "000000F3"
+                        },
+                        {
+                            "label": "x 244",
+                            "value": "000000F4"
+                        },
+                        {
+                            "label": "x 245",
+                            "value": "000000F5"
+                        },
+                        {
+                            "label": "x 246",
+                            "value": "000000F6"
+                        },
+                        {
+                            "label": "x 247",
+                            "value": "000000F7"
+                        },
+                        {
+                            "label": "x 248",
+                            "value": "000000F8"
+                        },
+                        {
+                            "label": "x 249",
+                            "value": "000000F9"
+                        },
+                        {
+                            "label": "x 250",
+                            "value": "000000FA"
+                        },
+                        {
+                            "label": "x 251",
+                            "value": "000000FB"
+                        },
+                        {
+                            "label": "x 252",
+                            "value": "000000FC"
+                        },
+                        {
+                            "label": "x 253",
+                            "value": "000000FD"
+                        },
+                        {
+                            "label": "x 254",
+                            "value": "000000FE"
+                        },
+                        {
+                            "label": "x 255",
+                            "value": "000000FF"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCG_APLLMDIV",
+            "label": "PLL0 M divider",
+            "unused": "FFFF0000"
+        },
+        {
+            "address": "40044514",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "PDIV",
+                    "label": "PLL0 post divider (2 x P)",
+                    "mask": "0000001F",
+                    "settings": [
+                        {
+                            "label": "/ 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 18",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/ 20",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/ 22",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/ 24",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/ 26",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/ 28",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/ 30",
+                            "value": "0000000F"
+                        },
+                        {
+                            "label": "/ 32",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/ 34",
+                            "value": "00000011"
+                        },
+                        {
+                            "label": "/ 36",
+                            "value": "00000012"
+                        },
+                        {
+                            "label": "/ 38",
+                            "value": "00000013"
+                        },
+                        {
+                            "label": "/ 40",
+                            "value": "00000014"
+                        },
+                        {
+                            "label": "/ 42",
+                            "value": "00000015"
+                        },
+                        {
+                            "label": "/ 44",
+                            "value": "00000016"
+                        },
+                        {
+                            "label": "/ 46",
+                            "value": "00000017"
+                        },
+                        {
+                            "label": "/ 48",
+                            "value": "00000018"
+                        },
+                        {
+                            "label": "/ 50",
+                            "value": "00000019"
+                        },
+                        {
+                            "label": "/ 52",
+                            "value": "0000001A"
+                        },
+                        {
+                            "label": "/ 54",
+                            "value": "0000001B"
+                        },
+                        {
+                            "label": "/ 56",
+                            "value": "0000001C"
+                        },
+                        {
+                            "label": "/ 58",
+                            "value": "0000001D"
+                        },
+                        {
+                            "label": "/ 60",
+                            "value": "0000001E"
+                        },
+                        {
+                            "label": "/ 62",
+                            "value": "0000001F"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCG_APLLPDIV",
+            "label": "PLL0 P divider",
+            "unused": "FFFFFFE0"
+        },
+        {
+            "address": "40000380",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DIV",
+                    "label": "Core / system clock divider (from main clock)",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "0000000F"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_AHBCLKDIV",
+            "label": "System (AHB / core) clock divider",
+            "unused": "FFFFFF00"
+        }
+    ],
+    "core": "M33EF",
+    "delay_src_path": "delays/m33ef/__lib_delays.c",
+    "mcu": "MCXN536TVDF",
+    "clock": 150
+}

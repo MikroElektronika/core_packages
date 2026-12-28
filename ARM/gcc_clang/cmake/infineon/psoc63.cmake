@@ -1,0 +1,8 @@
+# Dual-core MCUs (NECTO core_info): CORE_DIR is core_m4ef (Cortex-M4, primary) or core_m0plus.
+if(${MCU_NAME} MATCHES "^CY8C6336BZI-BLD13$|^CY8C6336BZI-BLD14$|^CY8C6336BZI-BUD13$|^CY8C6347BZI-BLD33$|^CY8C6347BZI-BLD34$|^CY8C6347BZI-BLD43$|^CY8C6347BZI-BLD44$|^CY8C6347BZI-BLD53$|^CY8C6347BZI-BLD54$|^CY8C6347BZI-BUD33$|^CY8C6347BZI-BUD43$|^CY8C6347BZI-BUD53$|^CY8C6347FMI-BLD13$|^CY8C6347FMI-BLD33$|^CY8C6347FMI-BLD43$|^CY8C6347FMI-BLD53$|^CY8C6347FMI-BUD13$|^CY8C6347FMI-BUD33$|^CY8C6347FMI-BUD43$|^CY8C6347FMI-BUD53$|^CY8C6347LQI-BLD52$|^CY8C637BZI-BLD74$|^CY8C637BZI-MD76$|^CY8C637FMI-BLD73$|^CY8C68237BZ-BLE$|^CY8C68237FM-BLE$|^CYBLE-416045-02$")
+    set(${linkerScript} linker_scripts/${vendor}/${CORE_DIR}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${CORE_DIR}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/psoc6_01/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/psoc6_01/thirdparty/psoc6_01)
+    set(${thirdpartyInstall} psoc6_01/thirdparty/psoc6_01 PARENT_SCOPE)
+endif()

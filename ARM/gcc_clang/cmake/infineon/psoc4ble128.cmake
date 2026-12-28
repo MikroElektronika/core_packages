@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CY8C4127FNI-BL483$|^CY8C4127FNI-BL493$|^CY8C4127LQI-BL453$|^CY8C4127LQI-BL473$|^CY8C4127LQI-BL483$|^CY8C4127LQI-BL493$|^CY8C4247FLI-BL493$|^CY8C4247FNI-BL473$|^CY8C4247FNI-BL483$|^CY8C4247FNI-BL493$|^CY8C4247FNQ-BL483$|^CY8C4247LQI-BL453$|^CY8C4247LQI-BL463$|^CY8C4247LQI-BL473$|^CY8C4247LQI-BL483$|^CY8C4247LQI-BL493$|^CY8C4247LQQ-BL483$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/psoc4ble128/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/psoc4ble128/include)
+    set(${thirdpartyInstall} psoc4ble128/include PARENT_SCOPE)
+endif()

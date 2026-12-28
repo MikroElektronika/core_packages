@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CY8C4148AZQ-T513$|^CY8C4148AZQ-T515$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/psoc4100tp256/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/psoc4100tp256/thirdparty/psoc4100tp256)
+    set(${thirdpartyInstall} psoc4100tp256/thirdparty/psoc4100tp256 PARENT_SCOPE)
+endif()

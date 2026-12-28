@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CYW20829B0000$|^CYW20829B0010$|^CYW20829B0LKML$|^CYW20829B1000$|^CYW20829B1010$|^CYW20829B1240$|^CYW20829B1340$|^CYW89829B0062$|^CYW89829B0232$|^CYW89829B1062$|^CYW89829B1232$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/cyw20829/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/cyw20829/thirdparty/cyw20829)
+    set(${thirdpartyInstall} cyw20829/thirdparty/cyw20829 PARENT_SCOPE)
+endif()

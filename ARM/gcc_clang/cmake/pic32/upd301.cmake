@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^UPD301B$|^UPD301C$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/pic32/upd301/init_clock.c)
+    list(APPEND local_dir_install system/src/pic32/upd301/thirdparty/upd301)
+    set(${thirdpartyInstall} upd301/thirdparty/upd301 PARENT_SCOPE)
+endif()

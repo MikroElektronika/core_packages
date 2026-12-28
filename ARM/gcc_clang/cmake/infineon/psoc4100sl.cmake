@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CY8C4145LQI-S401T$|^CY8C4145LQQ-S401T$|^CY8C4145ZZI-S401T$|^CY8C4145ZZQ-S401T$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/psoc4100sl/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/psoc4100sl/thirdparty/psoc4100sl)
+    set(${thirdpartyInstall} psoc4100sl/thirdparty/psoc4100sl PARENT_SCOPE)
+endif()

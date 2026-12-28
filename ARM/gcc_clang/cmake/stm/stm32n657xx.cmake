@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^STM32N657A0$|^STM32N657B0$|^STM32N657I0$|^STM32N657L0$|^STM32N657X0$|^STM32N657Z0$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/stm32n6xx/init_clock.c)
+endif()

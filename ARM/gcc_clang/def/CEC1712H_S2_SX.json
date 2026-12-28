@@ -1,0 +1,46 @@
+{
+    "mcu": "CEC1712H_S2_SX",
+    "clock": "48",
+    "core": "M4DSP",
+    "delay_src_path": "delays/m4dsp/__lib_delays.c",
+    "config_registers": [
+        {
+            "address": "40080104",
+            "default": "00000004",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "DIV",
+                    "label": "CPU clock divider",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "Divided by 1",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "Divided by 3",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "Divided by 4",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "Divided by 16",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "Divided by 48",
+                            "value": "00000030"
+                        }
+                    ]
+                }
+            ],
+            "key": "PROC_CLK_CTRL",
+            "unused": "FFFFFF00",
+            "label": "Processor clock control"
+        }
+    ]
+}

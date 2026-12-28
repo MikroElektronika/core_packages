@@ -30,14 +30,9 @@
 /* Cortex register addresses. */
 #define REGISTER_SCB_SHCRS      (*(unsigned long *)0xE000ED24)
 #define REGISTER_STK_CTRL       (*(unsigned long *)0xE000E010)
-#define REGISTER_NVIC_ISER_0    (*(unsigned long *)0xE000E100)
-#define REGISTER_NVIC_ISER_1    (*(unsigned long *)0xE000E104)
-#define REGISTER_NVIC_ISER_2    (*(unsigned long *)0xE000E108)
-#define REGISTER_NVIC_ISER_3    (*(unsigned long *)0xE000E10C)
-#define REGISTER_NVIC_ICER_0    (*(unsigned long *)0xE000E180)
-#define REGISTER_NVIC_ICER_1    (*(unsigned long *)0xE000E184)
-#define REGISTER_NVIC_ICER_2    (*(unsigned long *)0xE000E188)
-#define REGISTER_NVIC_ICER_3    (*(unsigned long *)0xE000E18C)
+/* NVIC set-enable and clear-enable registers, one 32 bit register for every 32 IRQs. */
+#define REGISTER_NVIC_ISER(_irq) (*(volatile unsigned long *)(0xE000E100UL + ((_irq) >> 5) * 4UL))
+#define REGISTER_NVIC_ICER(_irq) (*(volatile unsigned long *)(0xE000E180UL + ((_irq) >> 5) * 4UL))
 #define REGISTER_NVIC_IPR_0     (*(unsigned long *)0xE000E400)
 #define REGISTER_NVIC_SCB_SHPR1 (*(unsigned long *)0xE000ED18)
 #define REGISTER_NVIC_SCB_SHPR2 (*(unsigned long *)0xE000ED1C)
@@ -48,6 +43,7 @@
 #define IVT_BUS_FAULT   (5)
 #define IVT_USAGE_FAULT (6)
 #define IVT_SYS_TICK    (15)
+#define IVT_FIRST_IRQ   (16)
 
 /* Vector table register bit locations. */
 #define IVT_BIT_TICKINT     (1)
@@ -103,15 +99,11 @@ void interrupt_enable( int interrupt )
             break;
     }
 
-    // General exceptions.
-    if ( interrupt >= 112 ) {
-        interrupt_bit_set( REGISTER_NVIC_ISER_3, ( ( INTERRUPT_GET_IRQ( interrupt ) ) & INTERRUPT_IRQ_MASK ) );
-    } else if ( interrupt >= 80 ) {
-        interrupt_bit_set( REGISTER_NVIC_ISER_2, ( ( INTERRUPT_GET_IRQ( interrupt ) ) & INTERRUPT_IRQ_MASK ) );
-    } else if ( interrupt >= 48 ) {
-        interrupt_bit_set( REGISTER_NVIC_ISER_1, ( ( INTERRUPT_GET_IRQ( interrupt ) ) & INTERRUPT_IRQ_MASK ) );
-    } else if ( interrupt >= 16 ) {
-        interrupt_bit_set( REGISTER_NVIC_ISER_0, ( ( INTERRUPT_GET_IRQ( interrupt ) ) & INTERRUPT_IRQ_MASK ) );
+    // General exceptions. Only bits written as 1 have an effect, so the register must not be read first.
+    if ( interrupt >= IVT_FIRST_IRQ ) {
+        unsigned long irq = ( unsigned long )INTERRUPT_GET_IRQ( interrupt );
+
+        REGISTER_NVIC_ISER( irq ) = 1UL << ( irq & INTERRUPT_IRQ_MASK );
     }
 }
 
@@ -137,15 +129,11 @@ void interrupt_disable( int interrupt )
             break;
     }
 
-    // General exceptions.
-    if ( interrupt >= 112 ) {
-        interrupt_bit_set( REGISTER_NVIC_ICER_3, ( ( INTERRUPT_GET_IRQ( interrupt ) ) & INTERRUPT_IRQ_MASK ) );
-    } else if ( interrupt >= 80 ) {
-        interrupt_bit_set( REGISTER_NVIC_ICER_2, ( ( INTERRUPT_GET_IRQ( interrupt ) ) & INTERRUPT_IRQ_MASK ) );
-    } else if ( interrupt >= 48 ) {
-        interrupt_bit_set( REGISTER_NVIC_ICER_1, ( ( INTERRUPT_GET_IRQ( interrupt ) ) & INTERRUPT_IRQ_MASK ) );
-    } else if ( interrupt >= 16 ) {
-        interrupt_bit_set( REGISTER_NVIC_ICER_0, ( ( INTERRUPT_GET_IRQ( interrupt ) ) & INTERRUPT_IRQ_MASK ) );
+    // General exceptions. Only bits written as 1 have an effect, so the register must not be read first.
+    if ( interrupt >= IVT_FIRST_IRQ ) {
+        unsigned long irq = ( unsigned long )INTERRUPT_GET_IRQ( interrupt );
+
+        REGISTER_NVIC_ICER( irq ) = 1UL << ( irq & INTERRUPT_IRQ_MASK );
     }
 }
 

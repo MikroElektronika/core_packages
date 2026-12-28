@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CEC1712H_B2_SX$|^CEC1712H_N2_SX$|^CEC1712H_S2_SX$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/pic32/cec1712/init_clock.c)
+    list(APPEND local_dir_install system/src/pic32/cec1712/thirdparty/cec1712)
+    set(${thirdpartyInstall} cec1712/thirdparty/cec1712 PARENT_SCOPE)
+endif()

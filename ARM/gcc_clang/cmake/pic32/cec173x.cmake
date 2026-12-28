@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CEC1734_S0_2HW$|^CEC1734_S0_2ZW$|^CEC1736_S0_2HW$|^CEC1736_S0_2ZW$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/pic32/cec173x/init_clock.c)
+    list(APPEND local_dir_install system/src/pic32/cec173x/thirdparty/cec173x)
+    set(${thirdpartyInstall} cec173x/thirdparty/cec173x PARENT_SCOPE)
+endif()

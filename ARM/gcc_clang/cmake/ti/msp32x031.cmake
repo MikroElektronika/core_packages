@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^MSP32C031C6$|^MSP32G031C6$|^MSP32G031C8$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/mspm0/init_clock.c)
+    list(APPEND local_dir_install system/src/${vendor}/mspm0/thirdparty/mspm0)
+    set(${thirdpartyInstall} mspm0/thirdparty/mspm0 PARENT_SCOPE)
+endif()

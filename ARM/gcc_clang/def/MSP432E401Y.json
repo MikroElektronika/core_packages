@@ -1,0 +1,323 @@
+{
+    "config_registers": [
+        {
+            "address": "400FE0B0",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "20000000",
+                    "key": "ACG",
+                    "label": "Auto Clock Gating (Sleep)",
+                    "mask": "20000000",
+                    "settings": [
+                        {
+                            "label": "Use RCGCn registers",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Use SCGCn/DCGCn registers",
+                            "value": "20000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "10000000",
+                    "key": "USEPLL",
+                    "label": "Use PLL",
+                    "mask": "10000000",
+                    "settings": [
+                        {
+                            "label": "Clock source specified by OSCSRC",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Clock source specified by PLL",
+                            "value": "10000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PLLSRC",
+                    "label": "PLL Source",
+                    "mask": "0F000000",
+                    "settings": [
+                        {
+                            "label": "PIOSC is PLL input clock source",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "MOSC is PLL input clock source",
+                            "value": "03000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "OSCSRC",
+                    "label": "Oscillator Source",
+                    "mask": "00F00000",
+                    "settings": [
+                        {
+                            "label": "PIOSC is oscillator source",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LFIOSC is oscillator source",
+                            "value": "00200000"
+                        },
+                        {
+                            "label": "MOSC is oscillator source",
+                            "value": "00300000"
+                        },
+                        {
+                            "label": "Hibernation Module RTC Oscillator (RTCOSC)",
+                            "value": "00400000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "OSYSDIV",
+                    "label": "Oscillator System Clock Divisor",
+                    "mask": "000FFC00",
+                    "settings_array": {
+                        "decrease": false,
+                        "disabled_when_zero": false,
+                        "inverted": false,
+                        "max_value": "1023",
+                        "min_value": "0"
+                    }
+                },
+                {
+                    "hidden": false,
+                    "init": "00000003",
+                    "key": "PSYSDIV",
+                    "label": "PLL System Clock Divisor",
+                    "mask": "000003FF",
+                    "settings_array": {
+                        "decrease": false,
+                        "disabled_when_zero": false,
+                        "inverted": false,
+                        "max_value": "1023",
+                        "min_value": "0"
+                    }
+                }
+            ],
+            "key": "RSCLKCFG",
+            "unused": "00000000",
+            "label": "Run and sleep mode configuration register"
+        },
+        {
+            "address": "400FE07C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SESRC",
+                    "label": "MOSC Single-Ended Source",
+                    "mask": "00000020",
+                    "settings": [
+                        {
+                            "label": "No effect",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Single-ended clock source is applied to OSC0 signal",
+                            "value": "00000020"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000010",
+                    "key": "OSCRNG",
+                    "label": "MOSC Oscillator Range",
+                    "mask": "00000010",
+                    "settings": [
+                        {
+                            "label": "Low Frequency Range (< 10MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "High Frequency Range (>= 10MHz)",
+                            "value": "00000010"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000008",
+                    "key": "PWRDN",
+                    "label": "Main oscillator circuit",
+                    "mask": "00000008",
+                    "settings": [
+                        {
+                            "label": "Enabled (Powered up)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Disabled (Powered down)",
+                            "value": "00000008"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000004",
+                    "key": "NOXTAL",
+                    "label": "MOSC No Crystal Connected",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Crystal or oscillator connected to the OSC0 and OSC1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Crystal or oscillator not connected to the OSC0 and OSC1",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MOSCIM",
+                    "label": "MOSC Failure Action",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "MOSC failure reset is generated, reboots to the NMI handler",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Generates interrupt as indicated by the MOSRIS bit (RIS register)",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CVAL",
+                    "label": "MOSC Clock Validation",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "MOSC monitor circuit is disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "MOSC monitor circuit is enabled",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "MOSCCTL",
+            "unused": "00000000",
+            "label": "Main oscillator control"
+        },
+        {
+            "address": "400FE160",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00800000",
+                    "key": "PLLPWR",
+                    "label": "PLL Power",
+                    "mask": "00800000",
+                    "settings": [
+                        {
+                            "label": "PLL circuit powered down",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLL circuit powered up",
+                            "value": "00800000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MFRAC",
+                    "label": "PLL M Fractional Value",
+                    "mask": "000FFC00",
+                    "settings_array": {
+                        "decrease": false,
+                        "disabled_when_zero": false,
+                        "inverted": false,
+                        "max_value": "1023",
+                        "min_value": "0"
+                    }
+                },
+                {
+                    "hidden": false,
+                    "init": "0000001E",
+                    "key": "MINT",
+                    "label": "PLL M Integer Value",
+                    "mask": "000003FF",
+                    "settings_array": {
+                        "decrease": false,
+                        "disabled_when_zero": false,
+                        "inverted": false,
+                        "max_value": "1023",
+                        "min_value": "0"
+                    }
+                }
+            ],
+            "key": "PLLFREQ0",
+            "unused": "00000000",
+            "label": "Pll frequency 0"
+        },
+        {
+            "address": "400FE164",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "Q",
+                    "label": "PLL Q Value",
+                    "mask": "00001F00",
+                    "settings_array": {
+                        "decrease": false,
+                        "disabled_when_zero": false,
+                        "inverted": false,
+                        "max_value": "31",
+                        "min_value": "0"
+                    }
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "N",
+                    "label": "PLL N Value",
+                    "mask": "0000001F",
+                    "settings_array": {
+                        "decrease": false,
+                        "disabled_when_zero": false,
+                        "inverted": false,
+                        "max_value": "31",
+                        "min_value": "0"
+                    }
+                }
+            ],
+            "key": "PLLFREQ1",
+            "unused": "00000000",
+            "label": "Pll frequency 1"
+        }
+    ],
+    "core": "M4EF",
+    "delay_src_path": "delays/m4ef/__lib_delays.c",
+    "mcu": "MSP432E401Y",
+    "clock": "120"
+}

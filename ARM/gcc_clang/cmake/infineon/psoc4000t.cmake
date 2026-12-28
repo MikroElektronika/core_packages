@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CY8C4045LQE-T1$|^CY8C4045LQS-T1$|^CY8C4046FNI-T412B$|^CY8C4046LQE-T1$|^CY8C4046LQQ-T412$|^CY8C4046LQS-T1$|^CY8C4046ZZI-T411$|^CY8C4046ZZI-T451$|^CY8C4046ZZQ-T411$|^CY8C4046ZZQ-T451$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/psoc4000t/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/psoc4000t/thirdparty/psoc4000t)
+    set(${thirdpartyInstall} psoc4000t/thirdparty/psoc4000t PARENT_SCOPE)
+endif()

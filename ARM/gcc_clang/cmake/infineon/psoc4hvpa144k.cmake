@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CY8C4126LCE-HV403$|^CY8C4126LCE-HV413$|^CY8C4126LCE-HV423$|^CY8C4127LCE-HV403$|^CY8C4127LCE-HV413$|^CY8C4127LCE-HV423$|^CY8C4147LCE-HV403$|^CY8C4147LCE-HV413$|^CY8C4147LCE-HV423$|^CY8C4147LCE-HV453$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/psoc4hvpa144k/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/psoc4hvpa144k/thirdparty/psoc4hvpa144k)
+    set(${thirdpartyInstall} psoc4hvpa144k/thirdparty/psoc4hvpa144k PARENT_SCOPE)
+endif()

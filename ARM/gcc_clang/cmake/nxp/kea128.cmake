@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^S9KEAZ128ACLH$|^S9KEAZ128ACLK$|^S9KEAZ128AMLH$|^S9KEAZ128AMLK$|^S9KEAZ128AVLH$|^S9KEAZ128AVLK$|^S9KEAZ64ACLH$|^S9KEAZ64ACLK$|^S9KEAZ64AMLH$|^S9KEAZ64AMLK$|^S9KEAZ64AVLH$|^S9KEAZ64AVLK$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/kea/init_clock.c)
+endif()

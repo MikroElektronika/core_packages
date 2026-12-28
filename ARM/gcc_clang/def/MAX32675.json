@@ -1,0 +1,163 @@
+{
+    "config_registers": [
+        {
+            "address": "40000008",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SYSCLK_DIV",
+                    "label": "System clock divider",
+                    "mask": "000001C0",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00000140"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000180"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "000001C0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000800",
+                    "key": "SYSCLK_SEL",
+                    "label": "System oscillator source",
+                    "mask": "00000E00",
+                    "settings": [
+                        {
+                            "label": "IPO 100 MHz (internal primary oscillator)",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "ERFO 16 MHz (external crystal)",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "IBRO 7.3728 MHz (internal baud rate oscillator)",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "ERTCO 32.768 kHz (external crystal)",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "INRO 80 kHz (internal nanoring oscillator)",
+                            "value": "00000600"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "IPO_DIV",
+                    "label": "IPO divider",
+                    "mask": "0000C000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00004000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00008000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "0000C000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00080000",
+                    "key": "IPO_EN",
+                    "label": "IPO 100 MHz enable",
+                    "mask": "00080000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00080000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "ERFO_EN",
+                    "label": "ERFO 16 MHz enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "ERTCO_EN",
+                    "label": "ERTCO 32.768 kHz enable",
+                    "mask": "00020000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00020000"
+                        }
+                    ]
+                }
+            ],
+            "key": "GCR_CLKCTRL",
+            "unused": "FFF4303F",
+            "label": "Clock Control Register"
+        }
+    ],
+    "core": "M4EF",
+    "delay_src_path": "delays/m4ef/__lib_delays.c",
+    "mcu": "MAX32675",
+    "clock": "100"
+}

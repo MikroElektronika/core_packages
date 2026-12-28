@@ -1,0 +1,115 @@
+{
+    "config_registers": [
+        {
+            "address": "50004FB4",
+            "default": "F3BBFFFF",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00080000",
+                    "key": "XOSC_FREQ",
+                    "label": "High-frequency crystal oscillator type",
+                    "mask": "000C0000",
+                    "settings": [
+                        {
+                            "label": "48 MHz crystal",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "48 MHz TCXO",
+                            "value": "00000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00C00000",
+                    "key": "SCLK_LF_OPTION",
+                    "label": "Low-frequency clock source",
+                    "mask": "00C00000",
+                    "settings": [
+                        {
+                            "label": "RCOSC_LF: internal 32 kHz oscillator",
+                            "value": "00C00000"
+                        },
+                        {
+                            "label": "XOSC_LF: external 32.768 kHz crystal",
+                            "value": "00800000"
+                        },
+                        {
+                            "label": "Derived from the high-frequency crystal oscillator (no standby)",
+                            "value": "00000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DCDC_ACTIVE",
+                    "label": "DC/DC converter in active mode",
+                    "mask": "04000000",
+                    "settings": [
+                        {
+                            "label": "Used",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Not used (global LDO)",
+                            "value": "04000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DCDC_RECHARGE",
+                    "label": "DC/DC converter for the recharge in standby",
+                    "mask": "08000000",
+                    "settings": [
+                        {
+                            "label": "Used",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Not used",
+                            "value": "08000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CCFG_MODE_CONF",
+            "unused": "F333FFFF",
+            "label": "CCFG Mode Configuration 0 (read by the boot code)"
+        },
+        {
+            "address": "400CA000",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SCLK_HF_SRC_SEL",
+                    "label": "High-frequency clock source (SCLK_HF, 48 MHz)",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "RCOSC_HF: internal oscillator",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "XOSC_HF: external crystal",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "DDI_0_OSC_CTL0",
+            "unused": "FFFFFFFE",
+            "label": "Oscillator Control 0"
+        }
+    ],
+    "core": "M4EF",
+    "delay_src_path": "delays/m4ef/__lib_delays.c",
+    "mcu": "CC2652P",
+    "clock": "48"
+}

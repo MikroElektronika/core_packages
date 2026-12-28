@@ -1,0 +1,119 @@
+/*
+ * Component description for GCR
+ *
+ * Copyright (c) 2026 Microchip Technology Inc. and its subsidiaries.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ */
+
+/*  file generated from device description file (ATDF) version 2023-11-10T11:15:00Z  */
+#ifndef _MEC174x_GCR_COMPONENT_H_
+#define _MEC174x_GCR_COMPONENT_H_
+
+#if !defined(DISABLE_CMSIS)
+#include "core_cm4.h"
+#endif /* !defined(DISABLE_CMSIS) */
+
+/* ************************************************************************** */
+/*                      SOFTWARE API DEFINITION FOR GCR                       */
+/* ************************************************************************** */
+
+/* -------- GCR_LDN : (GCR Offset: 0x07) (R/W 8) A write to this register selects the current logical device. This allows access to the control and configuration     registers for each logical device. Note: The Activate command operates only on the selected logical device. -------- */
+#define GCR_LDN_RESETVALUE                    _UINT8_(0x00)                                        /*  (GCR_LDN) A write to this register selects the current logical device. This allows access to the control and configuration     registers for each logical device. Note: The Activate command operates only on the selected logical device.  Reset Value */
+
+#define GCR_LDN_Msk                           _UINT8_(0x00)                                        /* (GCR_LDN) Register Mask  */
+
+
+/* -------- GCR_DEV_REV : (GCR Offset: 0x1C) ( R/ 8) A read-only register which provides device revision information. -------- */
+#define GCR_DEV_REV_RESETVALUE                _UINT8_(0xA0)                                        /*  (GCR_DEV_REV) A read-only register which provides device revision information.  Reset Value */
+
+#define GCR_DEV_REV_Msk                       _UINT8_(0x00)                                        /* (GCR_DEV_REV) Register Mask  */
+
+
+/* -------- GCR_DEV_SUBID : (GCR Offset: 0x1D) ( R/ 8) A read-only register which provides device sub ID information. -------- */
+#define GCR_DEV_SUBID_RESETVALUE              _UINT8_(0x34)                                        /*  (GCR_DEV_SUBID) A read-only register which provides device sub ID information.  Reset Value */
+
+#define GCR_DEV_SUBID_Msk                     _UINT8_(0x00)                                        /* (GCR_DEV_SUBID) Register Mask  */
+
+
+/* -------- GCR_DEV_ID : (GCR Offset: 0x1E) ( R/ 16) A read-only register which provides device identification LSB. -------- */
+#define GCR_DEV_ID_RESETVALUE                 _UINT16_(0x26)                                       /*  (GCR_DEV_ID) A read-only register which provides device identification LSB.  Reset Value */
+
+#define GCR_DEV_ID_Msk                        _UINT16_(0x0000)                                     /* (GCR_DEV_ID) Register Mask  */
+
+
+/* -------- GCR_LEG_DEV_ID : (GCR Offset: 0x20) ( R/ 8) A read-only register which provides legacy device identification. -------- */
+#define GCR_LEG_DEV_ID_RESETVALUE             _UINT8_(0xFE)                                        /*  (GCR_LEG_DEV_ID) A read-only register which provides legacy device identification.  Reset Value */
+
+#define GCR_LEG_DEV_ID_Msk                    _UINT8_(0x00)                                        /* (GCR_LEG_DEV_ID) Register Mask  */
+
+
+/* -------- GCR_LEG_DEV_REV : (GCR Offset: 0x21) ( R/ 8) A read-only register which provides legacy device revision information. -------- */
+#define GCR_LEG_DEV_REV_RESETVALUE            _UINT8_(0xA0)                                        /*  (GCR_LEG_DEV_REV) A read-only register which provides legacy device revision information.  Reset Value */
+
+#define GCR_LEG_DEV_REV_Msk                   _UINT8_(0x00)                                        /* (GCR_LEG_DEV_REV) Register Mask  */
+
+
+/* -------- GCR_OTP_ID : (GCR Offset: 0x24) ( R/ 8) A read-only register which provides OTP ID information. -------- */
+#define GCR_OTP_ID_RESETVALUE                 _UINT8_(0x00)                                        /*  (GCR_OTP_ID) A read-only register which provides OTP ID information.  Reset Value */
+
+#define GCR_OTP_ID_Msk                        _UINT8_(0x00)                                        /* (GCR_OTP_ID) Register Mask  */
+
+
+/* -------- GCR_VLD_ID : (GCR Offset: 0x25) ( R/ 8) A read-only register which provides Validation ID information. -------- */
+#define GCR_VLD_ID_RESETVALUE                 _UINT8_(0x00)                                        /*  (GCR_VLD_ID) A read-only register which provides Validation ID information.  Reset Value */
+
+#define GCR_VLD_ID_Msk                        _UINT8_(0x00)                                        /* (GCR_VLD_ID) Register Mask  */
+
+
+/* -------- GCR_BR_REV_ID : (GCR Offset: 0x26) ( R/ 8) A read-only register which provides Boot ROM Revision ID information. -------- */
+#define GCR_BR_REV_ID_RESETVALUE              _UINT8_(0x00)                                        /*  (GCR_BR_REV_ID) A read-only register which provides Boot ROM Revision ID information.  Reset Value */
+
+#define GCR_BR_REV_ID_Msk                     _UINT8_(0x00)                                        /* (GCR_BR_REV_ID) Register Mask  */
+
+
+/* GCR register offsets definitions */
+#define GCR_LDN_REG_OFST               _UINT32_(0x07)      /* (GCR_LDN) A write to this register selects the current logical device. This allows access to the control and configuration     registers for each logical device. Note: The Activate command operates only on the selected logical device. Offset */
+#define GCR_DEV_REV_REG_OFST           _UINT32_(0x1C)      /* (GCR_DEV_REV) A read-only register which provides device revision information. Offset */
+#define GCR_DEV_SUBID_REG_OFST         _UINT32_(0x1D)      /* (GCR_DEV_SUBID) A read-only register which provides device sub ID information. Offset */
+#define GCR_DEV_ID_REG_OFST            _UINT32_(0x1E)      /* (GCR_DEV_ID) A read-only register which provides device identification LSB. Offset */
+#define GCR_LEG_DEV_ID_REG_OFST        _UINT32_(0x20)      /* (GCR_LEG_DEV_ID) A read-only register which provides legacy device identification. Offset */
+#define GCR_LEG_DEV_REV_REG_OFST       _UINT32_(0x21)      /* (GCR_LEG_DEV_REV) A read-only register which provides legacy device revision information. Offset */
+#define GCR_OTP_ID_REG_OFST            _UINT32_(0x24)      /* (GCR_OTP_ID) A read-only register which provides OTP ID information. Offset */
+#define GCR_VLD_ID_REG_OFST            _UINT32_(0x25)      /* (GCR_VLD_ID) A read-only register which provides Validation ID information. Offset */
+#define GCR_BR_REV_ID_REG_OFST         _UINT32_(0x26)      /* (GCR_BR_REV_ID) A read-only register which provides Boot ROM Revision ID information. Offset */
+
+#if !(defined(__ASSEMBLER__) || defined(__IAR_SYSTEMS_ASM__))
+/* GCR register API structure */
+typedef struct
+{  /* The Logical Device Configuration registers support motherboard designs in        which the resources required by their components are known and assigned by the BIOS        at POST. */
+  __I   uint8_t                        Reserved1[0x07];
+  __IO  uint8_t                        GCR_LDN;            /* Offset: 0x07 (R/W  8) A write to this register selects the current logical device. This allows access to the control and configuration     registers for each logical device. Note: The Activate command operates only on the selected logical device. */
+  __I   uint8_t                        Reserved2[0x14];
+  __I   uint8_t                        GCR_DEV_REV;        /* Offset: 0x1C (R/   8) A read-only register which provides device revision information. */
+  __I   uint8_t                        GCR_DEV_SUBID;      /* Offset: 0x1D (R/   8) A read-only register which provides device sub ID information. */
+  __I   uint16_t                       GCR_DEV_ID;         /* Offset: 0x1E (R/   16) A read-only register which provides device identification LSB. */
+  __I   uint8_t                        GCR_LEG_DEV_ID;     /* Offset: 0x20 (R/   8) A read-only register which provides legacy device identification. */
+  __I   uint8_t                        GCR_LEG_DEV_REV;    /* Offset: 0x21 (R/   8) A read-only register which provides legacy device revision information. */
+  __I   uint8_t                        Reserved3[0x02];
+  __I   uint8_t                        GCR_OTP_ID;         /* Offset: 0x24 (R/   8) A read-only register which provides OTP ID information. */
+  __I   uint8_t                        GCR_VLD_ID;         /* Offset: 0x25 (R/   8) A read-only register which provides Validation ID information. */
+  __I   uint8_t                        GCR_BR_REV_ID;      /* Offset: 0x26 (R/   8) A read-only register which provides Boot ROM Revision ID information. */
+} gcr_registers_t;
+
+
+#endif /* !(defined(__ASSEMBLER__) || defined(__IAR_SYSTEMS_ASM__)) */
+#endif /* _MEC174x_GCR_COMPONENT_H_ */
