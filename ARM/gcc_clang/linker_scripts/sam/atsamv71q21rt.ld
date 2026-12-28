@@ -63,6 +63,7 @@ SECTIONS
     {
         . = ALIGN(4);
         _sfixed = .;
+        __svectors = .;
         KEEP(*(.vectors .vectors.*))
         *(.text .text.* .gnu.linkonce.t.*)
         *(.glue_7t) *(.glue_7)

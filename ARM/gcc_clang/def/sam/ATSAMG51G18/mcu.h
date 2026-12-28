@@ -218,8 +218,7 @@ void ADC_Handler                   ( void );
 #define __ARCH_ARM_CORTEX_M                1
 
 /* CMSIS includes */
-// Note: Changed for MikroE implementation.
-// #include "core_cm4.h"
+#include "core_cm4.h"
 #if defined USE_CMSIS_INIT
 // Note: Changed for MikroE implementation.
 // #include "system_samg51.h"
