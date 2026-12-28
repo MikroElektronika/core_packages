@@ -49,7 +49,7 @@
             "label_group": "FGS"
         },
         {
-            "init": "PRI",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Initial Oscillator Source Selection Bits",
             "settings": [
@@ -105,7 +105,7 @@
             "label_group": "FOSCSEL"
         },
         {
-            "init": "HS",
+            "init": "NONE",
             "key": "POSCMD",
             "label": "Primary Oscillator Mode Select bits",
             "settings": [
@@ -161,7 +161,7 @@
             "label_group": "FOSC"
         },
         {
-            "init": "CSDCMD",
+            "init": "CSECMD",
             "key": "FCKSM",
             "label": "Clock Switching Mode bits",
             "settings": [
@@ -510,5 +510,5 @@
         }
     ],
     "mcu": "dsPIC33EP512MU810",
-    "clock": 8
+    "clock": 140
 }

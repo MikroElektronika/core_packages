@@ -3,6 +3,7 @@ if(${MCU_NAME} MATCHES "^CC2340R22$|^CC2340R52$|^CC2340R52-Q1$|^CC2340R53$|^CC23
     set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/cc23x0r5/init_clock.c)
     list(APPEND local_list_include system/src/${vendor}/cc23x0r5/ccfg.c)
+    list(APPEND local_dir_install system/src/${vendor}/cc23x0r5/thirdparty/)
     list(APPEND local_dir_install system/src/${vendor}/cc23x0r5/thirdparty/inc/)
     set(${thirdpartyInstall} cc23x0r5/thirdparty PARENT_SCOPE)
 endif()

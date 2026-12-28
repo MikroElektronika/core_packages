@@ -233,7 +233,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "XT",
+            "init": "NONE",
             "key": "POSCMD",
             "label": "Primary Oscillator Mode Select bits",
             "settings": [
@@ -289,7 +289,7 @@
             "label_group": "FOSC"
         },
         {
-            "init": "CSDCMD",
+            "init": "CSECMD",
             "key": "FCKSM",
             "label": "Clock Switching Mode bits",
             "settings": [
@@ -309,7 +309,7 @@
             "label_group": "FOSC"
         },
         {
-            "init": "PRI",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Source Selection",
             "settings": [
@@ -390,5 +390,5 @@
         }
     ],
     "mcu": "dsPIC33EP256GP506",
-    "clock": 8
+    "clock": 140
 }

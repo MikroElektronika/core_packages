@@ -157,7 +157,7 @@
             "label_group": "FBSLIM"
         },
         {
-            "init": "FRCDIVN",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Source Selection",
             "settings": [
@@ -389,7 +389,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "WDTEN",
             "label": "Watchdog Timer Enable bits",
             "settings": [
@@ -654,5 +654,5 @@
         }
     ],
     "mcu": "dsPIC33EP32GS504",
-    "clock": 1
+    "clock": 140
 }

@@ -14,6 +14,7 @@ if(${MCU_NAME} MATCHES "^CC1314R10$|^CC1354P10$|^CC1354R10$|^CC2674P10$|^CC2674R
     list(APPEND local_list_include system/src/${vendor}/cc13x4_cc26x4/thirdparty/driverlib/ddi.c)
     list(APPEND local_list_include system/src/${vendor}/cc13x4_cc26x4/thirdparty/driverlib/sys_ctrl.c)
     list(APPEND local_list_include system/src/${vendor}/cc13x4_cc26x4/thirdparty/driverlib/ioc.c)
+    list(APPEND local_dir_install system/src/${vendor}/cc13x4_cc26x4/thirdparty/)
     list(APPEND local_dir_install system/src/${vendor}/cc13x4_cc26x4/thirdparty/inc/)
     set(${thirdpartyInstall} cc13x4_cc26x4/thirdparty PARENT_SCOPE)
 endif()

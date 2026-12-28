@@ -169,7 +169,7 @@
             "label_group": "CONFIG4"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "DSWDTEN",
             "label": "Deep Sleep Watchdog Timer Enable",
             "settings": [
@@ -217,7 +217,7 @@
             "label_group": "CONFIG4"
         },
         {
-            "init": "DIS",
+            "init": "DIV2",
             "key": "PLLDIV",
             "label": "PLL Input Prescaler Select bits",
             "settings": [
@@ -1001,7 +1001,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "FRCDIV",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Initial Oscillator Select",
             "settings": [
@@ -1205,7 +1205,7 @@
             "label_group": "CONFIG1"
         },
         {
-            "init": "WDT_HW",
+            "init": "WDT_DIS",
             "key": "FWDTEN",
             "label": "Watchdog Timer Enable",
             "settings": [
@@ -1314,5 +1314,5 @@
         }
     ],
     "mcu": "PIC24FJ64GC006",
-    "clock": 1
+    "clock": 32
 }

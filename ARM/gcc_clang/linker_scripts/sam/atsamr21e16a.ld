@@ -43,6 +43,8 @@ MEMORY
 STACK_SIZE = DEFINED(STACK_SIZE) ? STACK_SIZE : DEFINED(__stack_size__) ? __stack_size__ : 0x1000;
 
 /* Section Definitions */
+ENTRY(Reset_Handler)
+
 SECTIONS
 {
     .text :

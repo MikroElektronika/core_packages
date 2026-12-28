@@ -1,7 +1,7 @@
 {
     "config_words": [
         {
-            "init": "XT_PLL8",
+            "init": "FRC_PLL16",
             "key": "FOSFPR",
             "label": "Oscillator",
             "settings": [
@@ -378,5 +378,5 @@
         }
     ],
     "mcu": "dsPIC30F4013",
-    "clock": 80
+    "clock": 117.92
 }

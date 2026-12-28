@@ -47,7 +47,7 @@
 /******************************************************************************
 * Interrupt Definitions                                                       *
 ******************************************************************************/
-#include "hw_ints.h"
+#include "hw/hw_ints.h"
 
 
 /******************************************************************************
@@ -72,39 +72,39 @@
   @{
 */
 
-#include <hw_adc.h>
-#include <hw_aes.h>
-#include <hw_cmpss_lite.h>
-#include <hw_crcp.h>
-#include <hw_debugss.h>
-#include <hw_dma.h>
-#include <hw_eam.h>
-#include <hw_ecap.h>
-#include <hw_epi.h>
-#include <hw_eqep.h>
-#include <hw_fri.h>
-#include <hw_gpio.h>
-#include <hw_gptimer.h>
-#include <hw_gsc.h>
-#include <hw_iomux.h>
-#include <hw_keystorectl.h>
-#include <hw_mcan.h>
-#include <hw_mcpwm.h>
-#include <hw_memcfg.h>
-#include <hw_nvmnw.h>
-#include <hw_pga.h>
-#include <hw_spgss.h>
-#include <hw_sysctl.h>
-#include <hw_tinielite.h>
-#include <hw_unicomm.h>
-#include <hw_unicommi2cc.h>
-#include <hw_unicommi2ct.h>
-#include <hw_unicommspi.h>
-#include <hw_unicommuart.h>
-#include <hw_wwdt.h>
-#include <hw_xbar.h>
+#include "hw/hw_adc.h"
+#include "hw/hw_aes.h"
+#include "hw/hw_cmpss_lite.h"
+#include "hw/hw_crcp.h"
+#include "hw/hw_debugss.h"
+#include "hw/hw_dma.h"
+#include "hw/hw_eam.h"
+#include "hw/hw_ecap.h"
+#include "hw/hw_epi.h"
+#include "hw/hw_eqep.h"
+#include "hw/hw_fri.h"
+#include "hw/hw_gpio.h"
+#include "hw/hw_gptimer.h"
+#include "hw/hw_gsc.h"
+#include "hw/hw_iomux.h"
+#include "hw/hw_keystorectl.h"
+#include "hw/hw_mcan.h"
+#include "hw/hw_mcpwm.h"
+#include "hw/hw_memcfg.h"
+#include "hw/hw_nvmnw.h"
+#include "hw/hw_pga.h"
+#include "hw/hw_spgss.h"
+#include "hw/hw_sysctl.h"
+#include "hw/hw_tinielite.h"
+#include "hw/hw_unicomm.h"
+#include "hw/hw_unicommi2cc.h"
+#include "hw/hw_unicommi2ct.h"
+#include "hw/hw_unicommspi.h"
+#include "hw/hw_unicommuart.h"
+#include "hw/hw_wwdt.h"
+#include "hw/hw_xbar.h"
 
-#include <hw_factoryregion.h>
+#include "hw/hw_factoryregion.h"
 
 
 /*@}*/ /* end of group AM13E23_Peripherals */
@@ -112,13 +112,13 @@
 /******************************************************************************
 * Device and peripheral memory map                                            *
 ******************************************************************************/
-#include "hw_memmap.h"
+#include "hw/hw_memmap.h"
 
 
 /******************************************************************************
 * IOMUX Pin Definitions                                                       *
 ******************************************************************************/
-#include "hw_pinmap.h"
+#include "hw/hw_pinmap.h"
 
 
 #ifdef __cplusplus

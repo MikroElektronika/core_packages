@@ -661,7 +661,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "FRCDIV",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Select",
             "settings": [
@@ -817,7 +817,7 @@
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "FWDTEN",
             "label": "Watchdog Timer Enable",
             "settings": [
@@ -897,7 +897,7 @@
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "JTAGEN",
             "label": "JTAG Port Enable",
             "settings": [
@@ -914,5 +914,5 @@
         }
     ],
     "mcu": "PIC24FJ192GA108",
-    "clock": 1
+    "clock": 32
 }

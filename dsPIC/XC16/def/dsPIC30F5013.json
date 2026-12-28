@@ -1,7 +1,7 @@
 {
     "config_words": [
         {
-            "init": "XTL",
+            "init": "FRC_PLL16",
             "key": "FPR",
             "label": "Primary Oscillator Mode",
             "settings": [
@@ -73,7 +73,7 @@
             "label_group": "FOSC"
         },
         {
-            "init": "FRC",
+            "init": "PRI",
             "key": "FOS",
             "label": "Oscillator Source",
             "settings": [
@@ -213,7 +213,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "WDT_ON",
+            "init": "WDT_OFF",
             "key": "WDT",
             "label": "Watchdog Timer",
             "settings": [
@@ -562,5 +562,5 @@
         }
     ],
     "mcu": "dsPIC30F5013",
-    "clock": 1
+    "clock": 117.92
 }

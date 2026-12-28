@@ -81,7 +81,7 @@
             "label_group": "FGS"
         },
         {
-            "init": "PRIOSC_PLL",
+            "init": "FRC_PLL",
             "key": "FNOSC",
             "label": "Oscillator Mode",
             "settings": [
@@ -281,7 +281,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "FWDTEN_ON",
+            "init": "FWDTEN_OFF",
             "key": "FWDTEN",
             "label": "Watchdog Timer Enable",
             "settings": [
@@ -362,5 +362,5 @@
         }
     ],
     "mcu": "dsPIC30F1010",
-    "clock": 1
+    "clock": 58.2
 }

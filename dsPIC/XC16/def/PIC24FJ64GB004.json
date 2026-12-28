@@ -121,7 +121,7 @@
             "label_group": "CONFIG4"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "DSWDTEN",
             "label": "Deep Sleep Watchdog Timer",
             "settings": [
@@ -405,7 +405,7 @@
             "label_group": "CONFIG3"
         },
         {
-            "init": "XT",
+            "init": "NONE",
             "key": "POSCMOD",
             "label": "Primary Oscillator Select",
             "settings": [
@@ -497,7 +497,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "PRI",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Initial Oscillator Select",
             "settings": [
@@ -549,7 +549,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "DIV12",
+            "init": "DIV2",
             "key": "PLLDIV",
             "label": "USB 96 MHz PLL Prescaler Select",
             "settings": [
@@ -794,5 +794,5 @@
         }
     ],
     "mcu": "PIC24FJ64GB004",
-    "clock": 8
+    "clock": 32
 }

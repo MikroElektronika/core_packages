@@ -8,6 +8,25 @@ set(CMAKE_STATIC_LIBRARY_PREFIX "")
 include(mikroeUtils)
 include(coreUtils)
 
+## PIC24 and dsPIC33: preinit() sets the PLL with core_clock_init() for the selected
+## oscillator and clock, instead of the fixed register values from the database.
+set(CLOCK_SOURCES "")
+if(${MCU_NAME} MATCHES "^(PIC24|dsPIC33).+$")
+    set(CLOCK_SOURCES common/clock.c common/clock.h)
+    if(NOT DEFINED CLOCK_POSC_KHZ)
+        get_posc_khz(CLOCK_POSC_KHZ)
+    endif()
+    set_source_files_properties(common/clock.c PROPERTIES
+        COMPILE_DEFINITIONS "CLOCK_POSC_KHZ=${CLOCK_POSC_KHZ}UL"
+    )
+    foreach(step RANGE 1 10)
+        set(PREINIT_STEP_${step} "")
+    endforeach()
+    set(PREINIT_STEP_1 "PREINIT_STEP_1 extern void core_clock_init(void)")
+    set(PREINIT_STEP_2 "PREINIT_STEP_2 core_clock_init()")
+    set(PREINIT_OSC_VALUE ${OSC})
+endif()
+
 add_preinit_lib()
 
 core_files_set(fileListInclude fileDirInclude fileListInstall linkerScript)
@@ -17,6 +36,7 @@ string(TOLOWER ${MCU_NAME} MCU_NAME_LOWER)
 
 core_add_library(lib_core MikroC.Core
     common/delays.h
+    ${CLOCK_SOURCES}
     ${fileListInclude}
     common/me_string.c
     common/me_string.h

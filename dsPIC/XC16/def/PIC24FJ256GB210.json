@@ -797,7 +797,7 @@
             "label_group": "CONFIG3"
         },
         {
-            "init": "XT",
+            "init": "NONE",
             "key": "POSCMOD",
             "label": "Primary Oscillator Select",
             "settings": [
@@ -873,7 +873,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "PRI",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Initial Oscillator Select",
             "settings": [
@@ -925,7 +925,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "DIV12",
+            "init": "DIV2",
             "key": "PLLDIV",
             "label": "96 MHz PLL Prescaler Select",
             "settings": [
@@ -1186,5 +1186,5 @@
         }
     ],
     "mcu": "PIC24FJ256GB210",
-    "clock": 8
+    "clock": 32
 }

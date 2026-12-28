@@ -89,7 +89,7 @@
             "label_group": "FGS"
         },
         {
-            "init": "FRCDIVN",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Source Selection",
             "settings": [
@@ -201,7 +201,7 @@
             "label_group": "FOSC"
         },
         {
-            "init": "CSDCMD",
+            "init": "CSECMD",
             "key": "FCKSM",
             "label": "Clock Switching and Monitor",
             "settings": [
@@ -325,7 +325,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "FWDTEN",
             "label": "Watchdog Timer Enable",
             "settings": [
@@ -422,5 +422,5 @@
         }
     ],
     "mcu": "dsPIC33FJ16GS404",
-    "clock": 1
+    "clock": 80
 }

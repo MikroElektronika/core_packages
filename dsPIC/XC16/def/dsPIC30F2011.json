@@ -1,7 +1,7 @@
 {
     "config_words": [
         {
-            "init": "FRC",
+            "init": "FRC_PLL16",
             "key": "FOSFPR",
             "label": "Oscillator",
             "settings": [
@@ -225,7 +225,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "WDT_ON",
+            "init": "WDT_OFF",
             "key": "WDT",
             "label": "Watchdog Timer",
             "settings": [
@@ -378,5 +378,5 @@
         }
     ],
     "mcu": "dsPIC30F2011",
-    "clock": 1
+    "clock": 117.92
 }

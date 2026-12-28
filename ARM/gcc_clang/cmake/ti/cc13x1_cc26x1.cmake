@@ -13,6 +13,7 @@ if(${MCU_NAME} MATCHES "^CC1311P3$|^CC1311R3$|^CC2651P3$|^CC2651R3$|^CC2651R3SIP
     list(APPEND local_list_include system/src/${vendor}/cc13x1_cc26x1/thirdparty/driverlib/interrupt.c)
     list(APPEND local_list_include system/src/${vendor}/cc13x1_cc26x1/thirdparty/driverlib/ddi.c)
     list(APPEND local_list_include system/src/${vendor}/cc13x1_cc26x1/thirdparty/driverlib/sys_ctrl.c)
+    list(APPEND local_dir_install system/src/${vendor}/cc13x1_cc26x1/thirdparty/)
     list(APPEND local_dir_install system/src/${vendor}/cc13x1_cc26x1/thirdparty/inc/)
     set(${thirdpartyInstall} cc13x1_cc26x1/thirdparty PARENT_SCOPE)
 endif()
