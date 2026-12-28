@@ -514,7 +514,7 @@
             "unused": "F8FFFFFF"
         }
     ],
-    "core": "M4",
+    "core": "M4DSP",
     "delay_src_path": "delays/m4/__lib_delays.c",
     "mcu": "AT32F425F6P7",
     "clock": 96

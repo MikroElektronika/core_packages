@@ -280,7 +280,7 @@
             "unused": "FFFFFF1F"
         }
     ],
-    "core": "M4",
+    "core": "M4DSP",
     "delay_src_path": "delays/m4/__lib_delays.c",
     "mcu": "MK21DX256AVLK5",
     "clock": 47.972

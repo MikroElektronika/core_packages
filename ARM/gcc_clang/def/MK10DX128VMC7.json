@@ -353,7 +353,7 @@
             "unused": "FFFFFF1F"
         }
     ],
-    "core": "M4",
+    "core": "M4DSP",
     "delay_src_path": "delays/m4/__lib_delays.c",
     "mcu": "MK10DX128VMC7",
     "clock": 71.991
