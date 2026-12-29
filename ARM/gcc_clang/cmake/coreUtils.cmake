@@ -284,7 +284,7 @@ function(set_flags flags)
     endif()
 
     # MCUs with 128 bytes to 2 KB of RAM: the reentrancy data of the full newlib (about 1.1 KB) does not fit
-    if ((${COMPILER_PASSED} STREQUAL "arm-none-eabi-gcc") AND (${MCU_NAME} MATCHES "^(MM32P021|MSPM0C110[34]|MSPM0L13[04][34]).*$"))
+    if ((${COMPILER_PASSED} STREQUAL "arm-none-eabi-gcc") AND (${MCU_NAME} MATCHES "^(MM32P021|MSPM0C110[34]|MSPM0L13[04][34]|MSPS003F[34]).*$"))
         set(NANO_SPECS --specs=nano.specs)
     endif()
 

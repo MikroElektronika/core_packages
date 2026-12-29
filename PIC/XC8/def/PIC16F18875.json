@@ -210,7 +210,7 @@
         },
         {
             "init": "OFF",
-            "key": "ZCD,ZCDDIS",
+            "key": "ZCD",
             "label": "Zero-cross detect disable",
             "settings": [
                 {

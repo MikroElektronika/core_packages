@@ -53,6 +53,14 @@ target_include_directories(lib_core
 
 add_fosc_macro(lib_core)
 
+# These have no program memory of their own: the linker gets the whole range they can address outside.
+# A board with less memory needs a smaller -mrom range.
+if(${MCU_NAME} STREQUAL "PIC18C601")
+    target_link_options(lib_core INTERFACE -mrom=0-3FFFF)
+elseif(${MCU_NAME} STREQUAL "PIC18C801")
+    target_link_options(lib_core INTERFACE -mrom=0-1FFFFF)
+endif()
+
 target_compile_definitions(lib_core
     PUBLIC
         __LANGUAGE_C__

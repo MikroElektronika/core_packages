@@ -462,19 +462,18 @@ def copy_files_from_dir(mcus, source_dir, base_path, subdirectory):
     source_subdir = os.path.join(source_dir, subdirectory)
     output_subdir = os.path.join(base_path, subdirectory)
 
+    # Names can have lower case letters, e.g. MM32P021MNSim or dsPIC33EP512MU810
+    upper_mcus = {mcu.upper() for mcu in mcus}
+
     for root, dirs, files in os.walk(source_subdir):
         for file in files:
             if os.path.basename(file) == 'mcu.h':
                 # Special rule for 'mcu.h' files, ensure the directory matches the regex
-                if 'XC16' in root:
-                    mcuCheck = os.path.basename(root)
-                else:
-                    mcuCheck = os.path.basename(root).upper()
-                if mcuCheck in mcus:
+                if os.path.basename(root).upper() in upper_mcus:
                     relative_path = os.path.relpath(root, start=source_subdir)
                     full_dest_path = os.path.join(output_subdir, relative_path)
                     shutil.copytree(root, full_dest_path, dirs_exist_ok=True)
-            if os.path.splitext(os.path.basename(file))[0].upper().replace('DSPIC', 'dsPIC') in mcus:
+            if os.path.splitext(os.path.basename(file))[0].upper() in upper_mcus:
                 if 'gcc_clang' in source_subdir and re.match('^MKV?.+XXX.+$', file):
                     continue
                 else:

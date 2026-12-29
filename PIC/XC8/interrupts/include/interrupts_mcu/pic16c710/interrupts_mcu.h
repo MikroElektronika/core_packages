@@ -49,7 +49,7 @@
 // EOF Interrupt table
 
 // Interrupt addresses
-#define INTERRUPT_AD_REGISTER (PIE1)
+#define INTERRUPT_AD_REGISTER (INTCON)
 // EOF Interrupt addresses
 
 // Interrupt register bit values
