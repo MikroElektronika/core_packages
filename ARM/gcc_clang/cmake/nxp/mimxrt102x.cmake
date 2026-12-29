@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^MIMXRT1021CAF4A$|^MIMXRT1021CAF4B$|^MIMXRT1021CAG4A$|^MIMXRT1021CAG4B$|^MIMXRT1021DAF5A$|^MIMXRT1021DAF5B$|^MIMXRT1021DAG5A$|^MIMXRT1021DAG5B$|^MIMXRT1024CAG4A$|^MIMXRT1024CAG4B$|^MIMXRT1024DAG5A$|^MIMXRT1024DAG5B$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/imxrt10xx/init_clock.c)
+endif()

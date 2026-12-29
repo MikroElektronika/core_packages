@@ -1,0 +1,3 @@
+if(${MCU_NAME} MATCHES "^PIC32CM1216MC00032$|^PIC32CM1216MC00048$|^PIC32CM6408MC00032$|^PIC32CM6408MC00048$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/4)")
+endif()

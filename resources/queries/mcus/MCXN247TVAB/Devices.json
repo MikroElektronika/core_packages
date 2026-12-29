@@ -1,0 +1,18 @@
+{
+    "def_file": "MCXN247TVAB.json",
+    "family_uid": "MCX_N_SERIES",
+    "flash": "2097152",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "150.000",
+    "name": "MCXN247TVAB",
+    "ram": "425984",
+    "sdk_config": "{\"MCU_NAME\":\"MCXN247TVAB\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "MCXN247TVAB",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_mcxn24x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_mcxn24x\"}"
+}

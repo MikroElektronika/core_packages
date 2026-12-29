@@ -1,0 +1,271 @@
+{
+    "config_registers": [
+        {
+            "address": "48400000",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSION",
+                    "label": "LSI oscillator enable",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "LSI off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSI on",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSEON",
+                    "label": "LSE oscillator enable",
+                    "mask": "00000010",
+                    "settings": [
+                        {
+                            "label": "LSE off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSE on",
+                            "value": "00000010"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSEBYP",
+                    "label": "LSE oscillator bypass",
+                    "mask": "00000040",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External clock (bypass)",
+                            "value": "00000040"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSIPLLON",
+                    "label": "RC64MPLL locked to the HSE",
+                    "mask": "00002000",
+                    "settings": [
+                        {
+                            "label": "HSI 64 MHz RC",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLL locked to HSE",
+                            "value": "00002000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEON",
+                    "label": "HSE (32 MHz crystal) enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "HSE off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE on",
+                            "value": "00010000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CR",
+            "unused": "FFFEDFAB",
+            "label": "Clock control register"
+        },
+        {
+            "address": "48400008",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSESEL",
+                    "label": "System clock source",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "RC64MPLL",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Direct HSE (RC64MPLL stopped)",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CLKSYSDIV",
+                    "label": "System clock frequency",
+                    "mask": "000000E0",
+                    "settings": [
+                        {
+                            "label": "64 MHz (RC64MPLL)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "32 MHz (RC64MPLL), 32 MHz (direct HSE)",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "16 MHz (RC64MPLL), 16 MHz (direct HSE)",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "8 MHz (RC64MPLL), 8 MHz (direct HSE)",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "4 MHz (RC64MPLL), 4 MHz (direct HSE)",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "2 MHz (RC64MPLL), 2 MHz (direct HSE)",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "1 MHz (RC64MPLL), 1 MHz (direct HSE)",
+                            "value": "000000C0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SMPSDIV",
+                    "label": "SMPS clock",
+                    "mask": "00001000",
+                    "settings": [
+                        {
+                            "label": "8 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "4 MHz",
+                            "value": "00001000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CLKSLOWSEL",
+                    "label": "Low speed clock source",
+                    "mask": "00018000",
+                    "settings": [
+                        {
+                            "label": "Not selected",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSE",
+                            "value": "00008000"
+                        },
+                        {
+                            "label": "LSI",
+                            "value": "00010000"
+                        },
+                        {
+                            "label": "16 MHz / 512",
+                            "value": "00018000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CFGR",
+            "unused": "FFFE6F1D",
+            "label": "Clock configuration register"
+        },
+        {
+            "address": "4850001C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000020",
+                    "key": "SMPSBOMSEL",
+                    "label": "SMPS inductor (bill of material)",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "BOM1 1.5 uH",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "BOM2 2.2 uH",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "BOM3 10 uH",
+                            "value": "00000020"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000100",
+                    "key": "SMPSLPOPEN",
+                    "label": "SMPS output in low-power modes",
+                    "mask": "00000100",
+                    "settings": [
+                        {
+                            "label": "Precharge",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Open",
+                            "value": "00000100"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "NOSMPS",
+                    "label": "SMPS step-down converter",
+                    "mask": "00000400",
+                    "settings": [
+                        {
+                            "label": "Used",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Not used",
+                            "value": "00000400"
+                        }
+                    ]
+                }
+            ],
+            "key": "PWR_CR5",
+            "unused": "FFFFFACF",
+            "label": "Power control register 5"
+        }
+    ],
+    "core": "M0+",
+    "delay_src_path": "delays/m0+/__lib_delays.c",
+    "mcu": "STM32WB09TE",
+    "clock": "64"
+}

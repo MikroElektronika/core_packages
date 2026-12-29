@@ -533,7 +533,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "FRCDIV",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Initial Oscillator Select",
             "settings": [
@@ -585,7 +585,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "DIV12",
+            "init": "DIV2",
             "key": "PLLDIV",
             "label": "96 MHz PLL Prescaler Select",
             "settings": [
@@ -761,7 +761,7 @@
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "FWDTEN",
             "label": "Watchdog Timer",
             "settings": [
@@ -846,5 +846,5 @@
         }
     ],
     "mcu": "PIC24FJ128DA210",
-    "clock": 1
+    "clock": 32
 }

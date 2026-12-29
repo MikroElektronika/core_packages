@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^STSPIN32G0251$|^STSPIN32G0601$|^STSPIN32G0602$|^STSPIN32G0A1$|^STSPIN32G0A2$|^STSPIN32G0B1$|^STSPIN32G0B2$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/stspin32g0/init_clock.c)
+endif()

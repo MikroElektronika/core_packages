@@ -1,0 +1,18 @@
+{
+    "def_file": "KM1M4BF04K.json",
+    "family_uid": "KM1M4BF",
+    "flash": "270336",
+    "icon": "images/mcu/nuvoton.png",
+    "max_speed": "120.000",
+    "name": "KM1M4BF04K",
+    "ram": "16384",
+    "sdk_config": "{\"MCU_NAME\":\"KM1M4BF04K\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "KM1M4BF04K",
+    "vendor": "Nuvoton",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_km1m4bf0\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_km1m4bf0\"}"
+}

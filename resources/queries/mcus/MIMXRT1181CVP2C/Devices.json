@@ -1,0 +1,18 @@
+{
+    "def_file": "MIMXRT1181CVP2C.json",
+    "family_uid": "IMXRT_SERIES",
+    "flash": "16777216",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "240.000",
+    "name": "MIMXRT1181CVP2C",
+    "ram": "1048576",
+    "sdk_config": "{\"MCU_NAME\":\"MIMXRT1181CVP2C\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "MIMXRT1181CVP2C",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_mimxrt1181_1182\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_mimxrt1181_1182\"}"
+}

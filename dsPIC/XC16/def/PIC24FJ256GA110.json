@@ -745,7 +745,7 @@
             "label_group": "CONFIG3"
         },
         {
-            "init": "XT",
+            "init": "NONE",
             "key": "POSCMOD",
             "label": "Primary Oscillator Select",
             "settings": [
@@ -837,7 +837,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "PRI",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Select",
             "settings": [
@@ -1090,5 +1090,5 @@
         }
     ],
     "mcu": "PIC24FJ256GA110",
-    "clock": 8
+    "clock": 32
 }

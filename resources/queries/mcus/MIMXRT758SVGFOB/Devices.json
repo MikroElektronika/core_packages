@@ -1,0 +1,19 @@
+{
+    "def_file": "MIMXRT758SVGFOB.json",
+    "family_uid": "IMXRT_SERIES",
+    "flash": "16777216",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "325.000",
+    "name": "MIMXRT758SVGFOB",
+    "ram": "7864320",
+    "sdk_config": "{\"MCU_NAME\":\"MIMXRT758SVGFOB\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "MIMXRT758SVGFOB",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_mimxrt7xx\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_mimxrt7xx\"}",
+    "core_info": "[{\"compiler_flags\":\"-mcpu=cortex-m33\",\"core_dir\":\"core_0_m33ef\",\"core_name_define\":\"M33EF\",\"mcu_header_core_define\":\"CORE_CM33_CORE0\",\"primary_core\":true},{\"compiler_flags\":\"-mcpu=cortex-m33\",\"core_dir\":\"core_1_m33ef\",\"core_name_define\":\"M33EF\",\"mcu_header_core_define\":\"CORE_CM33_CORE1\",\"primary_core\":false}]"
+}

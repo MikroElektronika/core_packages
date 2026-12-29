@@ -1,0 +1,19 @@
+{
+    "def_file": "S32K358GHT1VJBS.json",
+    "family_uid": "S32K_SERIES",
+    "flash": "8208384",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "240.000",
+    "name": "S32K358GHT1VJBS",
+    "ram": "1179648",
+    "sdk_config": "{\"MCU_NAME\":\"S32K358GHT1VJBS\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "S32K358GHT1VJBS",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_s32k35x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_s32k35x\"}",
+    "core_info": "[{\"compiler_flags\":\"-mcpu=cortex-m7\",\"core_dir\":\"core_0_m7\",\"core_name_define\":\"M7\",\"mcu_header_core_define\":\"CORE_CM7_CORE0\",\"primary_core\":true},{\"compiler_flags\":\"-mcpu=cortex-m7\",\"core_dir\":\"core_1_m7\",\"core_name_define\":\"M7\",\"mcu_header_core_define\":\"CORE_CM7_CORE1\",\"primary_core\":false}]"
+}

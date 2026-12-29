@@ -1,0 +1,18 @@
+{
+    "def_file": "JN5188THN.json",
+    "family_uid": "JN51_SERIES",
+    "flash": "327680",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "48.000",
+    "name": "JN5188THN",
+    "ram": "89056",
+    "sdk_config": "{\"MCU_NAME\":\"JN5188THN\",\"CORE_NAME\":\"M4DSP\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "JN5188THN",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_jn518x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_jn518x\"}"
+}

@@ -1,0 +1,18 @@
+{
+    "def_file": "TLE9877QXA40.json",
+    "family_uid": "MOTIX TLE987x",
+    "flash": "61436",
+    "icon": "images/mcu/infineon.png",
+    "max_speed": "40.000",
+    "name": "TLE9877QXA40",
+    "ram": "6120",
+    "sdk_config": "{\"MCU_NAME\":\"TLE9877QXA40\",\"CORE_NAME\":\"M3\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "TLE9877QXA40",
+    "vendor": "Infineon",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_tle987x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_tle987x\"}"
+}

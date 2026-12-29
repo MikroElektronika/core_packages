@@ -567,8 +567,7 @@ void SDHC1_Handler                 ( void );
 /*
  * \brief CMSIS includes
  */
-// Note: Changed for MikroE implementation.
-// #include "core_cm4.h"
+#include "core_cm4.h"
 #if defined USE_CMSIS_INIT
 // Note: Changed for MikroE implementation.
 // #include "system_samd51.h"

@@ -1,0 +1,18 @@
+{
+    "def_file": "S32K344NHT1VLLS.json",
+    "family_uid": "S32K_SERIES",
+    "flash": "4014080",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "160.000",
+    "name": "S32K344NHT1VLLS",
+    "ram": "524288",
+    "sdk_config": "{\"MCU_NAME\":\"S32K344NHT1VLLS\",\"CORE_NAME\":\"M7\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "S32K344NHT1VLLS",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_s32k34x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_s32k34x\"}"
+}

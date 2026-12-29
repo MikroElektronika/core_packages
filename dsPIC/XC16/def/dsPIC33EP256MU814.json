@@ -49,7 +49,7 @@
             "label_group": "FGS"
         },
         {
-            "init": "FRCDIVN",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Initial Oscillator Source Selection Bit",
             "settings": [
@@ -145,7 +145,7 @@
             "label_group": "FOSC"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "IOL1WAY",
             "label": "Peripheral Pin select Configuration Bit",
             "settings": [
@@ -161,7 +161,7 @@
             "label_group": "FOSC"
         },
         {
-            "init": "CSDCMD",
+            "init": "CSECMD",
             "key": "FCKSM",
             "label": "Clock Switching Mode Bits",
             "settings": [
@@ -301,7 +301,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "FWDTEN",
             "label": "Watchdog Timer Enable bit",
             "settings": [
@@ -510,5 +510,5 @@
         }
     ],
     "mcu": "dsPIC33EP256MU814",
-    "clock": 1
+    "clock": 140
 }

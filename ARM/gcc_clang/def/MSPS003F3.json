@@ -1,0 +1,623 @@
+{
+    "config_registers": [
+        {
+            "address": "400B0100",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "FREQ",
+                    "label": "SYSOSC frequency",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "24 MHz (base)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "4 MHz",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DISABLESTOP",
+                    "label": "Disable SYSOSC in STOP mode",
+                    "mask": "00000200",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000200"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "DISABLE",
+                    "label": "Disable SYSOSC (MCLK runs from LFCLK)",
+                    "mask": "00000400",
+                    "settings": [
+                        {
+                            "label": "SYSOSC on",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "SYSOSC off",
+                            "value": "00000400"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "BLOCKASYNCALL",
+                    "label": "Block asynchronous fast clock requests",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "FASTCPUEVENT",
+                    "label": "Fast clock request on CPU interrupt",
+                    "mask": "00020000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00020000"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSOSCCFG",
+            "unused": "FFFCF9FC",
+            "label": "SYSOSC configuration register"
+        },
+        {
+            "address": "400B0104",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MDIV",
+                    "label": "SYSOSC divider (MCLK from SYSOSC)",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "/9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "0000000F"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "USEMFTICK",
+                    "label": "4 MHz MFCLK enable",
+                    "mask": "00001000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00001000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "USEHSCLK",
+                    "label": "MCLK from HSCLK",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "USELFCLK",
+                    "label": "MCLK from LFCLK",
+                    "mask": "00100000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00100000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "STOPCLKSTBY",
+                    "label": "Stop all clocks in STANDBY mode",
+                    "mask": "00200000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00200000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MCLKDEADCHK",
+                    "label": "MCLK loss monitor",
+                    "mask": "00400000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00400000"
+                        }
+                    ]
+                }
+            ],
+            "key": "MCLKCFG",
+            "unused": "FF8EEFF0",
+            "label": "MCLK configuration register"
+        },
+        {
+            "address": "400B0108",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "USEEXTHFCLK",
+                    "label": "External digital HFCLK_IN",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                }
+            ],
+            "key": "HSCLKEN",
+            "unused": "FFFEFFFF",
+            "label": "High-speed clock source enable register"
+        },
+        {
+            "address": "400B0138",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "EXCLKSRC",
+                    "label": "CLK_OUT source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "SYSOSC",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "ULPCLK",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "LFCLK",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "MFPCLK",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "HFCLK",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "EXCLKDIVVAL",
+                    "label": "CLK_OUT divider",
+                    "mask": "00000070",
+                    "settings": [
+                        {
+                            "label": "/2",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000070"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "EXCLKDIVEN",
+                    "label": "CLK_OUT divider enable",
+                    "mask": "00000080",
+                    "settings": [
+                        {
+                            "label": "Bypassed",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000080"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MFPCLKSRC",
+                    "label": "MFPCLK source",
+                    "mask": "00000200",
+                    "settings": [
+                        {
+                            "label": "SYSOSC",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HFCLK",
+                            "value": "00000200"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HFCLK4MFPCLKDIV",
+                    "label": "HFCLK to MFPCLK divider",
+                    "mask": "0000F000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00004000"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00005000"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00006000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00007000"
+                        },
+                        {
+                            "label": "/9",
+                            "value": "00008000"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "00009000"
+                        },
+                        {
+                            "label": "/11",
+                            "value": "0000A000"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "0000B000"
+                        },
+                        {
+                            "label": "/13",
+                            "value": "0000C000"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "0000D000"
+                        },
+                        {
+                            "label": "/15",
+                            "value": "0000E000"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "0000F000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "ANACPUMPCFG",
+                    "label": "Analog charge pump mode",
+                    "mask": "00C00000",
+                    "settings": [
+                        {
+                            "label": "On demand",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "On in RUN mode",
+                            "value": "00400000"
+                        },
+                        {
+                            "label": "Always on",
+                            "value": "00800000"
+                        }
+                    ]
+                }
+            ],
+            "key": "GENCLKCFG",
+            "unused": "FF3F0D08",
+            "label": "General clock configuration register"
+        },
+        {
+            "address": "400B013C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "EXCLKEN",
+                    "label": "CLK_OUT enable",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MFPCLKEN",
+                    "label": "MFPCLK enable",
+                    "mask": "00000010",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000010"
+                        }
+                    ]
+                }
+            ],
+            "key": "GENCLKEN",
+            "unused": "FFFFFFEE",
+            "label": "General clock enable register"
+        },
+        {
+            "address": "400B0310",
+            "default": "2A000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SETUSEFCL",
+                    "label": "SYSOSC frequency correction loop",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": true,
+                    "init": "2A000000",
+                    "key": "KEY",
+                    "label": "Command key",
+                    "mask": "FF000000",
+                    "settings": [
+                        {
+                            "label": "Key",
+                            "value": "2A000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSOSCFCLCTL",
+            "unused": "00FFFFFE",
+            "label": "SYSOSC frequency correction loop register"
+        },
+        {
+            "address": "400B0318",
+            "default": "36000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SETUSEEXLF",
+                    "label": "LFCLK from the digital LFCLK_IN",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": true,
+                    "init": "36000000",
+                    "key": "KEY",
+                    "label": "Command key",
+                    "mask": "FF000000",
+                    "settings": [
+                        {
+                            "label": "Key",
+                            "value": "36000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "EXLFCTL",
+            "unused": "00FFFFFE",
+            "label": "LFCLK_IN control register"
+        }
+    ],
+    "core": "M0+",
+    "delay_src_path": "delays/m0+/__lib_delays.c",
+    "mcu": "MSPS003F3",
+    "clock": "24"
+}

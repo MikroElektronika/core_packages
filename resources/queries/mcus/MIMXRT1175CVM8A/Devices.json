@@ -1,0 +1,19 @@
+{
+    "def_file": "MIMXRT1175CVM8A.json",
+    "family_uid": "IMXRT_SERIES",
+    "flash": "16777216",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "800.000",
+    "name": "MIMXRT1175CVM8A",
+    "ram": "1835008",
+    "sdk_config": "{\"MCU_NAME\":\"MIMXRT1175CVM8A\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "MIMXRT1175CVM8A",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_mimxrt117x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_mimxrt117x\"}",
+    "core_info": "[{\"compiler_flags\":\"-mcpu=cortex-m7\",\"core_dir\":\"core_m7\",\"core_name_define\":\"M7\",\"mcu_header_core_define\":\"CORE_CM7\",\"primary_core\":true},{\"compiler_flags\":\"-mcpu=cortex-m4\",\"core_dir\":\"core_m4ef\",\"core_name_define\":\"M4EF\",\"mcu_header_core_define\":\"CORE_CM4\",\"primary_core\":false}]"
+}

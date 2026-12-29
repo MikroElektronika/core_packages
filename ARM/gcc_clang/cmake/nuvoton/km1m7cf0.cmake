@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^KM1M7CF03K$|^KM1M7CF03N$|^KM1M7CF04K$|^KM1M7CF04N$|^KM1M7CF05K$|^KM1M7CF05N$|^KM1M7CF06K$|^KM1M7CF06N$|^KM1M7CF13K$|^KM1M7CF13N$|^KM1M7CF14K$|^KM1M7CF14N$|^KM1M7CF15K$|^KM1M7CF15N$|^KM1M7CF16K$|^KM1M7CF16N$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/km1m7cf0/init_clock.c)
+endif()

@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^DA14701_00000HZ2$|^DA14705_00000HZ2$|^DA14706_00000HZ2$|^DA14708_00000HZ2$")
+    if("${CORE_DIR}" MATCHES "core_m33ef")
+        list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/9)")
+    else()
+        list(APPEND local_list_macros "getClockValue(_clock) (32000000UL/1000UL/4)")
+    endif()
+endif()

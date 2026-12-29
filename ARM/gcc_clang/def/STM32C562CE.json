@@ -1,0 +1,442 @@
+{
+    "config_registers": [
+        {
+            "address": "44020C00",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "HSISON",
+                    "label": "HSIS (144 MHz) clock enable",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "HSIS off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSIS on",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000002",
+                    "key": "HSIDIV3ON",
+                    "label": "HSI / 3 (48 MHz) clock enable (system clock after reset)",
+                    "mask": "00000002",
+                    "settings": [
+                        {
+                            "label": "HSIDIV3 off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSIDIV3 on",
+                            "value": "00000002"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PSISON",
+                    "label": "PSIS (programmable speed internal oscillator) enable",
+                    "mask": "00000100",
+                    "settings": [
+                        {
+                            "label": "PSIS off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PSIS on",
+                            "value": "00000100"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEON",
+                    "label": "HSE clock enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "HSE off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSE on",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEBYP",
+                    "label": "HSE crystal oscillator bypass",
+                    "mask": "00040000",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External clock (bypass)",
+                            "value": "00040000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HSEEXT",
+                    "label": "HSE bypass clock type",
+                    "mask": "00100000",
+                    "settings": [
+                        {
+                            "label": "Analog",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Digital",
+                            "value": "00100000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CR1",
+            "unused": "FFEAFEFC",
+            "label": "Clock control register 1"
+        },
+        {
+            "address": "44020C04",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PSIREFSRC",
+                    "label": "PSI reference clock source",
+                    "mask": "00030000",
+                    "settings": [
+                        {
+                            "label": "HSE",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSE",
+                            "value": "00010000"
+                        },
+                        {
+                            "label": "HSI / 18 (8 MHz)",
+                            "value": "00020000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00100000",
+                    "key": "PSIREF",
+                    "label": "PSI reference clock frequency",
+                    "mask": "00700000",
+                    "settings": [
+                        {
+                            "label": "32.768 kHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "8 MHz",
+                            "value": "00100000"
+                        },
+                        {
+                            "label": "16 MHz",
+                            "value": "00200000"
+                        },
+                        {
+                            "label": "24 MHz",
+                            "value": "00300000"
+                        },
+                        {
+                            "label": "25 MHz",
+                            "value": "00400000"
+                        },
+                        {
+                            "label": "32 MHz",
+                            "value": "00500000"
+                        },
+                        {
+                            "label": "48 MHz",
+                            "value": "00600000"
+                        },
+                        {
+                            "label": "50 MHz",
+                            "value": "00700000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "10000000",
+                    "key": "PSIFREQ",
+                    "label": "PSI output frequency",
+                    "mask": "30000000",
+                    "settings": [
+                        {
+                            "label": "100 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "144 MHz",
+                            "value": "10000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CR2",
+            "unused": "CF8CFFFF",
+            "label": "Clock control register 2"
+        },
+        {
+            "address": "44020C1C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "SW",
+                    "label": "System clock switch",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "HSIDIV3",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HSIS",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "HSE",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "PSIS",
+                            "value": "00000003"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CFGR1",
+            "unused": "FFFFFFFC",
+            "label": "Clock configuration register 1"
+        },
+        {
+            "address": "44020C20",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HPRE",
+                    "label": "AHB prescaler",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/256",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/512",
+                            "value": "0000000F"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PPRE1",
+                    "label": "APB1 prescaler",
+                    "mask": "00000070",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000070"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PPRE2",
+                    "label": "APB2 prescaler",
+                    "mask": "00000700",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000700"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PPRE3",
+                    "label": "APB3 prescaler",
+                    "mask": "00007000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00004000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00005000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00006000"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00007000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_CFGR2",
+            "unused": "FFFF8880",
+            "label": "Clock configuration register 2"
+        },
+        {
+            "address": "44020CF0",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSEON",
+                    "label": "LSE oscillator enable",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "LSE off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSE on",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSEBYP",
+                    "label": "LSE oscillator bypass",
+                    "mask": "00000004",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External clock (bypass)",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LSION",
+                    "label": "LSI oscillator enable",
+                    "mask": "04000000",
+                    "settings": [
+                        {
+                            "label": "LSI off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "LSI on",
+                            "value": "04000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "RCC_RTCCR",
+            "unused": "FBFFFFFA",
+            "label": "RTC domain control register"
+        }
+    ],
+    "core": "M33EF",
+    "delay_src_path": "delays/m33ef/__lib_delays.c",
+    "mcu": "STM32C562CE",
+    "clock": "144"
+}

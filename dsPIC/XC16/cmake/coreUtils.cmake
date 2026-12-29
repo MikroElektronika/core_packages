@@ -130,6 +130,45 @@ function(get_fosc_per_cyc)
 endfunction()
 
 #############################################################################
+## Function for getting the primary oscillator frequency in kHz
+## The database has no crystal frequency, but it has the PLL register values
+## for the crystal of the MCU or MCU card: FIN = FOSC * N1 * N2 / M.
+#############################################################################
+function(get_posc_khz posc_khz)
+    set(${posc_khz} 8000 PARENT_SCOPE)
+    foreach(step RANGE 1 10)
+        if("${PREINIT_STEP_${step}}" MATCHES "^VALUE_PLLFBD \\(([0-9]+)U\\)")
+            set(pllfbd ${CMAKE_MATCH_1})
+        elseif("${PREINIT_STEP_${step}}" MATCHES "^VALUE_CLKDIV \\((0x[0-9A-Fa-f]+)U\\)")
+            set(clkdiv ${CMAKE_MATCH_1})
+        endif()
+    endforeach()
+    if(DEFINED pllfbd AND DEFINED clkdiv AND "${PREINIT_OSC_VALUE}" MATCHES "^[0-9]+$")
+        math(EXPR n1 "(${clkdiv} & 0x1F) + 2")
+        math(EXPR n2 "(((${clkdiv} >> 6) & 0x3) + 1) * 2")
+        math(EXPR fin "${PREINIT_OSC_VALUE} * 1000 * ${n1} * ${n2} / (${pllfbd} + 2)")
+        set(${posc_khz} ${fin} PARENT_SCOPE)
+    endif()
+endfunction()
+
+#############################################################################
+## Function for adding the OSC_KHZ macro as an integer
+## OSC is in MHz and can be fractional: 117.92 gives 117920UL.
+## add_fosc_macro() gives 117.92*1000UL, which is a floating point value.
+#############################################################################
+function(add_osc_khz_macro target)
+    if("${OSC}" MATCHES "^([0-9]+)\\.([0-9]+)$")
+        set(osc_mhz ${CMAKE_MATCH_1})
+        string(SUBSTRING "${CMAKE_MATCH_2}000" 0 3 osc_fraction)
+        # 1${osc_fraction} - 1000: no leading zeros, C would read 0500 as octal.
+        math(EXPR osc_khz "${osc_mhz} * 1000 + 1${osc_fraction} - 1000")
+        target_compile_definitions(${target} PUBLIC OSC_KHZ=${osc_khz}UL)
+    else()
+        add_fosc_macro(${target})
+    endif()
+endfunction()
+
+#############################################################################
 ## Function to set appropriate linker, startup and source files
 #############################################################################
 function(core_files_set fileListInclude fileDirInclude fileListInstall linkerScript)

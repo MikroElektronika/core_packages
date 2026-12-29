@@ -82,7 +82,7 @@
         },
         {
             "init": "OFF",
-            "key": "PWRTEN,PWRT",
+            "key": "PWRTEN",
             "label": "Power-up Timer Enable bit",
             "settings": [
                 {

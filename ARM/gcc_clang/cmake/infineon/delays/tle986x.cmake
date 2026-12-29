@@ -1,0 +1,3 @@
+if(${MCU_NAME} MATCHES "^TLE9861QXA20$|^TLE9862QXA40$|^TLE9867QXA20$|^TLE9867QXA40$|^TLE9867QXW20$|^TLE9868QXB20$|^TLE9869QXA20$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/6)")
+endif()

@@ -77,7 +77,7 @@
             "label_group": "FGS"
         },
         {
-            "init": "FRCDIV",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Select",
             "settings": [
@@ -349,7 +349,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "FWDTEN",
             "label": "Watchdog Timer Enable bits",
             "settings": [
@@ -514,5 +514,5 @@
         }
     ],
     "mcu": "PIC24FV16KM204",
-    "clock": 1
+    "clock": 32
 }

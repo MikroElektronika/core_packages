@@ -6,7 +6,7 @@
     "max_speed": "150.000",
     "name": "AT32F415K8U7-4",
     "ram": "32768",
-    "sdk_config": "{\"MCU_NAME\":\"AT32F415K8U7_4\",\"CORE_NAME\":\"M4\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "sdk_config": "{\"MCU_NAME\":\"AT32F415K8U7_4\",\"CORE_NAME\":\"M4DSP\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "AT32F415K8U7-4",
     "vendor": "ArteryTek",

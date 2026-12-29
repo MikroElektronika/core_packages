@@ -201,7 +201,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "WDT_ON",
+            "init": "WDT_OFF",
             "key": "WDT",
             "label": "Watchdog Timer",
             "settings": [
@@ -354,5 +354,5 @@
         }
     ],
     "mcu": "dsPIC30F6011",
-    "clock": 1
+    "clock": 7.37
 }

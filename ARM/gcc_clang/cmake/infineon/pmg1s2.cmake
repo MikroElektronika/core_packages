@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CYPM1211-40LQXIT$|^CYPM1211-42FNXIT$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/pmg1s2/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/pmg1s2/thirdparty/pmg1s2)
+    set(${thirdpartyInstall} pmg1s2/thirdparty/pmg1s2 PARENT_SCOPE)
+endif()

@@ -1,0 +1,143 @@
+{
+    "config_registers": [
+        {
+            "address": "50000000",
+            "default": "00000022",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLK_DIV",
+                    "label": "AHB and core clock (HCLK) divider",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000004"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PCLK_DIV",
+                    "label": "APB clock (PCLK) divider, from HCLK",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000030"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "QSPI_DIV",
+                    "label": "QSPI controller clock divider",
+                    "mask": "00000C00",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000C00"
+                        }
+                    ]
+                }
+            ],
+            "key": "CRG_TOP_CLK_AMBA_REG",
+            "unused": "FFFFF3C8",
+            "label": "HCLK, PCLK, divider and clock gates"
+        },
+        {
+            "address": "50000014",
+            "default": "00002001",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "SYS_CLK_SEL",
+                    "label": "System clock source",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "XTAL32M crystal oscillator 32 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "RC32M internal oscillator 32 MHz",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "Clock doubler 64 MHz",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "LP_CLK_SEL",
+                    "label": "Low power clock source",
+                    "mask": "0000000C",
+                    "settings": [
+                        {
+                            "label": "RCLP internal oscillator",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "RCX internal oscillator",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "XTAL32K crystal oscillator",
+                            "value": "00000008"
+                        }
+                    ]
+                }
+            ],
+            "key": "CRG_TOP_CLK_CTRL_REG",
+            "unused": "FFFFFFF0",
+            "label": "Clock control register"
+        }
+    ],
+    "core": "M33EF",
+    "delay_src_path": "delays/m33ef/__lib_delays.c",
+    "mcu": "DA14594_00000O92",
+    "clock": "32"
+}

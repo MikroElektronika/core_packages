@@ -1,0 +1,142 @@
+{
+    "config_registers": [
+        {
+            "address": "40200008",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "MHZ32_SEL",
+                    "label": "High-speed crystal frequency of the application",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "16 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "32 MHz",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSTEM_CTRL_CTRL",
+            "unused": "FFFFFFFE",
+            "label": "System control register"
+        },
+        {
+            "address": "40900000",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "UART_CKDIV",
+                    "label": "UART kernel clock: 16 MHz divided by",
+                    "mask": "00003C00",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00001400"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00001800"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00001C00"
+                        },
+                        {
+                            "label": "/9",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "00002400"
+                        },
+                        {
+                            "label": "/11",
+                            "value": "00002800"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "00002C00"
+                        },
+                        {
+                            "label": "/13",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "00003400"
+                        },
+                        {
+                            "label": "/15",
+                            "value": "00003800"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00003C00"
+                        }
+                    ]
+                }
+            ],
+            "key": "CKGEN_SOC_CONTROL",
+            "unused": "FFFFC3FF",
+            "label": "Clock and reset control register"
+        },
+        {
+            "address": "40C00000",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000014",
+                    "key": "COMMAND",
+                    "label": "System clock",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "16 MHz",
+                            "value": "00000014"
+                        },
+                        {
+                            "label": "32 MHz (32 MHz crystal needed)",
+                            "value": "00000015"
+                        }
+                    ]
+                }
+            ],
+            "key": "AHBUPCONV_COMMAND",
+            "unused": "FFFFFF00",
+            "label": "AHB up converter command register"
+        }
+    ],
+    "core": "M0",
+    "delay_src_path": "delays/m0/__lib_delays.c",
+    "mcu": "BLUENRG-134",
+    "clock": "16"
+}

@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^PIC32CM2532JH00032$|^PIC32CM2532JH00048$|^PIC32CM2532JH00064$|^PIC32CM2532JH00100$|^PIC32CM5164JH00032$|^PIC32CM5164JH00048$|^PIC32CM5164JH00064$|^PIC32CM5164JH00100$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/pic32/pic32cm_jh00/init_clock.c)
+    list(APPEND local_dir_install system/src/pic32/pic32cm_jh00/thirdparty/pic32cm_jh00)
+    set(${thirdpartyInstall} pic32cm_jh00/thirdparty/pic32cm_jh00 PARENT_SCOPE)
+endif()

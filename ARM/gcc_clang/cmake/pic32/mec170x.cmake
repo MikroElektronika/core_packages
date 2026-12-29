@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^MEC1701H$|^MEC1701Q$|^MEC1703K$|^MEC1703Q$|^MEC1704Q$|^MEC1705Q$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/pic32/mec170x/init_clock.c)
+    list(APPEND local_dir_install system/src/pic32/mec170x/thirdparty/mec170x)
+    set(${thirdpartyInstall} mec170x/thirdparty/mec170x PARENT_SCOPE)
+endif()

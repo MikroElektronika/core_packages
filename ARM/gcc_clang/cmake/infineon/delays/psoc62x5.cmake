@@ -1,0 +1,11 @@
+if(${MCU_NAME} MATCHES "^CY8C6245AZI-S3D02$|^CY8C6245AZI-S3D12$|^CY8C6245AZI-S3D42$|^CY8C6245AZI-S3D62$|^CY8C6245AZI-S3D72$|^CY8C6245AZQ-S3D72$|^CY8C6245FNI-S3D11$|^CY8C6245FNI-S3D41$|^CY8C6245FNI-S3D71$|^CY8C6245FNQ-S3D41$|^CY8C6245FNQ-S3D71$|^CY8C6245LQI-S3D02$|^CY8C6245LQI-S3D12$|^CY8C6245LQI-S3D42$|^CY8C6245LQI-S3D62$|^CY8C6245LQI-S3D72$|^CY8C6245LQQ-S3D72$")
+    if("${CORE_DIR}" MATCHES "^core_m0plus")
+        # FOSC_KHZ_VALUE (the definition "clock") is the Cortex-M4 clock CLK_FAST. The Cortex-M0+ runs
+        # at CLK_SLOW = CLK_HF0 / PERI_INT_DIV / SLOW_INT_DIV, CLK_FAST = CLK_HF0 / FAST_INT_DIV.
+        list(APPEND local_list_macros
+            "CM0P_CLOCK_KHZ (FOSC_KHZ_VALUE * (((VALUE_CM4_CLOCK_CTL >> 8) & 0xFFUL) + 1UL) / (((VALUE_CM0_CLOCK_CTL >> 24) & 0xFFUL) + 1UL) / (((VALUE_CM0_CLOCK_CTL >> 8) & 0xFFUL) + 1UL))"
+            "getClockValue(_clock) (((FOSC_KHZ_VALUE == (_clock)) ? CM0P_CLOCK_KHZ : (_clock))/1000UL/4)")
+    else()
+        list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/6)")
+    endif()
+endif()

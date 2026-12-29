@@ -157,7 +157,7 @@
             "label_group": "FBSLIM"
         },
         {
-            "init": "PRIPLL",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Source Selection",
             "settings": [
@@ -269,7 +269,7 @@
             "label_group": "FOSCSEL"
         },
         {
-            "init": "HS",
+            "init": "NONE",
             "key": "POSCMD",
             "label": "Primary Oscillator Mode Select bits",
             "settings": [

@@ -1,0 +1,18 @@
+{
+    "def_file": "CC1312PSIP.json",
+    "family_uid": "CC1312PSIP",
+    "flash": "360360",
+    "icon": "images/mcu/ti.png",
+    "max_speed": "48.000",
+    "name": "CC1312PSIP",
+    "ram": "81920",
+    "sdk_config": "{\"MCU_NAME\":\"CC1312PSIP\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "CC1312PSIP",
+    "vendor": "Texas Instruments",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_cc13x2_cc26x2\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_cc13x2_cc26x2\"}"
+}

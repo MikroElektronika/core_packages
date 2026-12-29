@@ -219,29 +219,29 @@ void SYSTEM_GetClocksFrequency( SYSTEM_ClocksTypeDef * SYSTEM_Clocks ) {
     SYSTEM_Clocks->PCLKB_Frequency = FOSC_KHZ_VALUE * 1000;
 
     // Get futa0 clock frequency.
-    if ( UARTA_SOURCE_LOCO == R_UARTA_CK->UTAnCK[0] & R_UARTA_CK_UTAnCK_CK_Msk )
+    if ( UARTA_SOURCE_LOCO == ( R_UARTA_CK->UTAnCK[0] & R_UARTA_CK_UTAnCK_CK_Msk ) )
         SYSTEM_Clocks->UARTA0_Frequency = LOCO_FREQUENCY;
     else if ( UARTA_SOURCE_MOSC == uarta0_source )
         SYSTEM_Clocks->UARTA0_Frequency = MOSC_FREQUENCY / uarta0_presc;
-    else if ( UARTA_SOURCE_HOCO == uarta0_source )
+    else if ( UARTA_SOURCE_HOCO == uarta0_source ) {
         if ( VALUE_SYSTEM_HOCOCR2 )
             SYSTEM_Clocks->UARTA0_Frequency = HOCO_FREQUENCY_32MHZ / uarta0_presc;
         else
             SYSTEM_Clocks->UARTA0_Frequency = HOCO_FREQUENCY_24MHZ / uarta0_presc;
-    else if ( UARTA_SOURCE_MOCO == uarta0_source )
+    } else if ( UARTA_SOURCE_MOCO == uarta0_source )
         SYSTEM_Clocks->UARTA0_Frequency = MOCO_FREQUENCY / uarta0_presc;
 
     // Get futa1 clock frequency.
-    if ( UARTA_SOURCE_LOCO == R_UARTA_CK->UTAnCK[1] & R_UARTA_CK_UTAnCK_CK_Msk )
+    if ( UARTA_SOURCE_LOCO == ( R_UARTA_CK->UTAnCK[1] & R_UARTA_CK_UTAnCK_CK_Msk ) )
         SYSTEM_Clocks->UARTA1_Frequency = LOCO_FREQUENCY;
     else if ( UARTA_SOURCE_MOSC == uarta1_source )
         SYSTEM_Clocks->UARTA1_Frequency = MOSC_FREQUENCY / uarta1_presc;
-    else if ( UARTA_SOURCE_HOCO == uarta1_source )
+    else if ( UARTA_SOURCE_HOCO == uarta1_source ) {
         if ( VALUE_SYSTEM_HOCOCR2 )
             SYSTEM_Clocks->UARTA1_Frequency = HOCO_FREQUENCY_32MHZ / uarta1_presc;
         else
             SYSTEM_Clocks->UARTA1_Frequency = HOCO_FREQUENCY_24MHZ / uarta1_presc;
-    else if ( UARTA_SOURCE_MOCO == uarta1_source )
+    } else if ( UARTA_SOURCE_MOCO == uarta1_source )
         SYSTEM_Clocks->UARTA1_Frequency = MOCO_FREQUENCY / uarta1_presc;
 }
 

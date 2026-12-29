@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^TLE9871QXA20$|^TLE9872-2QXA40$|^TLE9872QTW40$|^TLE9872QXA40$|^TLE9873QXW40$|^TLE9877QTW40$|^TLE9877QXA40$|^TLE9877QXW40$|^TLE9879-2QXA40$|^TLE9879QTW40$|^TLE9879QXA40$|^TLE9879QXW40$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/tle987x/init_clock.c)
+endif()

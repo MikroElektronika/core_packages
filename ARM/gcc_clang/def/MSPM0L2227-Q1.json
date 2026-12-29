@@ -4505,7 +4505,7 @@
             "label": "SYSCTL SYSOSCTRIMUSER clock configuration register"
         },
         {
-            "address": "400B0210",
+            "address": "400B0310",
             "default": "2a000000",
             "fields": [
                 {
@@ -4561,7 +4561,7 @@
             "label": "SYSCTL SYSOSCFCLCTL clock configuration register"
         },
         {
-            "address": "400B0214",
+            "address": "400B0314",
             "default": "91000000",
             "fields": [
                 {
@@ -4617,7 +4617,7 @@
             "label": "SYSCTL LFXTCTL clock configuration register"
         },
         {
-            "address": "400B0218",
+            "address": "400B0318",
             "default": "36000000",
             "fields": [
                 {

@@ -1,0 +1,2136 @@
+{
+    "config_registers": [
+        {
+            "address": "40261204",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PATH_MUX",
+                    "label": "PLL reference clock",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "IMO 8 MHz (internal oscillator)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "ECO (crystal)",
+                            "value": "00000002"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_PATH_SELECT1",
+            "unused": "FFFFFFF8",
+            "label": "Reference clock of all clock paths"
+        },
+        {
+            "address": "40261900",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "0000007D",
+                    "key": "FEEDBACK_DIV",
+                    "label": "PLL feedback divider (x P)",
+                    "mask": "000000FF",
+                    "settings": [
+                        {
+                            "label": "x16",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "x17",
+                            "value": "00000011"
+                        },
+                        {
+                            "label": "x18",
+                            "value": "00000012"
+                        },
+                        {
+                            "label": "x19",
+                            "value": "00000013"
+                        },
+                        {
+                            "label": "x20",
+                            "value": "00000014"
+                        },
+                        {
+                            "label": "x21",
+                            "value": "00000015"
+                        },
+                        {
+                            "label": "x22",
+                            "value": "00000016"
+                        },
+                        {
+                            "label": "x23",
+                            "value": "00000017"
+                        },
+                        {
+                            "label": "x24",
+                            "value": "00000018"
+                        },
+                        {
+                            "label": "x25",
+                            "value": "00000019"
+                        },
+                        {
+                            "label": "x26",
+                            "value": "0000001A"
+                        },
+                        {
+                            "label": "x27",
+                            "value": "0000001B"
+                        },
+                        {
+                            "label": "x28",
+                            "value": "0000001C"
+                        },
+                        {
+                            "label": "x29",
+                            "value": "0000001D"
+                        },
+                        {
+                            "label": "x30",
+                            "value": "0000001E"
+                        },
+                        {
+                            "label": "x31",
+                            "value": "0000001F"
+                        },
+                        {
+                            "label": "x32",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "x33",
+                            "value": "00000021"
+                        },
+                        {
+                            "label": "x34",
+                            "value": "00000022"
+                        },
+                        {
+                            "label": "x35",
+                            "value": "00000023"
+                        },
+                        {
+                            "label": "x36",
+                            "value": "00000024"
+                        },
+                        {
+                            "label": "x37",
+                            "value": "00000025"
+                        },
+                        {
+                            "label": "x38",
+                            "value": "00000026"
+                        },
+                        {
+                            "label": "x39",
+                            "value": "00000027"
+                        },
+                        {
+                            "label": "x40",
+                            "value": "00000028"
+                        },
+                        {
+                            "label": "x41",
+                            "value": "00000029"
+                        },
+                        {
+                            "label": "x42",
+                            "value": "0000002A"
+                        },
+                        {
+                            "label": "x43",
+                            "value": "0000002B"
+                        },
+                        {
+                            "label": "x44",
+                            "value": "0000002C"
+                        },
+                        {
+                            "label": "x45",
+                            "value": "0000002D"
+                        },
+                        {
+                            "label": "x46",
+                            "value": "0000002E"
+                        },
+                        {
+                            "label": "x47",
+                            "value": "0000002F"
+                        },
+                        {
+                            "label": "x48",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "x49",
+                            "value": "00000031"
+                        },
+                        {
+                            "label": "x50",
+                            "value": "00000032"
+                        },
+                        {
+                            "label": "x51",
+                            "value": "00000033"
+                        },
+                        {
+                            "label": "x52",
+                            "value": "00000034"
+                        },
+                        {
+                            "label": "x53",
+                            "value": "00000035"
+                        },
+                        {
+                            "label": "x54",
+                            "value": "00000036"
+                        },
+                        {
+                            "label": "x55",
+                            "value": "00000037"
+                        },
+                        {
+                            "label": "x56",
+                            "value": "00000038"
+                        },
+                        {
+                            "label": "x57",
+                            "value": "00000039"
+                        },
+                        {
+                            "label": "x58",
+                            "value": "0000003A"
+                        },
+                        {
+                            "label": "x59",
+                            "value": "0000003B"
+                        },
+                        {
+                            "label": "x60",
+                            "value": "0000003C"
+                        },
+                        {
+                            "label": "x61",
+                            "value": "0000003D"
+                        },
+                        {
+                            "label": "x62",
+                            "value": "0000003E"
+                        },
+                        {
+                            "label": "x63",
+                            "value": "0000003F"
+                        },
+                        {
+                            "label": "x64",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "x65",
+                            "value": "00000041"
+                        },
+                        {
+                            "label": "x66",
+                            "value": "00000042"
+                        },
+                        {
+                            "label": "x67",
+                            "value": "00000043"
+                        },
+                        {
+                            "label": "x68",
+                            "value": "00000044"
+                        },
+                        {
+                            "label": "x69",
+                            "value": "00000045"
+                        },
+                        {
+                            "label": "x70",
+                            "value": "00000046"
+                        },
+                        {
+                            "label": "x71",
+                            "value": "00000047"
+                        },
+                        {
+                            "label": "x72",
+                            "value": "00000048"
+                        },
+                        {
+                            "label": "x73",
+                            "value": "00000049"
+                        },
+                        {
+                            "label": "x74",
+                            "value": "0000004A"
+                        },
+                        {
+                            "label": "x75",
+                            "value": "0000004B"
+                        },
+                        {
+                            "label": "x76",
+                            "value": "0000004C"
+                        },
+                        {
+                            "label": "x77",
+                            "value": "0000004D"
+                        },
+                        {
+                            "label": "x78",
+                            "value": "0000004E"
+                        },
+                        {
+                            "label": "x79",
+                            "value": "0000004F"
+                        },
+                        {
+                            "label": "x80",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "x81",
+                            "value": "00000051"
+                        },
+                        {
+                            "label": "x82",
+                            "value": "00000052"
+                        },
+                        {
+                            "label": "x83",
+                            "value": "00000053"
+                        },
+                        {
+                            "label": "x84",
+                            "value": "00000054"
+                        },
+                        {
+                            "label": "x85",
+                            "value": "00000055"
+                        },
+                        {
+                            "label": "x86",
+                            "value": "00000056"
+                        },
+                        {
+                            "label": "x87",
+                            "value": "00000057"
+                        },
+                        {
+                            "label": "x88",
+                            "value": "00000058"
+                        },
+                        {
+                            "label": "x89",
+                            "value": "00000059"
+                        },
+                        {
+                            "label": "x90",
+                            "value": "0000005A"
+                        },
+                        {
+                            "label": "x91",
+                            "value": "0000005B"
+                        },
+                        {
+                            "label": "x92",
+                            "value": "0000005C"
+                        },
+                        {
+                            "label": "x93",
+                            "value": "0000005D"
+                        },
+                        {
+                            "label": "x94",
+                            "value": "0000005E"
+                        },
+                        {
+                            "label": "x95",
+                            "value": "0000005F"
+                        },
+                        {
+                            "label": "x96",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "x97",
+                            "value": "00000061"
+                        },
+                        {
+                            "label": "x98",
+                            "value": "00000062"
+                        },
+                        {
+                            "label": "x99",
+                            "value": "00000063"
+                        },
+                        {
+                            "label": "x100",
+                            "value": "00000064"
+                        },
+                        {
+                            "label": "x101",
+                            "value": "00000065"
+                        },
+                        {
+                            "label": "x102",
+                            "value": "00000066"
+                        },
+                        {
+                            "label": "x103",
+                            "value": "00000067"
+                        },
+                        {
+                            "label": "x104",
+                            "value": "00000068"
+                        },
+                        {
+                            "label": "x105",
+                            "value": "00000069"
+                        },
+                        {
+                            "label": "x106",
+                            "value": "0000006A"
+                        },
+                        {
+                            "label": "x107",
+                            "value": "0000006B"
+                        },
+                        {
+                            "label": "x108",
+                            "value": "0000006C"
+                        },
+                        {
+                            "label": "x109",
+                            "value": "0000006D"
+                        },
+                        {
+                            "label": "x110",
+                            "value": "0000006E"
+                        },
+                        {
+                            "label": "x111",
+                            "value": "0000006F"
+                        },
+                        {
+                            "label": "x112",
+                            "value": "00000070"
+                        },
+                        {
+                            "label": "x113",
+                            "value": "00000071"
+                        },
+                        {
+                            "label": "x114",
+                            "value": "00000072"
+                        },
+                        {
+                            "label": "x115",
+                            "value": "00000073"
+                        },
+                        {
+                            "label": "x116",
+                            "value": "00000074"
+                        },
+                        {
+                            "label": "x117",
+                            "value": "00000075"
+                        },
+                        {
+                            "label": "x118",
+                            "value": "00000076"
+                        },
+                        {
+                            "label": "x119",
+                            "value": "00000077"
+                        },
+                        {
+                            "label": "x120",
+                            "value": "00000078"
+                        },
+                        {
+                            "label": "x121",
+                            "value": "00000079"
+                        },
+                        {
+                            "label": "x122",
+                            "value": "0000007A"
+                        },
+                        {
+                            "label": "x123",
+                            "value": "0000007B"
+                        },
+                        {
+                            "label": "x124",
+                            "value": "0000007C"
+                        },
+                        {
+                            "label": "x125",
+                            "value": "0000007D"
+                        },
+                        {
+                            "label": "x126",
+                            "value": "0000007E"
+                        },
+                        {
+                            "label": "x127",
+                            "value": "0000007F"
+                        },
+                        {
+                            "label": "x128",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "x129",
+                            "value": "00000081"
+                        },
+                        {
+                            "label": "x130",
+                            "value": "00000082"
+                        },
+                        {
+                            "label": "x131",
+                            "value": "00000083"
+                        },
+                        {
+                            "label": "x132",
+                            "value": "00000084"
+                        },
+                        {
+                            "label": "x133",
+                            "value": "00000085"
+                        },
+                        {
+                            "label": "x134",
+                            "value": "00000086"
+                        },
+                        {
+                            "label": "x135",
+                            "value": "00000087"
+                        },
+                        {
+                            "label": "x136",
+                            "value": "00000088"
+                        },
+                        {
+                            "label": "x137",
+                            "value": "00000089"
+                        },
+                        {
+                            "label": "x138",
+                            "value": "0000008A"
+                        },
+                        {
+                            "label": "x139",
+                            "value": "0000008B"
+                        },
+                        {
+                            "label": "x140",
+                            "value": "0000008C"
+                        },
+                        {
+                            "label": "x141",
+                            "value": "0000008D"
+                        },
+                        {
+                            "label": "x142",
+                            "value": "0000008E"
+                        },
+                        {
+                            "label": "x143",
+                            "value": "0000008F"
+                        },
+                        {
+                            "label": "x144",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "x145",
+                            "value": "00000091"
+                        },
+                        {
+                            "label": "x146",
+                            "value": "00000092"
+                        },
+                        {
+                            "label": "x147",
+                            "value": "00000093"
+                        },
+                        {
+                            "label": "x148",
+                            "value": "00000094"
+                        },
+                        {
+                            "label": "x149",
+                            "value": "00000095"
+                        },
+                        {
+                            "label": "x150",
+                            "value": "00000096"
+                        },
+                        {
+                            "label": "x151",
+                            "value": "00000097"
+                        },
+                        {
+                            "label": "x152",
+                            "value": "00000098"
+                        },
+                        {
+                            "label": "x153",
+                            "value": "00000099"
+                        },
+                        {
+                            "label": "x154",
+                            "value": "0000009A"
+                        },
+                        {
+                            "label": "x155",
+                            "value": "0000009B"
+                        },
+                        {
+                            "label": "x156",
+                            "value": "0000009C"
+                        },
+                        {
+                            "label": "x157",
+                            "value": "0000009D"
+                        },
+                        {
+                            "label": "x158",
+                            "value": "0000009E"
+                        },
+                        {
+                            "label": "x159",
+                            "value": "0000009F"
+                        },
+                        {
+                            "label": "x160",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "x161",
+                            "value": "000000A1"
+                        },
+                        {
+                            "label": "x162",
+                            "value": "000000A2"
+                        },
+                        {
+                            "label": "x163",
+                            "value": "000000A3"
+                        },
+                        {
+                            "label": "x164",
+                            "value": "000000A4"
+                        },
+                        {
+                            "label": "x165",
+                            "value": "000000A5"
+                        },
+                        {
+                            "label": "x166",
+                            "value": "000000A6"
+                        },
+                        {
+                            "label": "x167",
+                            "value": "000000A7"
+                        },
+                        {
+                            "label": "x168",
+                            "value": "000000A8"
+                        },
+                        {
+                            "label": "x169",
+                            "value": "000000A9"
+                        },
+                        {
+                            "label": "x170",
+                            "value": "000000AA"
+                        },
+                        {
+                            "label": "x171",
+                            "value": "000000AB"
+                        },
+                        {
+                            "label": "x172",
+                            "value": "000000AC"
+                        },
+                        {
+                            "label": "x173",
+                            "value": "000000AD"
+                        },
+                        {
+                            "label": "x174",
+                            "value": "000000AE"
+                        },
+                        {
+                            "label": "x175",
+                            "value": "000000AF"
+                        },
+                        {
+                            "label": "x176",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "x177",
+                            "value": "000000B1"
+                        },
+                        {
+                            "label": "x178",
+                            "value": "000000B2"
+                        },
+                        {
+                            "label": "x179",
+                            "value": "000000B3"
+                        },
+                        {
+                            "label": "x180",
+                            "value": "000000B4"
+                        },
+                        {
+                            "label": "x181",
+                            "value": "000000B5"
+                        },
+                        {
+                            "label": "x182",
+                            "value": "000000B6"
+                        },
+                        {
+                            "label": "x183",
+                            "value": "000000B7"
+                        },
+                        {
+                            "label": "x184",
+                            "value": "000000B8"
+                        },
+                        {
+                            "label": "x185",
+                            "value": "000000B9"
+                        },
+                        {
+                            "label": "x186",
+                            "value": "000000BA"
+                        },
+                        {
+                            "label": "x187",
+                            "value": "000000BB"
+                        },
+                        {
+                            "label": "x188",
+                            "value": "000000BC"
+                        },
+                        {
+                            "label": "x189",
+                            "value": "000000BD"
+                        },
+                        {
+                            "label": "x190",
+                            "value": "000000BE"
+                        },
+                        {
+                            "label": "x191",
+                            "value": "000000BF"
+                        },
+                        {
+                            "label": "x192",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "x193",
+                            "value": "000000C1"
+                        },
+                        {
+                            "label": "x194",
+                            "value": "000000C2"
+                        },
+                        {
+                            "label": "x195",
+                            "value": "000000C3"
+                        },
+                        {
+                            "label": "x196",
+                            "value": "000000C4"
+                        },
+                        {
+                            "label": "x197",
+                            "value": "000000C5"
+                        },
+                        {
+                            "label": "x198",
+                            "value": "000000C6"
+                        },
+                        {
+                            "label": "x199",
+                            "value": "000000C7"
+                        },
+                        {
+                            "label": "x200",
+                            "value": "000000C8"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000200",
+                    "key": "REFERENCE_DIV",
+                    "label": "PLL reference divider (/ Q)",
+                    "mask": "00001F00",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00000700"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/9",
+                            "value": "00000900"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "/11",
+                            "value": "00000B00"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "/13",
+                            "value": "00000D00"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "00000E00"
+                        },
+                        {
+                            "label": "/15",
+                            "value": "00000F00"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00001000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00020000",
+                    "key": "OUTPUT_DIV",
+                    "label": "PLL output divider",
+                    "mask": "001F0000",
+                    "settings": [
+                        {
+                            "label": "/2",
+                            "value": "00020000"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00030000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00040000"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00050000"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00060000"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00070000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "/9",
+                            "value": "00090000"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "000A0000"
+                        },
+                        {
+                            "label": "/11",
+                            "value": "000B0000"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "000C0000"
+                        },
+                        {
+                            "label": "/13",
+                            "value": "000D0000"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "000E0000"
+                        },
+                        {
+                            "label": "/15",
+                            "value": "000F0000"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00100000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_PLL400M0_CONFIG",
+            "unused": "FFE0E000",
+            "label": "PLL400M 0 (Cortex-M7)"
+        },
+        {
+            "address": "40261600",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000032",
+                    "key": "FEEDBACK_DIV",
+                    "label": "PLL feedback divider (x P)",
+                    "mask": "0000007F",
+                    "settings": [
+                        {
+                            "label": "x22",
+                            "value": "00000016"
+                        },
+                        {
+                            "label": "x23",
+                            "value": "00000017"
+                        },
+                        {
+                            "label": "x24",
+                            "value": "00000018"
+                        },
+                        {
+                            "label": "x25",
+                            "value": "00000019"
+                        },
+                        {
+                            "label": "x26",
+                            "value": "0000001A"
+                        },
+                        {
+                            "label": "x27",
+                            "value": "0000001B"
+                        },
+                        {
+                            "label": "x28",
+                            "value": "0000001C"
+                        },
+                        {
+                            "label": "x29",
+                            "value": "0000001D"
+                        },
+                        {
+                            "label": "x30",
+                            "value": "0000001E"
+                        },
+                        {
+                            "label": "x31",
+                            "value": "0000001F"
+                        },
+                        {
+                            "label": "x32",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "x33",
+                            "value": "00000021"
+                        },
+                        {
+                            "label": "x34",
+                            "value": "00000022"
+                        },
+                        {
+                            "label": "x35",
+                            "value": "00000023"
+                        },
+                        {
+                            "label": "x36",
+                            "value": "00000024"
+                        },
+                        {
+                            "label": "x37",
+                            "value": "00000025"
+                        },
+                        {
+                            "label": "x38",
+                            "value": "00000026"
+                        },
+                        {
+                            "label": "x39",
+                            "value": "00000027"
+                        },
+                        {
+                            "label": "x40",
+                            "value": "00000028"
+                        },
+                        {
+                            "label": "x41",
+                            "value": "00000029"
+                        },
+                        {
+                            "label": "x42",
+                            "value": "0000002A"
+                        },
+                        {
+                            "label": "x43",
+                            "value": "0000002B"
+                        },
+                        {
+                            "label": "x44",
+                            "value": "0000002C"
+                        },
+                        {
+                            "label": "x45",
+                            "value": "0000002D"
+                        },
+                        {
+                            "label": "x46",
+                            "value": "0000002E"
+                        },
+                        {
+                            "label": "x47",
+                            "value": "0000002F"
+                        },
+                        {
+                            "label": "x48",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "x49",
+                            "value": "00000031"
+                        },
+                        {
+                            "label": "x50",
+                            "value": "00000032"
+                        },
+                        {
+                            "label": "x51",
+                            "value": "00000033"
+                        },
+                        {
+                            "label": "x52",
+                            "value": "00000034"
+                        },
+                        {
+                            "label": "x53",
+                            "value": "00000035"
+                        },
+                        {
+                            "label": "x54",
+                            "value": "00000036"
+                        },
+                        {
+                            "label": "x55",
+                            "value": "00000037"
+                        },
+                        {
+                            "label": "x56",
+                            "value": "00000038"
+                        },
+                        {
+                            "label": "x57",
+                            "value": "00000039"
+                        },
+                        {
+                            "label": "x58",
+                            "value": "0000003A"
+                        },
+                        {
+                            "label": "x59",
+                            "value": "0000003B"
+                        },
+                        {
+                            "label": "x60",
+                            "value": "0000003C"
+                        },
+                        {
+                            "label": "x61",
+                            "value": "0000003D"
+                        },
+                        {
+                            "label": "x62",
+                            "value": "0000003E"
+                        },
+                        {
+                            "label": "x63",
+                            "value": "0000003F"
+                        },
+                        {
+                            "label": "x64",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "x65",
+                            "value": "00000041"
+                        },
+                        {
+                            "label": "x66",
+                            "value": "00000042"
+                        },
+                        {
+                            "label": "x67",
+                            "value": "00000043"
+                        },
+                        {
+                            "label": "x68",
+                            "value": "00000044"
+                        },
+                        {
+                            "label": "x69",
+                            "value": "00000045"
+                        },
+                        {
+                            "label": "x70",
+                            "value": "00000046"
+                        },
+                        {
+                            "label": "x71",
+                            "value": "00000047"
+                        },
+                        {
+                            "label": "x72",
+                            "value": "00000048"
+                        },
+                        {
+                            "label": "x73",
+                            "value": "00000049"
+                        },
+                        {
+                            "label": "x74",
+                            "value": "0000004A"
+                        },
+                        {
+                            "label": "x75",
+                            "value": "0000004B"
+                        },
+                        {
+                            "label": "x76",
+                            "value": "0000004C"
+                        },
+                        {
+                            "label": "x77",
+                            "value": "0000004D"
+                        },
+                        {
+                            "label": "x78",
+                            "value": "0000004E"
+                        },
+                        {
+                            "label": "x79",
+                            "value": "0000004F"
+                        },
+                        {
+                            "label": "x80",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "x81",
+                            "value": "00000051"
+                        },
+                        {
+                            "label": "x82",
+                            "value": "00000052"
+                        },
+                        {
+                            "label": "x83",
+                            "value": "00000053"
+                        },
+                        {
+                            "label": "x84",
+                            "value": "00000054"
+                        },
+                        {
+                            "label": "x85",
+                            "value": "00000055"
+                        },
+                        {
+                            "label": "x86",
+                            "value": "00000056"
+                        },
+                        {
+                            "label": "x87",
+                            "value": "00000057"
+                        },
+                        {
+                            "label": "x88",
+                            "value": "00000058"
+                        },
+                        {
+                            "label": "x89",
+                            "value": "00000059"
+                        },
+                        {
+                            "label": "x90",
+                            "value": "0000005A"
+                        },
+                        {
+                            "label": "x91",
+                            "value": "0000005B"
+                        },
+                        {
+                            "label": "x92",
+                            "value": "0000005C"
+                        },
+                        {
+                            "label": "x93",
+                            "value": "0000005D"
+                        },
+                        {
+                            "label": "x94",
+                            "value": "0000005E"
+                        },
+                        {
+                            "label": "x95",
+                            "value": "0000005F"
+                        },
+                        {
+                            "label": "x96",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "x97",
+                            "value": "00000061"
+                        },
+                        {
+                            "label": "x98",
+                            "value": "00000062"
+                        },
+                        {
+                            "label": "x99",
+                            "value": "00000063"
+                        },
+                        {
+                            "label": "x100",
+                            "value": "00000064"
+                        },
+                        {
+                            "label": "x101",
+                            "value": "00000065"
+                        },
+                        {
+                            "label": "x102",
+                            "value": "00000066"
+                        },
+                        {
+                            "label": "x103",
+                            "value": "00000067"
+                        },
+                        {
+                            "label": "x104",
+                            "value": "00000068"
+                        },
+                        {
+                            "label": "x105",
+                            "value": "00000069"
+                        },
+                        {
+                            "label": "x106",
+                            "value": "0000006A"
+                        },
+                        {
+                            "label": "x107",
+                            "value": "0000006B"
+                        },
+                        {
+                            "label": "x108",
+                            "value": "0000006C"
+                        },
+                        {
+                            "label": "x109",
+                            "value": "0000006D"
+                        },
+                        {
+                            "label": "x110",
+                            "value": "0000006E"
+                        },
+                        {
+                            "label": "x111",
+                            "value": "0000006F"
+                        },
+                        {
+                            "label": "x112",
+                            "value": "00000070"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000100",
+                    "key": "REFERENCE_DIV",
+                    "label": "PLL reference divider (/ Q)",
+                    "mask": "00001F00",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00000700"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/9",
+                            "value": "00000900"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "/11",
+                            "value": "00000B00"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "/13",
+                            "value": "00000D00"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "00000E00"
+                        },
+                        {
+                            "label": "/15",
+                            "value": "00000F00"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "/17",
+                            "value": "00001100"
+                        },
+                        {
+                            "label": "/18",
+                            "value": "00001200"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00040000",
+                    "key": "OUTPUT_DIV",
+                    "label": "PLL output divider",
+                    "mask": "001F0000",
+                    "settings": [
+                        {
+                            "label": "/2",
+                            "value": "00020000"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00030000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00040000"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00050000"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00060000"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00070000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00080000"
+                        },
+                        {
+                            "label": "/9",
+                            "value": "00090000"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "000A0000"
+                        },
+                        {
+                            "label": "/11",
+                            "value": "000B0000"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "000C0000"
+                        },
+                        {
+                            "label": "/13",
+                            "value": "000D0000"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "000E0000"
+                        },
+                        {
+                            "label": "/15",
+                            "value": "000F0000"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00100000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_PLL_CONFIG0",
+            "unused": "FFE0E080",
+            "label": "PLL200M 0 (system)"
+        },
+        {
+            "address": "40261240",
+            "default": "80000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000003",
+                    "key": "ROOT_MUX",
+                    "label": "CLK_HF0 source",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "Reference clock",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLL200M 0",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "ROOT_DIV",
+                    "label": "CLK_HF0 divider",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000030"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_ROOT_SELECT0",
+            "unused": "FFFFFFC0",
+            "label": "CLK_HF0 (memories, bus, Cortex-M0+)"
+        },
+        {
+            "address": "40261244",
+            "default": "80000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "ROOT_MUX",
+                    "label": "CLK_HF1 source",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "Reference clock",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLL400M 0",
+                            "value": "00000001"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "ROOT_DIV",
+                    "label": "CLK_HF1 divider",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000030"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_ROOT_SELECT1",
+            "unused": "FFFFFFC0",
+            "label": "CLK_HF1 (Cortex-M7)"
+        },
+        {
+            "address": "40261248",
+            "default": "80000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000003",
+                    "key": "ROOT_MUX",
+                    "label": "CLK_HF2 source",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "Reference clock",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "PLL200M 0",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "ROOT_DIV",
+                    "label": "CLK_HF2 divider",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000030"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_ROOT_SELECT2",
+            "unused": "FFFFFFC0",
+            "label": "CLK_HF2 (peripherals)"
+        },
+        {
+            "address": "40200008",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "INT_DIV",
+                    "label": "CLK_FAST divider (of CLK_HF1)",
+                    "mask": "0000FF00",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000700"
+                        },
+                        {
+                            "label": "/9",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "00000900"
+                        },
+                        {
+                            "label": "/11",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "00000B00"
+                        },
+                        {
+                            "label": "/13",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "00000D00"
+                        },
+                        {
+                            "label": "/15",
+                            "value": "00000E00"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000F00"
+                        }
+                    ]
+                }
+            ],
+            "key": "FAST_0_CLOCK_CTL",
+            "unused": "FFFF00FF",
+            "label": "CLK_FAST (Cortex-M7, all cores)"
+        },
+        {
+            "address": "40201010",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "INT_DIV",
+                    "label": "CLK_MEM divider (of CLK_HF0)",
+                    "mask": "0000FF00",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000700"
+                        },
+                        {
+                            "label": "/9",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "00000900"
+                        },
+                        {
+                            "label": "/11",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "00000B00"
+                        },
+                        {
+                            "label": "/13",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "00000D00"
+                        },
+                        {
+                            "label": "/15",
+                            "value": "00000E00"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000F00"
+                        }
+                    ]
+                }
+            ],
+            "key": "MEM_CLOCK_CTL",
+            "unused": "FFFF00FF",
+            "label": "CLK_MEM"
+        },
+        {
+            "address": "4020100C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "INT_DIV",
+                    "label": "CLK_PERI divider (of CLK_HF0)",
+                    "mask": "0000FF00",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000700"
+                        },
+                        {
+                            "label": "/9",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "00000900"
+                        },
+                        {
+                            "label": "/11",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "00000B00"
+                        },
+                        {
+                            "label": "/13",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "00000D00"
+                        },
+                        {
+                            "label": "/15",
+                            "value": "00000E00"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000F00"
+                        }
+                    ]
+                }
+            ],
+            "key": "PERI_CLOCK_CTL",
+            "unused": "FFFF00FF",
+            "label": "CLK_PERI"
+        },
+        {
+            "address": "40201008",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "INT_DIV",
+                    "label": "CLK_SLOW divider (of CLK_MEM)",
+                    "mask": "0000FF00",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00000200"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000300"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00000500"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000700"
+                        },
+                        {
+                            "label": "/9",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "/10",
+                            "value": "00000900"
+                        },
+                        {
+                            "label": "/11",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "/12",
+                            "value": "00000B00"
+                        },
+                        {
+                            "label": "/13",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "/14",
+                            "value": "00000D00"
+                        },
+                        {
+                            "label": "/15",
+                            "value": "00000E00"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000F00"
+                        }
+                    ]
+                }
+            ],
+            "key": "SLOW_CLOCK_CTL",
+            "unused": "FFFF00FF",
+            "label": "CLK_SLOW (Cortex-M0+)"
+        },
+        {
+            "address": "40261544",
+            "default": "00000300",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000007",
+                    "key": "WDTRIM",
+                    "label": "Watch dog trim",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "0",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "1",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "2",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "3",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "4",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "5",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "6",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "7",
+                            "value": "00000007"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "ATRIM",
+                    "label": "Amplitude trim",
+                    "mask": "000000F0",
+                    "settings": [
+                        {
+                            "label": "0",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "1",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "2",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "3",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "4",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "5",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "6",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "7",
+                            "value": "00000070"
+                        },
+                        {
+                            "label": "8",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "9",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "10",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "11",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "12",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "13",
+                            "value": "000000D0"
+                        },
+                        {
+                            "label": "14",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "15",
+                            "value": "000000F0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000C00",
+                    "key": "RTRIM",
+                    "label": "Feedback resistor trim",
+                    "mask": "00000C00",
+                    "settings": [
+                        {
+                            "label": "ECO > 28.6 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "ECO 23.3 - 28.6 MHz",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "ECO 16.5 - 23.3 MHz",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "ECO <= 16.5 MHz",
+                            "value": "00000C00"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00002000",
+                    "key": "GTRIM",
+                    "label": "Gain trim",
+                    "mask": "00007000",
+                    "settings": [
+                        {
+                            "label": "0",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "1",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "2",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "3",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "4",
+                            "value": "00004000"
+                        },
+                        {
+                            "label": "5",
+                            "value": "00005000"
+                        },
+                        {
+                            "label": "6",
+                            "value": "00006000"
+                        },
+                        {
+                            "label": "7",
+                            "value": "00007000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CLK_ECO_CONFIG2",
+            "unused": "FFFF8308",
+            "label": "ECO crystal trim (see the data sheet, defaults: 16 MHz, 18 pF, 50 Ohm, 100 uW)"
+        }
+    ],
+    "core": "M7",
+    "delay_src_path": "delays/m7/__lib_delays.c",
+    "mcu": "XMC7100D-F144K4160",
+    "clock": "250"
+}

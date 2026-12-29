@@ -1,0 +1,18 @@
+{
+    "def_file": "CC1310F32.json",
+    "family_uid": "CC1310F32",
+    "flash": "32680",
+    "icon": "images/mcu/ti.png",
+    "max_speed": "48.000",
+    "name": "CC1310F32",
+    "ram": "16384",
+    "sdk_config": "{\"MCU_NAME\":\"CC1310F32\",\"CORE_NAME\":\"M3\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "CC1310F32",
+    "vendor": "Texas Instruments",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_cc13x0\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_cc13x0\"}"
+}

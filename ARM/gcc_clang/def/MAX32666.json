@@ -1,0 +1,176 @@
+{
+    "config_registers": [
+        {
+            "address": "40000008",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PSC",
+                    "label": "System clock divider",
+                    "mask": "000001C0",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00000140"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000180"
+                        },
+                        {
+                            "label": "/128",
+                            "value": "000001C0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000800",
+                    "key": "CLKSEL",
+                    "label": "System oscillator source",
+                    "mask": "00000E00",
+                    "settings": [
+                        {
+                            "label": "HIRC96 96 MHz (internal high-speed oscillator)",
+                            "value": "00000800"
+                        },
+                        {
+                            "label": "HIRC 60 MHz (internal low-power oscillator)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "XTAL32M 32 MHz (external crystal)",
+                            "value": "00000400"
+                        },
+                        {
+                            "label": "HIRC8 7.3728 MHz (internal oscillator)",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "LIRC8 8 kHz (internal nanoring oscillator)",
+                            "value": "00000600"
+                        },
+                        {
+                            "label": "XTAL32K 32.768 kHz (external crystal)",
+                            "value": "00000C00"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00080000",
+                    "key": "HIRC96M_EN",
+                    "label": "HIRC96 96 MHz enable",
+                    "mask": "00080000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00080000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HIRC_EN",
+                    "label": "HIRC 60 MHz enable",
+                    "mask": "00040000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00040000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "X32M_EN",
+                    "label": "XTAL32M 32 MHz enable",
+                    "mask": "00010000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00010000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HIRC8M_EN",
+                    "label": "HIRC8 7.3728 MHz enable",
+                    "mask": "00100000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00100000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "X32K_EN",
+                    "label": "XTAL32K 32.768 kHz enable",
+                    "mask": "00020000",
+                    "settings": [
+                        {
+                            "label": "Disabled",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Enabled",
+                            "value": "00020000"
+                        }
+                    ]
+                }
+            ],
+            "key": "GCR_CLKCN",
+            "unused": "FFE0F03F",
+            "label": "Clock Control Register"
+        }
+    ],
+    "core": "M4EF",
+    "delay_src_path": "delays/m4ef/__lib_delays.c",
+    "mcu": "MAX32666",
+    "clock": "96"
+}

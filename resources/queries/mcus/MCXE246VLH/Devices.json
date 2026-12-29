@@ -1,0 +1,18 @@
+{
+    "def_file": "MCXE246VLH.json",
+    "family_uid": "MCX_E_SERIES",
+    "flash": "1048576",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "112.000",
+    "name": "MCXE246VLH",
+    "ram": "126976",
+    "sdk_config": "{\"MCU_NAME\":\"MCXE246VLH\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "MCXE246VLH",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_mcxe24x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_mcxe24x\"}"
+}

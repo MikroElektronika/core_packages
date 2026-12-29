@@ -87,6 +87,7 @@ static uint8_t I3CDividersTable[] = { 1, 2, 4, 6, 8, 3, 5, 10, 16, 32 };
 
 /* Helper macros for getting UARTA speed. */
 #define LOCO_FREQUENCY          32768
+#define SOSC_FREQUENCY          32768
 #define MOCO_FREQUENCY          8000000
 #define MOSC_FREQUENCY          24000000
 #define HOCO_FREQUENCY_24MHZ    24000000
@@ -99,6 +100,7 @@ static uint8_t I3CDividersTable[] = { 1, 2, 4, 6, 8, 3, 5, 10, 16, 32 };
 #define UARTA_SOURCE_HOCO       0x2
 #define UARTA_SOURCE_MOCO       0x3
 #define UARTA_SOURCE_LOCO       0x8
+#define UARTA_SOURCE_SOSC       0x9
 #define HOCOCR2_HCFRQ1_24MHZ    4
 #define HOCOCR2_HCFRQ1_32MHZ    5
 #define HOCOCR2_HCFRQ1_40MHZ    6
@@ -616,7 +618,7 @@ void SYSTEM_GetClocksFrequency( SYSTEM_ClocksTypeDef * SYSTEM_Clocks ) {
     SYSTEM_Clocks->PCLKD_Frequency = source_clock / prescaler;
 
     // Get FCLK clock frequency.
-    prescaler = ClockPrescTable[ ( VALUE_SYSTEM_SCKDIVCR & 0x7000 ) >> 12 ];
+    prescaler = ClockPrescTable[ ( VALUE_SYSTEM_SCKDIVCR & 0x70000000 ) >> 28 ];
     SYSTEM_Clocks->FCLK_Frequency = source_clock / prescaler;
 
     // Get HOCO frequency.
@@ -662,12 +664,14 @@ void SYSTEM_GetClocksFrequency( SYSTEM_ClocksTypeDef * SYSTEM_Clocks ) {
     SYSTEM_Clocks->I3CCLK_Frequency /= I3CDividersTable[ VALUE_SYSTEM_I3CCKDIVCR & R_SYSTEM_I3CCKDIVCR_I3CCKDIV_Msk ];
 
     // Get futa0 clock frequency.
-    if ( UARTA_SOURCE_LOCO == R_UARTA_CK->UTAnCK[0] & R_UARTA_CK_UTAnCK_CK_Msk )
+    if ( UARTA_SOURCE_LOCO == ( R_UARTA_CK->UTAnCK[0] & R_UARTA_CK_UTAnCK_CK_Msk ) )
         SYSTEM_Clocks->UARTA0_Frequency = LOCO_FREQUENCY;
+    else if ( UARTA_SOURCE_SOSC == ( R_UARTA_CK->UTAnCK[0] & R_UARTA_CK_UTAnCK_CK_Msk ) )
+        SYSTEM_Clocks->UARTA0_Frequency = SOSC_FREQUENCY;
     else if ( UARTA_SOURCE_MOSC == uarta0_source )
         SYSTEM_Clocks->UARTA0_Frequency = MOSC_FREQUENCY / uarta0_presc;
-    else if ( UARTA_SOURCE_HOCO == uarta0_source )
-        if ( VALUE_SYSTEM_HOCOCR2 )
+    else if ( UARTA_SOURCE_HOCO == uarta0_source ) {
+        if ( VALUE_SYSTEM_HOCOCR2 ) {
             if ( VALUE_SYSTEM_HOCOCR2 == HOCOCR2_HCFRQ1_24MHZ )
                 SYSTEM_Clocks->UARTA0_Frequency = HOCO_FREQUENCY_24MHZ / uarta0_presc;
             else if ( VALUE_SYSTEM_HOCOCR2 == HOCOCR2_HCFRQ1_32MHZ )
@@ -678,18 +682,20 @@ void SYSTEM_GetClocksFrequency( SYSTEM_ClocksTypeDef * SYSTEM_Clocks ) {
                 SYSTEM_Clocks->UARTA0_Frequency = HOCO_FREQUENCY_64MHZ / uarta0_presc;
             else if ( VALUE_SYSTEM_HOCOCR2 == HOCOCR2_HCFRQ1_80MHZ )
                 SYSTEM_Clocks->UARTA0_Frequency = HOCO_FREQUENCY_80MHZ / uarta0_presc;
-        else
+        } else
             SYSTEM_Clocks->UARTA0_Frequency = HOCO_FREQUENCY_48MHZ / uarta0_presc;
-    else if ( UARTA_SOURCE_MOCO == uarta0_source )
+    } else if ( UARTA_SOURCE_MOCO == uarta0_source )
         SYSTEM_Clocks->UARTA0_Frequency = MOCO_FREQUENCY / uarta0_presc;
 
     // Get futa1 clock frequency.
-    if ( UARTA_SOURCE_LOCO == R_UARTA_CK->UTAnCK[1] & R_UARTA_CK_UTAnCK_CK_Msk )
+    if ( UARTA_SOURCE_LOCO == ( R_UARTA_CK->UTAnCK[1] & R_UARTA_CK_UTAnCK_CK_Msk ) )
         SYSTEM_Clocks->UARTA1_Frequency = LOCO_FREQUENCY;
+    else if ( UARTA_SOURCE_SOSC == ( R_UARTA_CK->UTAnCK[1] & R_UARTA_CK_UTAnCK_CK_Msk ) )
+        SYSTEM_Clocks->UARTA1_Frequency = SOSC_FREQUENCY;
     else if ( UARTA_SOURCE_MOSC == uarta1_source )
         SYSTEM_Clocks->UARTA1_Frequency = MOSC_FREQUENCY / uarta1_presc;
-    else if ( UARTA_SOURCE_HOCO == uarta1_source )
-        if ( VALUE_SYSTEM_HOCOCR2 )
+    else if ( UARTA_SOURCE_HOCO == uarta1_source ) {
+        if ( VALUE_SYSTEM_HOCOCR2 ) {
             if ( VALUE_SYSTEM_HOCOCR2 == HOCOCR2_HCFRQ1_24MHZ )
                 SYSTEM_Clocks->UARTA1_Frequency = HOCO_FREQUENCY_24MHZ / uarta1_presc;
             else if ( VALUE_SYSTEM_HOCOCR2 == HOCOCR2_HCFRQ1_32MHZ )
@@ -700,9 +706,9 @@ void SYSTEM_GetClocksFrequency( SYSTEM_ClocksTypeDef * SYSTEM_Clocks ) {
                 SYSTEM_Clocks->UARTA1_Frequency = HOCO_FREQUENCY_64MHZ / uarta1_presc;
             else if ( VALUE_SYSTEM_HOCOCR2 == HOCOCR2_HCFRQ1_80MHZ )
                 SYSTEM_Clocks->UARTA1_Frequency = HOCO_FREQUENCY_80MHZ / uarta1_presc;
-        else
+        } else
             SYSTEM_Clocks->UARTA1_Frequency = HOCO_FREQUENCY_48MHZ / uarta1_presc;
-    else if ( UARTA_SOURCE_MOCO == uarta1_source )
+    } else if ( UARTA_SOURCE_MOCO == uarta1_source )
         SYSTEM_Clocks->UARTA1_Frequency = MOCO_FREQUENCY / uarta1_presc;
 }
 

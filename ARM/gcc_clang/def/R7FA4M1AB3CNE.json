@@ -279,18 +279,18 @@
             "fields": [
                 {
                     "hidden": false,
-                    "init": "4",
+                    "init": "40",
                     "key": "PLODIV",
                     "label": "PLL Output Frequency Division Ratio Select",
-                    "mask": "c",
+                    "mask": "c0",
                     "settings": [
                         {
                             "label": "/2",
-                            "value": "4"
+                            "value": "40"
                         },
                         {
                             "label": "/4",
-                            "value": "8"
+                            "value": "80"
                         }
                     ]
                 },

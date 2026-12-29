@@ -1,0 +1,18 @@
+{
+    "def_file": "KW47Z42082AFTB.json",
+    "family_uid": "KINETIS_KW_SERIES",
+    "flash": "1048576",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "96.000",
+    "name": "KW47Z42082AFTB",
+    "ram": "131072",
+    "sdk_config": "{\"MCU_NAME\":\"KW47Z42082AFTB\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "KW47Z42082AFTB",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_kw47z\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_kw47z\"}"
+}

@@ -1,0 +1,18 @@
+{
+    "def_file": "MSPS003F3.json",
+    "family_uid": "MSPM0",
+    "flash": "8192",
+    "icon": "images/mcu/ti.png",
+    "max_speed": "24.000",
+    "name": "MSPS003F3",
+    "ram": "1024",
+    "sdk_config": "{\"MCU_NAME\":\"MSPS003F3\",\"CORE_NAME\":\"M0+\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "MSPS003F3",
+    "vendor": "Texas Instruments",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_msps003fx\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_msps003fx\"}"
+}

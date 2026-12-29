@@ -1,0 +1,561 @@
+{
+    "config_registers": [
+        {
+            "address": "4005440C",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000005",
+                    "key": "CKSW",
+                    "label": "System clock source",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "HRC (16 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "MRC (8 MHz)",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "LRC (32.768 kHz)",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "XTAL",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "PLL",
+                            "value": "00000005"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_CKSWR",
+            "label": "System clock switching register",
+            "unused": "FFFFFFF8"
+        },
+        {
+            "address": "40054408",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLKS",
+                    "label": "HCLK divider (core clock)",
+                    "mask": "07000000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "01000000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "02000000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "03000000"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "04000000"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "05000000"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "06000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PCLK1S",
+                    "label": "PCLK1 divider",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00000006"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PCLK4S",
+                    "label": "PCLK4 divider",
+                    "mask": "00007000",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "/16",
+                            "value": "00004000"
+                        },
+                        {
+                            "label": "/32",
+                            "value": "00005000"
+                        },
+                        {
+                            "label": "/64",
+                            "value": "00006000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_SCFGR",
+            "label": "System clock configuration register",
+            "unused": "F8FF8FF8"
+        },
+        {
+            "address": "40054444",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000007",
+                    "key": "PLLM",
+                    "label": "PLL input divider (M)",
+                    "mask": "00000007",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000007"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000080",
+                    "key": "PLLSRC",
+                    "label": "PLL input clock source",
+                    "mask": "00000080",
+                    "settings": [
+                        {
+                            "label": "XTAL",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "HRC (64 MHz PLL output)",
+                            "value": "00000080"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00001300",
+                    "key": "PLLN",
+                    "label": "PLL multiplier (N)",
+                    "mask": "00003F00",
+                    "settings": [
+                        {
+                            "label": "x10",
+                            "value": "00000900"
+                        },
+                        {
+                            "label": "x11",
+                            "value": "00000A00"
+                        },
+                        {
+                            "label": "x12",
+                            "value": "00000B00"
+                        },
+                        {
+                            "label": "x13",
+                            "value": "00000C00"
+                        },
+                        {
+                            "label": "x14",
+                            "value": "00000D00"
+                        },
+                        {
+                            "label": "x15",
+                            "value": "00000E00"
+                        },
+                        {
+                            "label": "x16",
+                            "value": "00000F00"
+                        },
+                        {
+                            "label": "x17",
+                            "value": "00001000"
+                        },
+                        {
+                            "label": "x18",
+                            "value": "00001100"
+                        },
+                        {
+                            "label": "x19",
+                            "value": "00001200"
+                        },
+                        {
+                            "label": "x20",
+                            "value": "00001300"
+                        },
+                        {
+                            "label": "x21",
+                            "value": "00001400"
+                        },
+                        {
+                            "label": "x22",
+                            "value": "00001500"
+                        },
+                        {
+                            "label": "x23",
+                            "value": "00001600"
+                        },
+                        {
+                            "label": "x24",
+                            "value": "00001700"
+                        },
+                        {
+                            "label": "x25",
+                            "value": "00001800"
+                        },
+                        {
+                            "label": "x26",
+                            "value": "00001900"
+                        },
+                        {
+                            "label": "x27",
+                            "value": "00001A00"
+                        },
+                        {
+                            "label": "x28",
+                            "value": "00001B00"
+                        },
+                        {
+                            "label": "x29",
+                            "value": "00001C00"
+                        },
+                        {
+                            "label": "x30",
+                            "value": "00001D00"
+                        },
+                        {
+                            "label": "x31",
+                            "value": "00001E00"
+                        },
+                        {
+                            "label": "x32",
+                            "value": "00001F00"
+                        },
+                        {
+                            "label": "x33",
+                            "value": "00002000"
+                        },
+                        {
+                            "label": "x34",
+                            "value": "00002100"
+                        },
+                        {
+                            "label": "x35",
+                            "value": "00002200"
+                        },
+                        {
+                            "label": "x36",
+                            "value": "00002300"
+                        },
+                        {
+                            "label": "x37",
+                            "value": "00002400"
+                        },
+                        {
+                            "label": "x38",
+                            "value": "00002500"
+                        },
+                        {
+                            "label": "x39",
+                            "value": "00002600"
+                        },
+                        {
+                            "label": "x40",
+                            "value": "00002700"
+                        },
+                        {
+                            "label": "x41",
+                            "value": "00002800"
+                        },
+                        {
+                            "label": "x42",
+                            "value": "00002900"
+                        },
+                        {
+                            "label": "x43",
+                            "value": "00002A00"
+                        },
+                        {
+                            "label": "x44",
+                            "value": "00002B00"
+                        },
+                        {
+                            "label": "x45",
+                            "value": "00002C00"
+                        },
+                        {
+                            "label": "x46",
+                            "value": "00002D00"
+                        },
+                        {
+                            "label": "x47",
+                            "value": "00002E00"
+                        },
+                        {
+                            "label": "x48",
+                            "value": "00002F00"
+                        },
+                        {
+                            "label": "x49",
+                            "value": "00003000"
+                        },
+                        {
+                            "label": "x50",
+                            "value": "00003100"
+                        },
+                        {
+                            "label": "x51",
+                            "value": "00003200"
+                        },
+                        {
+                            "label": "x52",
+                            "value": "00003300"
+                        },
+                        {
+                            "label": "x53",
+                            "value": "00003400"
+                        },
+                        {
+                            "label": "x54",
+                            "value": "00003500"
+                        },
+                        {
+                            "label": "x55",
+                            "value": "00003600"
+                        },
+                        {
+                            "label": "x56",
+                            "value": "00003700"
+                        },
+                        {
+                            "label": "x57",
+                            "value": "00003800"
+                        },
+                        {
+                            "label": "x58",
+                            "value": "00003900"
+                        },
+                        {
+                            "label": "x59",
+                            "value": "00003A00"
+                        },
+                        {
+                            "label": "x60",
+                            "value": "00003B00"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "10000000",
+                    "key": "PLLP",
+                    "label": "PLL output divider (P)",
+                    "mask": "30000000",
+                    "settings": [
+                        {
+                            "label": "/2",
+                            "value": "10000000"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "20000000"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "30000000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_PLLCFGR",
+            "label": "PLL configuration register",
+            "unused": "CFFFC078"
+        },
+        {
+            "address": "40054410",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "XTALSTP",
+                    "label": "XTAL oscillator",
+                    "mask": "00000001",
+                    "settings": [
+                        {
+                            "label": "On",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Off (on when used as clock source)",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_XTALCR",
+            "label": "XTAL control register",
+            "unused": "FFFFFFFE"
+        },
+        {
+            "address": "40054414",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "XTALDRV",
+                    "label": "XTAL drive capability",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "High",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "Middle",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "Low",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "Ultra low",
+                            "value": "00000030"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "XTALMS",
+                    "label": "XTAL mode",
+                    "mask": "00000040",
+                    "settings": [
+                        {
+                            "label": "Crystal",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External clock",
+                            "value": "00000040"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000080",
+                    "key": "SUPDRV",
+                    "label": "XTAL super drive",
+                    "mask": "00000080",
+                    "settings": [
+                        {
+                            "label": "Off",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "On",
+                            "value": "00000080"
+                        }
+                    ]
+                }
+            ],
+            "key": "CMU_XTALCFGR",
+            "label": "XTAL configuration register",
+            "unused": "FFFFFF0F"
+        }
+    ],
+    "core": "M4EF",
+    "delay_src_path": "delays/m4ef/__lib_delays.c",
+    "mcu": "HC32M423JATB",
+    "clock": "80"
+}

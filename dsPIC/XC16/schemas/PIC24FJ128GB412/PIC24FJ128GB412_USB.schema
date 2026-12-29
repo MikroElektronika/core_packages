@@ -94,7 +94,7 @@
             },
             {
                 "key": "FWDTEN",
-                "value": "ON"
+                "value": "OFF"
             },
             {
                 "key": "WINDIS",
@@ -146,7 +146,7 @@
             },
             {
                 "key": "DSWDTEN",
-                "value": "ON"
+                "value": "OFF"
             },
             {
                 "key": "DSSWEN",

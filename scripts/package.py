@@ -41,6 +41,17 @@ PARENT_DIR_INCLUDE_VENDORS_CONDITIONAL = [
     ('gigadevice', lambda file_name: 'gd32vw' in file_name),
 ]
 
+# The header folder these vendors install (thirdpartyInstall in the cmake file) can be outside of the folders of the
+# compiled files, e.g. when families share init_clock.c. It is always added to the package for them.
+THIRDPARTY_INSTALL_VENDORS = ['infineon', 'pic32', 'sam', 'ti']
+
+def get_thirdparty_install_dir(line, vendor):
+    ''' Returns the header folder from a "set(${thirdpartyInstall} <folder> PARENT_SCOPE)" line, None for other lines '''
+    match = re.search(r'set\(\$\{thirdpartyInstall\}\s+"?([^\s"$]+)"?\s+PARENT_SCOPE\)', line)
+    if not match or vendor not in THIRDPARTY_INSTALL_VENDORS:
+        return None
+    return os.path.join('system/src', vendor, match.group(1))
+
 def use_parent_include_dir(system_path, file_name):
     ''' Returns True if the parent directory of system_path should be included '''
     if any(vendor in system_path for vendor in PARENT_DIR_INCLUDE_VENDORS):
@@ -106,6 +117,8 @@ def parse_files_for_paths(cmake_files, source_dir, isGCC=None):
                         systemPath = os.path.dirname(systemPath)
                     systemPath = os.path.join(source_dir, systemPath)
                     paths[file_name]['files'].add(systemPath)
+                elif isGCC and get_thirdparty_install_dir(line, vendor):
+                    paths[file_name]['files'].add(os.path.join(source_dir, get_thirdparty_install_dir(line, vendor)))
                 else:
                     if 'if(' in line and '${MCU_NAME} MATCHES' in line:
                         regex_match = regex_pattern.search(line)
@@ -417,19 +430,18 @@ def copy_files_from_dir(mcus, source_dir, base_path, subdirectory):
     source_subdir = os.path.join(source_dir, subdirectory)
     output_subdir = os.path.join(base_path, subdirectory)
 
+    # Names can have lower case letters, e.g. MM32P021MNSim or dsPIC33EP512MU810
+    upper_mcus = {mcu.upper() for mcu in mcus}
+
     for root, dirs, files in os.walk(source_subdir):
         for file in files:
             if os.path.basename(file) == 'mcu.h':
                 # Special rule for 'mcu.h' files, ensure the directory matches the regex
-                if 'XC16' in root:
-                    mcuCheck = os.path.basename(root)
-                else:
-                    mcuCheck = os.path.basename(root).upper()
-                if mcuCheck in mcus:
+                if os.path.basename(root).upper() in upper_mcus:
                     relative_path = os.path.relpath(root, start=source_subdir)
                     full_dest_path = os.path.join(output_subdir, relative_path)
                     shutil.copytree(root, full_dest_path, dirs_exist_ok=True)
-            if os.path.splitext(os.path.basename(file))[0].upper().replace('DSPIC', 'dsPIC') in mcus:
+            if os.path.splitext(os.path.basename(file))[0].upper() in upper_mcus:
                 if 'gcc_clang' in source_subdir and re.match('^MKV?.+XXX.+$', file):
                     continue
                 else:

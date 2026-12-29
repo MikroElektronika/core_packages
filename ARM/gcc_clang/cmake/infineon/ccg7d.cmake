@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^CYPD7271-68LQXQ$|^CYPD7272-68LQXQ$|^CYPD7273-68LQXQ$|^CYPD7274-68LQXQ$|^CYPD7275-68LQXQ$|^CYPD7291-68LDXS$|^CYPD7294-68BFXS$|^CYPD7295-68BFXS$|^CYPD7296-68BFXS$|^CYPD7297-68BFXS$|^CYPD7299-68LDXS$|^WLC1115-68LQXQ$|^WLC1150-68LQXQ$|^WLC1250-68LQXQ$|^WLC1515-68LDXS$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/ccg7d/init_clock.c)
+    list(APPEND local_dir_install system/src/infineon/ccg7d/thirdparty/ccg7d)
+    set(${thirdpartyInstall} ccg7d/thirdparty/ccg7d PARENT_SCOPE)
+endif()

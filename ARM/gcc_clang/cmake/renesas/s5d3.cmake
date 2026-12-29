@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^R7FS5D37A2A01CLJ$|^R7FS5D37A3A01CFM$|^R7FS5D37A3A01CFP$|^R7FS5D37A3A01CLJ$|^R7FS5D37A3A01CNB$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/renesas/s5d3/init_clock.c)
+endif()

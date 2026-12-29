@@ -3389,7 +3389,7 @@
             "label": "Supply controller mode register"
         }
     ],
-    "core": "M4EF",
+    "core": "M4DSP",
     "delay_src_path": "delays/m4ef/__lib_delays.c",
     "mcu": "ATSAM4SD32BA",
     "clock": 120

@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^MCXN946TVAB$|^MCXN946TVDF$|^MCXN946TVKL$|^MCXN946TVPB$|^MCXN946VAB$|^MCXN946VDF$|^MCXN946VKL$|^MCXN946VNL$|^MCXN946VPB$|^MCXN947TVAB$|^MCXN947TVDF$|^MCXN947TVKL$|^MCXN947TVPB$|^MCXN947VAB$|^MCXN947VDF$|^MCXN947VKL$|^MCXN947VNL$|^MCXN947VPB$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${CORE_DIR}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${TOOLCHAIN_ID}/${CORE_DIR}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/nxp/mcxn/init_clock.c)
+endif()

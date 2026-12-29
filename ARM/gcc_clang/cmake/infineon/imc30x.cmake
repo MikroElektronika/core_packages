@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^IMC301A-F048$|^IMC301A-F064$|^IMC302A-F048$|^IMC302A-F064$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/imc30x/init_clock.c)
+endif()

@@ -157,7 +157,7 @@
             "label_group": "FBSLIM"
         },
         {
-            "init": "OSCFDIV",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Source Selection",
             "settings": [
@@ -197,7 +197,7 @@
             "label_group": "FOSCSEL"
         },
         {
-            "init": "DISABLED",
+            "init": "PLL4X",
             "key": "PLLMODE",
             "label": "PLL Mode Selection",
             "settings": [
@@ -253,7 +253,7 @@
             "label_group": "FOSCSEL"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "IESO",
             "label": "Two-speed Oscillator Start-up Enable bit",
             "settings": [
@@ -341,7 +341,7 @@
             "label_group": "FOSC"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "IOL1WAY",
             "label": "Peripheral pin select configuration bit",
             "settings": [
@@ -465,7 +465,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "FWDTEN",
             "label": "Watchdog Timer Enable bits",
             "settings": [
@@ -569,7 +569,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "BOREN",
             "label": "Brown Out Enable bit",
             "settings": [
@@ -625,7 +625,7 @@
             "label_group": "FPOR"
         },
         {
-            "init": "PGX1",
+            "init": "PGX2",
             "key": "ICS",
             "label": "ICD Communication Channel Select bits",
             "settings": [
@@ -746,5 +746,5 @@
         }
     ],
     "mcu": "PIC24FJ512GA610",
-    "clock": 1
+    "clock": 32
 }

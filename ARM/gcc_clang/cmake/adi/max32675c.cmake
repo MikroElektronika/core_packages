@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^MAX32675C$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/max32675c/init_clock.c)
+    list(APPEND local_dir_install system/src/${vendor}/max32675c/thirdparty/Include/)
+    set(${thirdpartyInstall} max32675c/thirdparty/Include PARENT_SCOPE)
+endif()

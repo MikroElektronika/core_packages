@@ -157,7 +157,7 @@
             "label_group": "FBSLIM"
         },
         {
-            "init": "FRCDIV",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Select",
             "settings": [
@@ -193,7 +193,7 @@
             "label_group": "FOSCSEL"
         },
         {
-            "init": "DISABLED",
+            "init": "PLL4X",
             "key": "PLLMODE",
             "label": "Frequency Multiplier Select Bits",
             "settings": [
@@ -461,7 +461,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "FWDTEN",
             "label": "Watchdog Timer Enable",
             "settings": [
@@ -817,7 +817,7 @@
             "label_group": "FDS"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "DSWDTEN",
             "label": "Deep Sleep Watchdog Timer Enable bit",
             "settings": [
@@ -922,5 +922,5 @@
         }
     ],
     "mcu": "PIC24FJ64GB410",
-    "clock": 1
+    "clock": 32
 }

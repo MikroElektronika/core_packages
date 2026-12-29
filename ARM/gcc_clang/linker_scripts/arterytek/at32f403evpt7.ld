@@ -33,7 +33,7 @@ RAM (xrw)       : ORIGIN = 0x20000000, LENGTH = 96K
 }
 
 /* Highest address of the user mode stack */
-_estack = ORIGIN(RAM) + LENGTH(RAM) - 4;    /* end of "RAM" Ram type memory */
+_estack = ORIGIN(RAM) + LENGTH(RAM);    /* end of "RAM" Ram type memory */
 
 /* Define output sections */
 SECTIONS

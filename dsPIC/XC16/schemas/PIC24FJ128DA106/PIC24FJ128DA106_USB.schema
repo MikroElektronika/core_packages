@@ -86,7 +86,7 @@
             },
             {
                 "key": "FWDTEN",
-                "value": "ON"
+                "value": "OFF"
             },
             {
                 "key": "ICS",

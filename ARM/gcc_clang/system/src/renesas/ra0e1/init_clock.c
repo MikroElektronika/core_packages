@@ -216,16 +216,16 @@ void SYSTEM_GetClocksFrequency( SYSTEM_ClocksTypeDef * SYSTEM_Clocks ) {
     SYSTEM_Clocks->PCLKB_Frequency = FOSC_KHZ_VALUE * 1000;
 
     // Get FSEL clock frequency.
-    if ( UARTA_SOURCE_LOCO == R_UARTA_CK->UTAnCK[0] & R_UARTA_CK_UTAnCK_CK_Msk )
+    if ( UARTA_SOURCE_LOCO == ( R_UARTA_CK->UTAnCK[0] & R_UARTA_CK_UTAnCK_CK_Msk ) )
         SYSTEM_Clocks->UARTA0_Frequency = LOCO_FREQUENCY;
     else if ( UARTA_SOURCE_MOSC == uarta0_source )
         SYSTEM_Clocks->UARTA0_Frequency = MOSC_FREQUENCY / uarta0_presc;
-    else if ( UARTA_SOURCE_HOCO == uarta0_source )
+    else if ( UARTA_SOURCE_HOCO == uarta0_source ) {
         if ( VALUE_SYSTEM_HOCOCR2 )
             SYSTEM_Clocks->UARTA0_Frequency = HOCO_FREQUENCY_32MHZ / uarta0_presc;
         else
             SYSTEM_Clocks->UARTA0_Frequency = HOCO_FREQUENCY_24MHZ / uarta0_presc;
-    else if ( UARTA_SOURCE_MOCO == uarta0_source )
+    } else if ( UARTA_SOURCE_MOCO == uarta0_source )
         SYSTEM_Clocks->UARTA0_Frequency = MOCO_FREQUENCY / uarta0_presc;
 }
 

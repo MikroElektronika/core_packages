@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^MCXL142VDH$|^MCXL142VLL$|^MCXL143VDH$|^MCXL143VLL$|^MCXL144VDH$|^MCXL144VLL$")
+    if(${CORE_NAME} MATCHES "^M33EF$")
+        list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/4)")
+    elseif(${CORE_NAME} MATCHES "^M0\\+$")
+        list(APPEND local_list_macros "getClockValue(_clock) (10000000UL/1000UL/4)")
+    endif()
+endif()

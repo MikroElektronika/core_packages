@@ -603,7 +603,7 @@ void SYSTEM_GetClocksFrequency( SYSTEM_ClocksTypeDef * SYSTEM_Clocks ) {
     SYSTEM_Clocks->PCLKD_Frequency = source_clock / prescaler;
 
     // Get FCLK clock frequency.
-    prescaler = ClockPrescTable[ ( VALUE_SYSTEM_SCKDIVCR & 0x7000 ) >> 12 ];
+    prescaler = ClockPrescTable[ ( VALUE_SYSTEM_SCKDIVCR & 0x70000000 ) >> 28 ];
     SYSTEM_Clocks->FCLK_Frequency = source_clock / prescaler;
 }
 

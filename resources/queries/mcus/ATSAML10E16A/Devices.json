@@ -1,0 +1,18 @@
+{
+    "def_file": "ATSAML10E16A.json",
+    "family_uid": "SAML",
+    "flash": "65536",
+    "icon": "images/mcu/microchip.png",
+    "max_speed": "32.000",
+    "name": "ATSAML10E16A",
+    "ram": "16384",
+    "sdk_config": "{\"MCU_NAME\":\"ATSAML10E16A\",\"CORE_NAME\":\"M23\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "ATSAML10E16A",
+    "vendor": "Microchip",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_atsaml10\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_atsaml10\"}"
+}

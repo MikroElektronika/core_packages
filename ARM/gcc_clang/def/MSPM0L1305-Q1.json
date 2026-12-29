@@ -3169,7 +3169,7 @@
             "label": "SYSCTL SYSOSCTRIMUSER clock configuration register"
         },
         {
-            "address": "400B0210",
+            "address": "400B0310",
             "default": "2a000000",
             "fields": [
                 {

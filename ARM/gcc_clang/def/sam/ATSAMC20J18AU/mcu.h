@@ -223,8 +223,7 @@ void PTC_Handler                   ( void );
 /*
  * \brief CMSIS includes
  */
-// Note: Changed for MikroE implementation.
-// #include "core_cm0plus.h"
+#include "core_cm0plus.h"
 #if defined USE_CMSIS_INIT
 // Note: Changed for MikroE implementation.
 // #include "system_samc20.h"

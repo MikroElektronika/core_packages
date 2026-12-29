@@ -1,0 +1,178 @@
+{
+    "config_registers": [
+        {
+            "address": "40000010",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "SYS_CLK_SEL",
+                    "label": "System clock source",
+                    "mask": "C0000000",
+                    "settings": [
+                        {
+                            "label": "Internal 32 MHz oscillator",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "High frequency crystal",
+                            "value": "40000000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CLK_OSC32M_DIV",
+                    "label": "Internal oscillator divider",
+                    "mask": "00100000",
+                    "settings": [
+                        {
+                            "label": "/ 1 (32 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2 (16 MHz)",
+                            "value": "00100000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00080000",
+                    "key": "CLK_XTAL_SEL",
+                    "label": "Crystal frequency",
+                    "mask": "00080000",
+                    "settings": [
+                        {
+                            "label": "16 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "32 MHz",
+                            "value": "00080000"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "AHB_DIV",
+                    "label": "AHB (core) clock divider",
+                    "mask": "0001FFF0",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000070"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "000000F0"
+                        },
+                        {
+                            "label": "/ 32",
+                            "value": "000001F0"
+                        },
+                        {
+                            "label": "/ 64",
+                            "value": "000003F0"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "APB_DIV",
+                    "label": "APB clock divider",
+                    "mask": "0000000F",
+                    "settings": [
+                        {
+                            "label": "/ 1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/ 2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/ 3",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/ 4",
+                            "value": "00000003"
+                        },
+                        {
+                            "label": "/ 5",
+                            "value": "00000004"
+                        },
+                        {
+                            "label": "/ 6",
+                            "value": "00000005"
+                        },
+                        {
+                            "label": "/ 7",
+                            "value": "00000006"
+                        },
+                        {
+                            "label": "/ 8",
+                            "value": "00000007"
+                        },
+                        {
+                            "label": "/ 9",
+                            "value": "00000008"
+                        },
+                        {
+                            "label": "/ 10",
+                            "value": "00000009"
+                        },
+                        {
+                            "label": "/ 11",
+                            "value": "0000000A"
+                        },
+                        {
+                            "label": "/ 12",
+                            "value": "0000000B"
+                        },
+                        {
+                            "label": "/ 13",
+                            "value": "0000000C"
+                        },
+                        {
+                            "label": "/ 14",
+                            "value": "0000000D"
+                        },
+                        {
+                            "label": "/ 15",
+                            "value": "0000000E"
+                        },
+                        {
+                            "label": "/ 16",
+                            "value": "0000000F"
+                        }
+                    ]
+                }
+            ],
+            "key": "SYSCON_CLK_CTRL",
+            "label": "System clock source and divider",
+            "unused": "3FE60000"
+        }
+    ],
+    "core": "M4EF",
+    "delay_src_path": "delays/m4ef/__lib_delays.c",
+    "mcu": "QN9083DUK",
+    "clock": 32
+}

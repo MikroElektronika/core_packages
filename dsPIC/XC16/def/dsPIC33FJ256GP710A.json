@@ -189,7 +189,7 @@
             "label_group": "FGS"
         },
         {
-            "init": "PRI",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Mode",
             "settings": [
@@ -245,7 +245,7 @@
             "label_group": "FOSCSEL"
         },
         {
-            "init": "HS",
+            "init": "NONE",
             "key": "POSCMD",
             "label": "Primary Oscillator Source",
             "settings": [
@@ -285,7 +285,7 @@
             "label_group": "FOSC"
         },
         {
-            "init": "CSDCMD",
+            "init": "CSECMD",
             "key": "FCKSM",
             "label": "Clock Switching and Monitor",
             "settings": [
@@ -518,5 +518,5 @@
         }
     ],
     "mcu": "dsPIC33FJ256GP710A",
-    "clock": 25
+    "clock": 80
 }

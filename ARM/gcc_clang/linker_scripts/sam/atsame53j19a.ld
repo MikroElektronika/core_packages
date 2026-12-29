@@ -45,12 +45,15 @@ MEMORY
 STACK_SIZE = DEFINED(STACK_SIZE) ? STACK_SIZE : DEFINED(__stack_size__) ? __stack_size__ : 0xC000;
 
 /* Section Definitions */
+ENTRY(Reset_Handler)
+
 SECTIONS
 {
     .text :
     {
         . = ALIGN(4);
         _sfixed = .;
+        __svectors = .;
         KEEP(*(.vectors .vectors.*))
         *(.text .text.* .gnu.linkonce.t.*)
         *(.glue_7t) *(.glue_7)

@@ -1,0 +1,39 @@
+/*
+ * Instance description for RC_ID0
+ *
+ * Copyright (c) 2025 Microchip Technology Inc. and its subsidiaries.
+ *
+ * Subject to your compliance with these terms, you may use Microchip software and any derivatives
+ * exclusively with Microchip products. It is your responsibility to comply with third party license
+ * terms applicable to your use of third party software (including open source software) that may
+ * accompany Microchip software.
+ *
+ * THIS SOFTWARE IS SUPPLIED BY MICROCHIP "AS IS". NO WARRANTIES, WHETHER EXPRESS, IMPLIED OR STATUTORY,
+ * APPLY TO THIS SOFTWARE, INCLUDING ANY IMPLIED WARRANTIES OF NON-INFRINGEMENT, MERCHANTABILITY, AND
+ * FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ * IN NO EVENT WILL MICROCHIP BE LIABLE FOR ANY INDIRECT, SPECIAL, PUNITIVE, INCIDENTAL OR CONSEQUENTIAL
+ * LOSS, DAMAGE, COST OR EXPENSE OF ANY KIND WHATSOEVER RELATED TO THE SOFTWARE, HOWEVER CAUSED, EVEN IF
+ * MICROCHIP HAS BEEN ADVISED OF THE POSSIBILITY OR THE DAMAGES ARE FORESEEABLE. TO THE FULLEST EXTENT
+ * ALLOWED BY LAW, MICROCHIP'S TOTAL LIABILITY ON ALL CLAIMS IN ANY WAY RELATED TO THIS SOFTWARE WILL NOT
+ * EXCEED THE AMOUNT OF FEES, IF ANY, THAT YOU HAVE PAID DIRECTLY TO MICROCHIP FOR THIS SOFTWARE.
+ *
+ */
+
+/* file generated from device description version 2024-01-19T11:10:00Z */
+#ifndef _MEC155x_RC_ID0_INSTANCE_H_
+#define _MEC155x_RC_ID0_INSTANCE_H_
+
+/* ========== Register definition for RC_ID0 peripheral ========== */
+#if (defined(__ASSEMBLER__) || defined(__IAR_SYSTEMS_ASM__))
+
+#define REG_RC_ID0_CONTROL      (0x40001400) /**< (RC_ID0) RC_ID Control Register */
+#define REG_RC_ID0_DATA         (0x40001404) /**< (RC_ID0) Reads of this register provide the result of an RC_ID measurement. */
+
+#else
+
+#define REG_RC_ID0_CONTROL      (*(__IO uint32_t*)0x40001400U) /**< (RC_ID0) RC_ID Control Register */
+#define REG_RC_ID0_DATA         (*(__IO uint32_t*)0x40001404U) /**< (RC_ID0) Reads of this register provide the result of an RC_ID measurement. */
+
+#endif /* (defined(__ASSEMBLER__) || defined(__IAR_SYSTEMS_ASM__)) */
+#endif /* _MEC155x_RC_ID0_INSTANCE_ */

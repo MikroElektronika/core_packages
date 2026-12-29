@@ -841,7 +841,7 @@
             "label_group": "CONFIG3"
         },
         {
-            "init": "HS",
+            "init": "NONE",
             "key": "POSCMD",
             "label": "Primary Oscillator Select",
             "settings": [
@@ -933,7 +933,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "FRC",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Initial Oscillator Select",
             "settings": [
@@ -1222,5 +1222,5 @@
         }
     ],
     "mcu": "PIC24FJ128GA310",
-    "clock": 8
+    "clock": 32
 }

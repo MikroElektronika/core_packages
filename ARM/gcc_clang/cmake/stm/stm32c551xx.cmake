@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^STM32C551CC$|^STM32C551CE$|^STM32C551KC$|^STM32C551KE$|^STM32C551MC$|^STM32C551ME$|^STM32C551RC$|^STM32C551RE$|^STM32C551VC$|^STM32C551VE$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.s PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/stm32c5xx/init_clock.c)
+endif()

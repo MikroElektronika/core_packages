@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^MAX32625$|^MAX32626$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/max32625/init_clock.c)
+    list(APPEND local_dir_install system/src/${vendor}/max32625/thirdparty/Include/)
+    set(${thirdpartyInstall} max32625/thirdparty/Include PARENT_SCOPE)
+endif()

@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^MSP432E401Y$|^MSP432E411Y$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/${vendor}/msp432e4/init_clock.c)
+endif()

@@ -1,0 +1,6 @@
+if(${MCU_NAME} MATCHES "^SN32F715J$|^SN32F716J$|^SN32F717F$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/4)")
+endif()
+if(${MCU_NAME} MATCHES "^SN32F715BJ$|^SN32F716BJ$|^SN32F717BF$")
+    list(APPEND local_list_macros "getClockValue(_clock) (_clock/1000UL/4)")
+endif()

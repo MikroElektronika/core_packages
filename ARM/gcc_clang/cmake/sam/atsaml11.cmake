@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^ATSAML11D14A$|^ATSAML11D15A$|^ATSAML11D16A$|^ATSAML11E14A$|^ATSAML11E15A$|^ATSAML11E16A$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/sam/atsaml10/init_clock.c)
+    list(APPEND local_dir_install system/src/sam/atsaml11/thirdparty/atsaml11)
+    set(${thirdpartyInstall} atsaml11/thirdparty/atsaml11 PARENT_SCOPE)
+endif()

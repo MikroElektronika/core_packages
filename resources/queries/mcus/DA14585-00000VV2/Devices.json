@@ -1,0 +1,18 @@
+{
+    "def_file": "DA14585_00000VV2.json",
+    "family_uid": "DA14585",
+    "flash": "98304",
+    "icon": "images/mcu/renesas.png",
+    "max_speed": "16.000",
+    "name": "DA14585-00000VV2",
+    "ram": "98304",
+    "sdk_config": "{\"MCU_NAME\": \"DA14585_00000VV2\", \"CORE_NAME\": \"M0\", \"_MSDK_HAL_LOW_LEVEL_TARGET_\": \"mikroe\", \"_MSDK_ETH_PHY_CHIP_\": \"NULL\"}",
+    "necto_config": "",
+    "uid": "DA14585-00000VV2",
+    "vendor": "Renesas",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_da1458x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_da1458x\"}"
+}

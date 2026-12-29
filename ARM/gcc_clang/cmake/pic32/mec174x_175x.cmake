@@ -1,0 +1,7 @@
+if(${MCU_NAME} MATCHES "^MEC1743Q_B0_SZ$|^MEC1753B_B0_LJ$|^MEC1753B_B0_SZ$|^MEC1753B_L0P_LJ$|^MEC1753B_L0P_SZ$|^MEC1753Q_B0_LJ$|^MEC1753Q_B0_SZ$|^MEC1757B_B0_9UW$|^MEC1757B_B0_LJ$|^MEC1757B_B0_SZ$|^MEC1759B_B0_LJ$")
+    set(${linkerScript} linker_scripts/${vendor}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
+    list(APPEND local_list_include system/src/pic32/mec174x_175x/init_clock.c)
+    list(APPEND local_dir_install system/src/pic32/mec174x_175x/thirdparty/mec174x_175x)
+    set(${thirdpartyInstall} mec174x_175x/thirdparty/mec174x_175x PARENT_SCOPE)
+endif()

@@ -6,7 +6,7 @@
     "max_speed": "120.000",
     "name": "ATSAM4SA16BB",
     "ram": "163840",
-    "sdk_config": "{\"MCU_NAME\":\"ATSAM4SA16BB\",\"CORE_NAME\":\"M4EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "sdk_config": "{\"MCU_NAME\":\"ATSAM4SA16BB\",\"CORE_NAME\":\"M4DSP\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
     "necto_config": "",
     "uid": "ATSAM4SA16BB",
     "vendor": "Microchip",

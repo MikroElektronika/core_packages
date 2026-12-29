@@ -91,6 +91,7 @@ jobs:
           ES_INDEX_TEST: ${{ secrets.ES_INDEX_TEST }}
           ES_INDEX_EXPERIMENTAL: ${{ secrets.ES_INDEX_EXPERIMENTAL }}
           ES_INDEX_LIVE: ${{ secrets.ES_INDEX_LIVE }}
+          RELEASES_SPREADSHEET: ${{ secrets.RELEASES_SPREADSHEET }}
         run: |
           python -u scripts/index.py ${{ github.repository }} ${{ steps.app-token.outputs.token }} \
             "${{ secrets.ES_INDEX_TEST }}|${{ secrets.ES_INDEX_EXPERIMENTAL }}|${{ secrets.ES_INDEX_LIVE }}" "False" ${{ github.ref_name }} "False" \

@@ -1,0 +1,145 @@
+{
+    "config_registers": [
+        {
+            "address": "50000000",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "HCLK_DIV",
+                    "label": "AHB and core clock (HCLK) divider",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000001"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000002"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000003"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "PCLK_DIV",
+                    "label": "APB clock (PCLK) divider, from HCLK",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "/1",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/2",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "/8",
+                            "value": "00000030"
+                        }
+                    ]
+                }
+            ],
+            "key": "CRG_CLK_AMBA_REG",
+            "unused": "FFFFFFCC",
+            "label": "HCLK, PCLK dividers and clock gates"
+        },
+        {
+            "address": "5000000A",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000001",
+                    "key": "SYS_CLK_SEL",
+                    "label": "System clock source",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "XTAL16M crystal oscillator 16 MHz",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "RC16M internal oscillator 16 MHz",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "CRG_CLK_CTRL_REG",
+            "unused": "FFFFFFFC",
+            "label": "Clock control register"
+        },
+        {
+            "address": "50000012",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "CLK32_SOURCE",
+                    "label": "Low power clock source",
+                    "mask": "00000008",
+                    "settings": [
+                        {
+                            "label": "Internal oscillator",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "XTAL32K crystal oscillator",
+                            "value": "00000008"
+                        }
+                    ]
+                }
+            ],
+            "key": "CRG_SYS_CTRL_REG",
+            "unused": "FFFFFFF7",
+            "label": "System control register"
+        },
+        {
+            "address": "50000024",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "RCX20K_SELECT",
+                    "label": "Internal low power oscillator",
+                    "mask": "00001000",
+                    "settings": [
+                        {
+                            "label": "RC32K",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "RCX",
+                            "value": "00001000"
+                        }
+                    ]
+                }
+            ],
+            "key": "CRG_CLK_RCX20K_REG",
+            "unused": "FFFFEFFF",
+            "label": "RCX oscillator register"
+        }
+    ],
+    "core": "M0",
+    "delay_src_path": "delays/m0/__lib_delays.c",
+    "mcu": "DA14586_00F02AT2",
+    "clock": "16"
+}

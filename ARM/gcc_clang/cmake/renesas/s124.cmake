@@ -1,0 +1,5 @@
+if(${MCU_NAME} MATCHES "^R7FS124762A01CLM$|^R7FS124763A01CFL$|^R7FS124763A01CFM$|^R7FS124772A01CLM$|^R7FS124773A01CFL$|^R7FS124773A01CFM$|^R7FS124773A01CNB$|^R7FS124773A01CNE$|^R7FS124773A01CNF$")
+    set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
+    set(${startupFile} startup/${vendor}/${mcu_match}.S PARENT_SCOPE)
+    list(APPEND local_list_include system/src/renesas/s124/init_clock.c)
+endif()

@@ -189,7 +189,7 @@
             "label_group": "FGS"
         },
         {
-            "init": "LPRCDIVN",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Mode",
             "settings": [
@@ -301,7 +301,7 @@
             "label_group": "FOSC"
         },
         {
-            "init": "CSDCMD",
+            "init": "CSECMD",
             "key": "FCKSM",
             "label": "Clock Switching and Monitor",
             "settings": [
@@ -425,7 +425,7 @@
             "label_group": "FWDT"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "FWDTEN",
             "label": "Watchdog Timer Enable",
             "settings": [
@@ -534,5 +534,5 @@
         }
     ],
     "mcu": "dsPIC33FJ64GP804",
-    "clock": 1
+    "clock": 80
 }

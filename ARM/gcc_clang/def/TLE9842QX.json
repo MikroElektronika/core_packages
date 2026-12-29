@@ -1,0 +1,171 @@
+{
+    "config_registers": [
+        {
+            "address": "500050B0",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000000",
+                    "key": "OSCSS",
+                    "label": "PLL input clock",
+                    "mask": "00000003",
+                    "settings": [
+                        {
+                            "label": "Internal oscillator (5 MHz)",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "External crystal (XTAL1/XTAL2)",
+                            "value": "00000001"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCU_OSC_CON",
+            "unused": "FFFFFFFC",
+            "label": "PLL input oscillator"
+        },
+        {
+            "address": "50005044",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "000000E0",
+                    "key": "NDIV",
+                    "label": "PLL N divider",
+                    "mask": "000000F0",
+                    "settings": [
+                        {
+                            "label": "x48",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "x50",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "x51",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "x52",
+                            "value": "00000030"
+                        },
+                        {
+                            "label": "x54",
+                            "value": "00000040"
+                        },
+                        {
+                            "label": "x60",
+                            "value": "00000050"
+                        },
+                        {
+                            "label": "x67",
+                            "value": "00000060"
+                        },
+                        {
+                            "label": "x72",
+                            "value": "00000070"
+                        },
+                        {
+                            "label": "x75",
+                            "value": "00000080"
+                        },
+                        {
+                            "label": "x78",
+                            "value": "00000090"
+                        },
+                        {
+                            "label": "x80",
+                            "value": "000000A0"
+                        },
+                        {
+                            "label": "x88",
+                            "value": "000000B0"
+                        },
+                        {
+                            "label": "x90",
+                            "value": "000000C0"
+                        },
+                        {
+                            "label": "x94",
+                            "value": "000000D0"
+                        },
+                        {
+                            "label": "x100",
+                            "value": "000000E0"
+                        },
+                        {
+                            "label": "x160",
+                            "value": "000000F0"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCU_PLL_CON",
+            "unused": "FFFFFF0F",
+            "label": "PLL N divider"
+        },
+        {
+            "address": "50005048",
+            "default": "00000000",
+            "fields": [
+                {
+                    "hidden": false,
+                    "init": "00000100",
+                    "key": "PDIV",
+                    "label": "PLL P divider",
+                    "mask": "00000300",
+                    "settings": [
+                        {
+                            "label": "/4",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00000100"
+                        },
+                        {
+                            "label": "/6",
+                            "value": "00000200"
+                        }
+                    ]
+                },
+                {
+                    "hidden": false,
+                    "init": "00000020",
+                    "key": "K2DIV",
+                    "label": "PLL K2 divider",
+                    "mask": "00000030",
+                    "settings": [
+                        {
+                            "label": "/2",
+                            "value": "00000000"
+                        },
+                        {
+                            "label": "/3",
+                            "value": "00000010"
+                        },
+                        {
+                            "label": "/4",
+                            "value": "00000020"
+                        },
+                        {
+                            "label": "/5",
+                            "value": "00000030"
+                        }
+                    ]
+                }
+            ],
+            "key": "SCU_CMCON1",
+            "unused": "FFFFFCCF",
+            "label": "PLL P and K2 dividers"
+        }
+    ],
+    "core": "M0",
+    "delay_src_path": "delays/m0/__lib_delays.c",
+    "mcu": "TLE9842QX",
+    "clock": "25"
+}

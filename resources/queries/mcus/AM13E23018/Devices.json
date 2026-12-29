@@ -1,0 +1,18 @@
+{
+    "def_file": "AM13E23018.json",
+    "family_uid": "AM13E23018",
+    "flash": "262144",
+    "icon": "images/mcu/ti.png",
+    "max_speed": "250.000",
+    "name": "AM13E23018",
+    "ram": "131072",
+    "sdk_config": "{\"MCU_NAME\":\"AM13E23018\",\"CORE_NAME\":\"M33EF\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "AM13E23018",
+    "vendor": "Texas Instruments",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_am13e230x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_am13e230x\"}"
+}

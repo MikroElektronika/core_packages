@@ -1,0 +1,19 @@
+{
+    "def_file": "MCXN556TCAB.json",
+    "family_uid": "MCX_N_SERIES",
+    "flash": "1048576",
+    "icon": "images/mcu/nxp.png",
+    "max_speed": "150.000",
+    "name": "MCXN556TCAB",
+    "ram": "425984",
+    "sdk_config": "{\"MCU_NAME\":\"MCXN556TCAB\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "MCXN556TCAB",
+    "vendor": "NXP",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_mcxn55x\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_mcxn55x\"}",
+    "core_info": "[{\"compiler_flags\":\"-mcpu=cortex-m33\",\"core_dir\":\"core_m33ef\",\"core_name_define\":\"M33EF\",\"mcu_header_core_define\":\"CORE_CM33_CORE0\",\"primary_core\":true},{\"compiler_flags\":\"-mcpu=cortex-m33+nodsp+nofp\",\"core_dir\":\"core_m33\",\"core_name_define\":\"M33\",\"mcu_header_core_define\":\"CORE_CM33_CORE1\",\"primary_core\":false}]"
+}

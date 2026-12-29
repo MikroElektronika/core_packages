@@ -1,0 +1,19 @@
+{
+    "def_file": "ATSAM4CMP16CB.json",
+    "family_uid": "SAM4CM",
+    "flash": "1032192",
+    "icon": "images/mcu/microchip.png",
+    "max_speed": "120.000",
+    "name": "ATSAM4CMP16CB",
+    "ram": "131072",
+    "sdk_config": "{\"MCU_NAME\":\"ATSAM4CMP16CB\",\"_MSDK_HAL_LOW_LEVEL_TARGET_\":\"mikroe\",\"_MSDK_ETH_PHY_CHIP_\":\"NULL\"}",
+    "necto_config": "",
+    "uid": "ATSAM4CMP16CB",
+    "vendor": "Microchip",
+    "compiler_flags": "",
+    "linker_flags": "",
+    "tft_socket": "1",
+    "sdk_support": "0",
+    "installer_package": "{\"clang-llvm\": \"arm_gcc_clang_atsam4cm\", \"gcc_arm_none_eabi\": \"arm_gcc_clang_atsam4cm\"}",
+    "core_info": "[{\"compiler_flags\":\"-mcpu=cortex-m4\",\"core_dir\":\"core_0_m4dsp\",\"core_name_define\":\"M4DSP\",\"mcu_header_core_define\":\"CORE_CM4_0\",\"primary_core\":true},{\"compiler_flags\":\"-mcpu=cortex-m4\",\"core_dir\":\"core_1_m4ef\",\"core_name_define\":\"M4EF\",\"mcu_header_core_define\":\"CORE_CM4_1\",\"primary_core\":false}]"
+}

@@ -49,6 +49,8 @@ STACK_SIZE = DEFINED(STACK_SIZE) ? STACK_SIZE : 0x400;
 HEAP_SIZE = DEFINED(HEAP_SIZE) ? HEAP_SIZE : 0x200;
 
 /* Section Definitions */
+ENTRY(Reset_Handler)
+
 SECTIONS
 {
     .text :

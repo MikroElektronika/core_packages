@@ -57,12 +57,15 @@ STACK_SIZE = DEFINED(STACK_SIZE) ? STACK_SIZE : DEFINED(__stack_size__) ? __stac
 HEAP_SIZE = DEFINED(HEAP_SIZE) ? HEAP_SIZE : DEFINED(__heap_size__) ? __heap_size__ : 0x0200;
 
 /* Section Definitions */
+ENTRY(Reset_Handler)
+
 SECTIONS
 {
     .text :
     {
         . = ALIGN(4);
         _sfixed = .;
+        __svectors = .;
         KEEP(*(.vectors .vectors.*))
         *(.text .text.* .gnu.linkonce.t.*)
         *(.glue_7t) *(.glue_7)

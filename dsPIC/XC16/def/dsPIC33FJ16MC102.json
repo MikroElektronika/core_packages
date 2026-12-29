@@ -109,7 +109,7 @@
             "label_group": "CONFIG2"
         },
         {
-            "init": "FRCDIVN",
+            "init": "FRCPLL",
             "key": "FNOSC",
             "label": "Oscillator Mode",
             "settings": [
@@ -337,7 +337,7 @@
             "label_group": "CONFIG1"
         },
         {
-            "init": "ON",
+            "init": "OFF",
             "key": "FWDTEN",
             "label": "Watchdog Timer Enable",
             "settings": [
@@ -422,5 +422,5 @@
         }
     ],
     "mcu": "dsPIC33FJ16MC102",
-    "clock": 1
+    "clock": 29.48
 }
