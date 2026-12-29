@@ -152,6 +152,23 @@ function(get_posc_khz posc_khz)
 endfunction()
 
 #############################################################################
+## Function for adding the OSC_KHZ macro as an integer
+## OSC is in MHz and can be fractional: 117.92 gives 117920UL.
+## add_fosc_macro() gives 117.92*1000UL, which is a floating point value.
+#############################################################################
+function(add_osc_khz_macro target)
+    if("${OSC}" MATCHES "^([0-9]+)\\.([0-9]+)$")
+        set(osc_mhz ${CMAKE_MATCH_1})
+        string(SUBSTRING "${CMAKE_MATCH_2}000" 0 3 osc_fraction)
+        # 1${osc_fraction} - 1000: no leading zeros, C would read 0500 as octal.
+        math(EXPR osc_khz "${osc_mhz} * 1000 + 1${osc_fraction} - 1000")
+        target_compile_definitions(${target} PUBLIC OSC_KHZ=${osc_khz}UL)
+    else()
+        add_fosc_macro(${target})
+    endif()
+endfunction()
+
+#############################################################################
 ## Function to set appropriate linker, startup and source files
 #############################################################################
 function(core_files_set fileListInclude fileDirInclude fileListInstall linkerScript)

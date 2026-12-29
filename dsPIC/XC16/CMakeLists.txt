@@ -67,7 +67,7 @@ target_include_directories(lib_core
 
 get_fosc_per_cyc()
 
-add_fosc_macro(lib_core)
+add_osc_khz_macro(lib_core)
 
 target_compile_definitions(lib_core
     PUBLIC
