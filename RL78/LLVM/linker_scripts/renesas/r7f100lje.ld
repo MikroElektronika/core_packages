@@ -54,11 +54,12 @@ SECTIONS
 
 	__mdata = .;
 
-	.text ALIGN(. + __romdatacopysize, 4):
+	/* Runtime library functions use the space in front of the MIRROR area. */
+	.text_low ALIGN(. + __romdatacopysize, 4):
 	{
-		*(.text)
-		*(.text.*)
-		/*INPUT_SECTION_FLAGS(SHF_EXECINSTR) *(*_n)*/
+		__text_low = .;
+		*libclang_rt.builtins*.a:*(.text .text.*)
+		*librenesas.a:*(.text .text.*)
 	} >ROM AT>ROM
 
 	.init :
@@ -100,6 +101,13 @@ SECTIONS
 
 	}>ROM
 
+	/* The text section follows the rodata section, so its size is not limited by the MIRROR area. */
+	.text ALIGN(4):
+	{
+		*(.text)
+		*(.text.*)
+		/*INPUT_SECTION_FLAGS(SHF_EXECINSTR) *(*_n)*/
+	} >ROM AT>ROM
 
 	.textf :
 	{
