@@ -54,11 +54,12 @@ SECTIONS
 
 	__mdata = LOADADDR(.data);
 
-	.text ALIGN(4):
+	/* Runtime library functions use the space in front of the MIRROR area. */
+	.text_low ALIGN(4):
 	{
-		*(.text)
-		*(.text.*)
-		/*INPUT_SECTION_FLAGS(SHF_EXECINSTR) *(*_n)*/
+		__text_low = .;
+		*libclang_rt.builtins*.a:*(.text .text.*)
+		*librenesas.a:*(.text .text.*)
 	} >ROM AT>ROM
 
 	.init :
@@ -100,6 +101,13 @@ SECTIONS
 
 	}>ROM
 
+	/* The text section follows the rodata section, so its size is not limited by the MIRROR area. */
+	.text ALIGN(4):
+	{
+		*(.text)
+		*(.text.*)
+		/*INPUT_SECTION_FLAGS(SHF_EXECINSTR) *(*_n)*/
+	} >ROM AT>ROM
 
 	.textf :
 	{
@@ -248,9 +256,9 @@ SECTIONS
 
     .unsupported_runtime (NOLOAD) :
     {
-        *(.dataf .dataf.* .bssf .bssf.* .saddr .RamFunc .RamFunc.*)
+        *(.dataf .dataf.* .bssf .bssf.* .saddr)
     } > RAM
-    ASSERT(SIZEOF(.unsupported_runtime) == 0, "Far data, saddr, and RAM code need extended G23 startup")
+    ASSERT(SIZEOF(.unsupported_runtime) == 0, "Far data and saddr need extended G23 startup")
     ASSERT(SIZEOF(.vec) == 4, "G23 reset vector must use 16-bit near pointers")
     ASSERT(SIZEOF(.vects) == 0x7C, "G23 interrupt vector table must occupy 0x04..0x7F")
 
