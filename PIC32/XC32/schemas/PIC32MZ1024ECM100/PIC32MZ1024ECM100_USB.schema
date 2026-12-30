@@ -18,7 +18,7 @@
             },
             {
                 "key": "FPLLRNG",
-                "value": "RANGE_8_16_MHZ"
+                "value": "RANGE_5_10_MHZ"
             },
             {
                 "key": "FPLLICLK",
@@ -26,7 +26,7 @@
             },
             {
                 "key": "FPLLMULT",
-                "value": "MUL_100"
+                "value": "MUL_50"
             },
             {
                 "key": "FPLLODIV",
@@ -34,7 +34,7 @@
             },
             {
                 "key": "UPLLFSEL",
-                "value": "FREQ_12MHZ"
+                "value": "FREQ_24MHZ"
             },
             {
                 "key": "UPLLEN",
