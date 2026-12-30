@@ -5,7 +5,7 @@
     "flash": 1048576,
     "ram": 524288,
     "settings": {
-        "clock": "200",
+        "clock": "198",
         "scheme": "PIC32MZ1024EFM064_USB",
         "mcu": "PIC32MZ1024EFM064",
         "core": "",
@@ -38,11 +38,11 @@
             },
             {
                 "key": "FPLLIDIV",
-                "value": "DIV_3"
+                "value": "DIV_1"
             },
             {
                 "key": "FPLLRNG",
-                "value": "RANGE_5_10_MHZ"
+                "value": "RANGE_8_16_MHZ"
             },
             {
                 "key": "FPLLICLK",
@@ -50,7 +50,7 @@
             },
             {
                 "key": "FPLLMULT",
-                "value": "MUL_50"
+                "value": "MUL_33"
             },
             {
                 "key": "FPLLODIV",
@@ -58,7 +58,7 @@
             },
             {
                 "key": "UPLLFSEL",
-                "value": "FREQ_24MHZ"
+                "value": "FREQ_12MHZ"
             },
             {
                 "key": "FNOSC",
