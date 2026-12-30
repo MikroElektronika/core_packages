@@ -1,4 +1,4 @@
-if(${MCU_NAME} MATCHES "^R7KA6B1AF4ZNQ$|^R7KA6B1AG4ZAK$|^R7KA6B1AG4ZNQ$|^R7KA6B1BF4ZNQ$|^R7KA6B1BG4ZAK$|^R7KA6B1BG4ZNQ$")
+if(${MCU_NAME} MATCHES "^R7KA6B1AF4ZDC$|^R7KA6B1AF4ZNQ$|^R7KA6B1AG4ZAK$|^R7KA6B1AG4ZDC$|^R7KA6B1AG4ZNQ$|^R7KA6B1BF4ZDC$|^R7KA6B1BF4ZNQ$|^R7KA6B1BG4ZAK$|^R7KA6B1BG4ZDC$|^R7KA6B1BG4ZNQ$")
     set(${linkerScript} linker_scripts/${vendor}/${TOOLCHAIN_ID}/${mcu_match}.ld PARENT_SCOPE)
     set(${startupFile} startup/${vendor}/${mcu_match}.c PARENT_SCOPE)
     list(APPEND local_list_include system/src/${vendor}/ra6b1/init_clock.c)
