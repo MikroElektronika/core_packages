@@ -97,7 +97,7 @@
             "label_group": "DEVCFG3"
         },
         {
-            "init": "DIV_8",
+            "init": "DIV_1",
             "key": "FPLLIDIV",
             "label": "System PLL Input Divider",
             "settings": [
@@ -185,7 +185,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "MUL_128",
+            "init": "MUL_50",
             "key": "FPLLMULT",
             "label": "System PLL Multiplier",
             "settings": [
@@ -749,7 +749,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "POSC",
+            "init": "SPLL",
             "key": "FNOSC",
             "label": "Oscillator Selection Bits",
             "settings": [
@@ -849,7 +849,7 @@
             "label_group": "DEVCFG1"
         },
         {
-            "init": "EC",
+            "init": "OFF",
             "key": "POSCMOD",
             "label": "Primary Oscillator Configuration",
             "settings": [
@@ -1482,5 +1482,5 @@
         }
     ],
     "mcu": "PIC32MZ2048EFM100",
-    "clock": 24
+    "clock": 200
 }

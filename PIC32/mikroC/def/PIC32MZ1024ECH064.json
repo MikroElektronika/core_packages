@@ -135,7 +135,7 @@
             "fields": [
                 {
                     "hidden": false,
-                    "init": "00000007",
+                    "init": "00000000",
                     "key": "FPLLIDIV",
                     "label": "System PLL Input Divider",
                     "mask": "00000007",
@@ -176,7 +176,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000050",
+                    "init": "00000010",
                     "key": "FPLLRNG",
                     "label": "System PLL Input Range",
                     "mask": "00000070",
@@ -226,7 +226,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00007F00",
+                    "init": "00003100",
                     "key": "FPLLMULT",
                     "label": "System PLL Multiplier",
                     "mask": "00007F00",
@@ -747,7 +747,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00070000",
+                    "init": "00010000",
                     "key": "FPLLODIV",
                     "label": "System PLL Output Clock Divider",
                     "mask": "00070000",
@@ -819,7 +819,7 @@
             "fields": [
                 {
                     "hidden": false,
-                    "init": "00000007",
+                    "init": "00000001",
                     "key": "FNOSC",
                     "label": "Oscillator Selection Bits",
                     "mask": "00000007",
@@ -3640,5 +3640,5 @@
             "min_value": "2.700"
         }
     },
-    "clock": "1"
+    "clock": "200"
 }
