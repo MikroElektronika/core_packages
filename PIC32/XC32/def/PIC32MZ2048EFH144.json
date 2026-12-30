@@ -97,7 +97,7 @@
             "label_group": "DEVCFG3"
         },
         {
-            "init": "DIV_3",
+            "init": "DIV_1",
             "key": "FPLLIDIV",
             "label": "System PLL Input Divider",
             "settings": [
@@ -137,7 +137,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "RANGE_8_16_MHZ",
+            "init": "RANGE_5_10_MHZ",
             "key": "FPLLRNG",
             "label": "System PLL Input Range",
             "settings": [
@@ -169,7 +169,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "PLL_POSC",
+            "init": "PLL_FRC",
             "key": "FPLLICLK",
             "label": "System PLL Input Clock Selection",
             "settings": [
@@ -849,7 +849,7 @@
             "label_group": "DEVCFG1"
         },
         {
-            "init": "HS",
+            "init": "OFF",
             "key": "POSCMOD",
             "label": "Primary Oscillator Configuration",
             "settings": [

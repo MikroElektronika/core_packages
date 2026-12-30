@@ -97,7 +97,7 @@
             "label_group": "DEVCFG3"
         },
         {
-            "init": "DIV_8",
+            "init": "DIV_1",
             "key": "FPLLIDIV",
             "label": "System PLL Input Divider",
             "settings": [
@@ -137,7 +137,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "RANGE_34_68_MHZ",
+            "init": "RANGE_5_10_MHZ",
             "key": "FPLLRNG",
             "label": "System PLL Input Range",
             "settings": [
@@ -185,7 +185,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "MUL_128",
+            "init": "MUL_50",
             "key": "FPLLMULT",
             "label": "System PLL Multiplier",
             "settings": [
@@ -705,7 +705,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "DIV_32",
+            "init": "DIV_2",
             "key": "FPLLODIV",
             "label": "System PLL Output Clock Divider",
             "settings": [
@@ -749,7 +749,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "FRCDIV",
+            "init": "SPLL",
             "key": "FNOSC",
             "label": "Oscillator Selection Bits",
             "settings": [
@@ -1482,5 +1482,5 @@
         }
     ],
     "mcu": "PIC32MZ0512EFK064",
-    "clock": 1
+    "clock": 200
 }

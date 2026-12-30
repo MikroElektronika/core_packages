@@ -135,7 +135,7 @@
             "fields": [
                 {
                     "hidden": false,
-                    "init": "00000002",
+                    "init": "00000000",
                     "key": "FPLLIDIV",
                     "label": "System PLL Input Divider",
                     "mask": "00000007",
@@ -209,7 +209,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000000",
+                    "init": "00000080",
                     "key": "FPLLICLK",
                     "label": "System PLL Input Clock Selection",
                     "mask": "00000080",
@@ -906,7 +906,7 @@
                 },
                 {
                     "hidden": false,
-                    "init": "00000000",
+                    "init": "00000300",
                     "key": "POSCMOD",
                     "label": "Primary Oscillator Configuration",
                     "mask": "00000300",

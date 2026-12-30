@@ -5,7 +5,7 @@
     "flash": 2097152,
     "ram": 524288,
     "settings": {
-        "clock": "200",
+        "clock": "198",
         "scheme": "PIC32MZ2048ECG144_USB",
         "mcu": "PIC32MZ2048ECG144",
         "core": "",
@@ -14,7 +14,7 @@
         "config_words": [
             {
                 "key": "FPLLIDIV",
-                "value": "DIV_3"
+                "value": "DIV_1"
             },
             {
                 "key": "FPLLRNG",
@@ -26,7 +26,7 @@
             },
             {
                 "key": "FPLLMULT",
-                "value": "MUL_100"
+                "value": "MUL_33"
             },
             {
                 "key": "FPLLODIV",

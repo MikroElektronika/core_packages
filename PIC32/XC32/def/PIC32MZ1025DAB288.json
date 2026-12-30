@@ -93,7 +93,7 @@
             "label_group": "DEVCFG4"
         },
         {
-            "init": "DIV_8",
+            "init": "DIV_1",
             "key": "FPLLIDIV",
             "label": "DEVCFG2_FPLLIDIV",
             "settings": [
@@ -133,7 +133,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "RANGE_BYPASS",
+            "init": "RANGE_5_10_MHZ",
             "key": "FPLLRNG",
             "label": "DEVCFG2_FPLLRNG",
             "settings": [
@@ -181,7 +181,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "MUL_128",
+            "init": "MUL_50",
             "key": "FPLLMULT",
             "label": "DEVCFG2_FPLLMULT",
             "settings": [
@@ -701,7 +701,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "DIV_32",
+            "init": "DIV_2",
             "key": "FPLLODIV",
             "label": "DEVCFG2_FPLLODIV",
             "settings": [
@@ -961,7 +961,7 @@
             "label_group": "DEVCFG2"
         },
         {
-            "init": "FRCDIV",
+            "init": "SPLL",
             "key": "FNOSC",
             "label": "DEVCFG1_FNOSC",
             "settings": [
@@ -1806,5 +1806,5 @@
         }
     ],
     "mcu": "PIC32MZ1025DAB288",
-    "clock": "1"
+    "clock": "200"
 }
